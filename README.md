@@ -1,6 +1,6 @@
 # Multilingual NLP mini-experiments
 
-I build small, reproducible evaluations of multilingual search and other NLP tasks. I publish the test inputs, scoring code, individual results, and replay instructions so readers can see where a method helped and where it failed. The series starts with four studies in Finnish and continues in Estonian.
+I build small, reproducible evaluations of multilingual search and other NLP tasks. I publish the test inputs, scoring code, individual results, and replay instructions so readers can see where a method helped and where it failed. The series covers Finnish and Estonian search and compares how tokenizers split words in both languages.
 
 [Finnish studies](#finnish-studies) · [Estonian studies](#estonian-studies) · [Comparative studies](#comparative-studies) · [Next studies](#next-studies)
 
