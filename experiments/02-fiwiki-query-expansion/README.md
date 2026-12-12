@@ -1,10 +1,10 @@
-# Mini Experiment #2 · What happens when Finnish search tries several dictionary forms?
+# Mini Experiment #2 · When a Finnish search word has several possible dictionary forms, can trying them recover the intended article, and how many extra results are off-topic?
 
-**Experiment 01 looked for one word per search. In experiment 02, I kept the typed word, added possible dictionary forms, and checked what else came back.**
+**Both experiments start with one word you type. Experiment 01 looked for one form of that word. In experiment 02, the search kept the typed word and also tried possible dictionary forms.**
 
 In experiment 01, I compared exact-word search with a version that converted both the article text and the search word to dictionary forms. For example, if you typed `ruuassa` (“in the food”), the second version would look only for `ruoka` (“food”). When the analyzer offered competing dictionary forms, the rule kept the word you typed. [Experiment 01](../01-fiwiki-retrieval/README.md)
 
-In experiment 02, I reused the article index from that dictionary-form version. This time the search kept the word you typed and added dictionary forms the analyzer suggested for the whole word. I checked whether that brought back the page I wanted and what other pages entered the top ten.
+In experiment 02, I reused the article index from that dictionary-form version. I checked whether the extra forms brought back the page I wanted and how many of the newly returned pages in the top ten were off-topic.
 
 ## One search, two rules
 

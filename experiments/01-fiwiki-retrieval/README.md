@@ -1,10 +1,10 @@
-# Mini Experiment #1 · Finding articles when Finnish words change form
+# Mini Experiment #1 · Can searching for the dictionary form of a Finnish word find articles that exact-word search misses?
 
 Say you’re looking for the Finnish Wikipedia article *Ruoka* (“food”) and type *ruuassa* (“in the food”). They’re two forms of the same Finnish word. A search engine that matches words exactly can miss the article if its text lacks the form you typed. The same problem matters when an AI assistant uses search to find sources for an answer.
 
 ![Exact-word search for ruuassa returned no pages. Dictionary-form search looked for ruoka, returned 14 pages, and ranked the intended article Ruoka first.](ruuassa-search-results.svg)
 
-I built a small search system using 576 articles drawn from Finnish Wikipedia. I chose 20 of them as targets. For the main comparison, I chose one search term per target, using a different form of its title, like *ruuassa* for *Ruoka*. I ran each search across all 576 articles and recorded where the target ranked.
+I built a small search system using 576 Finnish Wikipedia articles. I chose 20 as targets, the pages I wanted the search to find. I made three one-word searches for each target, for 60 searches in all. The main comparison used the 20 searches with a different form of the article’s title, like *ruuassa* for *Ruoka*. I ran both search methods on all 60 searches and recorded where each target ranked.
 
 By design, each of the 20 search terms in this comparison was absent from its target article’s text. Exact-word matching therefore missed all 20 targets. I ran the same searches again, this time converting the search terms and article words to the form you’d look up in a dictionary, like *running* to *run* in English. **With this change, 12 of the 20 targets reached the top 10, including 11 at rank one.**
 
@@ -58,7 +58,7 @@ Language coverage matters at two points in an AI assistant that searches for sou
 
 I built the collection from the December 1, 2026 Finnish Wikipedia snapshot. I started with the 20 targets and chose three pages linked from each target so related articles could compete for the same searches. One linked page was shared, leaving 59 distinct articles. For background, I reused a reproducible sample of 500 pages drawn in an order determined by hashing their page IDs. Of those, 497 yielded usable article text. I kept those 576 articles fixed so both versions of the search faced the same competition. [Corpus manifest](retrieval/fiwiki-20261201-retrieval-corpus.json) · [Background sampling record](fiwiki-20261201-expanded-screen.json)
 
-I ran three one-word searches per target, for 60 in all. Each had a different purpose.
+The three searches for each article served different purposes.
 
 - **Exact title.** The title appears in the target article’s text. This checks whether the change affects searches that already have an exact match.
 - **A different form of the title.** This is the main test. The form is absent from the article. All 20 use the Finnish singular inessive, the grammatical case that expresses “in” in the opening example.
