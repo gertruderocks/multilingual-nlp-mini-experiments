@@ -1,16 +1,14 @@
 # Mini Experiment #1 · Exact-word and dictionary-form search in Finnish
 
-A search engine that matches words exactly can miss a Finnish article when the search term and the article use different forms of the same word.
+A reader looking for the Finnish Wikipedia article *Ruoka* (“food”) might type *ruuassa* (“in the food”). An exact-word search misses the article because *ruuassa* is absent from its indexed text. *Ruuassa* is a grammatical form of *ruoka*, the form you would look up in a dictionary.
 
-**Research question.** Does converting both the search word and the article text to dictionary forms help find the article the reader wants?
+**Research question.** Does converting both search terms and article words to dictionary forms help find Finnish articles when the search and the article use different forms of the same word?
 
-Say you’re looking for the Finnish Wikipedia article *Ruoka* (“food”) and type *ruuassa* (“in the food”). They’re two forms of the same Finnish word, and `ruuassa` does not appear in the article’s text.
+I built a small search system using 576 Finnish Wikipedia articles and chose 20 as targets. For each target, I searched for the exact title, a different grammatical form of the title, and a made-up word. That gave me 60 one-word searches per method. The 20 searches using a different grammatical form were the main test.
+
+I chose forms that were absent from their targets’ indexed text, so exact-word matching missed all 20 targets by design. **Dictionary-form matching put the target among the first ten results in 12 of the 20 searches. It ranked the target first in 11 of them.**
 
 ![Exact-word search for ruuassa returned no pages. Dictionary-form search looked for ruoka, returned 14 pages, and ranked the intended article Ruoka first.](ruuassa-search-results.svg)
-
-I built a small search system using 576 Finnish Wikipedia articles. I chose 20 as targets, the pages I wanted the search to find. I made three one-word searches for each target, for 60 searches in all. The main comparison used the 20 searches with a different form of the article’s title, like *ruuassa* for *Ruoka*. I ran both search methods on all 60 searches and recorded where each target ranked.
-
-By design, each of the 20 search terms in this comparison was absent from its target article’s text. Exact-word matching therefore missed all 20 targets. I ran the same searches again, this time converting the search terms and article words to the form you’d look up in a dictionary, like *running* to *run* in English. **With this change, the article I wanted appeared among the first ten results in 12 of the 20 searches. It ranked first in 11 of them.**
 
 I chose to replace a word only when the analysis pointed to a single usable dictionary form. That let me test straightforward replacements without guessing which word the reader meant. In the other eight searches, this rule kept the original search term, and the intended articles stayed unranked.
 
@@ -18,7 +16,7 @@ I chose to replace a word only when the analysis pointed to a single usable dict
 
 ## How the other searches behaved
 
-PyOmorfi, the Finnish word-form analyzer, supplied `ruoka` for `ruuassa`. For `liikkeessä`, it suggested competing dictionary forms, so the search kept the word as typed. Both versions returned three pages, and the intended page *Liike* was absent from both lists. [Ruoka article revision](https://fi.wikipedia.org/w/index.php?oldid=24389903) · [Liike article revision](https://fi.wikipedia.org/w/index.php?oldid=22265925) · [English meanings of *liike*](https://enfi.dict.cc/?s=liike)
+PyOmorfi, the Finnish word-form analyzer, supplied `ruoka` for `ruuassa`. For *liikkeessä* (“in motion”), it suggested the noun `liike` (“movement”) and an adverb reading that kept `liikkeessä` as its dictionary form. My rule kept `liikkeessä` because the two readings gave different forms. Both searches returned three pages and left the designated *Liike* page unranked. [Ruoka article revision](https://fi.wikipedia.org/w/index.php?oldid=24389903) · [Saved ranks for Liikkeessä](retrieval/fiwiki-20261201-retrieval-results.json#L422-L445)
 
 I also searched for the exact title, `Ruoka`, to check what happened when the search word already appeared in the article. Both versions ranked the article first.
 
@@ -52,11 +50,11 @@ flowchart TD
 
 ## Why start with Finnish?
 
-I chose Finnish because I’ve studied and used it for years, so I can inspect the examples myself. Finnish is a non-Indo-European language in the Finnic branch of the Uralic family. Estonian belongs to the same branch, which gives me a related language for testing how well the evaluation transfers. [The Oxford Guide to the Uralic Languages](https://doi.org/10.1093/oso/9780198767664.003.0014)
+I chose Finnish because I’ve studied and used it for years, so I can inspect the examples myself. Finnish and Estonian are both Finnic languages in the Uralic family. That makes Estonian a related language for testing how well the evaluation transfers. [The Oxford Guide to the Uralic Languages](https://academic.oup.com/book/43672/chapter-abstract/366303229)
 
-The feature that matters for search is how Finnish words change form. Finnish uses case endings to express relationships such as location, and the stem can change during inflection as well. For example, *ruoka* means “food,” and *ruuassa* means “in the food.” An exact-match index treats them as distinct tokens. [Finnish and Estonian noun morphology](https://doi.org/10.1017/S0332586517000142) · [Prior work on Finnish information retrieval](https://doi.org/10.1108/00220410510607480)
+The feature that matters for search is how Finnish words change form. Finnish uses case endings to express relationships such as location. The change from *ruoka* to *ruuassa* includes both the ending *-ssa* (“in”) and a change in the stem. An exact-match index treats the two words as distinct tokens. [Finnish and Estonian noun morphology](https://doi.org/10.1017/S0332586517000142) · [Prior work on Finnish information retrieval](https://trepo.tuni.fi/bitstream/handle/10024/65988/to_stem_or_lemmatize_2005.pdf)
 
-Language coverage matters at two points in an AI assistant that searches for sources. It matters in training, where models can see different amounts of Finnish. Meta reports that Llama 3’s pretraining mix was predominantly English. Poro 34B was trained on a mix of Finnish, English, and code. It also matters at search time, when the search system determines which Finnish sources reach the model. My experiment measures that retrieval step by checking whether the intended article makes it into the top results. [Llama 3 technical report](https://arxiv.org/abs/2407.21783) · [Poro 34B paper](https://aclanthology.org/2025.nodalida-1.40/)
+The same issue matters for AI assistants that use search to find sources for an answer. Which Finnish words a search can match affects which articles it can give the assistant.
 
 ## Design
 
@@ -64,9 +62,9 @@ I built the collection from the December 1, 2026 Finnish Wikipedia snapshot. I s
 
 The three searches for each article served different purposes.
 
-- **Exact title.** The title appears in the target article’s text. This checks whether the change affects searches that already have an exact match.
-- **A different form of the title.** This is the main test. The form is absent from the article. All 20 use the Finnish singular inessive, the grammatical case that expresses “in” in the opening example.
-- **A made-up word.** This is also absent from the article and takes the same number of character edits to get from the title as the real form. It checks whether a spelling change of similar size can bring back the target.
+- **Exact title.** The title appears in the target article’s indexed text. This checks whether the change affects searches that already have an exact match.
+- **A different form of the title.** This is the main test. The form is absent from the indexed text. All 20 use the Finnish singular inessive, the grammatical case that expresses “in” in the opening example.
+- **A made-up word.** This form is also absent from the indexed text. It takes the same number of character edits to get from the title as the real form. It checks whether a spelling change of similar size can bring back the target.
 
 Finnish-FTB supplied independently attested forms, and a Voikko-based check screened the made-up words. Both versions use the same saved set of test searches. [Finnish-FTB attestation source](https://github.com/UniversalDependencies/UD_Finnish-FTB/tree/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746)
 
@@ -78,7 +76,7 @@ Finnish-FTB supplied independently attested forms, and a Voikko-based check scre
 
 **Stemming** is another way search systems group related word forms. A stemmer typically applies rules such as removing endings to produce a shared stem. Lemmatization aims for a dictionary entry, which is why the word I look for in the example is `ruoka`. [Stemming and lemmatization in the NLTK book](https://www.nltk.org/book/ch03.html#sec-normalizing-text)
 
-Both configurations split queries and article text into tokens, ignore letter case, and use the same BM25 settings (`k1=1.2`, `b=0.75`). The two configurations differ in which word forms they give the scorer.
+Both configurations split queries and article text into tokens and match terms without regard to capitalization. They use the same BM25 settings (`k1=1.2`, `b=0.75`). The two configurations differ in which word forms they give the scorer.
 
 - **Raw BM25** uses the original word forms in both the query and the article index.
 - **Lemmatized BM25** applies PyOmorfi to the query and the article words before scoring. When all eligible readings agree on a single usable lemma, the system uses that form. Otherwise it keeps the original form.
@@ -102,9 +100,9 @@ Both configurations split queries and article text into tokens, ignore letter ca
 
 ## Interpretation
 
-The exact-title check shows why I would track both kinds of searches when changing how words are matched. A method can recover an article for a different word form and still push an exact-title result lower. This run changed both query and article text, so it measures their combined effect. Holding the article index fixed in the next test will isolate the effect of changing the query.
+The exact-title check shows why I would track both kinds of searches when changing how words are matched. A method can recover an article for a different word form and still push an exact-title result lower. This run changed the word forms in both the search and the article index. In experiment #2, I kept the article index fixed and changed only which forms the search used. [Experiment #2](../02-fiwiki-query-expansion/README.md)
 
-The findings apply to 20 selected titles, one Finnish grammatical case, and one policy for choosing a lemma. Seven targets were disambiguation pages. Each query has one designated target, so the scores measure where that page ranks. Assessing overall search relevance would also require judging the other results. A larger index would let me test whether the same articles still rank well when more pages compete for those searches.
+The findings apply to 20 selected titles, one Finnish grammatical case, and one policy for choosing a lemma. Seven targets were disambiguation pages. The score tracks the rank of the page I assigned to each search. For example, *kädet sylissä* means “hands in her lap” in the source sentence, while the designated *Syli* page describes a traditional unit of length. Assessing relevance would require checking what the reader meant and judging the returned pages. A larger index would let me test whether the same articles still rank well when more pages compete. [Source sentence for sylissä](https://github.com/UniversalDependencies/UD_Finnish-FTB/blob/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746/fi_ftb-ud-train.conllu#L77280-L77289) · [Syli article revision](https://fi.wikipedia.org/w/index.php?oldid=24329662)
 
 ## Reproduce the scored run
 
@@ -120,10 +118,10 @@ I verified a byte-for-byte replay from a fresh checkout on macOS with Apple sili
 
 ## Next experiments
 
-1. **Test how search handles ambiguous words.** Can adding plausible dictionary forms recover some of the eight missed articles, and how does that affect the relevance of the top ten results? I’ll keep the article index and analyzer fixed and compare the current rule with a search that keeps the original word and adds plausible whole-word dictionary forms. I’ll check the intended articles’ ranks and review the newly retrieved pages for relevance, then repeat the comparison on fresh searches. [Read mini experiment #2](../02-fiwiki-query-expansion/README.md).
-2. **Compare Finnish analyzers.** Use the eight misses from this run as diagnostic examples. On a fresh set of independently attested word forms, measure where Voikko and Omorfi agree, where they return different or multiple readings, and where either returns no usable analysis.
-3. **Examine tokenization and compare retrieval methods.** Reuse the same Finnish searches and their intended articles to see how selected tokenizers split the exact titles and their inflected forms. Then evaluate a multilingual dense retriever using the same article collection, targets, and rank metric as the BM25 runs. Report which queries change rank.
-4. **Apply the evaluation to Estonian.** Reuse the evaluation code and reporting format. Build the test cases and controls from Estonian sources, then see which failure patterns recur.
+- **#2 · Query expansion.** I revisited the eight missed searches using the same index. Adding `liike` alongside `liikkeessä`, for example, moved *Liike* from unranked to fifth. I also checked what else the expanded searches returned. [Experiment #2](../02-fiwiki-query-expansion/README.md) · [Saved rank for Liikkeessä](../02-fiwiki-query-expansion/results.json#L5157-L5165)
+- **#3 · Finnish word analyzers.** I compared which dictionary forms my search code kept from Voikko and Omorfi on 60 new Finnish words. [Experiment #3](../03-finnish-analyzers/README.md)
+- **#4 · Tokenization and retrieval.** I checked how two tokenizers split the title and search forms and compared an embedding-based search with the two original keyword runs on the same articles. [Experiment #4](../04-fiwiki-tokenization-dense/README.md)
+- **#5 · Apply the evaluation to Estonian.** I’ll build the test cases and controls from Estonian sources and check which failure patterns recur. [Series roadmap](../../README.md#next-studies)
 
 ## About this work
 

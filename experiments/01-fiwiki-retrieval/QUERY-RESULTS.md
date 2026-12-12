@@ -19,11 +19,13 @@ The table shows the 20 searches that used a different form of the article title.
 | [Unioni](https://fi.wikipedia.org/w/index.php?oldid=17353174) (union) | `Unionissa` | `unionissa` | Unranked | Unranked |
 | [Asema](https://fi.wikipedia.org/w/index.php?oldid=23879426) (station) | `Asemassa` | `asemassa` | Unranked | Unranked |
 | [Pimeys](https://fi.wikipedia.org/w/index.php?oldid=22803441) (darkness) | `Pimeydessä` | `pimeys` | Unranked | 1 |
-| [Teko](https://fi.wikipedia.org/w/index.php?oldid=21734885) (deed, also a word processor’s name) | `Teossa` | `teossa` | Unranked | Unranked |
+| [Teko](https://fi.wikipedia.org/w/index.php?oldid=21734885) (Finnish word processor) | `Teossa` | `teossa` | Unranked | Unranked |
 | [Sali](https://fi.wikipedia.org/w/index.php?oldid=20931871) (hall or large room) | `Salissa` | `salissa` | Unranked | Unranked |
 | [Myymälä](https://fi.wikipedia.org/w/index.php?oldid=20953199) (shop) | `Myymälässä` | `myymälä` | Unranked | 1 |
 | [Pahoinvointi](https://fi.wikipedia.org/w/index.php?oldid=22518706) (nausea) | `Pahoinvoinnissa` | `pahoinvointi` | Unranked | 1 |
 | [Lehti](https://fi.wikipedia.org/w/index.php?oldid=22197930) (leaf or periodical) | `Lehdessä` | `lehti` | Unranked | 3 |
+
+The Finnish-FTB example for *teossa* uses the common noun *teko* (“deed”). The target page documents the word processor that shares the title. [How experiment #2 handled this case](../02-fiwiki-query-expansion/README.md#relevance-of-the-top-ten)
 
 ## Exact-title and made-up searches
 

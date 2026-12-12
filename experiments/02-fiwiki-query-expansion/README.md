@@ -1,28 +1,28 @@
 # Mini Experiment #2 · Query expansion for ambiguous Finnish words
 
-A Finnish word you type can point to more than one dictionary entry. A search that looks for only one form can miss a page that uses another.
+A Finnish search word can point to more than one dictionary entry. In experiment #1, I used PyOmorfi, a Finnish word analyzer, to suggest dictionary forms. The search used a dictionary form when the analysis gave a single usable choice. Otherwise, it kept the original word. [Experiment #1](../01-fiwiki-retrieval/README.md)
 
-**Research question.** Can searching for the original Finnish word and its possible dictionary forms recover articles that a search for one form misses? How many of the extra results are off-topic?
+**Research question.** When a Finnish search word has several possible dictionary forms, can searching for those alternatives recover the intended article, and how many off-topic results does it add?
 
-Both versions searched the same 576 Finnish Wikipedia articles. The first version used the dictionary-form rule from experiment 01. It searched for a single dictionary form when the analyzer agreed on one and kept the typed word when it suggested competing forms. The expanded version kept the typed word and added possible dictionary forms. [Experiment 01](../01-fiwiki-retrieval/README.md)
-
-## One search, two rules
-
-Say you want the Finnish Wikipedia page *Unioni*, which lists meanings of “union,” and you type `unionissa` (“in the union”). PyOmorfi returned `unioni` as a common noun and `Union` as a name. The search ignores capitalization, so that name entered the search as `union`. It matched the English name of the chemistry organization shown below.
-
-![Searching for unionissa alone returned no pages. Searching for unionissa, union, or unioni returned nine. The International Union of Pure and Applied Chemistry came first, and the intended page Unioni came second.](unionissa-search-results.svg)
-
-## From 20 articles to 60 searches
-
-I chose 20 articles in experiment 01 and ran three searches for each. One used the exact title, one used a different grammatical form of the title, and one used a made-up word. That gave me 60 searches in all.
-
-The dictionary-form rule found the intended page in the top ten for 12 of the 20 searches that used a different grammatical form. For the remaining eight, the rule kept the typed word and the intended page never appeared. I used those eight cases to see which pages the expanded rule could recover, then repeated the comparison on four new searches on the same index. In the tables below, the *target* is the page I chose in advance and the *query* is the word I typed.
+I tested a rule that keeps the original word and also searches for possible whole-word dictionary forms. Both rules used the same index of 576 Finnish Wikipedia articles, the same analyzer, and the same ranking settings.
 
 ## Results at a glance
 
-Trying several forms brought back the pages I wanted and pulled in other pages, some useful and some off-topic. Across the eight original misses, all eight intended pages reached the top ten. All four intended pages from the new searches did too. [Per-query rankings](results.json)
+**Expansion put the target page among the first ten results in each of the eight searches that missed in #1.** Of the 46 results added to those lists, a first-pass relevance review labeled **23 relevant and 23 off-topic**. [Saved rankings](results.json) · [Relevance totals](relevance-results.json)
 
-The first-pass relevance review found more useful results in the longer lists. It also flagged off-topic additions. The chemistry organization at the top of the `unionissa` results is one example. [Labels and rationales](relevance-labels.csv)
+One target, *Teko*, was a word processor article assigned to a search for a form of the common noun meaning “deed.” With that case excluded, all seven remaining targets still reached the first ten. In four new searches on the same index, expansion also brought back every target.
+
+## One search, two rules
+
+To find the Finnish Wikipedia page *Unioni*, which lists meanings of “union,” I tested `Unionissa` (“in the union”). PyOmorfi suggested the name `Union` from the capitalized spelling and the common noun `unioni` from the lowercase one. The search matched terms without regard to capitalization, so the name entered the search as `union`.
+
+![The saved input was Unionissa. Searching for unionissa alone returned no pages. Searching for unionissa, union, or unioni returned nine. The International Union of Pure and Applied Chemistry came first, and the intended page Unioni came second.](unionissa-search-results.svg)
+
+The chemistry article matched `union`. The intended page matched `unioni` and came second. An AI assistant given only the first result for this search would receive the chemistry article as its source. [Saved Unionissa ranking and matching terms](results.json#L5581-L5624)
+
+## From 20 articles to 60 searches
+
+In #1, I ran three searches for each of 20 target articles. I tested the exact title, a different grammatical form, and a made-up word. The eight misses came from the 20 searches that used a different grammatical form. Here I reran all 60 original searches to check for changes and added four searches for different articles already in the index. Each search had its own results list and one target page chosen in advance.
 
 ## What I built
 
@@ -30,13 +30,15 @@ The Python runner checks that the dictionary-form results from experiment 01 rep
 
 ## How the comparison worked
 
-Both runs searched the same 576 articles from the December 1, 2026 Finnish Wikipedia snapshot. The searchable copy of the article text already used dictionary forms wherever the rule from experiment 01 allowed it. Both runs used this same index, PyOmorfi 1.0.1, and the same BM25 settings for ordering the results.
+I reused the dictionary-form index from #1, built from the December 1, 2026 Finnish Wikipedia snapshot. I also kept PyOmorfi 1.0.1 and the settings for BM25, the keyword scoring method used to rank matches.
 
-For `asemassa`, PyOmorfi suggested `asema` as a dictionary form for the whole word. It also offered a way to split the word into `ase` and `massa`. The search looked for `asemassa` and `asema`. It left out the pieces from the split. [Exact rules for choosing forms](PROTOCOL.md#comparison)
+For *asemassa* (“in a position” in the source sentence), PyOmorfi suggested `asema` as a dictionary form for the whole word. It also proposed a split into `ase` and `massa`. Expansion searched for `asemassa` and the whole form `asema`, leaving out both pieces. The designated *Asema* page, a list of meanings, moved from unranked to third. [Exact rules for choosing forms](PROTOCOL.md#comparison) · [Saved Asemassa ranks](results.json#L5704-L5764)
 
 A page matched if its indexed text contained any of the search terms. BM25 scored each term separately, and each page kept its highest score. For ties, I used the last tied position for target ranks and page ID to order the displayed results.
 
 ## Target ranks
+
+**Mean reciprocal rank at 10 (MRR@10)** gives more credit to higher ranks. First place earns 1, third earns 1/3, and a target outside the first ten earns 0. I averaged these scores across the searches in each row.
 
 | Query group | Queries | Targets in the top ten, baseline → expansion | MRR@10, baseline → expansion |
 | --- | ---: | ---: | ---: |
@@ -46,9 +48,7 @@ A page matched if its indexed text contained any of the search terms. BM25 score
 | Original exact titles | 20 | 20 → 20 | 0.838 → 0.833 |
 | Original made-up words | 20 | 0 → 0 | 0.000 → 0.000 |
 
-The recovered original targets landed at ranks 1 to 5. One, *Teko*, is a page about a Finnish word processor, while the attested noun *teko* means “deed.” With that case excluded, the other seven pages still reached the top ten. [Saved rankings](results.json) · [Teko article revision](https://fi.wikipedia.org/w/index.php?oldid=21734885)
-
-MRR@10 averages the reciprocal of each target rank, assigning zero to targets outside the top ten.
+The recovered original targets landed at ranks 1 to 5. [Saved rankings](results.json)
 
 The 20 exact-title searches checked whether expansion pushed already findable pages out of the top ten. All 20 stayed in. *Lehti* moved from third to fourth after `lehtiä` brought *Hangon Sanomat* into the list at rank 1. The 20 made-up searches checked whether a spelling change of the same size as each paired Finnish inflection could also produce a match. PyOmorfi supplied no eligible additions for those strings, and both rules returned zero results. [Comparison queries and rankings](results.json)
 
@@ -63,7 +63,7 @@ The fresh set used four articles already in the index and outside the original 2
 
 ## Relevance of the top ten
 
-ChatGPT assessed 101 query–page pairs from the two sets of rankings, using the article revisions from the snapshot. It judged each page against the intended topic, including senses listed on disambiguation pages. For `Teossa`, the rubric used the designated page’s software topic. Its first-place result therefore measures recovery of the designated page, while the reference corpus supplies evidence for the common-noun sense. [Review rubric](PROTOCOL.md#relevance-review) · [Original query fixture](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json)
+I used model-generated relevance labels for 101 query–page pairs from the two sets of rankings, based on the saved article revisions. The rubric judges each page against the intended topic, including meanings listed on disambiguation pages. For `Teossa`, the review used the designated page’s software topic. The reference corpus supplies evidence for the common-noun sense. [Review rubric](PROTOCOL.md#relevance-review) · [Teko article revision](https://fi.wikipedia.org/w/index.php?oldid=21734885) · [Original query fixture](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json)
 
 | Query group | Baseline relevant / returned | Expansion relevant / returned | Newly surfaced pages | Newly surfaced pages judged off-topic |
 | --- | ---: | ---: | ---: | ---: |
@@ -72,9 +72,9 @@ ChatGPT assessed 101 query–page pairs from the two sets of rankings, using the
 
 The counts pool up to ten results per query. A page counts again if it appears for a different query. Nine of the 23 newly surfaced pages judged off-topic in the original set came from the `Teossa` search. With that case excluded, 14 of 36 newly surfaced pages were judged off-topic. Two pages left the top ten across the original eight searches, one relevant and one off-topic. No pairs were labeled unclear. [Per-query relevance totals](relevance-results.json)
 
-For `Yölläkin`, *Yö* (“night”) rose to rank 1. Only two of the ten returned pages were judged relevant to night as a time of day. An album and a Batman comic appeared because their titles contained forms of `yö`. For `Aikaani`, a middle-distance runner’s biography ranked above *Aika*. The page used `aika` for race times. [Saved rankings](results.json) · [Labels and rationales](relevance-labels.csv)
+For *yölläkin* (“at night too”), *Yö* (“night”) rose to rank 1. Only two of the ten returned pages were judged relevant to night as a time of day. An album and a Batman comic came second and third. Both matched the indexed term `yö`, and both were labeled off-topic. For `Aikaani`, a middle-distance runner’s biography matched `aika` in its account of race times and ranked above *Aika*. [Saved rankings](results.json) · [Labels and rationales](relevance-labels.csv)
 
-These results describe a small index and a set of queries chosen for analyzer ambiguity. Five of the eight original targets are disambiguation pages. In a live search, a reader might have any of several meanings in mind. If an AI assistant received only the first result for `unionissa`, its source would be the chemistry article. I’d check the relevance of the first few results as well as whether the intended page appears in the first ten.
+These results describe a small index and a set of queries chosen for analyzer ambiguity. Five of the eight original targets are disambiguation pages. In a live search, a reader might have any of several meanings in mind. I’d check the relevance of the first few results as well as whether the intended page appears in the first ten.
 
 ## Replay
 
@@ -94,9 +94,19 @@ cmp "$study/results.json" "$run_dir/results.json"
 cmp "$study/relevance-results.json" "$run_dir/relevance-results.json"
 ```
 
-To regenerate the fresh query fixture, put the three pinned CoNLL-U files from Finnish-FTB under `experiments/01-fiwiki-retrieval/downloads/reference-ftb/`. With the same environment and `PYTHONPATH`, run `compare.py --freeze "$run_dir/fresh-queries.json"` and compare it with the saved fixture. The script verifies each reference checksum before reading it. [Finnish-FTB at the pinned revision](https://github.com/UniversalDependencies/UD_Finnish-FTB/tree/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746)
+To regenerate the fresh query fixture, put the three pinned CoNLL-U files from Finnish-FTB under `experiments/01-fiwiki-retrieval/downloads/reference-ftb/`. The script verifies each reference checksum before reading it. Run the commands with the shell variables and `PYTHONPATH` from the previous block. [Finnish-FTB at the pinned revision](https://github.com/UniversalDependencies/UD_Finnish-FTB/tree/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746)
 
-To inspect the relevance pool without ranks or system labels, run `review.py "$run_dir/results.json" "$run_dir/review-packet.json"` with the same Python environment. It writes the pinned article prose for the first-ten results pooled across the two methods.
+```sh
+"$base/.venv/bin/python" -B "$study/compare.py" --freeze "$run_dir/fresh-queries.json"
+cmp "$study/fresh-queries.json" "$run_dir/fresh-queries.json"
+```
+
+To inspect the relevance pool without ranks or system labels, use the command below. It writes the pinned article prose for the first-ten results pooled across the two methods.
+
+```sh
+"$base/.venv/bin/python" -B "$study/review.py" \
+  "$run_dir/results.json" "$run_dir/review-packet.json"
+```
 
 ## Follow-up studies
 
