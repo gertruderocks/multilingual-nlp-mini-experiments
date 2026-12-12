@@ -1,0 +1,447 @@
+{
+  "reference": {
+    "name": "UD Finnish-FTB",
+    "file": "fi_ftb-ud-test.conllu",
+    "commit": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+    "sha256": "f7b738e86bf79c4c2db18ad8141649b175846d9f57c452ac1ca8671cc34f954e"
+  },
+  "prior_fixture_sha256": {
+    "fiwiki-20261201-independent-triplets.json": "c0b0239bb426eaf2dc4a7482aa2acb2a035cda4f46afffa0ae683f6a6f7dd211",
+    "experiment-02/fresh-queries.json": "5a7d2840e417a760d0ab8d85a1a1c5a19480b3ff37d9a57b5dc2a41f49a5b9ef"
+  },
+  "selection_seed": "fiwiki-exp03",
+  "eligible_word_lemma_pairs_by_case": {
+    "Gen": 497,
+    "Par": 395,
+    "Ine": 150,
+    "Ill": 139
+  },
+  "selected_by_case": {
+    "Gen": 15,
+    "Par": 15,
+    "Ine": 15,
+    "Ill": 15
+  },
+  "items": [
+    {
+      "word": "haastattelussa",
+      "lemma": "haastattelu",
+      "case": "Ine",
+      "sentence_id": "jl7a1-12349",
+      "token_id": 4
+    },
+    {
+      "word": "Tarhan",
+      "lemma": "tarha",
+      "case": "Gen",
+      "sentence_id": "bq02e-11677",
+      "token_id": 1
+    },
+    {
+      "word": "Pankin",
+      "lemma": "pankki",
+      "case": "Gen",
+      "sentence_id": "mjtdn-9969",
+      "token_id": 1
+    },
+    {
+      "word": "uskomuksen",
+      "lemma": "uskomus",
+      "case": "Gen",
+      "sentence_id": "crefu-10734",
+      "token_id": 5
+    },
+    {
+      "word": "koulupäivän",
+      "lemma": "koulupäivä",
+      "case": "Gen",
+      "sentence_id": "tdf25-16801",
+      "token_id": 4
+    },
+    {
+      "word": "arkkitehtuurin",
+      "lemma": "arkkitehtuuri",
+      "case": "Gen",
+      "sentence_id": "gqnej-8108",
+      "token_id": 6
+    },
+    {
+      "word": "älyn",
+      "lemma": "äly",
+      "case": "Gen",
+      "sentence_id": "jv9ok-13514",
+      "token_id": 10
+    },
+    {
+      "word": "maailmassa",
+      "lemma": "maailma",
+      "case": "Ine",
+      "sentence_id": "u2gr3-5950",
+      "token_id": 11
+    },
+    {
+      "word": "luonnosuojelua",
+      "lemma": "luonnosuojelu",
+      "case": "Par",
+      "sentence_id": "lfd7k-6715",
+      "token_id": 5
+    },
+    {
+      "word": "paitaa",
+      "lemma": "paita",
+      "case": "Par",
+      "sentence_id": "oo4qa-1747",
+      "token_id": 3
+    },
+    {
+      "word": "ottoa",
+      "lemma": "otto",
+      "case": "Par",
+      "sentence_id": "gy8en-5633",
+      "token_id": 3
+    },
+    {
+      "word": "kilpailulajin",
+      "lemma": "kilpailulaji",
+      "case": "Gen",
+      "sentence_id": "rvgo7-10817",
+      "token_id": 3
+    },
+    {
+      "word": "näyttelijää",
+      "lemma": "näyttelijä",
+      "case": "Par",
+      "sentence_id": "dawt9-16544",
+      "token_id": 2
+    },
+    {
+      "word": "yhteyden",
+      "lemma": "yhteys",
+      "case": "Gen",
+      "sentence_id": "gy8en-5633",
+      "token_id": 2
+    },
+    {
+      "word": "vettä",
+      "lemma": "vesi",
+      "case": "Par",
+      "sentence_id": "fkhc9-2233",
+      "token_id": 2
+    },
+    {
+      "word": "politiikan",
+      "lemma": "politiikka",
+      "case": "Gen",
+      "sentence_id": "amsz4-14228",
+      "token_id": 3
+    },
+    {
+      "word": "helteessä",
+      "lemma": "helle",
+      "case": "Ine",
+      "sentence_id": "ndeaz-11529",
+      "token_id": 3
+    },
+    {
+      "word": "vertailun",
+      "lemma": "vertailu",
+      "case": "Gen",
+      "sentence_id": "aq1hi-4844",
+      "token_id": 4
+    },
+    {
+      "word": "omakotialueen",
+      "lemma": "omakotialue",
+      "case": "Gen",
+      "sentence_id": "dm1uo-8780",
+      "token_id": 4
+    },
+    {
+      "word": "ajoitukseen",
+      "lemma": "ajoitus",
+      "case": "Ill",
+      "sentence_id": "x9hju-3136",
+      "token_id": 6
+    },
+    {
+      "word": "kilpikonnapunkkilajia",
+      "lemma": "kilpikonnapunkkilaji",
+      "case": "Par",
+      "sentence_id": "iswqo-9860",
+      "token_id": 2
+    },
+    {
+      "word": "seinän",
+      "lemma": "seinä",
+      "case": "Gen",
+      "sentence_id": "fj8qz-3166",
+      "token_id": 11
+    },
+    {
+      "word": "keskuslukitusta",
+      "lemma": "keskuslukitus",
+      "case": "Par",
+      "sentence_id": "yv123-13140",
+      "token_id": 2
+    },
+    {
+      "word": "väliäkös",
+      "lemma": "väli",
+      "case": "Par",
+      "sentence_id": "x37l5-6820",
+      "token_id": 5
+    },
+    {
+      "word": "rahan",
+      "lemma": "raha",
+      "case": "Gen",
+      "sentence_id": "jpury-3835",
+      "token_id": 1
+    },
+    {
+      "word": "avainnipun",
+      "lemma": "avainnippu",
+      "case": "Gen",
+      "sentence_id": "aljri-6322",
+      "token_id": 13
+    },
+    {
+      "word": "Kierrätyksen",
+      "lemma": "kierrätys",
+      "case": "Gen",
+      "sentence_id": "th13f-9130",
+      "token_id": 1
+    },
+    {
+      "word": "juttuu",
+      "lemma": "juttu",
+      "case": "Par",
+      "sentence_id": "sr4zs-9546",
+      "token_id": 59
+    },
+    {
+      "word": "syntymäkunnassa",
+      "lemma": "syntymäkunta",
+      "case": "Ine",
+      "sentence_id": "died8-9395",
+      "token_id": 7
+    },
+    {
+      "word": "tuoteselosteessa",
+      "lemma": "tuoteseloste",
+      "case": "Ine",
+      "sentence_id": "ekzdq-3236",
+      "token_id": 3
+    },
+    {
+      "word": "painetta",
+      "lemma": "paine",
+      "case": "Par",
+      "sentence_id": "ll8gq-12635",
+      "token_id": 4
+    },
+    {
+      "word": "vuodessa",
+      "lemma": "vuosi",
+      "case": "Ine",
+      "sentence_id": "jr3c8-9704",
+      "token_id": 7
+    },
+    {
+      "word": "leikkiä",
+      "lemma": "leikki",
+      "case": "Par",
+      "sentence_id": "s8irt-16831",
+      "token_id": 5
+    },
+    {
+      "word": "sponsorointiin",
+      "lemma": "sponsorointi",
+      "case": "Ill",
+      "sentence_id": "wiylf-4415",
+      "token_id": 4
+    },
+    {
+      "word": "omakotitaloon",
+      "lemma": "omakotitalo",
+      "case": "Ill",
+      "sentence_id": "acp3f-15368.2",
+      "token_id": 5
+    },
+    {
+      "word": "Jouluun",
+      "lemma": "joulu",
+      "case": "Ill",
+      "sentence_id": "ol7un-14455",
+      "token_id": 1
+    },
+    {
+      "word": "ammattikouluun",
+      "lemma": "ammattikoulu",
+      "case": "Ill",
+      "sentence_id": "vbtxs-5839",
+      "token_id": 4
+    },
+    {
+      "word": "ennätystehtailuun",
+      "lemma": "ennätystehtailu",
+      "case": "Ill",
+      "sentence_id": "khj4w-7657",
+      "token_id": 2
+    },
+    {
+      "word": "apumiestä",
+      "lemma": "apumies",
+      "case": "Par",
+      "sentence_id": "tj48c-12542",
+      "token_id": 10
+    },
+    {
+      "word": "päätänsä",
+      "lemma": "pää",
+      "case": "Par",
+      "sentence_id": "bejur-7411",
+      "token_id": 9
+    },
+    {
+      "word": "merkitystä",
+      "lemma": "merkitys",
+      "case": "Par",
+      "sentence_id": "dbe68-10608",
+      "token_id": 6
+    },
+    {
+      "word": "päivää",
+      "lemma": "päivä",
+      "case": "Par",
+      "sentence_id": "ljgpq-2549",
+      "token_id": 9
+    },
+    {
+      "word": "työntekoon",
+      "lemma": "työnteko",
+      "case": "Ill",
+      "sentence_id": "e09fx-4066",
+      "token_id": 7
+    },
+    {
+      "word": "tilanteessa",
+      "lemma": "tilanne",
+      "case": "Ine",
+      "sentence_id": "gzn2i-6166",
+      "token_id": 5
+    },
+    {
+      "word": "Maajoukkueessa",
+      "lemma": "maajoukkue",
+      "case": "Ine",
+      "sentence_id": "l5cvx-7865",
+      "token_id": 1
+    },
+    {
+      "word": "hoitoon",
+      "lemma": "hoito",
+      "case": "Ill",
+      "sentence_id": "jf86n-9865",
+      "token_id": 6
+    },
+    {
+      "word": "hetkessä",
+      "lemma": "hetki",
+      "case": "Ine",
+      "sentence_id": "pf8rz-11559",
+      "token_id": 3
+    },
+    {
+      "word": "mikroistumiskilvassa",
+      "lemma": "mikroistumiskilpa",
+      "case": "Ine",
+      "sentence_id": "p5xds-10402",
+      "token_id": 9
+    },
+    {
+      "word": "jalakaan",
+      "lemma": "jalka",
+      "case": "Ill",
+      "sentence_id": "oiecq-6899",
+      "token_id": 18
+    },
+    {
+      "word": "kansanmurhaan",
+      "lemma": "kansanmurha",
+      "case": "Ill",
+      "sentence_id": "g8u6d-13677",
+      "token_id": 10
+    },
+    {
+      "word": "numerossa",
+      "lemma": "numero",
+      "case": "Ine",
+      "sentence_id": "yjkrv-16221",
+      "token_id": 9
+    },
+    {
+      "word": "meiningissä",
+      "lemma": "meininki",
+      "case": "Ine",
+      "sentence_id": "b950o-1047",
+      "token_id": 5
+    },
+    {
+      "word": "vastuussa",
+      "lemma": "vastuu",
+      "case": "Ine",
+      "sentence_id": "rw9f5-14064",
+      "token_id": 9
+    },
+    {
+      "word": "asiaan",
+      "lemma": "asia",
+      "case": "Ill",
+      "sentence_id": "pzdt3-3112",
+      "token_id": 5
+    },
+    {
+      "word": "Kotimaassa",
+      "lemma": "kotimaa",
+      "case": "Ine",
+      "sentence_id": "kkuni-3418",
+      "token_id": 1
+    },
+    {
+      "word": "selkääni",
+      "lemma": "selkä",
+      "case": "Ill",
+      "sentence_id": "r5qcl-6055",
+      "token_id": 3
+    },
+    {
+      "word": "paniikkiin",
+      "lemma": "paniikki",
+      "case": "Ill",
+      "sentence_id": "a6nyb-8591",
+      "token_id": 3
+    },
+    {
+      "word": "junassa",
+      "lemma": "juna",
+      "case": "Ine",
+      "sentence_id": "g9xu7-13791",
+      "token_id": 12
+    },
+    {
+      "word": "parlamenttiin",
+      "lemma": "parlamentti",
+      "case": "Ill",
+      "sentence_id": "c3bjh-14234",
+      "token_id": 17
+    },
+    {
+      "word": "iltaan",
+      "lemma": "ilta",
+      "case": "Ill",
+      "sentence_id": "u8usv-8775",
+      "token_id": 8
+    }
+  ]
+}
