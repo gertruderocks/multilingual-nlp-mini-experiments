@@ -1,78 +1,64 @@
 # Mini-experiment #5 · Can search find Estonian articles when words change form?
 
-In my test, an exact-word search for *majas* (“in the house”) returned no pages. When the search used the dictionary form *maja* (“house”), the intended article *Maja* ranked first. [Saved *majas* result](results.json#L750-L783)
+I compared two search methods on the opening text of 99 Estonian Wikipedia articles. For 12 searches using inflected forms, exact-word search missed all 12 intended articles. **Dictionary-form search put 11 in the top ten, including nine in first place.** I chose article openings that omitted the typed forms, so the exact-word misses were built into the test. [Results by query type](results.json#L31-L89)
 
-I compared both methods on the **opening text of 99 Estonian Wikipedia articles**. Each method ran 36 one-word searches, three for each of 12 target articles. I used the exact title, a singular form meaning “in” (the **inessive**) found in Estonian text, and a made-up word. The made-up word took the same number of character edits from the title as the inessive.
+For example, an exact-word search for *majas* (“in the house”) returned no pages. The dictionary-form search used *maja* (“house”) and ranked the intended article, *Maja*, first. [Saved *majas* rankings](results.json#L750-L783)
 
-For the 12 searches using the grammatical forms, exact-word search missed every target. I chose article openings that lacked those exact forms. **Dictionary-form search put 11 of the 12 targets in the first ten results, including nine in first place.** [Saved results](results.json) · [Design](PROTOCOL.md)
+## How I tested it
 
-## Why Estonian?
+I tested singular noun forms that express “in,” known as the **inessive**. Adding *-s* to *maja* gives *majas*, which means “in the house.” The form *toas* (“in the room”) also ends in *-s*, but removing the ending leaves *toa*. A search still has to connect that form to *tuba* (“room”). I chose six targets for which the inflected spelling just adds *-s* and six for which other letters also change or appear. [*majas* in the treebank](https://github.com/UniversalDependencies/UD_Estonian-EDT/blob/e0b08dedc5da11339b98768fcd2acc2f7c8cb68e/et_edt-ud-test.conllu#L16839) · [*toas* in the treebank](https://github.com/UniversalDependencies/UD_Estonian-EDT/blob/e0b08dedc5da11339b98768fcd2acc2f7c8cb68e/et_edt-ud-test.conllu#L10556)
 
-One reason I’m drawn to Estonian is that, like Finnish, it’s a non-Indo-European language spoken in Europe. Both belong to the Finnic branch of the Uralic language family. [The Oxford Guide to the Uralic Languages](https://academic.oup.com/book/43672/chapter-abstract/366303229) · [University of Turku’s overview of Finnic languages](https://users.utu.fi/tekahon/research/projects/finnic-languages/)
+I found 196 pairs of dictionary forms and inflected spellings in the Estonian Dependency Treebank test split whose dictionary forms matched titles in the December 1, 2026 Estonian Wikipedia snapshot. A title match can point to the wrong article. The treebank uses *voorus* for a voting round, while the article titled *Voor* describes a glacial hill. I checked the sentence and article opening for the same sense and froze the decisions before scoring. Each target opening contained the title word and omitted the selected inflected form. I added 23 articles linked from the targets and 64 background articles. [Candidate preparation](prepare_candidates.py) · [Sense decisions](sense-reviews.json) · [Frozen inputs](fixture.json)
 
-I’ve studied Estonian, too, and this project gives me a good excuse to keep learning it. After four studies in Finnish, I wanted to see which search problems would recur with test cases drawn from Estonian text.
+Each target had three one-word queries. The title *Maja* checked that the article was findable by name. The attested form *majas* tested whether the search connected it to the title. The made-up spelling *Majaz* checked whether a similar spelling change alone led to a match. For each such control, I matched the number, type, and position of character edits and screened the string against the treebank vocabulary and the target opening. [Worked *Maja* example](fixture.json#L160-L182) · [Test design](PROTOCOL.md#build-and-freeze-the-test-set)
 
-### How the words change
+Both methods ignored case and used the same articles and settings for BM25, a keyword scoring method.
 
-In Finnish, *ruoka* (“food”) becomes *ruuassa* (“in the food”). The spelling changes before the ending *-ssa*. The Estonian ending in these examples is *-s*. Add it to *maja* (“house”) and you get *majas* (“in the house”). For *tuba* (“room”), you get *toas* (“in the room”). Removing the *-s* leaves *toa*, so the search still has to connect it to *tuba*. I looked separately at cases that just add *-s* and cases where the spelling changes elsewhere too. [Finnish example](../01-fiwiki-retrieval/README.md#why-start-with-finnish) · [*majas* annotation used in the test](https://github.com/UniversalDependencies/UD_Estonian-EDT/blob/e0b08dedc5da11339b98768fcd2acc2f7c8cb68e/et_edt-ud-test.conllu#L16839) · [*toas* annotation](https://github.com/UniversalDependencies/UD_Estonian-EDT/blob/e0b08dedc5da11339b98768fcd2acc2f7c8cb68e/et_edt-ud-test.conllu#L10556)
-
-Estonian also sometimes has two forms where English would use the same phrase. Both *perre* and *peresse* come from *pere* (“family”) and can mean “into the family.” [Estonian Language Institute’s guide to short forms meaning “into”](https://teatmik.eki.ee/teatmik/luhike-sisseutlev/)
-
-## What I built
-
-I matched noun forms from the Estonian Dependency Treebank to Estonian Wikipedia titles. The first pass found 196 word-form pairs with a title match. A title match can point to the wrong article. For example, the corpus uses *voorus* for a voting round, and the article titled *Voor* describes a glacial hill. I checked that the source sentence and the article opening used the same sense and saved those decisions before scoring. [Candidate preparation](prepare_candidates.py) · [Sense decisions](sense-reviews.json)
-
-I froze six targets whose grammatical form just adds *-s* and six whose spelling changes in other ways. I added 23 linked articles and 64 background articles to give the targets other pages to compete with. I built the made-up search words to match the number, type, and position of the edits in their paired grammatical forms. I screened the strings against the treebank vocabulary and each target’s opening text. [Frozen inputs](fixture.json) · [Test design](PROTOCOL.md#build-and-freeze-the-test-set)
-
-Both runs used the same articles and the same settings for BM25, the method I used to score keyword matches. In the dictionary-form run, I used Vabamorf, an Estonian tool that suggests dictionary forms, on both the queries and the indexed article words. My code used a dictionary form when Vabamorf returned one distinct form made up of letters. Otherwise it kept the original word. [Scoring code](score.py) · [Finnish experiment #1](../01-fiwiki-retrieval/README.md)
+- **Exact-word search** matched typed words to the words in the article openings.
+- **Dictionary-form search** used Vabamorf, an Estonian word-form analyzer, on both the queries and the indexed text. The code substituted a dictionary form when the analyzer returned one distinct form made up of letters. It kept the original word when it had no such unambiguous reading. [Scoring code](score.py) · [Analyzer settings](PROTOCOL.md#compare-and-report)
 
 ## Results
 
-Each search had its own results list and one assigned target article. **Mean reciprocal rank at 10 (MRR@10)** gives 1 for a target in first place, 1/2 for second place, and zero if the target is outside the first ten. I averaged that credit across the searches in each row.
+Each method column shows how many searches put the intended article in the first ten, followed by **mean reciprocal rank at 10 (MRR@10)**. That measure gives 1 for a target in first place, 1/2 for second place, and zero outside the first ten. I used the last position for tied targets and averaged the credit across the searches in each row. [Saved aggregate results](results.json#L31-L89)
 
-| Search condition | Searches | Target in first ten, exact-word → dictionary-form | MRR@10, exact-word → dictionary-form |
-| --- | ---: | ---: | ---: |
-| Exact title | 12 | 12 → 12 | 0.896 → 0.903 |
-| Estonian form meaning “in” | 12 | 0 → 11 | 0.000 → 0.819 |
-| Edit-matched made-up word | 12 | 0 → 0 | 0.000 → 0.000 |
+| Query type | Exact-word search | Dictionary-form search |
+| --- | ---: | ---: |
+| Exact title | 12 of 12 · 0.896 | 12 of 12 · 0.903 |
+| Inflected form meaning “in” | 0 of 12 · 0.000 | 11 of 12 · 0.819 |
+| Edit-matched made-up word | 0 of 12 · 0.000 | 0 of 12 · 0.000 |
 
 All six searches that just added *-s* put the target first with dictionary-form matching. Five of the six searches with other spelling changes put the target in the first ten. [Results by spelling group](results.json#L90-L206)
 
-The remaining miss was *lörtsis*. The source phrase *põlvini lörtsis* means “knee-deep in slush.” Vabamorf saw *lörtsis* on its own and offered two dictionary forms, *lörts* (“wet snow”) and *lörtsima* (“to spoil”). My rule kept *lörtsis*, which was absent from the target’s opening text, and the article stayed unranked. This is the same kind of failure that motivated query expansion in Finnish experiment #2. [Source phrase](https://github.com/UniversalDependencies/UD_Estonian-EDT/blob/e0b08dedc5da11339b98768fcd2acc2f7c8cb68e/et_edt-ud-test.conllu#L15327-L15328) · [Sense decision](sense-reviews.json#L89-L95) · [Verb entry](https://sonaveeb.ee/search/unif/est/eki/l%C3%B6rtsima/1/est) · [Saved result](results.json#L1322-L1372) · [Finnish query expansion experiment](../02-fiwiki-query-expansion/README.md)
+The remaining miss was *lörtsis*. The source phrase *põlvini lörtsis* means “knee-deep in slush.” Vabamorf saw *lörtsis* on its own and offered two dictionary forms, *lörts* (“wet snow”) and *lörtsima* (“to spoil”). The search kept *lörtsis* and returned no pages. [Source phrase](https://github.com/UniversalDependencies/UD_Estonian-EDT/blob/e0b08dedc5da11339b98768fcd2acc2f7c8cb68e/et_edt-ud-test.conllu#L15327-L15328) · [Sense decision](sense-reviews.json#L89-L95) · [Saved *lörtsis* rankings](results.json#L1322-L1372)
 
-All exact-title searches still found their targets in the first ten. Neither method returned any pages for the 12 made-up words. These findings describe selected forms on a small collection of article leads. The result tracks the rank of the assigned page for each search. A broader relevance study would also judge the other pages in the results. [Per-query results](results.json)
+## What the results cover
+
+The results measure how these two search methods rank one designated page for each selected query. Two exact-word searches for inflected forms returned other pages even though they missed their targets. Both methods returned zero pages for every made-up word in this set. Judging the other results would require separate relevance labels. [Per-query results](results.json)
 
 ## Reproduce the comparison
 
-Run this from the repository root with Python 3.12. The setup includes the dependencies for the BM25 code I reused from experiment #1. The Wikimedia XML dump is about 339 MB. The build checks the source files, recreates the manifest from the saved sense decisions, and keeps the article text in the temporary directory. The final comparison checks the saved results byte for byte.
+Run this from the repository root with Python 3.12, Bash, and `curl`. The setup downloads and verifies the pinned source files, including a Wikimedia XML dump of about 339 MB. It builds the corpus from the saved sense decisions. Two `cmp` checks compare the rebuilt fixture and results with the saved files. Each check is silent when the files match byte for byte. [Shared setup](prepare_replay.sh) · [Sources, licenses, and scoring rules](PROTOCOL.md)
 
 ```sh
-base=experiments/01-fiwiki-retrieval
-study=experiments/05-etwiki-retrieval
-run_dir=$(mktemp -d)
-python3.12 -m venv "$run_dir/.venv"
-"$run_dir/.venv/bin/python" -m pip install --only-binary=:all: -r "$study/requirements.txt"
-curl -fLSs \
-  https://raw.githubusercontent.com/UniversalDependencies/UD_Estonian-EDT/e0b08dedc5da11339b98768fcd2acc2f7c8cb68e/et_edt-ud-test.conllu \
-  -o "$run_dir/et_edt-ud-test.conllu"
-curl -fLSs \
-  https://dumps.wikimedia.org/etwiki/20261201/etwiki-20261201-pages-articles-multistream-index.txt.bz2 \
-  -o "$run_dir/etwiki-index.txt.bz2"
-curl -fLSs \
-  https://dumps.wikimedia.org/etwiki/20261201/etwiki-20261201-pages-articles-multistream.xml.bz2 \
-  -o "$run_dir/etwiki.xml.bz2"
-PYTHONPATH="$base/work" "$run_dir/.venv/bin/python" -B "$study/build_inputs.py" \
-  "$run_dir/et_edt-ud-test.conllu" "$run_dir/etwiki-index.txt.bz2" \
-  "$run_dir/etwiki.xml.bz2" "$run_dir/fixture.json" \
-  --reviews "$study/sense-reviews.json" --corpus "$run_dir/corpus.jsonl"
-cmp "$study/fixture.json" "$run_dir/fixture.json"
-MPLCONFIGDIR="$run_dir/mplconfig" PYTHONPATH="$base/work:$base/retrieval" \
-  "$run_dir/.venv/bin/python" -B "$study/score.py" \
-  "$run_dir/fixture.json" "$run_dir/corpus.jsonl" "$run_dir/results.json"
-cmp "$study/results.json" "$run_dir/results.json"
+(
+  set -e
+  base=experiments/01-fiwiki-retrieval
+  study=experiments/05-etwiki-retrieval
+  run_dir=$(mktemp -d)
+  bash "$study/prepare_replay.sh" "$run_dir"
+  MPLCONFIGDIR="$run_dir/mplconfig" PYTHONPATH="$base/work:$base/retrieval" \
+    "$run_dir/.venv/bin/python" -B "$study/score.py" \
+    "$run_dir/fixture.json" "$run_dir/corpus.jsonl" "$run_dir/results.json"
+  cmp "$study/results.json" "$run_dir/results.json"
+  printf 'Verified results in %s\n' "$run_dir"
+)
 ```
 
-I verified the replay on macOS with Apple silicon and Python 3.12.3. [Sources and scoring rules](PROTOCOL.md)
+I verified the computation from the pinned source files on Apple silicon macOS with Python 3.12.3. The extracted article text stays in the temporary directory.
+
+## Why Estonian?
+
+I’ve studied Estonian, and this project gave me a reason to return to it. After testing word forms in Finnish, I wanted to see which search problems would recur in another Finnic language. [Finnish retrieval study](../01-fiwiki-retrieval/README.md) · [Oxford Guide to the Uralic Languages](https://academic.oup.com/book/43672/chapter-abstract/366303229)
 
 ## Estonian follow-ups
 
