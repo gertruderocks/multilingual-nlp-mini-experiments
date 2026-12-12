@@ -1,14 +1,14 @@
-# Mini Experiment #2 · When a Finnish search word has several possible dictionary forms, can trying them recover the intended article, and how many extra results are off-topic?
+# Mini Experiment #2 · Query expansion for ambiguous Finnish words
 
-**Both experiments start with one word you type. Experiment 01 looked for one form of that word. In experiment 02, the search kept the typed word and also tried possible dictionary forms.**
+A Finnish word you type can point to more than one dictionary entry. A search that looks for only one form can miss a page that uses another.
 
-In experiment 01, I compared exact-word search with a version that converted both the article text and the search word to dictionary forms. For example, if you typed `ruuassa` (“in the food”), the second version would look only for `ruoka` (“food”). When the analyzer offered competing dictionary forms, the rule kept the word you typed. [Experiment 01](../01-fiwiki-retrieval/README.md)
+**Research question.** Can searching for the original Finnish word and its possible dictionary forms recover articles that a search for one form misses? How many of the extra results are off-topic?
 
-In experiment 02, I reused the article index from that dictionary-form version. I checked whether the extra forms brought back the page I wanted and how many of the newly returned pages in the top ten were off-topic.
+Both versions searched the same 576 Finnish Wikipedia articles. The first version used the dictionary-form rule from experiment 01. It searched for a single dictionary form when the analyzer agreed on one and kept the typed word when it suggested competing forms. The expanded version kept the typed word and added possible dictionary forms. [Experiment 01](../01-fiwiki-retrieval/README.md)
 
 ## One search, two rules
 
-Say you want the Finnish Wikipedia page *Unioni*, which lists meanings of “union,” and you type `unionissa` (“in the union”). The analyzer suggests two possible dictionary forms, `unioni` and `union`. Here’s what the two rules did with them.
+Say you want the Finnish Wikipedia page *Unioni*, which lists meanings of “union,” and you type `unionissa` (“in the union”). PyOmorfi returned `unioni` as a common noun and `Union` as a name. The search ignores capitalization, so that name entered the search as `union`. It matched the English name of the chemistry organization shown below.
 
 ![Searching for unionissa alone returned no pages. Searching for unionissa, union, or unioni returned nine. The International Union of Pure and Applied Chemistry came first, and the intended page Unioni came second.](unionissa-search-results.svg)
 
@@ -26,7 +26,7 @@ The first-pass relevance review found more useful results in the longer lists. I
 
 ## What I built
 
-The Python runner checks that the dictionary-form results from experiment 01 reproduce for all 60 searches. It records both query variants, the intended page’s rank, and the terms each top-ten result matched. The fresh query set was saved before either rule was scored on it, and the ranking results replay byte for byte. [Python comparison](compare.py) · [Saved rankings and matching terms](results.json) · [Replay instructions](#replay)
+The Python runner checks that the dictionary-form results from experiment 01 reproduce for all 60 searches. It records both query variants, the intended page’s rank, and the terms each top-ten result matched. The fresh query set was saved before either rule was scored on it, and the ranking results replay byte for byte. [Series overview](../../README.md) · [Python comparison](compare.py) · [Saved rankings and matching terms](results.json) · [Replay instructions](#replay)
 
 ## How the comparison worked
 
@@ -74,7 +74,7 @@ The counts pool up to ten results per query. A page counts again if it appears f
 
 For `Yölläkin`, *Yö* (“night”) rose to rank 1. Only two of the ten returned pages were judged relevant to night as a time of day. An album and a Batman comic appeared because their titles contained forms of `yö`. For `Aikaani`, a middle-distance runner’s biography ranked above *Aika*. The page used `aika` for race times. [Saved rankings](results.json) · [Labels and rationales](relevance-labels.csv)
 
-These results describe a small index and a set of queries chosen for analyzer ambiguity. Five of the eight original targets are disambiguation pages. In a live search, a reader might have any of several meanings in mind. For a system that passes retrieved pages to an AI assistant as sources, I’d check both whether the intended page comes back and which other pages take up the remaining slots.
+These results describe a small index and a set of queries chosen for analyzer ambiguity. Five of the eight original targets are disambiguation pages. In a live search, a reader might have any of several meanings in mind. If an AI assistant received only the first result for `unionissa`, its source would be the chemistry article. I’d check the relevance of the first few results as well as whether the intended page appears in the first ten.
 
 ## Replay
 

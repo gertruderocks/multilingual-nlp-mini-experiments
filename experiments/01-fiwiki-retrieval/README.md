@@ -1,16 +1,20 @@
-# Mini Experiment #1 · Can searching for the dictionary form of a Finnish word find articles that exact-word search misses?
+# Mini Experiment #1 · Exact-word and dictionary-form search in Finnish
 
-Say you’re looking for the Finnish Wikipedia article *Ruoka* (“food”) and type *ruuassa* (“in the food”). They’re two forms of the same Finnish word. A search engine that matches words exactly can miss the article if its text lacks the form you typed. The same problem matters when an AI assistant uses search to find sources for an answer.
+A search engine that matches words exactly can miss a Finnish article when the search term and the article use different forms of the same word.
+
+**Research question.** Does converting both the search word and the article text to dictionary forms help find the article the reader wants?
+
+Say you’re looking for the Finnish Wikipedia article *Ruoka* (“food”) and type *ruuassa* (“in the food”). They’re two forms of the same Finnish word, and `ruuassa` does not appear in the article’s text.
 
 ![Exact-word search for ruuassa returned no pages. Dictionary-form search looked for ruoka, returned 14 pages, and ranked the intended article Ruoka first.](ruuassa-search-results.svg)
 
 I built a small search system using 576 Finnish Wikipedia articles. I chose 20 as targets, the pages I wanted the search to find. I made three one-word searches for each target, for 60 searches in all. The main comparison used the 20 searches with a different form of the article’s title, like *ruuassa* for *Ruoka*. I ran both search methods on all 60 searches and recorded where each target ranked.
 
-By design, each of the 20 search terms in this comparison was absent from its target article’s text. Exact-word matching therefore missed all 20 targets. I ran the same searches again, this time converting the search terms and article words to the form you’d look up in a dictionary, like *running* to *run* in English. **With this change, 12 of the 20 targets reached the top 10, including 11 at rank one.**
+By design, each of the 20 search terms in this comparison was absent from its target article’s text. Exact-word matching therefore missed all 20 targets. I ran the same searches again, this time converting the search terms and article words to the form you’d look up in a dictionary, like *running* to *run* in English. **With this change, the article I wanted appeared among the first ten results in 12 of the 20 searches. It ranked first in 11 of them.**
 
 I chose to replace a word only when the analysis pointed to a single usable dictionary form. That let me test straightforward replacements without guessing which word the reader meant. In the other eight searches, this rule kept the original search term, and the intended articles stayed unranked.
 
-[Scoring code](retrieval/score_retrieval.py) · [20 Finnish word forms and ranks](QUERY-RESULTS.md) · [Reproduce the run](REPRODUCE.md)
+[Series overview](../../README.md) · [Scoring code](retrieval/score_retrieval.py) · [20 Finnish word forms and ranks](QUERY-RESULTS.md) · [Reproduce the run](REPRODUCE.md)
 
 ## How the other searches behaved
 
