@@ -4,7 +4,9 @@ Say you’re looking for the Finnish Wikipedia article *Ruoka* (“food”) and 
 
 I built a small search system using 576 articles drawn from Finnish Wikipedia. I chose 20 of them as targets. For the main comparison, I chose one search term per target, using a different form of its title, like *ruuassa* for *Ruoka*. I ran each search across all 576 articles and recorded where the target ranked.
 
-By design, each of the 20 search terms in this comparison was absent from its target article’s text. Exact-word matching therefore missed all 20 targets. I ran the same searches again, this time converting the search terms and article words to the form you’d look up in a dictionary, like *running* to *run* in English. **With this change, 12 of the 20 targets reached the top 10, including 11 at rank one.** For the other eight searches, the system kept the original word because it couldn’t settle on a single dictionary form.
+By design, each of the 20 search terms in this comparison was absent from its target article’s text. Exact-word matching therefore missed all 20 targets. I ran the same searches again, this time converting the search terms and article words to the form you’d look up in a dictionary, like *running* to *run* in English. **With this change, 12 of the 20 targets reached the top 10, including 11 at rank one.**
+
+I chose to replace a word only when the analysis pointed to a single usable dictionary form. That let me test straightforward replacements without guessing which word the reader meant. In the other eight searches, this rule kept the original search term, and the intended articles stayed unranked.
 
 [Scoring code](retrieval/score_retrieval.py) · [20 Finnish word forms and ranks](QUERY-RESULTS.md) · [Reproduce the run](REPRODUCE.md)
 
