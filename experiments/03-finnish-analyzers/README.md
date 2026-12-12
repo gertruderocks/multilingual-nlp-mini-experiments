@@ -1,20 +1,23 @@
 # Mini-experiment #3 · Comparing two Finnish word analyzers
 
-A search for *koulupäivän* can miss a page that uses *koulupäivä* (“school day”) if it looks only for the word as typed. A **word analyzer** suggests dictionary forms. The search code decides which suggestions to add.
+I ran a standalone comparison of two Finnish **word analyzers** using the Python packages PyVoikko and PyOmorfi. Each analyzer suggests dictionary forms for the word you give it. I fed both tools the same words and used a filter to decide which suggestions a search could use. The test stops at that list of suggestions, before retrieving or ranking any articles.
 
-**When two Finnish word analyzers process the same word, how often does the search code keep the dictionary form that fits the word’s original sentence?**
+**How often did the filter keep the dictionary form that fits the sentence the word came from?**
 
-I saved 60 Finnish test words before running either tool and recorded the readings the code accepted or skipped. The rule kept the expected form from both tools for 40 words and from PyOmorfi alone for 13. I checked the skipped readings and found that PyVoikko had returned the expected form in all 13 of those cases. My code had dropped it when it appeared alongside a breakdown of the compound. [Test words](fresh-queries.json) · [Comparison code](compare.py) · [Saved results](results.json)
+I saved 60 Finnish test words before running either tool. The filter kept the expected form from both tools for 40 words and from PyOmorfi alone for 13. When I checked the discarded output, I found that PyVoikko had returned the expected form in all 13 of those cases. [Test words](fresh-queries.json) · [Comparison code](compare.py) · [Saved results](results.json)
 
 ## One word, two outputs
 
-The example comes from *rankan koulupäivän jälkeen* (“after a tough school day”). I gave each tool just *koulupäivän*. In the source sentence, its dictionary form is *koulupäivä*, made up of *koulu* (“school”) and *päivä* (“day”). [Annotated sentence](https://github.com/UniversalDependencies/UD_Finnish-FTB/blob/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746/fi_ftb-ud-test.conllu#L21446-L21451)
+I gave both tools *koulupäivän* from *rankan koulupäivän jälkeen* (“after a tough school day”). Its dictionary form is *koulupäivä* (“school day”). It’s a **compound**, a word made by joining two or more words. Here they are *koulu* (“school”) and *päivä* (“day”). [Annotated sentence](https://github.com/UniversalDependencies/UD_Finnish-FTB/blob/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746/fi_ftb-ud-test.conllu#L21446-L21451)
 
-The rule from [experiment #2](../02-fiwiki-query-expansion/README.md) keeps the typed word and adds dictionary forms the analyzer lists on their own.
+In [experiment #2](../02-fiwiki-query-expansion/README.md), I kept the word as typed and added dictionary forms listed on their own. Adding *koulu* or *päivä* separately could bring in pages about school or days in general. I carried that whole-word rule into this test and specified how it would handle each library’s output.
 
-![Both tools return koulupäivä. PyVoikko includes its component words in the same reading, so my code adds no dictionary form. PyOmorfi also lists koulupäivä separately, so my code would add it.](koulupaivan-analyzer-outputs.svg)
+- **PyVoikko** returned one entry with *koulupäivä* in the whole-word field (`BASEFORM`) and *koulu* and *päivä* in a separate parts field (`COMPOUND_PARTS`). I deliberately set the filter to skip the entire entry whenever the parts field was filled. That also discarded the full form in the other field.
+- **PyOmorfi** returned two entries. One listed *koulu* and *päivä*. The other listed *koulupäivä* on its own, so the filter kept it.
 
-I adapted the rule to the two output formats. For PyVoikko, my code skipped any reading that listed compound parts, even if the same reading also gave a dictionary form for the whole word. PyOmorfi listed *koulupäivä* separately as well, so its form passed. Either way, the typed word *koulupäivän* would still be part of the search. [Recorded outputs for this word](results.json#L423-L475)
+![Both tools return koulupäivä. PyVoikko gives it alongside the compound’s parts, so the filter skips that entry. PyOmorfi also gives it in a separate entry, so the filter keeps it.](koulupaivan-analyzer-outputs.svg)
+
+[Recorded outputs for this word](results.json#L423-L475) · [Filter rules set before the comparison](PROTOCOL.md#analyzer-inputs-and-candidate-sets)
 
 ## Why it matters for search
 
