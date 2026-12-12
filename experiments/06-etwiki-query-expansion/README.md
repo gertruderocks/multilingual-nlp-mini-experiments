@@ -1,8 +1,8 @@
 # Mini-experiment #6 · Query expansion for ambiguous Estonian searches
 
-When an Estonian word has more than one possible dictionary form, can searching those forms recover the intended page? I tested **query expansion**, which adds terms to the search, on the opening text of 99 Estonian Wikipedia articles. Expansion ranked *Lörts* first for *lörtsis* (“in slush”), an earlier search that had returned no articles. [Saved *lörtsis* rankings and matched terms](results.json#L3096-L3173)
+When a keyword search misses a page because the typed word has several possible dictionary forms, one fix is to search those forms too. I tested whether this **query expansion** recovered intended pages and what else it brought into the results. I changed the query rule on a fixed index of 99 Estonian Wikipedia article openings. A search for *lörtsis* (“in slush”) went from returning no pages to ranking *Lörts* first. [Saved *lörtsis* rankings and matched terms](results.json#L3096-L3173)
 
-Two of three fresh targets reached the top ten. The third, *Aasta* (“year”), tied for 22nd–23rd while pages that used the same word in dates ranked higher. A first-pass AI review labeled four of the 14 additions across the fresh top-ten lists relevant and ten off-topic. [Saved *aastasse* rankings and matched terms](results.json#L3342-L3510) · [Relevance counts for the fresh searches](relevance-results.json#L55-L82)
+Two of three fresh targets reached the top ten. A first-pass AI review labeled four of the 14 additions across those top-ten lists relevant and ten off-topic. Nine off-topic additions came from *aastasse*. Its target, *Aasta* (“year”), tied for 22nd–23rd behind pages that used the same word in dates or statistics. [Saved *aastasse* rankings and matched terms](results.json#L3342-L3510) · [Relevance counts for the fresh searches](relevance-results.json#L55-L82)
 
 ## How I tested it
 
@@ -41,7 +41,9 @@ For *aastasse*, expansion returned 36 matches. The reviewer labeled all ten disp
 
 ## What the results cover
 
-The target ranks come from the scorer. The relevance counts come from one exploratory AI review of 16 query–page pairs. The fresh cases were selected because the analyzer already offered the intended dictionary form. These results show what happened on four selected searches in this collection. Estimating how often expansion helps would require more queries and independent relevance judgments.
+The scorer measured where each assigned page ranked. One exploratory AI review of 16 query–page pairs supplied the relevance counts. I selected the fresh cases because the analyzer already offered the intended dictionary form. The study shows what expansion changed on four selected searches in this collection.
+
+For a release review, I’d keep *lörtsis* as a case where expansion recovers the target and *aastasse* as a case where a correct dictionary form brings in off-topic results. Before enabling the rule more broadly, I’d test representative Estonian queries, including searches that already return good results, and have reviewers independently judge what enters and leaves the top ten.
 
 ## Reproduce the comparison
 
@@ -85,4 +87,4 @@ To recreate the review packet, use the directory printed above. Run `review.py` 
 
 In this experiment, the baseline kept *lörtsis* because Vabamorf returned two dictionary forms. That choice raises a question about consistency. **Does search give the intended article the same rank when a reader uses either of two grammatical forms with the same meaning?**
 
-In #7, I compare pairs such as *perre* and *peresse* (“into the family”) on the same index, with one intended article per pair. I record the analyzer’s readings, the terms each search uses, and the article’s rank for each form. This lets me trace any difference in rank back to the query terms. [Short and long word forms experiment](../07-etwiki-illatives/README.md)
+In #7, I compare pairs such as *perre* and *peresse* (“into the family”), using one index for both forms and one intended article per pair. I record the analyzer’s readings, the terms each search uses, and the article’s rank for each form. This lets me trace any difference in rank back to the query terms. [Short and long word forms experiment](../07-etwiki-illatives/README.md)

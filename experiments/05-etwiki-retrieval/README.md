@@ -1,6 +1,6 @@
 # Mini-experiment #5 · Can search find Estonian articles when words change form?
 
-I compared two search methods on the opening text of 99 Estonian Wikipedia articles. For 12 searches using inflected forms, exact-word search missed all 12 intended articles. **Dictionary-form search put 11 in the top ten, including nine in first place.** I chose article openings that omitted the typed forms, so the exact-word misses were built into the test. [Results by query type](results.json#L31-L89)
+An Estonian reader can type a valid inflected word and miss the intended page when the page uses its dictionary form. I built a fixed test set for that failure using the opening text of 99 Estonian Wikipedia articles. I chose 12 inflected queries whose typed forms were absent from their target openings, so exact-word search was expected to miss those targets. **Dictionary-form search put 11 of the 12 in the top ten, including nine in first place.** [Results by query type](results.json#L31-L89)
 
 For example, an exact-word search for *majas* (“in the house”) returned no pages. The dictionary-form search used *maja* (“house”) and ranked the intended article, *Maja*, first. [Saved *majas* rankings](results.json#L750-L783)
 
@@ -8,7 +8,7 @@ For example, an exact-word search for *majas* (“in the house”) returned no p
 
 I tested singular noun forms that express “in,” known as the **inessive**. Adding *-s* to *maja* gives *majas*, which means “in the house.” The form *toas* (“in the room”) also ends in *-s*, but removing the ending leaves *toa*. A search still has to connect that form to *tuba* (“room”). I chose six targets for which the inflected spelling just adds *-s* and six for which other letters also change or appear. [Treebank examples for *majas* and *toas*](PROTOCOL.md#treebank-examples)
 
-I found 196 pairs of dictionary forms and inflected spellings in the Estonian Dependency Treebank test split whose dictionary forms matched titles in the December 1, 2026 Estonian Wikipedia snapshot. A title match can point to the wrong article. The treebank uses *voorus* for a voting round, while the article titled *Voor* describes a glacial hill. I checked the sentence and article opening for the same sense and froze the decisions before scoring. Each target opening contained the title word and omitted the selected inflected form. I added 23 articles linked from the targets and 64 background articles. [Candidate preparation](prepare_candidates.py) · [Sense decisions](sense-reviews.json) · [Frozen inputs](fixture.json)
+I found 196 pairs of dictionary forms and inflected spellings in the Estonian Dependency Treebank test split. Their dictionary forms matched titles in the December 1, 2026 Estonian Wikipedia snapshot. A title match can point to the wrong article. The treebank uses *voorus* for a voting round, while the article titled *Voor* describes a glacial hill. I checked the sentence and article opening for the same sense and froze the decisions before scoring. Each target opening contained the title word and omitted the selected inflected form. I added 23 articles linked from the targets and 64 background articles. [Candidate preparation](prepare_candidates.py) · [Sense decisions](sense-reviews.json) · [Frozen inputs](fixture.json)
 
 Each target had three one-word queries. The title *Maja* checked that the article was findable by name. The attested form *majas* tested whether the search connected it to the title. The made-up spelling *Majaz* checked whether a similar spelling change alone led to a match. For each such control, I matched the number, type, and position of character edits and screened the string against the treebank vocabulary and the target opening. [Worked *Maja* example](fixture.json#L160-L182) · [Test design](PROTOCOL.md#build-and-freeze-the-test-set)
 
@@ -33,7 +33,11 @@ The remaining miss was *lörtsis*. The source phrase *põlvini lörtsis* means �
 
 ## What the results cover
 
-The results measure how these two search methods rank one designated page for each selected query. Two exact-word searches for inflected forms returned other pages even though they missed their targets. Both methods returned zero pages for every made-up word in this set. Judging the other results would require separate relevance labels. [Per-query results](results.json)
+The results measure where each search ranks one page whose meaning I checked in advance. Two exact-word searches for inflected forms returned other pages even though they missed their targets. Both methods returned zero pages for every made-up word in this set. A release decision about Estonian search quality would also need relevance judgments for the other results and for representative queries. [Per-query results](results.json)
+
+## How I’d use the test set
+
+I’d replay these cases before and after a change to Estonian word normalization. I’d review any drop in rank for a previously recovered page and any new match for a made-up word. I’d keep *lörtsis* in the set as a known miss. If a rule change recovers the target, the saved analyzer readings and query terms help explain why. I’d then check what other pages the change brings back. [Frozen inputs](fixture.json) · [Follow-up relevance check](../06-etwiki-query-expansion/README.md)
 
 ## Reproduce the comparison
 

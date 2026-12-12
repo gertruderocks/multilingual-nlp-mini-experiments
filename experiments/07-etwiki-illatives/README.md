@@ -1,6 +1,6 @@
 # Mini-experiment #7 · Do short and long Estonian forms find the same article?
 
-A search for *perre* or *peresse* can express the same idea, “into the family.” I compared five such pairs on the opening text of 103 Estonian Wikipedia articles. Exact-word search found the intended article for one of the ten queries. **Dictionary-form search mapped both words in every pair to the same term and gave the intended article the same rank.** All five articles reached the top ten. [Estonian Language Institute’s guide](https://teatmik.eki.ee/teatmik/luhike-sisseutlev/) · [Saved results](results.json)
+A reader can type *perre* or *peresse* to express the same idea, “into the family.” I wanted to know whether Estonian search would return the same intended article for both forms. I tested five pairs on the opening text of 103 Estonian Wikipedia articles. Exact-word search found the intended article for one of the ten queries. **Dictionary-form search used the same term for both forms in all five pairs.** Each intended article reached the same top-ten rank for both forms. [Estonian Language Institute’s guide](https://teatmik.eki.ee/teatmik/luhike-sisseutlev/) · [Paired results](results.json#L32-L89)
 
 ## How I tested it
 
@@ -17,23 +17,27 @@ Both methods used the same article openings, ignored letter case, and used the s
 
 ## Target ranks
 
-Ranks are shown in short-form, long-form order. **Unranked** means the intended article received no positive score.
+Each rank pair is in short-form, long-form order. **Unranked** means the intended article received no positive score.
 
-| Short / long search | Intended article | Exact-word ranks | Dictionary term | Dictionary-form ranks |
-| --- | --- | --- | --- | --- |
-| *koju* / *kodusse* | *Kodu* | Unranked / unranked | *kodu* | 1 / 1 |
-| *muuseumi* / *muuseumisse* | *Muuseum* | Unranked / unranked | *muuseum* | 1 / 1 |
-| *tasku* / *taskusse* | *Tasku* | 1 / unranked | *tasku* | 1 / 1 |
-| *tootmisse* / *tootmisesse* | *Tootmine* | Unranked / unranked | *tootmine* | 1 / 1 |
-| *perre* / *peresse* (guide example) | *Perekond* | Unranked / unranked | *pere* | 2 / 2 |
+| Short / long search | Intended article | Exact-word ranks | Dictionary-form ranks and term |
+| --- | --- | --- | --- |
+| *koju* / *kodusse* | *Kodu* | Unranked / unranked | 1 / 1 (*kodu*) |
+| *muuseumi* / *muuseumisse* | *Muuseum* | Unranked / unranked | 1 / 1 (*muuseum*) |
+| *tasku* / *taskusse* | *Tasku* | 1 / unranked | 1 / 1 (*tasku*) |
+| *tootmisse* / *tootmisesse* | *Tootmine* | Unranked / unranked | 1 / 1 (*tootmine*) |
+| *perre* / *peresse* (guide example) | *Perekond* | Unranked / unranked | 2 / 2 (*pere*) |
 
-The short illative *tasku* is spelled like the dictionary form and appears in the article opening. That let exact-word search find the target for the short form. Vabamorf gave *tasku* three case readings, all with the same dictionary form. The dictionary-form search used *tasku* for both queries, so *taskusse* reached the same article. [Saved *Tasku* analyzer readings and ranks](results.json)
+The short illative *tasku* is spelled like the dictionary form and appears in the article opening. That let exact-word search find the target for the short form. Vabamorf gave *tasku* three case readings, all with the same dictionary form. The dictionary-form search used *tasku* for both queries, so *taskusse* reached the same article. [Saved *Tasku* analyzer readings and ranks](results.json#L291-L398)
 
-The result to check is which term the analyzer supplies. Once both forms use the same term on a fixed index, BM25 gives them the same ranks. In the family example, both queries used *pere* and reached *Perekond* at rank two. Equal ranks can still leave another page ahead of the intended article. [Analyzer readings and target ranks](results.json)
+The result to check is which term reaches the ranker. Once both forms use the same term on a fixed index, BM25 gives them the same ranks. The two family queries used *pere* and reached *Perekond* at rank two. Tracking the target’s absolute rank alongside pair agreement would surface a drop that affects both forms together. [Saved *Perekond* analyzer readings and ranks](results.json#L491-L582)
 
 ## What the results cover
 
-This is a pilot on four sense-checked treebank pairs and one example from a grammar guide. It measures the rank of one intended page for each of ten one-word queries. The pairs show what the dictionary-form rule did in these cases. A wider sample could include short forms that cause the analyzer to keep the typed word, as happened with *lörtsis* in the earlier study. [Earlier analyzer fallback](../06-etwiki-query-expansion/README.md#how-i-tested-it)
+This pilot measures the rank of one intended page for each of ten one-word queries. Four pairs come from sense-checked treebank examples and one comes from a grammar guide. A wider test would include more representative queries and check relevance across the returned pages. [Frozen pairs and source records](fixture.json)
+
+## How I’d use the pairs in a regression check
+
+I’d run both forms in each pair before and after an update to the Estonian analyzer. I’d compare the term sent to the ranker and the intended article’s rank. If the pair starts producing different terms, I’d inspect the saved readings to see where the two forms diverged. If both still use the same term and the target drops for both, I’d investigate index or ranking changes. I’d extend the test with forms that can trigger the fallback to the typed word, as *lörtsis* did in an earlier study. [Scoring code](score_pairs.py) · [Earlier analyzer fallback](../06-etwiki-query-expansion/README.md#how-i-tested-it)
 
 ## Reproduce the comparison
 

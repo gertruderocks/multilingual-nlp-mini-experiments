@@ -1,16 +1,12 @@
 # Mini Experiment #2 · Query expansion for ambiguous Finnish words
 
-A Finnish search word can point to more than one dictionary entry. In experiment #1, I used PyOmorfi, a Finnish word analyzer, to suggest dictionary forms. The search used a dictionary form when the analysis gave a single usable choice. Otherwise, it kept the original word. [Experiment #1](../01-fiwiki-retrieval/README.md)
+A Finnish search word can point to more than one dictionary entry. My baseline used PyOmorfi, a Finnish word-form analyzer, to choose a dictionary form when its readings agreed. When they gave competing forms, the search used the typed word. Some intended articles stayed unranked.
 
-**Research question.** When a Finnish search word has several possible dictionary forms, can searching for those alternatives recover the intended article, and how many off-topic results does it add?
-
-I tested a rule that keeps the original word and also searches for possible whole-word dictionary forms. Both rules used the same index of 576 Finnish Wikipedia articles, the same analyzer, and the same ranking settings.
+**Would searching several dictionary forms recover the intended page, and what else would that put in front of the reader?** I tested query expansion, a rule that keeps the typed word and searches candidate dictionary forms alongside it. Both rules used the same 576 Finnish Wikipedia articles, analyzer, and ranking settings. The change was limited to query terms. [Earlier search baseline](../01-fiwiki-retrieval/README.md) · [Comparison protocol](PROTOCOL.md)
 
 ## Results at a glance
 
-**Expansion put the target page among the first ten results in each of the eight searches that missed in #1.** Of the 46 results added to those lists, a first-pass relevance review labeled **23 relevant and 23 off-topic**. [Saved rankings](results.json) · [Relevance totals](relevance-results.json)
-
-One target, *Teko*, was a word processor article assigned to a search for a form of the common noun meaning “deed.” With that case excluded, all seven remaining targets still reached the first ten. In four new searches on the same index, expansion also brought back every target.
+**Expansion brought all eight previously missed assigned pages and all four fresh targets into the top ten.** One of the eight is a word processor page assigned to a query that meant “deed.” In the eight earlier misses, a first-pass model review labeled 23 of the 46 new entries off-topic. It labeled 23 of 37 new entries off-topic for the fresh searches. A review of the change needs both the target ranks and the pages that appeared alongside them. [Saved rankings](results.json) · [Relevance totals](relevance-results.json)
 
 ## One search, two rules
 
@@ -18,15 +14,17 @@ To find the Finnish Wikipedia page *Unioni*, which lists meanings of “union,�
 
 ![The saved input was Unionissa. Searching for unionissa alone returned no pages. Searching for unionissa, union, or unioni returned nine. The International Union of Pure and Applied Chemistry came first, and the intended page Unioni came second.](unionissa-search-results.svg)
 
-The chemistry article matched `union`. The intended page matched `unioni` and came second. An AI assistant given only the first result for this search would receive the chemistry article as its source. [Saved Unionissa ranking and matching terms](results.json#L5581-L5624)
+The chemistry article matched `union`. The assigned page matched `unioni` and came second. A downstream assistant that takes only the first search result would receive the chemistry article for this query. [Saved Unionissa ranking and matching terms](results.json#L5581-L5624)
 
-## From 20 articles to 60 searches
+<a name="from-20-articles-to-60-searches"></a>
 
-In #1, I ran three searches for each of 20 target articles. I tested the exact title, a different grammatical form, and a made-up word. The eight misses came from the 20 searches that used a different grammatical form. Here I reran all 60 original searches to check for changes and added four searches for different articles already in the index. Each search had its own results list and one target page chosen in advance.
+## Original and new test searches
+
+The original test had three one-word searches for each of 20 assigned articles. It included an exact title, a different grammatical form, and a made-up word. I replayed all 60 searches, including the eight earlier misses, to check what expansion recovered and what it displaced. I also froze four fresh ambiguous queries for other articles already in the index. Each query had one page assigned in advance.
 
 ## What I built
 
-The Python runner checks that the dictionary-form results from experiment 01 reproduce for all 60 searches. It records both query variants, the intended page’s rank, and the terms each top-ten result matched. The fresh query set was saved before either rule was scored on it, and the ranking results replay byte for byte. [Series overview](../../README.md) · [Python comparison](compare.py) · [Saved rankings and matching terms](results.json) · [Replay instructions](#replay)
+The Python runner verifies that all 60 saved baseline ranks reproduce. It records the terms sent to search, the assigned page’s rank, and which terms each top-ten result matched. The replay checks the saved ranking output byte for byte. It also regenerates the relevance totals from the saved labels. [Python comparison](compare.py) · [Saved rankings and matching terms](results.json) · [Replay instructions](#replay) · [Series overview](../../README.md)
 
 ## How the comparison worked
 
@@ -48,7 +46,7 @@ A page matched if its indexed text contained any of the search terms. BM25 score
 | Original exact titles | 20 | 20 → 20 | 0.838 → 0.833 |
 | Original made-up words | 20 | 0 → 0 | 0.000 → 0.000 |
 
-The recovered original targets landed at ranks 1 to 5. [Saved rankings](results.json)
+The recovered original targets landed at ranks 1 to 5. Excluding the *Teko* mismatch, all seven other previously missed targets still reached the top ten. The rank counts measure recovery of the page assigned for each query. [Saved rankings](results.json) · [Teko article revision](https://fi.wikipedia.org/w/index.php?oldid=21734885) · [Original query fixture](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json)
 
 The 20 exact-title searches checked whether expansion pushed already findable pages out of the top ten. All 20 stayed in. *Lehti* moved from third to fourth after `lehtiä` brought *Hangon Sanomat* into the list at rank 1. The 20 made-up searches checked whether a spelling change of the same size as each paired Finnish inflection could also produce a match. PyOmorfi supplied no eligible additions for those strings, and both rules returned zero results. [Comparison queries and rankings](results.json)
 
@@ -63,7 +61,7 @@ The fresh set used four articles already in the index and outside the original 2
 
 ## Relevance of the top ten
 
-I used model-generated relevance labels for 101 query–page pairs from the two sets of rankings, based on the saved article revisions. The rubric judges each page against the intended topic, including meanings listed on disambiguation pages. For `Teossa`, the review used the designated page’s software topic. The reference corpus supplies evidence for the common-noun sense. [Review rubric](PROTOCOL.md#relevance-review) · [Teko article revision](https://fi.wikipedia.org/w/index.php?oldid=21734885) · [Original query fixture](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json)
+I used first-pass model labels for 101 query–page pairs from the two sets of rankings, based on the saved article revisions. The rubric judges a page against the topic of the assigned article, including meanings listed on a disambiguation page. For `Teossa`, the review used the assigned page’s software topic. The assessment below shows the effect of excluding that case. [Review rubric](PROTOCOL.md#relevance-review) · [Saved labels and rationales](relevance-labels.csv)
 
 | Query group | Baseline relevant / returned | Expansion relevant / returned | Newly surfaced pages | Newly surfaced pages judged off-topic |
 | --- | ---: | ---: | ---: | ---: |
@@ -74,7 +72,7 @@ The counts pool up to ten results per query. A page counts again if it appears f
 
 For *yölläkin* (“at night too”), *Yö* (“night”) rose to rank 1. Only two of the ten returned pages were judged relevant to night as a time of day. An album and a Batman comic came second and third. Both matched the indexed term `yö`, and both were labeled off-topic. For `Aikaani`, a middle-distance runner’s biography matched `aika` in its account of race times and ranked above *Aika*. [Saved rankings](results.json) · [Labels and rationales](relevance-labels.csv)
 
-These results describe a small index and a set of queries chosen for analyzer ambiguity. Five of the eight original targets are disambiguation pages. In a live search, a reader might have any of several meanings in mind. I’d check the relevance of the first few results as well as whether the intended page appears in the first ten.
+The results support testing expansion for ambiguous searches with poor matches. I would verify the intended sense of each recovered query before adding it to a regression set. I would also include queries with a known relevant first result, so the check can show when expansion displaces a page users need. Before a release decision, I would evaluate representative Finnish queries with reviewer-confirmed intent and relevance judgments for the first few results. Five of the eight earlier targets are disambiguation pages, and the first-pass labels here depend on the assigned topic.
 
 ## Replay
 

@@ -1,18 +1,14 @@
 # Mini-experiment #3 · Comparing two Finnish word analyzers
 
-I tested how my code handles dictionary forms suggested by two **Finnish word analyzers**, PyVoikko and PyOmorfi. I gave both tools the same 60 words, one at a time, and recorded which forms my code kept as possible search terms. The test stopped before retrieving or ranking any articles.
+When a Finnish search misses a compound word, the query filter is one place to check. I traced dictionary forms from two Finnish word analyzers, PyVoikko and PyOmorfi, through the filters that choose which forms to pass to search. The expected form came from the annotation for each word in its original sentence. [Test words](fresh-queries.json) · [Comparison code](compare.py)
 
-**How often did my code keep the dictionary form that fit the original sentence?**
-
-I chose the test words before running either tool. The code kept the expected form from both tools for 40 words and from PyOmorfi alone for 13. PyVoikko had returned the expected form in all 13 cases. My code skipped those entries because they also listed the word’s parts. [Test words](fresh-queries.json) · [Comparison code](compare.py) · [Saved results](results.json)
-
-A check of the saved PyVoikko output showed that keeping the full dictionary form and leaving out its parts would retain the expected form for **57 of 60 words**, up from **40 of 60**. [Compound audit](#what-the-compound-audit-found)
+On 13 of the 60 test words, PyVoikko returned the expected form and the filter discarded it because the entry also listed the parts of a compound. A check of the saved output found that keeping the full form would have let the filter pass the expected PyVoikko form for **57 of 60 words**, up from **40 of 60**. That gives a search team a specific rule to test before changing how it handles compounds. [Saved results](results.json) · [Compound audit](#what-the-compound-audit-found)
 
 ## One word, two outputs
 
-I gave both tools *koulupäivän* from *rankan koulupäivän jälkeen* (“after a tough school day”). Its dictionary form is *koulupäivä* (“school day”). It’s a **compound**, a word made by joining two or more words. Here they are *koulu* (“school”) and *päivä* (“day”). [Annotated sentence](https://github.com/UniversalDependencies/UD_Finnish-FTB/blob/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746/fi_ftb-ud-test.conllu#L21446-L21451)
+I gave both tools *koulupäivän* from *rankan koulupäivän jälkeen* (“after a tough school day”). Its dictionary form is *koulupäivä* (“school day”), a compound of *koulu* (“school”) and *päivä* (“day”). [Test-case annotation](fresh-queries.json#L54-L60)
 
-In [experiment #2](../02-fiwiki-query-expansion/README.md), the search kept the original word and added dictionary forms from PyOmorfi entries that listed a single form. For experiment #3, I kept that rule for PyOmorfi and decided in advance how to handle PyVoikko’s output. I wanted the code to pass the full word *koulupäivä* to search without also adding *koulu* and *päivä* as separate terms.
+The query rule keeps the original word and adds eligible dictionary forms. I set the filters for each analyzer before the run. For a compound, I wanted the search to try the full form *koulupäivä* without adding *koulu* and *päivä* as separate search terms. [Earlier query expansion experiment](../02-fiwiki-query-expansion/README.md)
 
 - **PyVoikko** returned one entry with *koulupäivä* in the whole-word field (`BASEFORM`) and *koulu* and *päivä* in a separate parts field (`COMPOUND_PARTS`). I set the filter to skip the entire entry when the parts field was filled, so it discarded the full form too. Since the fields are separate, the code could have kept *koulupäivä* and ignored the parts.
 - **PyOmorfi** returned two entries. One listed *koulu* and *päivä*. The other listed *koulupäivä* on its own, so the filter kept it.
@@ -23,9 +19,9 @@ In [experiment #2](../02-fiwiki-query-expansion/README.md), the search kept the 
 
 ## Why it matters for search
 
-Suppose someone types *koulupäivän* into a Finnish help center. If the article they need uses the dictionary form *koulupäivä* (“school day”), a search for *koulupäivän* alone can miss it. Adding *koulupäivä* gives the keyword search a way to match the article. To debug a miss like this, I’d check whether the analyzer suggested the right form and whether the search code kept it.
+Suppose someone types *koulupäivän* into a Finnish help center and the article they need uses *koulupäivä*. The search needs a way to connect those two forms. Before tuning the ranker, I’d inspect which dictionary forms the analyzer returned and which ones reached the query. Here the expected form was present in the analyzer output and absent from the final candidate set.
 
-In retrieval-augmented generation (RAG), the pages that search finds can also become sources for an AI answer. [How RAG uses search](https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation)
+The same trace gives a team a starting point when search supplies the source material for an AI answer, as in retrieval-augmented generation (RAG). [How RAG uses search](https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation)
 
 [Experiment #1](../01-fiwiki-retrieval/README.md) compared exact-word search with dictionary-form matching. Experiment #2 kept the article index fixed and changed which terms the search could try. This experiment looks at the preceding step in the pipeline, where the search code picks which dictionary forms to use.
 
@@ -40,7 +36,7 @@ I tested the Python packages PyVoikko 0.6 and PyOmorfi 1.0.1 and pinned the chec
 
 ## How I tested it
 
-I chose 60 inflected forms of singular common nouns from the Finnish-FTB test set, a collection of annotated Finnish sentences. The sample had 15 words in each of four grammatical cases. I gave both tools each word on its own and checked whether their accepted forms included the dictionary form annotated in the source sentence. Other candidates can be valid readings of the word in isolation. I reported the eight search words from experiment #1’s misses separately as diagnostic examples.
+I chose 60 inflected forms of singular common nouns from the Finnish-FTB test set, a collection of annotated Finnish sentences. The sample had 15 words in each of four grammatical cases. I gave both tools each word on its own and checked whether their accepted forms included the dictionary form annotated in the source sentence. Other candidates can be valid readings of the word in isolation. The test ends at query-term selection. I report the eight search words from experiment #1’s misses separately from the 60-word comparison.
 
 Capitalization can change what the tools return, so I tried each word as written and in lowercase when that changed it. For one of the eight earlier searches, I tried both *Unionissa* and *unionissa*. The code kept eligible suggestions made up of letters and counted different capitalizations of the same form as one suggestion. A word could still have several distinct suggestions if they came from separate entries that passed the rule. I saved the entries the filter considered, including the ones it skipped. [Selection code](select_queries.py) · [Exact rules by analyzer](PROTOCOL.md#how-the-saved-run-applied-the-rules)
 
@@ -59,7 +55,7 @@ For 34 words, the filter kept the same form or forms from both tools. For six mo
 
 After the run, I used the saved output to check a simpler rule for PyVoikko. Keep the full form from `BASEFORM` when it is made up of letters, including when the entry lists parts in a separate field. Leave the parts out.
 
-That rule would keep the expected form for **57 of 60 words**, up from **40 of 60**. It recovers the expected form in all 13 cases where only PyOmorfi’s form passed, and in four cases where neither passed. This is a check of how many expected forms the code would pass to search. Its effect on article ranks and relevance is an open question. [Compound audit](results.json#L178-L185)
+That rule would keep the expected form for **57 of 60 words**, up from **40 of 60**. It would recover the expected form in all 13 cases where only PyOmorfi’s form passed, and in four cases where neither passed. The audit counts which expected forms the revised filter would pass on the saved output. Article ranks and result relevance need a separate test. [Compound audit](results.json#L178-L185)
 
 ### An earlier ranking example from experiment #2
 
@@ -67,7 +63,7 @@ For *Unionissa* (“in the union”), both tools offered *unioni*. PyOmorfi also
 
 ## Open question about compounds
 
-Would keeping the full dictionary form PyVoikko returns alongside a compound breakdown improve search results? A possible follow-up would compare the two rules with the analyzer, article index, and ranker fixed. On new Finnish compound searches, I’d check whether intended pages move up and review any added results for relevance. I’d also check whether searches that already work still find the right pages.
+Before changing the filter, I’d add *koulupäivän* as a regression case. I’d check that the code keeps *koulupäivä* and leaves out *koulu* and *päivä* when they appear only as parts. Then I’d compare the current and proposed filters on new Finnish compound searches with the analyzer, article index, and ranker fixed. I’d track the intended pages’ ranks, review added results for relevance, and include searches that already find the right page.
 
 ## Reproduce the comparison
 
@@ -82,7 +78,7 @@ PYTHONPATH="$base/work" "$base/.venv/bin/python" -B "$study/compare.py" \
 cmp "$study/results.json" "$run_dir/results.json"
 ```
 
-To regenerate the test words, place the pinned `fi_ftb-ud-test.conllu` at `$base/downloads/reference-ftb/fi_ftb-ud-test.conllu` and run the selector using the shell variables from the previous block. It verifies the source checksum and runs without either analyzer. [Pinned Finnish-FTB test file](https://github.com/UniversalDependencies/UD_Finnish-FTB/blob/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746/fi_ftb-ud-test.conllu)
+To regenerate the test words, place the pinned `fi_ftb-ud-test.conllu` at `$base/downloads/reference-ftb/fi_ftb-ud-test.conllu` and run the selector using the shell variables from the previous block. It verifies the source checksum and runs without either analyzer. [Download the pinned Finnish-FTB test file](https://raw.githubusercontent.com/UniversalDependencies/UD_Finnish-FTB/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746/fi_ftb-ud-test.conllu)
 
 ```sh
 python3.12 "$study/select_queries.py" --output "$run_dir/fresh-queries.json"

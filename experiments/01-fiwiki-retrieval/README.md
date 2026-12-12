@@ -1,18 +1,14 @@
 # Mini Experiment #1 · Exact-word and dictionary-form search in Finnish
 
-A reader looking for the Finnish Wikipedia article *Ruoka* (“food”) might type *ruuassa* (“in the food”). An exact-word search misses the article because *ruuassa* is absent from its indexed text. *Ruuassa* is a grammatical form of *ruoka*, the form you would look up in a dictionary.
+A reader looking for the Finnish Wikipedia article *Ruoka* (“food”) might type *ruuassa* (“in the food”). An exact-word search misses the article because *ruuassa* is absent from its indexed text. A search that uses the dictionary form *ruoka* can find it.
 
-**Research question.** Does converting both search terms and article words to dictionary forms help find Finnish articles when the search and the article use different forms of the same word?
+**Can dictionary-form matching recover intended articles for Finnish queries while preserving the ranks of exact-title searches?** I built a repeatable check over 576 Finnish Wikipedia articles. I selected 20 attested inflected forms that were already absent from their target articles’ indexed text, so exact-word matching missed those targets by design. The same test included exact titles and made-up words to check what else changed.
 
-I built a small search system using 576 Finnish Wikipedia articles and chose 20 as targets. For each target, I searched for the exact title, a different grammatical form of the title, and a made-up word. That gave me 60 one-word searches per method. The 20 searches using a different grammatical form were the main test.
-
-I chose forms that were absent from their targets’ indexed text, so exact-word matching missed all 20 targets by design. **Dictionary-form matching put the target among the first ten results in 12 of the 20 searches. It ranked the target first in 11 of them.**
+**Dictionary-form matching put 12 of the 20 targets in the top ten and 11 in first place.** All 20 exact-title targets stayed in the top ten. Three moved down within that list. These two results matter for reviewing a search change. A check that records only top-ten hits would miss the drops in exact-title rank. [Saved results](retrieval/fiwiki-20261201-retrieval-results.json) · [All 20 inflected searches](QUERY-RESULTS.md)
 
 ![Exact-word search for ruuassa returned no pages. Dictionary-form search looked for ruoka, returned 14 pages, and ranked the intended article Ruoka first.](ruuassa-search-results.svg)
 
-I chose to replace a word only when the analysis pointed to a single usable dictionary form. That let me test straightforward replacements without guessing which word the reader meant. In the other eight searches, this rule kept the original search term, and the intended articles stayed unranked.
-
-[Series overview](../../README.md) · [Scoring code](retrieval/score_retrieval.py) · [20 Finnish word forms and ranks](QUERY-RESULTS.md) · [Reproduce the run](REPRODUCE.md)
+[Scoring code](retrieval/score_retrieval.py) · [Reproduce the run](REPRODUCE.md) · [Series overview](../../README.md)
 
 ## How the other searches behaved
 
@@ -24,7 +20,7 @@ I then tried a made-up word, `Reuehpa`, to see what happened with a spelling cha
 
 ## What I built
 
-I assembled the article collection and designed a fixed set of 60 one-word searches. I saved the searches in a JSON file before running either version. PyOmorfi supplied possible dictionary forms. I wrote the rules for choosing which form to use and implemented the BM25 scorer in Python to rank the articles. I recorded where each intended article ranked and traced the misses to how the search handled ambiguous words.
+I assembled the article collection, froze 60 one-word searches before either run, and implemented the ranking and normalization rules in Python. The output records the term used for each query, the intended page’s rank, and the analyzer decision. A reviewer can inspect the recorded inputs for a rank change and rerun it on the same article revisions.
 
 | Evidence | Project file |
 | --- | --- |
@@ -54,7 +50,7 @@ I chose Finnish because I’ve studied and used it for years, so I can inspect t
 
 The feature that matters for search is how Finnish words change form. Finnish uses case endings to express relationships such as location. The change from *ruoka* to *ruuassa* includes both the ending *-ssa* (“in”) and a change in the stem. An exact-match index treats the two words as distinct tokens. [Finnish and Estonian noun morphology](https://doi.org/10.1017/S0332586517000142) · [Prior work on Finnish information retrieval](https://trepo.tuni.fi/bitstream/handle/10024/65988/to_stem_or_lemmatize_2005.pdf)
 
-The same issue matters for AI assistants that use search to find sources for an answer. Which Finnish words a search can match affects which articles it can give the assistant.
+When search supplies the sources for an assistant, a missed keyword match can remove an article from the material the assistant sees. This test isolates that retrieval step using a fixed collection and known targets.
 
 ## Design
 
@@ -63,18 +59,16 @@ I built the collection from the December 1, 2026 Finnish Wikipedia snapshot. I s
 The three searches for each article served different purposes.
 
 - **Exact title.** The title appears in the target article’s indexed text. This checks whether the change affects searches that already have an exact match.
-- **A different form of the title.** This is the main test. The form is absent from the indexed text. All 20 use the Finnish singular inessive, the grammatical case that expresses “in” in the opening example.
-- **A made-up word.** This form is also absent from the indexed text. It takes the same number of character edits to get from the title as the real form. It checks whether a spelling change of similar size can bring back the target.
+- **A different form of the title.** All 20 use the Finnish singular inessive, the grammatical case that expresses “in” in the opening example. I selected them because their exact spellings were absent from the corresponding indexed articles.
+- **A made-up word.** I checked that it was absent from the target’s indexed text. It takes the same number of character edits to get from the title as the real form. It checks whether a spelling change of similar size can bring back the target.
 
 Finnish-FTB supplied independently attested forms, and a Voikko-based check screened the made-up words. Both versions use the same saved set of test searches. [Finnish-FTB attestation source](https://github.com/UniversalDependencies/UD_Finnish-FTB/tree/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746)
 
 ## How the ranking works
 
-**BM25** is a scoring method for ranking search results. Given the search term and an index of the article text, it scores each matching article. Articles with higher scores rank higher. The score gives terms that are rarer across the collection more weight, gives diminishing credit for repeated matches, and adjusts for article length. I used BM25 as a keyword-search baseline and kept its settings fixed across both versions so I could test the effect of changing how words match. [BM25 on the BEIR retrieval benchmark](https://arxiv.org/abs/2104.08663)
+**BM25** is a keyword-scoring method. It gives rarer terms more weight, gives diminishing credit for repeated matches, and adjusts for article length. I kept its settings fixed across both versions so I could test the effect of changing how words match. [BM25 on the BEIR retrieval benchmark](https://arxiv.org/abs/2104.08663)
 
 **Lemmatization** maps an inflected word to its dictionary form, called a **lemma**. I used PyOmorfi, a Python implementation of the open-source Omorfi analyzer for Finnish. Given a word like `ruuassa`, it returns possible grammatical analyses, called **readings**. Each reading can contain one or more lemmas and information such as grammatical case or number. My search code uses those readings to decide which word form to match. [PyOmorfi documentation](https://pypi.org/project/pyomorfi/)
-
-**Stemming** is another way search systems group related word forms. A stemmer typically applies rules such as removing endings to produce a shared stem. Lemmatization aims for a dictionary entry, which is why the word I look for in the example is `ruoka`. [Stemming and lemmatization in the NLTK book](https://www.nltk.org/book/ch03.html#sec-normalizing-text)
 
 Both configurations split queries and article text into tokens and match terms without regard to capitalization. They use the same BM25 settings (`k1=1.2`, `b=0.75`). The two configurations differ in which word forms they give the scorer.
 
@@ -100,9 +94,9 @@ Both configurations split queries and article text into tokens and match terms w
 
 ## Interpretation
 
-The exact-title check shows why I would track both kinds of searches when changing how words are matched. A method can recover an article for a different word form and still push an exact-title result lower. This run changed the word forms in both the search and the article index. In experiment #2, I kept the article index fixed and changed only which forms the search used. [Experiment #2](../02-fiwiki-query-expansion/README.md)
+I would keep the inflected queries, exact titles, and made-up words in a regression check for later changes to Finnish keyword matching. The eight misses are cases to inspect when testing a different rule for ambiguous words. This run changed normalization in both the query and the index. Experiment #2 keeps the dictionary-form index fixed so I can test a change to the query rule alone. [Experiment #2](../02-fiwiki-query-expansion/README.md)
 
-The findings apply to 20 selected titles, one Finnish grammatical case, and one policy for choosing a lemma. Seven targets were disambiguation pages. The score tracks the rank of the page I assigned to each search. For example, *kädet sylissä* means “hands in her lap” in the source sentence, while the designated *Syli* page describes a traditional unit of length. Assessing relevance would require checking what the reader meant and judging the returned pages. A larger index would let me test whether the same articles still rank well when more pages compete. [Source sentence for sylissä](https://github.com/UniversalDependencies/UD_Finnish-FTB/blob/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746/fi_ftb-ud-train.conllu#L77280-L77289) · [Syli article revision](https://fi.wikipedia.org/w/index.php?oldid=24329662)
+The measures describe the assigned pages for 20 selected titles and one grammatical case. Seven targets were disambiguation pages. An assigned page can represent a different meaning from the one in the source text. In *kädet sylissä*, the word means “in her lap.” The designated *Syli* page describes a traditional unit of length. Before making a release decision, I would test a broader set of Finnish queries with the intended meaning recorded and judge the results users see. [Treebank annotation for *sylissä*](fiwiki-20261201-independent-triplets.json#L523-L538) · [Syli article revision](https://fi.wikipedia.org/w/index.php?oldid=24329662)
 
 ## Reproduce the scored run
 

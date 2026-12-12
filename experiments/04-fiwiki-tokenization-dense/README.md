@@ -1,18 +1,18 @@
 # Mini-experiment #4 · Finnish tokenization and retrieval
 
-A reader looking for the Finnish Wikipedia article *Ruoka* (“food”) might type *ruuassa* (“in the food”). The change in the word’s form to express “in” is an example of **inflection**. **Can search still find the article when the reader types a different form of the title?**
+A Finnish help search has to connect forms such as *ruuassa* (“in the food”) and *ruoka* (“food”). I used a fixed set of Finnish Wikipedia searches to test whether a multilingual dense retriever could recover intended articles that keyword search missed. The test asks whether dense retrieval merits a closer evaluation for this kind of query.
 
-I compared two versions of BM25 keyword search with a multilingual retrieval model called E5. E5 put the intended article among the first ten results in **19 of 20** inflected searches. The dictionary-form keyword search from experiment #1 did so in **12 of 20**. I built a Python comparison that verifies the original article bodies and searches and saves the designated page’s rank for every search. I also recorded **tokenization**, the step that converts text into numbered units a model can process. [Comparison code](compare.py) · [Saved results](results.json)
+In the main run, multilingual E5-small put the designated article in the first ten for **19 of 20** inflected searches, compared with **12 of 20** for dictionary-form BM25. In a post-run comparison on the same queries, query-expanded BM25 reached **20 of 20**, while E5 had the higher mean reciprocal rank at ten (0.842 versus 0.810). I’d compare both candidates on representative queries before choosing a search setup. [Main run](results.json#L2995-L3026) · [Post-run comparison](#context-from-experiment-2)
 
 ## Why compare E5 with BM25?
 
-The first three experiments focused on which forms of a Finnish word to look for. Here I kept the article collection and test searches fixed to see whether a different way of scoring results could find more of the intended articles.
+I held the article collection and test searches fixed and compared three search setups. Each setup used its own method for representing the queries and documents and scoring the results.
 
-**BM25** is the keyword method I used in experiment #1. It ranks articles based on matches to search terms. One run matched the typed word after normalizing case. The other used a dictionary form when the analyzer and filter yielded a single choice.
+- **Exact-word BM25** ranks articles by matches to the typed word after normalizing case.
+- **Dictionary-form BM25** uses the same keyword ranking method and substitutes a dictionary form when the analyzer and filter supply a single choice.
+- **Multilingual E5-small** encodes queries and passages as **embeddings**, vectors that represent the text. Dense retrieval scores the similarity between those vectors. A passage can score well even when it uses a different word form.
 
-**E5** takes the numbered tokens for a query or passage and turns them into an **embedding**, a vector that represents the text as a whole. E5 is trained to give related texts similar embeddings. In **dense retrieval**, the search code ranks results by comparing those embeddings. A passage can score well even when it uses a different form of the search word.
-
-I chose **multilingual E5-small** because its published retrieval results include Finnish and I could run it locally on a CPU. I kept the two saved BM25 runs as baselines to see which pages E5 recovered and where keyword search ranked the designated page higher. [E5 model card and Finnish benchmark results](https://huggingface.co/intfloat/multilingual-e5-small/blob/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md)
+I chose E5-small because its published retrieval results include Finnish and I could run it locally on a CPU. I kept the two saved BM25 runs as baselines and recorded the designated page’s rank for each query. [Comparison code](compare.py) · [E5 model card and Finnish benchmark results](https://huggingface.co/intfloat/multilingual-e5-small/blob/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md)
 
 ## One article, two searches
 
@@ -57,9 +57,9 @@ After the run, I checked the same 20 inflected searches in experiment #2’s sav
 
 ### What the ranks measure
 
-Each search had a page assigned in advance. For *Teossa*, the assigned *Teko* page describes a word processor. The word in the source sentence is a form of the Finnish noun meaning “deed.” E5 ranked the software page second. Across the other 19 inflected searches, E5 placed 18 designated pages in the first ten, and dictionary-form BM25 placed 12. [Original target note](../02-fiwiki-query-expansion/README.md#target-ranks)
+Each search had a page assigned in advance. For *Teossa*, the assigned *Teko* page describes a word processor. The word in the source sentence is a form of the Finnish noun meaning “deed.” E5 ranked the software page second. Across the other 19 inflected searches, E5 placed 18 designated pages in the first ten, and dictionary-form BM25 placed 12. The *Teossa* case shows why the target rank and the relevance of that page need separate checks. [Original target note](../01-fiwiki-retrieval/QUERY-RESULTS.md#L22-L28)
 
-The made-up strings were edits of the titles, so the paired articles can still share spelling clues with the queries. E5 scored every article for every query, including *Reuehpa*, for which it ranked *Ruoka* tenth. The run measured designated article ranks. A relevance review would need to judge what the other pages offer the reader.
+The made-up strings were edits of the titles, so the paired articles can still share spelling clues with the queries. E5 scored every article for every query, including *Reuehpa*, for which it ranked *Ruoka* tenth. The saved ranks record where the designated pages appeared. To judge the results as a reader would see them, I’d review the other top-ranked pages against the intended topic.
 
 E5’s training data included Wikipedia title–passage pairs. This experiment measures its behavior on this fixed collection. [Training details](https://huggingface.co/intfloat/multilingual-e5-small/blob/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md)
 
@@ -90,6 +90,10 @@ E5’s training data included Wikipedia title–passage pairs. This experiment m
 | *Lehdessä* | *Lehti* | 3 | 1 |
 
 </details>
+
+## What I’d test before choosing a search setup
+
+I’d compare expanded BM25 and E5 on the same representative Finnish help queries and articles, using relevance judgments for the passages each returns. I’d include queries that keyword search already handles well and queries where readers use a different grammatical form from the article. For a release decision, I’d also measure query latency and the time and storage each approach requires to index the same content.
 
 ## Reproduce the comparison
 
