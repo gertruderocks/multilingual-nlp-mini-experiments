@@ -1,8 +1,8 @@
 # Mini-experiment #4 · Finnish tokenization and retrieval
 
-A reader looking for the Finnish Wikipedia article *Ruoka* (“food”) might type *ruuassa* (“in the food”). **Can search still find the article when the reader types a different form of the title?**
+A reader looking for the Finnish Wikipedia article *Ruoka* (“food”) might type *ruuassa* (“in the food”). The change in the word’s form to express “in” is an example of **inflection**. **Can search still find the article when the reader types a different form of the title?**
 
-I compared two versions of BM25 keyword search with a multilingual retrieval model called E5. E5 put the intended article among the first ten results in **19 of 20** inflected searches. The dictionary-form keyword search from experiment #1 did so in **12 of 20**. I built a Python comparison that verifies the original article bodies and searches, records how two tokenizers split the titles and their inflected forms, and saves the designated page’s rank for every search. [Comparison code](compare.py) · [Saved results](results.json)
+I compared two versions of BM25 keyword search with a multilingual retrieval model called E5. E5 put the intended article among the first ten results in **19 of 20** inflected searches. The dictionary-form keyword search from experiment #1 did so in **12 of 20**. I built a Python comparison that verifies the original article bodies and searches and saves the designated page’s rank for every search. I also recorded **tokenization**, the step that converts text into numbered units a model can process. [Comparison code](compare.py) · [Saved results](results.json)
 
 ## Why compare E5 with BM25?
 
@@ -10,24 +10,24 @@ The first three experiments focused on which forms of a Finnish word to look for
 
 **BM25** is the keyword method I used in experiment #1. It ranks articles based on matches to search terms. One run matched the typed word after normalizing case. The other used a dictionary form when the analyzer and filter yielded a single choice.
 
-**E5** is a text embedding model. It represents the query and each passage as vectors, which are lists of numbers. E5 is trained to give related texts similar vectors. The search code compares those vectors, so a passage can score well even when it uses a different form of the search word.
+**E5** takes the numbered tokens for a query or passage and turns them into an **embedding**, a vector that represents the text as a whole. E5 is trained to give related texts similar embeddings. In **dense retrieval**, the search code ranks results by comparing those embeddings. A passage can score well even when it uses a different form of the search word.
 
 I chose **multilingual E5-small** because its published retrieval results include Finnish and I could run it locally on a CPU. I kept the two saved BM25 runs as baselines to see which pages E5 recovered and where keyword search ranked the designated page higher. [E5 model card and Finnish benchmark results](https://huggingface.co/intfloat/multilingual-e5-small/blob/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md)
 
 ## One article, two searches
 
-I picked *Ruoka* and *Ruuassa* as the worked example before running the comparison. A tokenizer breaks text into the pieces a model reads. Here are the pieces the two tokenizers returned for each word on its own.
+A tokenizer has a vocabulary of text pieces, each with a number called a **token ID**. It splits the input into pieces from that vocabulary and passes their IDs to the model. One token can represent a whole word or part of a word. I gave *Ruoka* and *Ruuassa* to the tokenizers from E5 and FinBERT, a Finnish language model, as isolated words. The table shows the readable labels for the tokens so you can see where each split occurs.
 
-| Search word | E5 pieces | FinBERT pieces |
+| Search word | E5 token labels | FinBERT token labels |
 | --- | --- | --- |
 | *Ruoka* | `▁Ruoka` | `Ruoka` |
 | *Ruuassa* | `▁Ruu` + `assa` | `Ruu` + `##assa` |
 
-In *ruuassa*, the ending *-ssa* conveys “in.” Both tokenizers grouped it with the preceding *a*. E5 uses `▁` to mark a space or the start of the input. FinBERT uses `##` to mark a piece that continues a word. I used both tokenizers to inspect words in isolation. The E5 search adds its required query prefix before encoding the word. [FinBERT model card](https://huggingface.co/TurkuNLP/bert-base-finnish-cased-v1/blob/87b4eaac147499b3e54d2af200244b502501712c/README.md)
+Both tokenizers kept *Ruoka* in one piece and split *Ruuassa* into *Ruu* and *assa*. E5’s `▁` marks a preceding space or the start of the input. FinBERT’s `##` marks a piece that continues the same word. The labels differ even though the splits agree. In *ruuassa*, the ending *-ssa* conveys “in.” Both tokenizers grouped it with the preceding *a*, so the second token starts one letter before the grammatical ending. [Saved token labels](results.json#L4332-L4406) · [Tokenizer documentation](https://huggingface.co/docs/transformers/tokenizer_summary)
 
-Across the 20 title and inflection pairs, the inflected form used more pieces in 12 cases with E5 and 15 with FinBERT.
+Each token takes one position in the model’s input. In the 20 title and inflection pairs, the inflected form took more positions in **12 cases with E5** and **15 with FinBERT**. Those counts describe the words on their own. E5’s ranking run added the required `query: ` prefix before encoding the query. FinBERT was used only to inspect tokenization. [Tokenization and retrieval protocol](PROTOCOL.md#tokenization)
 
-All three methods ranked *Ruoka* first for the exact title. For *Ruuassa*, dictionary-form BM25 put *Ruoka* first and E5 put it third. Exact-word BM25 had no match in that article. The ranks describe the whole search setup, including how each method represents and scores articles. I used FinBERT only for the tokenizer comparison.
+All three methods ranked *Ruoka* first for the exact title. For *Ruuassa*, dictionary-form BM25 put *Ruoka* first and E5 put it third. Exact-word BM25 had no match in that article. The ranks describe the whole search setup, including how each method represents and scores articles.
 
 ## What I compared
 
