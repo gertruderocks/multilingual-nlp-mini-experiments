@@ -1,0 +1,445 @@
+{
+  "inputs": {
+    "fi": {
+      "path": "experiments/01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json",
+      "sha256": "c0b0239bb426eaf2dc4a7482aa2acb2a035cda4f46afffa0ae683f6a6f7dd211",
+      "pairs": 20
+    },
+    "et": {
+      "path": "experiments/05-etwiki-retrieval/fixture.json",
+      "sha256": "6a435287094ff84becfb2114c3ec344230cd28ba81c8d91e9892e4509fbe8ec3",
+      "pairs": 12
+    }
+  },
+  "input_normalization": "lowercase, then Unicode NFC",
+  "pairs": [
+    {
+      "language": "fi",
+      "lemma": "hulluus",
+      "form": "hulluudessa",
+      "suffix": "ssa",
+      "suffix_start": 8,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "whp4v-5733",
+        "token_id": 8
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "liike",
+      "form": "liikkeessä",
+      "suffix": "ssä",
+      "suffix_start": 7,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "y5v4r-16844",
+        "token_id": 7
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "räjähdys",
+      "form": "räjähdyksessä",
+      "suffix": "ssä",
+      "suffix_start": 10,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "mrabo-4147",
+        "token_id": 2
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "kysymys",
+      "form": "kysymyksessä",
+      "suffix": "ssä",
+      "suffix_start": 9,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "bfj8p-3415",
+        "token_id": 5
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "viesti",
+      "form": "viestissä",
+      "suffix": "ssä",
+      "suffix_start": 6,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "ltslc-15696",
+        "token_id": 6
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "syli",
+      "form": "sylissä",
+      "suffix": "ssä",
+      "suffix_start": 4,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "zvx1u-8933",
+        "token_id": 6
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "ruoka",
+      "form": "ruuassa",
+      "suffix": "ssa",
+      "suffix_start": 4,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "t402s-13666",
+        "token_id": 9
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "tulevaisuus",
+      "form": "tulevaisuudessa",
+      "suffix": "ssa",
+      "suffix_start": 12,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "nsxou-2439",
+        "token_id": 3
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "seminaari",
+      "form": "seminaarissa",
+      "suffix": "ssa",
+      "suffix_start": 9,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-dev.conllu",
+        "sentence_id": "k6s4k-11524",
+        "token_id": 2
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "totuus",
+      "form": "totuudessa",
+      "suffix": "ssa",
+      "suffix_start": 7,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "izx41-9828",
+        "token_id": 2
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "ilma",
+      "form": "ilmassa",
+      "suffix": "ssa",
+      "suffix_start": 4,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-dev.conllu",
+        "sentence_id": "pnghj-9615",
+        "token_id": 4
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "epävarmuus",
+      "form": "epävarmuudessa",
+      "suffix": "ssa",
+      "suffix_start": 11,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "oljso-10717",
+        "token_id": 6
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "unioni",
+      "form": "unionissa",
+      "suffix": "ssa",
+      "suffix_start": 6,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "rvsek-10048",
+        "token_id": 6
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "asema",
+      "form": "asemassa",
+      "suffix": "ssa",
+      "suffix_start": 5,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "hgimz-3276",
+        "token_id": 2
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "pimeys",
+      "form": "pimeydessä",
+      "suffix": "ssä",
+      "suffix_start": 7,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "mmbu0-5146",
+        "token_id": 4
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "teko",
+      "form": "teossa",
+      "suffix": "ssa",
+      "suffix_start": 3,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "prq0z-1949",
+        "token_id": 4
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "sali",
+      "form": "salissa",
+      "suffix": "ssa",
+      "suffix_start": 4,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "jgv65-5971",
+        "token_id": 1
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "myymälä",
+      "form": "myymälässä",
+      "suffix": "ssä",
+      "suffix_start": 7,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "zx0fo-1927",
+        "token_id": 3
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "pahoinvointi",
+      "form": "pahoinvoinnissa",
+      "suffix": "ssa",
+      "suffix_start": 12,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "dwta7-11485",
+        "token_id": 10
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "lehti",
+      "form": "lehdessä",
+      "suffix": "ssä",
+      "suffix_start": 5,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "poaey-5487",
+        "token_id": 1
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "luule",
+      "form": "luules",
+      "suffix": "s",
+      "suffix_start": 5,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_ee199920_2144",
+        "token_id": 10,
+        "source_line": 3002
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "intervjuu",
+      "form": "intervjuus",
+      "suffix": "s",
+      "suffix_start": 9,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_pm20000218_393",
+        "token_id": 7,
+        "source_line": 19713
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "juuni",
+      "form": "juunis",
+      "suffix": "s",
+      "suffix_start": 5,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_pm20000218_39",
+        "token_id": 19,
+        "source_line": 13509
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "kodu",
+      "form": "kodus",
+      "suffix": "s",
+      "suffix_start": 4,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_pm20000218_462",
+        "token_id": 8,
+        "source_line": 20912
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "maja",
+      "form": "majas",
+      "suffix": "s",
+      "suffix_start": 4,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_pm20000218_230",
+        "token_id": 13,
+        "source_line": 16839
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "küla",
+      "form": "külas",
+      "suffix": "s",
+      "suffix_start": 4,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_pm20000218_1127",
+        "token_id": 29,
+        "source_line": 33254
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "struktuur",
+      "form": "struktuuris",
+      "suffix": "s",
+      "suffix_start": 10,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "tea_dr8020_264",
+        "token_id": 10,
+        "source_line": 53259
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "laud",
+      "form": "lauas",
+      "suffix": "s",
+      "suffix_start": 4,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_ee199920_2024",
+        "token_id": 14,
+        "source_line": 678
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "keel",
+      "form": "keeles",
+      "suffix": "s",
+      "suffix_start": 5,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_pm20000218_1010",
+        "token_id": 12,
+        "source_line": 31389
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "lörts",
+      "form": "lörtsis",
+      "suffix": "s",
+      "suffix_start": 6,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_pm20000218_136",
+        "token_id": 15,
+        "source_line": 15328
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "rand",
+      "form": "rannas",
+      "suffix": "s",
+      "suffix_start": 5,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_pm20000218_869",
+        "token_id": 9,
+        "source_line": 29056
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "tänav",
+      "form": "tänavas",
+      "suffix": "s",
+      "suffix_start": 6,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_pm20000218_122",
+        "token_id": 6,
+        "source_line": 15113
+      }
+    }
+  ]
+}

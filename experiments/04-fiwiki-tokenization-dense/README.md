@@ -116,3 +116,5 @@ cmp "$study/results.json" "$run_dir/results.json"
 ## Next experiment
 
 Mini-experiment #5 compares exact-word and dictionary-form search using Estonian Wikipedia articles and word forms from the Estonian Dependency Treebank. [Experiment #5](../05-etwiki-retrieval/README.md) · [All Estonian studies](../../README.md#estonian-studies)
+
+Experiment #8 reuses both tokenizers to compare token counts and splits in Finnish and Estonian. [Comparative tokenization study](../08-fi-et-tokenization/README.md)

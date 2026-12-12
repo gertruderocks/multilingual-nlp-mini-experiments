@@ -2,7 +2,7 @@
 
 I build small, reproducible evaluations of multilingual search and other NLP tasks. I publish the test inputs, scoring code, individual results, and replay instructions so readers can see where a method helped and where it failed. The series starts with four studies in Finnish and continues in Estonian.
 
-[Finnish studies](#finnish-studies) · [Estonian studies](#estonian-studies) · [Next studies](#next-studies)
+[Finnish studies](#finnish-studies) · [Estonian studies](#estonian-studies) · [Comparative studies](#comparative-studies) · [Next studies](#next-studies)
 
 ## Finnish studies
 
@@ -35,11 +35,11 @@ These studies share a set of 99 Estonian Wikipedia article leads. Experiment #7 
 | [06 · Query expansion for ambiguous words](experiments/06-etwiki-query-expansion/README.md) | On the same index, I searched the typed word and its candidate dictionary forms. | Expansion put *Lörts* first after the original search missed it. Two of three fresh targets also ranked first. A first-pass review found 10 off-topic additions across the fresh searches. |
 | [07 · Short and long word forms](experiments/07-etwiki-illatives/README.md) | I tested two documented grammatical forms per article on the same index. | Both forms in all **five pairs** produced the same dictionary search term and the same target rank. Exact-word search found the intended page in one of ten searches. |
 
+## Comparative studies
+
+[08 · Finnish and Estonian tokenization](experiments/08-fi-et-tokenization/README.md) tested two tokenizers on 32 word pairs. For two Estonian words, both tokenizers returned two pieces and split them differently at the grammatical ending. The study shows why a review of tokenizer changes should record the pieces and where they begin as well as the counts.
+
 ## Next studies
-
-### Comparative studies
-
-**#8 · Finnish and Estonian tokenization.** I’ll compare how the same tokenizers split dictionary and inflected forms in Finnish and Estonian. [Finnish tokenization study](experiments/04-fiwiki-tokenization-dense/README.md)
 
 ### Estonian follow-up
 

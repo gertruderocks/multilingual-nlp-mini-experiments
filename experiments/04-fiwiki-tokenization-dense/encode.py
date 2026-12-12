@@ -61,11 +61,13 @@ def verify_asset(path: Path, expected: str) -> None:
         raise ValueError(f"Checksum mismatch for {path}: expected {digest}, got {actual}")
 
 
-def fetch_assets(assets: Path) -> None:
+def fetch_assets(assets: Path, *, tokenizers_only: bool = False) -> None:
     """Download only pinned data files needed for tokenization and inference."""
     for key, files in ASSET_HASHES.items():
         folder = assets / key
         for filename, expected in files.items():
+            if tokenizers_only and filename == MODEL_WEIGHTS:
+                continue
             path = folder / filename
             if not path.is_file():
                 print(f"Fetching {MODEL_REPOS[key]}: {filename}", flush=True)
@@ -170,4 +172,6 @@ def passage_vectors(
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Fetch the pinned experiment #4 model data.")
     parser.add_argument("--assets", type=Path, required=True, help="Directory for verified model files")
-    fetch_assets(parser.parse_args().assets)
+    parser.add_argument("--tokenizers-only", action="store_true", help="Skip the E5 model weights")
+    args = parser.parse_args()
+    fetch_assets(args.assets, tokenizers_only=args.tokenizers_only)

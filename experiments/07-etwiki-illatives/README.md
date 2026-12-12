@@ -75,4 +75,4 @@ I verified the replay on Apple silicon macOS with Python 3.12.3, cached source f
 
 ## Next steps
 
-The next study will look at how tokenizers split paired dictionary and inflected forms in Finnish and Estonian. Where this experiment used a dictionary form to connect the short and long searches, the next one will measure what a tokenizer does with each written form. [Comparative studies roadmap](../../README.md#comparative-studies)
+Experiment #8 looks at how tokenizers split paired dictionary and inflected forms in Finnish and Estonian. It records what happens to the written form before a search model uses it. [Comparative tokenization study](../08-fi-et-tokenization/README.md)

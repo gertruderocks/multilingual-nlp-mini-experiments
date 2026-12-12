@@ -1,0 +1,3023 @@
+{
+  "fixture_sha256": "41f43d1bcc8be899bbd4e3f9fa548a89f3616924614529a5cdfe6f123a2decdb",
+  "offsets": "Half-open character positions in the normalized input",
+  "tokenizer_packages": {
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2"
+  },
+  "tokenizers": {
+    "e5": {
+      "repository": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "asset_hashes": {
+        "config.json": "git:60a2a84020f1d74cc53ea9e8c4e91cf4af6c2b68",
+        "sentencepiece.bpe.model": "sha256:cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+        "special_tokens_map.json": "git:e0b1d18ecd0ae4ff1d47bd297d910c0cf83e504b",
+        "tokenizer.json": "sha256:0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+        "tokenizer_config.json": "git:059214673d9d6d2ee319411e2ffec8c024b816d5"
+      }
+    },
+    "finbert": {
+      "repository": "TurkuNLP/bert-base-finnish-cased-v1",
+      "revision": "87b4eaac147499b3e54d2af200244b502501712c",
+      "asset_hashes": {
+        "config.json": "git:d7f6de58f2bc428024ec5f0394e2ac236a3b11f6",
+        "tokenizer.json": "git:8aaaa84f44a0d448367a3a2c4b1fd3b66c6a4527",
+        "tokenizer_config.json": "git:5bc1b350fc0dccf4699304d62493585cf4448fe6",
+        "vocab.txt": "git:b2966beed26922cdd57856a2c2bd941a63f6c164"
+      }
+    }
+  },
+  "summary": {
+    "by_language": {
+      "fi": {
+        "e5": {
+          "pairs": 20,
+          "more_tokens": 13,
+          "same_token_count": 6,
+          "fewer_tokens": 1,
+          "suffix_start_relations": {
+            "at_boundary": 3,
+            "inside_token": 14,
+            "unavailable": 3
+          }
+        },
+        "finbert": {
+          "pairs": 20,
+          "more_tokens": 4,
+          "same_token_count": 15,
+          "fewer_tokens": 1,
+          "suffix_start_relations": {
+            "at_boundary": 1,
+            "inside_token": 19,
+            "unavailable": 0
+          }
+        }
+      },
+      "et": {
+        "e5": {
+          "pairs": 12,
+          "more_tokens": 7,
+          "same_token_count": 5,
+          "fewer_tokens": 0,
+          "suffix_start_relations": {
+            "at_boundary": 6,
+            "inside_token": 5,
+            "unavailable": 1
+          }
+        },
+        "finbert": {
+          "pairs": 12,
+          "more_tokens": 3,
+          "same_token_count": 9,
+          "fewer_tokens": 0,
+          "suffix_start_relations": {
+            "at_boundary": 4,
+            "inside_token": 8,
+            "unavailable": 0
+          }
+        }
+      }
+    },
+    "cross_tokenizer": {
+      "fi": {
+        "pairs": 20,
+        "comparable_suffix_relations": 17,
+        "equal_piece_count_and_comparable_suffix_relations": 2,
+        "equal_piece_count_and_different_suffix_relations": 0
+      },
+      "et": {
+        "pairs": 12,
+        "comparable_suffix_relations": 11,
+        "equal_piece_count_and_comparable_suffix_relations": 5,
+        "equal_piece_count_and_different_suffix_relations": 2
+      }
+    }
+  },
+  "results": [
+    {
+      "language": "fi",
+      "lemma": "hulluus",
+      "form": "hulluudessa",
+      "suffix": "ssa",
+      "suffix_start": 8,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "whp4v-5733",
+        "token_id": 8
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁hullu",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            },
+            {
+              "label": "us",
+              "offset": [
+                5,
+                7
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁",
+              "offset": [
+                0,
+                1
+              ],
+              "unknown": false
+            },
+            {
+              "label": "hull",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            },
+            {
+              "label": "uudessa",
+              "offset": [
+                4,
+                11
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "unavailable"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "hullu",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##us",
+              "offset": [
+                5,
+                7
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "hullu",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##udessa",
+              "offset": [
+                5,
+                11
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "liike",
+      "form": "liikkeessä",
+      "suffix": "ssä",
+      "suffix_start": 7,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "y5v4r-16844",
+        "token_id": 7
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁liike",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁li",
+              "offset": [
+                0,
+                2
+              ],
+              "unknown": false
+            },
+            {
+              "label": "ikke",
+              "offset": [
+                2,
+                6
+              ],
+              "unknown": false
+            },
+            {
+              "label": "essä",
+              "offset": [
+                6,
+                10
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 2,
+          "suffix_start_relation": "inside_token"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "liike",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "liikkeessä",
+              "offset": [
+                0,
+                10
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "räjähdys",
+      "form": "räjähdyksessä",
+      "suffix": "ssä",
+      "suffix_start": 10,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "mrabo-4147",
+        "token_id": 2
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁r",
+              "offset": [
+                0,
+                1
+              ],
+              "unknown": false
+            },
+            {
+              "label": "äjä",
+              "offset": [
+                1,
+                4
+              ],
+              "unknown": false
+            },
+            {
+              "label": "hdy",
+              "offset": [
+                4,
+                7
+              ],
+              "unknown": false
+            },
+            {
+              "label": "s",
+              "offset": [
+                7,
+                8
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁r",
+              "offset": [
+                0,
+                1
+              ],
+              "unknown": false
+            },
+            {
+              "label": "äjä",
+              "offset": [
+                1,
+                4
+              ],
+              "unknown": false
+            },
+            {
+              "label": "hd",
+              "offset": [
+                4,
+                6
+              ],
+              "unknown": false
+            },
+            {
+              "label": "yksessä",
+              "offset": [
+                6,
+                13
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "räjähdys",
+              "offset": [
+                0,
+                8
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "räjähdyksessä",
+              "offset": [
+                0,
+                13
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "kysymys",
+      "form": "kysymyksessä",
+      "suffix": "ssä",
+      "suffix_start": 9,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "bfj8p-3415",
+        "token_id": 5
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁kysymys",
+              "offset": [
+                0,
+                7
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁kysy",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            },
+            {
+              "label": "m",
+              "offset": [
+                4,
+                5
+              ],
+              "unknown": false
+            },
+            {
+              "label": "yksessä",
+              "offset": [
+                5,
+                12
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 2,
+          "suffix_start_relation": "inside_token"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "kysymys",
+              "offset": [
+                0,
+                7
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "kysymyksessä",
+              "offset": [
+                0,
+                12
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "viesti",
+      "form": "viestissä",
+      "suffix": "ssä",
+      "suffix_start": 6,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "ltslc-15696",
+        "token_id": 6
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁viesti",
+              "offset": [
+                0,
+                6
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁viesti",
+              "offset": [
+                0,
+                6
+              ],
+              "unknown": false
+            },
+            {
+              "label": "ssä",
+              "offset": [
+                6,
+                9
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "at_boundary"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "viesti",
+              "offset": [
+                0,
+                6
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "viestissä",
+              "offset": [
+                0,
+                9
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "syli",
+      "form": "sylissä",
+      "suffix": "ssä",
+      "suffix_start": 4,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "zvx1u-8933",
+        "token_id": 6
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁sy",
+              "offset": [
+                0,
+                2
+              ],
+              "unknown": false
+            },
+            {
+              "label": "li",
+              "offset": [
+                2,
+                4
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁syl",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "issä",
+              "offset": [
+                3,
+                7
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "syl",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##i",
+              "offset": [
+                3,
+                4
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "sylissä",
+              "offset": [
+                0,
+                7
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": -1,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "ruoka",
+      "form": "ruuassa",
+      "suffix": "ssa",
+      "suffix_start": 4,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "t402s-13666",
+        "token_id": 9
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁ruoka",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁ruu",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "assa",
+              "offset": [
+                3,
+                7
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "inside_token"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "ruoka",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "ruu",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##assa",
+              "offset": [
+                3,
+                7
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "tulevaisuus",
+      "form": "tulevaisuudessa",
+      "suffix": "ssa",
+      "suffix_start": 12,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "nsxou-2439",
+        "token_id": 3
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁tuleva",
+              "offset": [
+                0,
+                6
+              ],
+              "unknown": false
+            },
+            {
+              "label": "isuus",
+              "offset": [
+                6,
+                11
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁tulevaisuudessa",
+              "offset": [
+                0,
+                15
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": -1,
+          "suffix_start_relation": "inside_token"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "tulevaisuus",
+              "offset": [
+                0,
+                11
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "tulevaisuudessa",
+              "offset": [
+                0,
+                15
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "seminaari",
+      "form": "seminaarissa",
+      "suffix": "ssa",
+      "suffix_start": 9,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-dev.conllu",
+        "sentence_id": "k6s4k-11524",
+        "token_id": 2
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁",
+              "offset": [
+                0,
+                1
+              ],
+              "unknown": false
+            },
+            {
+              "label": "seminaari",
+              "offset": [
+                0,
+                9
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁",
+              "offset": [
+                0,
+                1
+              ],
+              "unknown": false
+            },
+            {
+              "label": "seminaari",
+              "offset": [
+                0,
+                9
+              ],
+              "unknown": false
+            },
+            {
+              "label": "ssa",
+              "offset": [
+                9,
+                12
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "unavailable"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "seminaari",
+              "offset": [
+                0,
+                9
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "seminaarissa",
+              "offset": [
+                0,
+                12
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "totuus",
+      "form": "totuudessa",
+      "suffix": "ssa",
+      "suffix_start": 7,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "izx41-9828",
+        "token_id": 2
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁tot",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "uus",
+              "offset": [
+                3,
+                6
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁tot",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "uudessa",
+              "offset": [
+                3,
+                10
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "totuus",
+              "offset": [
+                0,
+                6
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "totuudessa",
+              "offset": [
+                0,
+                10
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "ilma",
+      "form": "ilmassa",
+      "suffix": "ssa",
+      "suffix_start": 4,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-dev.conllu",
+        "sentence_id": "pnghj-9615",
+        "token_id": 4
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁ilma",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁il",
+              "offset": [
+                0,
+                2
+              ],
+              "unknown": false
+            },
+            {
+              "label": "massa",
+              "offset": [
+                2,
+                7
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "inside_token"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "ilma",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "ilmassa",
+              "offset": [
+                0,
+                7
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "epävarmuus",
+      "form": "epävarmuudessa",
+      "suffix": "ssa",
+      "suffix_start": 11,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "oljso-10717",
+        "token_id": 6
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁epä",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "var",
+              "offset": [
+                3,
+                6
+              ],
+              "unknown": false
+            },
+            {
+              "label": "mu",
+              "offset": [
+                6,
+                8
+              ],
+              "unknown": false
+            },
+            {
+              "label": "us",
+              "offset": [
+                8,
+                10
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁epä",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "var",
+              "offset": [
+                3,
+                6
+              ],
+              "unknown": false
+            },
+            {
+              "label": "m",
+              "offset": [
+                6,
+                7
+              ],
+              "unknown": false
+            },
+            {
+              "label": "uudessa",
+              "offset": [
+                7,
+                14
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "epävarmuus",
+              "offset": [
+                0,
+                10
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "epävarm",
+              "offset": [
+                0,
+                7
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##uudessa",
+              "offset": [
+                7,
+                14
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "unioni",
+      "form": "unionissa",
+      "suffix": "ssa",
+      "suffix_start": 6,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "rvsek-10048",
+        "token_id": 6
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁union",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            },
+            {
+              "label": "i",
+              "offset": [
+                5,
+                6
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁union",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            },
+            {
+              "label": "issa",
+              "offset": [
+                5,
+                9
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "unioni",
+              "offset": [
+                0,
+                6
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "unionissa",
+              "offset": [
+                0,
+                9
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "asema",
+      "form": "asemassa",
+      "suffix": "ssa",
+      "suffix_start": 5,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "hgimz-3276",
+        "token_id": 2
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁asema",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁asema",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            },
+            {
+              "label": "ssa",
+              "offset": [
+                5,
+                8
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "at_boundary"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "asema",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "asemassa",
+              "offset": [
+                0,
+                8
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "pimeys",
+      "form": "pimeydessä",
+      "suffix": "ssä",
+      "suffix_start": 7,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "mmbu0-5146",
+        "token_id": 4
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁pime",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            },
+            {
+              "label": "ys",
+              "offset": [
+                4,
+                6
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁pime",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            },
+            {
+              "label": "yd",
+              "offset": [
+                4,
+                6
+              ],
+              "unknown": false
+            },
+            {
+              "label": "essä",
+              "offset": [
+                6,
+                10
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "inside_token"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "pimeys",
+              "offset": [
+                0,
+                6
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "pimeydessä",
+              "offset": [
+                0,
+                10
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "teko",
+      "form": "teossa",
+      "suffix": "ssa",
+      "suffix_start": 3,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "prq0z-1949",
+        "token_id": 4
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁teko",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁te",
+              "offset": [
+                0,
+                2
+              ],
+              "unknown": false
+            },
+            {
+              "label": "ossa",
+              "offset": [
+                2,
+                6
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "inside_token"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "teko",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "teossa",
+              "offset": [
+                0,
+                6
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "sali",
+      "form": "salissa",
+      "suffix": "ssa",
+      "suffix_start": 4,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "jgv65-5971",
+        "token_id": 1
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁sali",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁sal",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "issa",
+              "offset": [
+                3,
+                7
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "inside_token"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "sali",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "salissa",
+              "offset": [
+                0,
+                7
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "myymälä",
+      "form": "myymälässä",
+      "suffix": "ssä",
+      "suffix_start": 7,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "zx0fo-1927",
+        "token_id": 3
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁",
+              "offset": [
+                0,
+                1
+              ],
+              "unknown": false
+            },
+            {
+              "label": "myymälä",
+              "offset": [
+                0,
+                7
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁",
+              "offset": [
+                0,
+                1
+              ],
+              "unknown": false
+            },
+            {
+              "label": "myymälä",
+              "offset": [
+                0,
+                7
+              ],
+              "unknown": false
+            },
+            {
+              "label": "ssä",
+              "offset": [
+                7,
+                10
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "unavailable"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "myymälä",
+              "offset": [
+                0,
+                7
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "myymälä",
+              "offset": [
+                0,
+                7
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##ssä",
+              "offset": [
+                7,
+                10
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "at_boundary"
+        }
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "pahoinvointi",
+      "form": "pahoinvoinnissa",
+      "suffix": "ssa",
+      "suffix_start": 12,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "dwta7-11485",
+        "token_id": 10
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁pa",
+              "offset": [
+                0,
+                2
+              ],
+              "unknown": false
+            },
+            {
+              "label": "ho",
+              "offset": [
+                2,
+                4
+              ],
+              "unknown": false
+            },
+            {
+              "label": "in",
+              "offset": [
+                4,
+                6
+              ],
+              "unknown": false
+            },
+            {
+              "label": "v",
+              "offset": [
+                6,
+                7
+              ],
+              "unknown": false
+            },
+            {
+              "label": "ointi",
+              "offset": [
+                7,
+                12
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁pa",
+              "offset": [
+                0,
+                2
+              ],
+              "unknown": false
+            },
+            {
+              "label": "ho",
+              "offset": [
+                2,
+                4
+              ],
+              "unknown": false
+            },
+            {
+              "label": "in",
+              "offset": [
+                4,
+                6
+              ],
+              "unknown": false
+            },
+            {
+              "label": "voi",
+              "offset": [
+                6,
+                9
+              ],
+              "unknown": false
+            },
+            {
+              "label": "nnissa",
+              "offset": [
+                9,
+                15
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "pahoinvointi",
+              "offset": [
+                0,
+                12
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "pahoin",
+              "offset": [
+                0,
+                6
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##voin",
+              "offset": [
+                6,
+                10
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##nissa",
+              "offset": [
+                10,
+                15
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 2,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "fi",
+      "lemma": "lehti",
+      "form": "lehdessä",
+      "suffix": "ssä",
+      "suffix_start": 5,
+      "attestation": {
+        "revision": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "poaey-5487",
+        "token_id": 1
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁",
+              "offset": [
+                0,
+                1
+              ],
+              "unknown": false
+            },
+            {
+              "label": "lehti",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁leh",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "de",
+              "offset": [
+                3,
+                5
+              ],
+              "unknown": false
+            },
+            {
+              "label": "ssä",
+              "offset": [
+                5,
+                8
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "at_boundary"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "lehti",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "lehdessä",
+              "offset": [
+                0,
+                8
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "luule",
+      "form": "luules",
+      "suffix": "s",
+      "suffix_start": 5,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_ee199920_2144",
+        "token_id": 10,
+        "source_line": 3002
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁luule",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁luule",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            },
+            {
+              "label": "s",
+              "offset": [
+                5,
+                6
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "at_boundary"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "luule",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "luule",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##s",
+              "offset": [
+                5,
+                6
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "at_boundary"
+        }
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "intervjuu",
+      "form": "intervjuus",
+      "suffix": "s",
+      "suffix_start": 9,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_pm20000218_393",
+        "token_id": 7,
+        "source_line": 19713
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁intervju",
+              "offset": [
+                0,
+                8
+              ],
+              "unknown": false
+            },
+            {
+              "label": "u",
+              "offset": [
+                8,
+                9
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁intervju",
+              "offset": [
+                0,
+                8
+              ],
+              "unknown": false
+            },
+            {
+              "label": "us",
+              "offset": [
+                8,
+                10
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "inter",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##v",
+              "offset": [
+                5,
+                6
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##juu",
+              "offset": [
+                6,
+                9
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "inter",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##v",
+              "offset": [
+                5,
+                6
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##juus",
+              "offset": [
+                6,
+                10
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "juuni",
+      "form": "juunis",
+      "suffix": "s",
+      "suffix_start": 5,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_pm20000218_39",
+        "token_id": 19,
+        "source_line": 13509
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁juuni",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁juuni",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            },
+            {
+              "label": "s",
+              "offset": [
+                5,
+                6
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "at_boundary"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "juu",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##ni",
+              "offset": [
+                3,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "juu",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##nis",
+              "offset": [
+                3,
+                6
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "kodu",
+      "form": "kodus",
+      "suffix": "s",
+      "suffix_start": 4,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_pm20000218_462",
+        "token_id": 8,
+        "source_line": 20912
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁kodu",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁kodus",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "kod",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##u",
+              "offset": [
+                3,
+                4
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "kod",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##us",
+              "offset": [
+                3,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "maja",
+      "form": "majas",
+      "suffix": "s",
+      "suffix_start": 4,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_pm20000218_230",
+        "token_id": 13,
+        "source_line": 16839
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁maja",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁maja",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            },
+            {
+              "label": "s",
+              "offset": [
+                4,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "at_boundary"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "maja",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "maja",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##s",
+              "offset": [
+                4,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "at_boundary"
+        }
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "küla",
+      "form": "külas",
+      "suffix": "s",
+      "suffix_start": 4,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_pm20000218_1127",
+        "token_id": 29,
+        "source_line": 33254
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁küla",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁küla",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            },
+            {
+              "label": "s",
+              "offset": [
+                4,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "at_boundary"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "k",
+              "offset": [
+                0,
+                1
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##ü",
+              "offset": [
+                1,
+                2
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##la",
+              "offset": [
+                2,
+                4
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "k",
+              "offset": [
+                0,
+                1
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##ü",
+              "offset": [
+                1,
+                2
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##las",
+              "offset": [
+                2,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "struktuur",
+      "form": "struktuuris",
+      "suffix": "s",
+      "suffix_start": 10,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "tea_dr8020_264",
+        "token_id": 10,
+        "source_line": 53259
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁",
+              "offset": [
+                0,
+                1
+              ],
+              "unknown": false
+            },
+            {
+              "label": "struktuur",
+              "offset": [
+                0,
+                9
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁",
+              "offset": [
+                0,
+                1
+              ],
+              "unknown": false
+            },
+            {
+              "label": "struktuur",
+              "offset": [
+                0,
+                9
+              ],
+              "unknown": false
+            },
+            {
+              "label": "is",
+              "offset": [
+                9,
+                11
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "unavailable"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "str",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##uktuu",
+              "offset": [
+                3,
+                8
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##r",
+              "offset": [
+                8,
+                9
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "str",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##uktuu",
+              "offset": [
+                3,
+                8
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##ris",
+              "offset": [
+                8,
+                11
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "laud",
+      "form": "lauas",
+      "suffix": "s",
+      "suffix_start": 4,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_ee199920_2024",
+        "token_id": 14,
+        "source_line": 678
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁la",
+              "offset": [
+                0,
+                2
+              ],
+              "unknown": false
+            },
+            {
+              "label": "ud",
+              "offset": [
+                2,
+                4
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁la",
+              "offset": [
+                0,
+                2
+              ],
+              "unknown": false
+            },
+            {
+              "label": "u",
+              "offset": [
+                2,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "as",
+              "offset": [
+                3,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "inside_token"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "lau",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##d",
+              "offset": [
+                3,
+                4
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "lau",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##as",
+              "offset": [
+                3,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "keel",
+      "form": "keeles",
+      "suffix": "s",
+      "suffix_start": 5,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_pm20000218_1010",
+        "token_id": 12,
+        "source_line": 31389
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁keel",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁keeles",
+              "offset": [
+                0,
+                6
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "ke",
+              "offset": [
+                0,
+                2
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##el",
+              "offset": [
+                2,
+                4
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "ke",
+              "offset": [
+                0,
+                2
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##ele",
+              "offset": [
+                2,
+                5
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##s",
+              "offset": [
+                5,
+                6
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "at_boundary"
+        }
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "lörts",
+      "form": "lörtsis",
+      "suffix": "s",
+      "suffix_start": 6,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_pm20000218_136",
+        "token_id": 15,
+        "source_line": 15328
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁l",
+              "offset": [
+                0,
+                1
+              ],
+              "unknown": false
+            },
+            {
+              "label": "ört",
+              "offset": [
+                1,
+                4
+              ],
+              "unknown": false
+            },
+            {
+              "label": "s",
+              "offset": [
+                4,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁l",
+              "offset": [
+                0,
+                1
+              ],
+              "unknown": false
+            },
+            {
+              "label": "ört",
+              "offset": [
+                1,
+                4
+              ],
+              "unknown": false
+            },
+            {
+              "label": "sis",
+              "offset": [
+                4,
+                7
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "lö",
+              "offset": [
+                0,
+                2
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##rt",
+              "offset": [
+                2,
+                4
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##s",
+              "offset": [
+                4,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "lö",
+              "offset": [
+                0,
+                2
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##rt",
+              "offset": [
+                2,
+                4
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##sis",
+              "offset": [
+                4,
+                7
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "rand",
+      "form": "rannas",
+      "suffix": "s",
+      "suffix_start": 5,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_pm20000218_869",
+        "token_id": 9,
+        "source_line": 29056
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁rand",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁ranna",
+              "offset": [
+                0,
+                5
+              ],
+              "unknown": false
+            },
+            {
+              "label": "s",
+              "offset": [
+                5,
+                6
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 1,
+          "suffix_start_relation": "at_boundary"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "ran",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##d",
+              "offset": [
+                3,
+                4
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "rann",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##as",
+              "offset": [
+                4,
+                6
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "inside_token"
+        }
+      }
+    },
+    {
+      "language": "et",
+      "lemma": "tänav",
+      "form": "tänavas",
+      "suffix": "s",
+      "suffix_start": 6,
+      "attestation": {
+        "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+        "file": "et_edt-ud-test.conllu",
+        "sentence_id": "aja_pm20000218_122",
+        "token_id": 6,
+        "source_line": 15113
+      },
+      "tokenizers": {
+        "e5": {
+          "lemma_tokens": [
+            {
+              "label": "▁täna",
+              "offset": [
+                0,
+                4
+              ],
+              "unknown": false
+            },
+            {
+              "label": "v",
+              "offset": [
+                4,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "▁tänava",
+              "offset": [
+                0,
+                6
+              ],
+              "unknown": false
+            },
+            {
+              "label": "s",
+              "offset": [
+                6,
+                7
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "at_boundary"
+        },
+        "finbert": {
+          "lemma_tokens": [
+            {
+              "label": "tän",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##a",
+              "offset": [
+                3,
+                4
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##v",
+              "offset": [
+                4,
+                5
+              ],
+              "unknown": false
+            }
+          ],
+          "form_tokens": [
+            {
+              "label": "tän",
+              "offset": [
+                0,
+                3
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##ava",
+              "offset": [
+                3,
+                6
+              ],
+              "unknown": false
+            },
+            {
+              "label": "##s",
+              "offset": [
+                6,
+                7
+              ],
+              "unknown": false
+            }
+          ],
+          "token_count_change": 0,
+          "suffix_start_relation": "at_boundary"
+        }
+      }
+    }
+  ]
+}
