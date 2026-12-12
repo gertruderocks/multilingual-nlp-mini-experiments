@@ -1,0 +1,63 @@
+[
+  {
+    "page_id": 141221,
+    "short": "fookusse",
+    "long": "fookusesse",
+    "decision": "exclude",
+    "reason": "Both sentences use focus to mean attention. The article opening defines the focus in optics.",
+    "short_attestation": {"file": "et_edt-ud-train.conllu", "source_line": 408141},
+    "long_attestation": {"file": "et_edt-ud-train.conllu", "source_line": 147487}
+  },
+  {
+    "page_id": 266460,
+    "short": "koju",
+    "long": "kodusse",
+    "decision": "include",
+    "reason": "The two sentences describe delivery to a home, one of a computer and the other of a television cable. The article opening discusses the home as the place where someone lives.",
+    "short_attestation": {"file": "et_edt-ud-test.conllu", "source_line": 29504},
+    "long_attestation": {"file": "et_edt-ud-train.conllu", "source_line": 254653}
+  },
+  {
+    "page_id": 5476,
+    "short": "muuseumi",
+    "long": "muuseumisse",
+    "decision": "include",
+    "reason": "Both sentences use the form as the destination in a phrase meaning from one museum to another. One describes people visiting and one describes moving works of art. The article opening defines a museum in this institutional sense.",
+    "short_attestation": {"file": "et_edt-ud-train.conllu", "source_line": 261879},
+    "long_attestation": {"file": "et_edt-ud-test.conllu", "source_line": 24886}
+  },
+  {
+    "page_id": 297662,
+    "short": "tasku",
+    "long": "taskusse",
+    "decision": "include",
+    "reason": "Both sentences describe putting something in a clothing pocket. The article opening defines a pocket as a part of a garment for holding small items.",
+    "short_attestation": {"file": "et_edt-ud-train.conllu", "source_line": 314680},
+    "long_attestation": {"file": "et_edt-ud-train.conllu", "source_line": 272155}
+  },
+  {
+    "page_id": 16254,
+    "short": "tootmisse",
+    "long": "tootmisesse",
+    "decision": "include",
+    "reason": "Both sentences describe investing in production. The opening defines production as the economic process of making goods or delivering services.",
+    "short_attestation": {"file": "et_edt-ud-train.conllu", "source_line": 168185},
+    "long_attestation": {"file": "et_edt-ud-train.conllu", "source_line": 418236}
+  },
+  {
+    "page_id": 114619,
+    "short": "ümbrusse",
+    "long": "ümbrusesse",
+    "decision": "exclude",
+    "reason": "The sentences talk about the area around a seaport or a city. The article opening treats neighborhoods as a concept in topology.",
+    "short_attestation": {"file": "et_edt-ud-train.conllu", "source_line": 7380},
+    "long_attestation": {"file": "et_edt-ud-train.conllu", "source_line": 119459}
+  },
+  {
+    "page_id": 43185,
+    "short": "perre",
+    "long": "peresse",
+    "decision": "include",
+    "reason": "The EKI guide gives both forms in the same example about bringing a dog into a family. The snapshot redirects Pere to Perekond, whose opening describes the family and uses the dictionary form pere."
+  }
+]

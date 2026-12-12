@@ -85,4 +85,4 @@ To recreate the review packet, use the directory printed above. Run `review.py` 
 
 In this experiment, the baseline kept *lörtsis* because Vabamorf returned two dictionary forms. That choice raises a question about consistency. **Does search give the intended article the same rank when a reader uses either of two grammatical forms with the same meaning?**
 
-In #7, I’ll compare pairs such as *perre* and *peresse* (“into the family”) on the same index, with one intended article per pair. I’ll record the analyzer’s readings, the terms each search uses, and the article’s rank for each form. This lets me trace any difference in rank back to the query terms. [Estonian follow-ups](../05-etwiki-retrieval/README.md#estonian-follow-ups)
+In #7, I compare pairs such as *perre* and *peresse* (“into the family”) on the same index, with one intended article per pair. I record the analyzer’s readings, the terms each search uses, and the article’s rank for each form. This lets me trace any difference in rank back to the query terms. [Short and long word forms experiment](../07-etwiki-illatives/README.md)

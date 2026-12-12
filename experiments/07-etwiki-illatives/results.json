@@ -1,0 +1,584 @@
+{
+  "input_sha256": {
+    "fixture": "99f1252c5aa52c9d8e4b2e40a59b07c2134f99c94f440a5fb7d99612f236fd7a",
+    "corpus": "08912e3cd17207cee7cc57eeb0ba9c0210f4d566d72886378d0cfabb95bb6625"
+  },
+  "analyzer": {
+    "estnltk": "1.7.5",
+    "options": {
+      "disambiguate": false,
+      "guess": false,
+      "propername": false,
+      "compound": false
+    }
+  },
+  "bm25": {
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "primary_metric": "paired target rank",
+  "top_k": 10,
+  "corpus": {
+    "pages": 103,
+    "token_instances": 7791,
+    "token_normalization": {
+      "ambiguous_lemma": 1243,
+      "changed_to_lemma": 3250,
+      "no_analysis": 693,
+      "not_alphabetic": 539,
+      "retained_surface": 2066
+    }
+  },
+  "summary": {
+    "pairs": 5,
+    "by_variant": {
+      "short_illative": {
+        "raw_bm25": {
+          "hits_at_1": 1,
+          "hits_at_10": 1,
+          "ranked": 1,
+          "mrr_at_10": 0.2
+        },
+        "lemmatized_bm25": {
+          "hits_at_1": 4,
+          "hits_at_10": 5,
+          "ranked": 5,
+          "mrr_at_10": 0.9
+        }
+      },
+      "long_illative": {
+        "raw_bm25": {
+          "hits_at_1": 0,
+          "hits_at_10": 0,
+          "ranked": 0,
+          "mrr_at_10": 0.0
+        },
+        "lemmatized_bm25": {
+          "hits_at_1": 4,
+          "hits_at_10": 5,
+          "ranked": 5,
+          "mrr_at_10": 0.9
+        }
+      }
+    },
+    "normalization": {
+      "short_uses_intended_lemma": 5,
+      "long_uses_intended_lemma": 5,
+      "both_use_intended_lemma": 5
+    },
+    "paired": {
+      "raw_bm25": {
+        "identical_query_terms": 0,
+        "same_rank": 0,
+        "both_unranked": 4,
+        "short_only_ranked": 1,
+        "long_only_ranked": 0,
+        "short_ranks_higher": 0,
+        "long_ranks_higher": 0
+      },
+      "lemmatized_bm25": {
+        "identical_query_terms": 5,
+        "same_rank": 5,
+        "both_unranked": 0,
+        "short_only_ranked": 0,
+        "long_only_ranked": 0,
+        "short_ranks_higher": 0,
+        "long_ranks_higher": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "page_id": 266460,
+      "title": "Kodu",
+      "lemma": "kodu",
+      "revision_id": 5610997,
+      "queries": {
+        "short_illative": {
+          "word": "koju",
+          "normalization": {
+            "term": "kodu",
+            "status": "changed_to_lemma",
+            "candidate_lemmas": [
+              "kodu"
+            ],
+            "readings": [
+              {
+                "lemma": "kodu",
+                "root_tokens": [
+                  "kodu"
+                ],
+                "partofspeech": "S",
+                "form": "adt"
+              }
+            ]
+          },
+          "uses_intended_lemma": true,
+          "raw_bm25": {
+            "query_token": "koju",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "kodu",
+            "matching_documents": 2,
+            "target_token_occurrences": 8,
+            "target_score": 6.631499432407608,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "long_illative": {
+          "word": "kodusse",
+          "normalization": {
+            "term": "kodu",
+            "status": "changed_to_lemma",
+            "candidate_lemmas": [
+              "kodu"
+            ],
+            "readings": [
+              {
+                "lemma": "kodu",
+                "root_tokens": [
+                  "kodu"
+                ],
+                "partofspeech": "S",
+                "form": "sg ill"
+              }
+            ]
+          },
+          "uses_intended_lemma": true,
+          "raw_bm25": {
+            "query_token": "kodusse",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "kodu",
+            "matching_documents": 2,
+            "target_token_occurrences": 8,
+            "target_score": 6.631499432407608,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        }
+      },
+      "paired": {
+        "raw_bm25": {
+          "same_query_term": false,
+          "rank_outcome": "both_unranked"
+        },
+        "lemmatized_bm25": {
+          "same_query_term": true,
+          "rank_outcome": "same_rank"
+        }
+      }
+    },
+    {
+      "page_id": 5476,
+      "title": "Muuseum",
+      "lemma": "muuseum",
+      "revision_id": 7202968,
+      "queries": {
+        "short_illative": {
+          "word": "muuseumi",
+          "normalization": {
+            "term": "muuseum",
+            "status": "changed_to_lemma",
+            "candidate_lemmas": [
+              "muuseum"
+            ],
+            "readings": [
+              {
+                "lemma": "muuseum",
+                "root_tokens": [
+                  "muuseum"
+                ],
+                "partofspeech": "S",
+                "form": "adt"
+              },
+              {
+                "lemma": "muuseum",
+                "root_tokens": [
+                  "muuseum"
+                ],
+                "partofspeech": "S",
+                "form": "sg g"
+              },
+              {
+                "lemma": "muuseum",
+                "root_tokens": [
+                  "muuseum"
+                ],
+                "partofspeech": "S",
+                "form": "sg p"
+              }
+            ]
+          },
+          "uses_intended_lemma": true,
+          "raw_bm25": {
+            "query_token": "muuseumi",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "muuseum",
+            "matching_documents": 1,
+            "target_token_occurrences": 3,
+            "target_score": 6.314841107240596,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "long_illative": {
+          "word": "muuseumisse",
+          "normalization": {
+            "term": "muuseum",
+            "status": "changed_to_lemma",
+            "candidate_lemmas": [
+              "muuseum"
+            ],
+            "readings": [
+              {
+                "lemma": "muuseum",
+                "root_tokens": [
+                  "muuseum"
+                ],
+                "partofspeech": "S",
+                "form": "sg ill"
+              }
+            ]
+          },
+          "uses_intended_lemma": true,
+          "raw_bm25": {
+            "query_token": "muuseumisse",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "muuseum",
+            "matching_documents": 1,
+            "target_token_occurrences": 3,
+            "target_score": 6.314841107240596,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        }
+      },
+      "paired": {
+        "raw_bm25": {
+          "same_query_term": false,
+          "rank_outcome": "both_unranked"
+        },
+        "lemmatized_bm25": {
+          "same_query_term": true,
+          "rank_outcome": "same_rank"
+        }
+      }
+    },
+    {
+      "page_id": 297662,
+      "title": "Tasku",
+      "lemma": "tasku",
+      "revision_id": 5729777,
+      "queries": {
+        "short_illative": {
+          "word": "tasku",
+          "normalization": {
+            "term": "tasku",
+            "status": "retained_surface",
+            "candidate_lemmas": [
+              "tasku"
+            ],
+            "readings": [
+              {
+                "lemma": "tasku",
+                "root_tokens": [
+                  "tasku"
+                ],
+                "partofspeech": "S",
+                "form": "adt"
+              },
+              {
+                "lemma": "tasku",
+                "root_tokens": [
+                  "tasku"
+                ],
+                "partofspeech": "S",
+                "form": "sg g"
+              },
+              {
+                "lemma": "tasku",
+                "root_tokens": [
+                  "tasku"
+                ],
+                "partofspeech": "S",
+                "form": "sg n"
+              }
+            ]
+          },
+          "uses_intended_lemma": true,
+          "raw_bm25": {
+            "query_token": "tasku",
+            "matching_documents": 1,
+            "target_token_occurrences": 1,
+            "target_score": 6.410788981547232,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "tasku",
+            "matching_documents": 1,
+            "target_token_occurrences": 1,
+            "target_score": 6.410788981547232,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "long_illative": {
+          "word": "taskusse",
+          "normalization": {
+            "term": "tasku",
+            "status": "changed_to_lemma",
+            "candidate_lemmas": [
+              "tasku"
+            ],
+            "readings": [
+              {
+                "lemma": "tasku",
+                "root_tokens": [
+                  "tasku"
+                ],
+                "partofspeech": "S",
+                "form": "sg ill"
+              }
+            ]
+          },
+          "uses_intended_lemma": true,
+          "raw_bm25": {
+            "query_token": "taskusse",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "tasku",
+            "matching_documents": 1,
+            "target_token_occurrences": 1,
+            "target_score": 6.410788981547232,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        }
+      },
+      "paired": {
+        "raw_bm25": {
+          "same_query_term": false,
+          "rank_outcome": "short_only_ranked"
+        },
+        "lemmatized_bm25": {
+          "same_query_term": true,
+          "rank_outcome": "same_rank"
+        }
+      }
+    },
+    {
+      "page_id": 16254,
+      "title": "Tootmine",
+      "lemma": "tootmine",
+      "revision_id": 6995914,
+      "queries": {
+        "short_illative": {
+          "word": "tootmisse",
+          "normalization": {
+            "term": "tootmine",
+            "status": "changed_to_lemma",
+            "candidate_lemmas": [
+              "tootmine"
+            ],
+            "readings": [
+              {
+                "lemma": "tootmine",
+                "root_tokens": [
+                  "tootmine"
+                ],
+                "partofspeech": "S",
+                "form": "adt"
+              }
+            ]
+          },
+          "uses_intended_lemma": true,
+          "raw_bm25": {
+            "query_token": "tootmisse",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "tootmine",
+            "matching_documents": 2,
+            "target_token_occurrences": 2,
+            "target_score": 6.586819480684817,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "long_illative": {
+          "word": "tootmisesse",
+          "normalization": {
+            "term": "tootmine",
+            "status": "changed_to_lemma",
+            "candidate_lemmas": [
+              "tootmine"
+            ],
+            "readings": [
+              {
+                "lemma": "tootmine",
+                "root_tokens": [
+                  "tootmine"
+                ],
+                "partofspeech": "S",
+                "form": "sg ill"
+              }
+            ]
+          },
+          "uses_intended_lemma": true,
+          "raw_bm25": {
+            "query_token": "tootmisesse",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "tootmine",
+            "matching_documents": 2,
+            "target_token_occurrences": 2,
+            "target_score": 6.586819480684817,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        }
+      },
+      "paired": {
+        "raw_bm25": {
+          "same_query_term": false,
+          "rank_outcome": "both_unranked"
+        },
+        "lemmatized_bm25": {
+          "same_query_term": true,
+          "rank_outcome": "same_rank"
+        }
+      }
+    },
+    {
+      "page_id": 43185,
+      "title": "Perekond",
+      "lemma": "pere",
+      "revision_id": 7220643,
+      "queries": {
+        "short_illative": {
+          "word": "perre",
+          "normalization": {
+            "term": "pere",
+            "status": "changed_to_lemma",
+            "candidate_lemmas": [
+              "pere"
+            ],
+            "readings": [
+              {
+                "lemma": "pere",
+                "root_tokens": [
+                  "pere"
+                ],
+                "partofspeech": "S",
+                "form": "adt"
+              }
+            ]
+          },
+          "uses_intended_lemma": true,
+          "raw_bm25": {
+            "query_token": "perre",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "pere",
+            "matching_documents": 2,
+            "target_token_occurrences": 2,
+            "target_score": 3.287944660311739,
+            "target_rank_best": 2,
+            "target_rank_worst": 2
+          }
+        },
+        "long_illative": {
+          "word": "peresse",
+          "normalization": {
+            "term": "pere",
+            "status": "changed_to_lemma",
+            "candidate_lemmas": [
+              "pere"
+            ],
+            "readings": [
+              {
+                "lemma": "pere",
+                "root_tokens": [
+                  "pere"
+                ],
+                "partofspeech": "S",
+                "form": "sg ill"
+              }
+            ]
+          },
+          "uses_intended_lemma": true,
+          "raw_bm25": {
+            "query_token": "peresse",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "pere",
+            "matching_documents": 2,
+            "target_token_occurrences": 2,
+            "target_score": 3.287944660311739,
+            "target_rank_best": 2,
+            "target_rank_worst": 2
+          }
+        }
+      },
+      "paired": {
+        "raw_bm25": {
+          "same_query_term": false,
+          "rank_outcome": "both_unranked"
+        },
+        "lemmatized_bm25": {
+          "same_query_term": true,
+          "rank_outcome": "same_rank"
+        }
+      }
+    }
+  ]
+}

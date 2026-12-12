@@ -27,18 +27,19 @@ These ranks track pages chosen in advance. Some target pages cover a different m
 
 ## Estonian studies
 
-Both studies use 99 Estonian Wikipedia article leads. I used the Estonian Dependency Treebank to find attested word forms and checked the sense against each intended article. [Estonian Dependency Treebank](https://universaldependencies.org/treebanks/et_edt/index.html)
+These studies share a set of 99 Estonian Wikipedia article leads. The third adds four leads for its paired searches. I used the Estonian Dependency Treebank to find attested word forms and checked the sense against each intended article. [Estonian Dependency Treebank](https://universaldependencies.org/treebanks/et_edt/index.html)
 
 | Experiment | What I tested | What I found |
 | --- | --- | --- |
 | [05 · Exact-word and dictionary-form search](experiments/05-etwiki-retrieval/README.md) | I compared exact-word search with dictionary-form search for 12 inflected queries. | Dictionary-form search put **11 of 12** targets in the first ten. Vabamorf returned two readings for *lörtsis*, so the search kept the typed word and missed *Lörts*. |
 | [06 · Query expansion for ambiguous words](experiments/06-etwiki-query-expansion/README.md) | On the same index, I searched the typed word and its candidate dictionary forms. | Expansion put *Lörts* first after the original search missed it. Two of three fresh targets also ranked first. A first-pass review found 10 off-topic additions across the fresh searches. |
+| [07 · Short and long word forms](experiments/07-etwiki-illatives/README.md) | I tested two documented grammatical forms per article on the same index. | Both forms in all **five pairs** produced the same dictionary search term and the same target rank. Exact-word search found the intended page in one of ten searches. |
 
 ## Next studies
 
 ### Estonian follow-up
 
-**#7 · Short and long word forms.** I’ll test whether forms such as *perre* and *peresse* (“into the family”) retrieve the same article. [Estonian follow-ups](experiments/05-etwiki-retrieval/README.md#estonian-follow-ups)
+**#8 · Finnish and Estonian tokenization.** I’ll compare how the same tokenizers split dictionary and inflected forms in Finnish and Estonian. [Estonian follow-ups](experiments/05-etwiki-retrieval/README.md#estonian-follow-ups)
 
 ### Finnish follow-up ideas
 
