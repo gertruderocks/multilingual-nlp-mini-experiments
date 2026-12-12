@@ -1,0 +1,106 @@
+{
+  "reference_commit": "0eb47468cf2a4eb37c6f7ff35ec28cc525e82746",
+  "reference_sha256": {
+    "fi_ftb-ud-train.conllu": "cc8c5290f26d16219c97f587a68ccfd86e2f3a4232998eb0d523642a316a1ce9",
+    "fi_ftb-ud-dev.conllu": "676c3e0d09f2ee6c23ab8e8fef4dad86e56693beb742c1a9b2761e36bbac5c4c",
+    "fi_ftb-ud-test.conllu": "f7b738e86bf79c4c2db18ad8141649b175846d9f57c452ac1ca8671cc34f954e"
+  },
+  "seed": "fiwiki-exp02",
+  "limit": 12,
+  "eligible_title_form_pairs": 11,
+  "eligible_titles": 4,
+  "items": [
+    {
+      "page_id": 4889,
+      "title": "Aika",
+      "revision_id": 24369256,
+      "word": "Aikaani",
+      "normalization_status": "ambiguous_lemma",
+      "nominative_evidence": {
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "e0g6p-2614",
+        "token_id": 4,
+        "form": "aika",
+        "lemma": "aika",
+        "case": "Nom"
+      },
+      "query_evidence": {
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "vvr0m-2958",
+        "token_id": 6,
+        "form": "aikaani",
+        "lemma": "aika",
+        "case": "Par"
+      }
+    },
+    {
+      "page_id": 57653,
+      "title": "Syöminen",
+      "revision_id": 24178784,
+      "word": "Syömistä",
+      "normalization_status": "ambiguous_lemma",
+      "nominative_evidence": {
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "ph8u4-3536",
+        "token_id": 3,
+        "form": "syöminen",
+        "lemma": "syöminen",
+        "case": "Nom"
+      },
+      "query_evidence": {
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "eyz5w-4143",
+        "token_id": 9,
+        "form": "syömistä",
+        "lemma": "syöminen",
+        "case": "Par"
+      }
+    },
+    {
+      "page_id": 4772,
+      "title": "Valo",
+      "revision_id": 24183657,
+      "word": "Valossa",
+      "normalization_status": "ambiguous_lemma",
+      "nominative_evidence": {
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "be0tk-9220",
+        "token_id": 7,
+        "form": "valo",
+        "lemma": "valo",
+        "case": "Nom"
+      },
+      "query_evidence": {
+        "file": "fi_ftb-ud-dev.conllu",
+        "sentence_id": "tqz6i-5523",
+        "token_id": 9,
+        "form": "valossa",
+        "lemma": "valo",
+        "case": "Ine"
+      }
+    },
+    {
+      "page_id": 5616,
+      "title": "Yö",
+      "revision_id": 24240889,
+      "word": "Yölläkin",
+      "normalization_status": "ambiguous_lemma",
+      "nominative_evidence": {
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "si4oe-1361",
+        "token_id": 3,
+        "form": "yö",
+        "lemma": "yö",
+        "case": "Nom"
+      },
+      "query_evidence": {
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "ppl4k-10374",
+        "token_id": 4,
+        "form": "yölläkin",
+        "lemma": "yö",
+        "case": "Ade"
+      }
+    }
+  ]
+}

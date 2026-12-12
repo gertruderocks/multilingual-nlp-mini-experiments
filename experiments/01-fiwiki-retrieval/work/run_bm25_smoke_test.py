@@ -54,18 +54,22 @@ class BM25Index:
     def finalize(self) -> None:
         self.average_length = mean(self.lengths.values())
 
-    def run(self, query: str, target: int) -> dict:
-        if target not in self.lengths:
-            raise ValueError(f"Target is missing from the index: {target}")
-        frequencies = self.postings.get(query, {})
+    def term_scores(self, term: str) -> dict[int, float]:
+        frequencies = self.postings.get(term, {})
         df = len(frequencies)
         idf = math.log1p((len(self.lengths) - df + 0.5) / (df + 0.5))
-        scores = {
+        return {
             page: idf * freq * (K1 + 1) / (
                 freq + K1 * (1 - B + B * self.lengths[page] / self.average_length)
             )
             for page, freq in frequencies.items()
         }
+
+    def run(self, query: str, target: int) -> dict:
+        if target not in self.lengths:
+            raise ValueError(f"Target is missing from the index: {target}")
+        frequencies = self.postings.get(query, {})
+        scores = self.term_scores(query)
         score = scores.get(target, 0.0)
         best_rank, worst_rank = None, None
         if score > 0:
@@ -73,7 +77,7 @@ class BM25Index:
             worst_rank = sum(value >= score for value in scores.values())
         return {
             "query_token": query,
-            "matching_documents": df,
+            "matching_documents": len(frequencies),
             "target_token_occurrences": frequencies.get(target, 0),
             "target_score": score,
             "target_rank_best": best_rank,
