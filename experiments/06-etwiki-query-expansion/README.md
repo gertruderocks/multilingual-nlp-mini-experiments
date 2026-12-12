@@ -75,3 +75,9 @@ Run this block from the repository root with Python 3.12, Bash, and `curl`. The 
 ```
 
 To recreate the review packet, use the directory printed above. Run `review.py` with the replayed rankings, a new output path, and `--corpus` pointing to `corpus.jsonl` in that directory. The packet contains the openings. The intended meanings are in the target-rank table above. [Relevance code](review.py)
+
+## Next steps
+
+- **Check which results expansion displaces.** Add ambiguous searches whose intended articles already rank in the top ten. Compare the pages that enter and leave to see whether expansion pushes useful results down.
+- **Test whether a short phrase helps.** On the same index, compare *aastasse* with a search that specifies the year as a unit of time. Check whether pages that explain the unit rank above pages that use *aasta* in dates.
+- **Compare short and long word forms in experiment #7.** Use pairs such as *perre* and *peresse* (“into the family”) with the same intended article. Check which dictionary forms Vabamorf gives and whether the two searches rank the article differently. [Estonian follow-ups](../05-etwiki-retrieval/README.md#estonian-follow-ups)
