@@ -1,4 +1,4 @@
-# Mini Experiment #1 · Testing dictionary-form matching in Finnish search
+# Mini Experiment #1 · Finding articles when Finnish words change form
 
 Say you’re looking for the Finnish Wikipedia article *Ruoka* (“food”) and type *ruuassa* (“in the food”). They’re two forms of the same Finnish word. A search engine that matches words exactly can miss the article if its text lacks the form you typed. The same problem matters when an AI assistant uses search to find sources for an answer.
 
@@ -6,7 +6,7 @@ I tested two versions of the same search method on Finnish Wikipedia articles. O
 
 I chose 20 searches where the word I typed was a different grammatical form of the title and didn’t appear in the intended article. Exact-word matching missed all 20 targets by design. **Converting words to their dictionary forms brought 12 targets into the top 10, including 11 at rank one.** For the other eight searches, the system kept the original word because it couldn’t settle on a single dictionary form.
 
-[Scoring code](retrieval/score_retrieval.py) · [Per-query results](retrieval/fiwiki-20261201-retrieval-results.json) · [Reproduce the run](REPRODUCE.md)
+[Scoring code](retrieval/score_retrieval.py) · [20 Finnish word forms and ranks](QUERY-RESULTS.md) · [Reproduce the run](REPRODUCE.md)
 
 ## Two searches in Finnish
 
@@ -15,7 +15,7 @@ I chose 20 searches where the word I typed was a different grammatical form of t
 | `ruuassa` (“in the food”) | *Ruoka* (“food”) | 0 matches | 14 matches, target ranked first |
 | `liikkeessä` | *Liike* (a page listing several meanings of the word) | 3 matches, target absent | 3 matches, target absent |
 
-For `ruuassa`, the Finnish word-form analyzer PyOmorfi supplied the dictionary form `ruoka`. For `liikkeessä`, it returned competing dictionary forms, so the system kept the original word. [Ruoka article revision](https://fi.wikipedia.org/w/index.php?oldid=24389903) · [Liike article revision](https://fi.wikipedia.org/w/index.php?oldid=22265925)
+For `ruuassa`, PyOmorfi, an open-source Finnish word-form analyzer, supplied the dictionary form `ruoka`. For `liikkeessä`, it returned competing dictionary forms, so the system kept the original word. [Ruoka article revision](https://fi.wikipedia.org/w/index.php?oldid=24389903) · [Liike article revision](https://fi.wikipedia.org/w/index.php?oldid=22265925)
 
 The exact-title control `Ruoka` ranked first in both versions. The made-up control `Reuehpa` returned no matches in either version.
 
@@ -36,7 +36,7 @@ I chose Finnish because I’ve studied and used it for years, so I can inspect t
 
 The feature that matters for search is how Finnish words change form. Finnish uses case endings to express relationships such as location, and the stem can change during inflection as well. For example, *ruoka* means “food,” and *ruuassa* means “in the food.” An exact-match index treats them as distinct tokens. [Finnish and Estonian noun morphology](https://doi.org/10.1017/S0332586517000142) · [Prior work on Finnish information retrieval](https://doi.org/10.1108/00220410510607480)
 
-Language coverage varies across large language models (LLMs). Meta reports that Llama 3’s pretraining mix contained substantially more English than non-English tokens. Poro 34B is an example of a multilingual model trained on Finnish, English, and code. These choices give me a reason to evaluate the language I want a system to serve. [Llama 3 technical report](https://arxiv.org/abs/2407.21783) · [Poro 34B paper](https://aclanthology.org/2025.nodalida-1.40/)
+Language coverage matters at two points in an AI assistant that searches for sources. It matters in training, where models can see different amounts of Finnish. Meta reports that Llama 3’s pretraining mix was predominantly English. Poro 34B was trained on a mix of Finnish, English, and code. It also matters at search time, when the search system determines which Finnish sources reach the model. My experiment measures that retrieval step by checking whether the intended article makes it into the top results. [Llama 3 technical report](https://arxiv.org/abs/2407.21783) · [Poro 34B paper](https://aclanthology.org/2025.nodalida-1.40/)
 
 ## Design
 
@@ -44,18 +44,34 @@ I used the December 1, 2026 Finnish Wikipedia snapshot to build a fixed corpus o
 
 I tested three queries per target. The exact title appears in the target article’s body. The other two queries use forms absent from the body. One is a valid Finnish inflection in the singular inessive, the case used here to express “in.” The other is a made-up word that takes the same number of character edits to get from the title as the real inflection. It checks whether a similarly sized spelling change can also bring back the target. Finnish-FTB supplied independently attested forms, and a Voikko-based check screened the nonwords. I froze the queries before running either search configuration. [Finnish-FTB attestation source](https://github.com/UniversalDependencies/UD_Finnish-FTB/tree/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746)
 
+```mermaid
+flowchart TD
+    articles["576 Finnish Wikipedia article bodies"] --> inputs["Use the same inputs in both runs"]
+    queries["60 frozen one-word searches"] --> inputs
+    inputs --> exact["Index and search original word forms"]
+    inputs --> lemma["Index and search dictionary forms"]
+    exact --> rawRank["Rank articles with BM25"]
+    lemma --> lemmaRank["Rank articles with BM25"]
+    rawRank --> results["Compare target ranks and scores"]
+    lemmaRank --> results
+```
+
 ## How the ranking works
 
 **BM25** is a scoring method for ranking search results. Given the search term and an index of the article text, it scores each matching article. Articles with higher scores rank higher. The score gives terms that are rarer across the collection more weight, gives diminishing credit for repeated matches, and adjusts for article length.
 
-**Lemmatization** maps an inflected word to its dictionary form, called a **lemma**. A **morphological analyzer**, such as PyOmorfi, proposes possible analyses of a word form. Each analysis, called a **reading**, can include one or more lemmas and grammatical information such as case or number.
+**Lemmatization** maps an inflected word to its dictionary form, called a **lemma**. I used PyOmorfi, a Python implementation of the open-source Omorfi analyzer for Finnish. Given a word like `ruuassa`, it returns possible grammatical analyses, called **readings**. Each reading can contain one or more lemmas and information such as grammatical case or number. My search code uses those readings to decide which word form to match. [PyOmorfi documentation](https://pypi.org/project/pyomorfi/)
+
+**Stemming** is another way search systems group related word forms. A stemmer typically applies rules such as removing endings to produce a shared stem. Lemmatization aims for a dictionary entry, which is why the word I look for in the example is `ruoka`. [Stemming and lemmatization](https://nlp.stanford.edu/IR-book/html/htmledition/stemming-and-lemmatization-1.html)
 
 Both configurations split queries and article text into tokens, ignore letter case, and use the same BM25 settings (`k1=1.2`, `b=0.75`). The two configurations differ in which word forms they give the scorer.
 
 - **Raw BM25** uses the original word forms in both the query and the article index.
 - **Lemmatized BM25** applies PyOmorfi to the query and the article words before scoring. When all eligible readings agree on a single usable lemma, the system uses that form. Otherwise it keeps the original form.
 
-The primary metric was mean reciprocal rank at 10 (MRR@10) for the valid inflections. Each target at rank *r* earns 1/*r* if it appears in the first ten results and zero otherwise. MRR@10 is the average of those scores.
+## How I measured results
+
+A top-10 hit means the intended article appears among the first ten results. **Mean reciprocal rank at 10 (MRR@10)** also rewards placing that article higher. A target ranked first earns 1, a target ranked third earns 1/3, and any target that misses the top ten earns zero. I used the last position in any tie and averaged the scores across queries. MRR@10 for the 20 inflected searches was my primary measure.
 
 ## Results
 
@@ -65,14 +81,16 @@ The primary metric was mean reciprocal rank at 10 (MRR@10) for the valid inflect
 | Valid Finnish inflection | 0.000 | 0.567 | 0 → 12 |
 | Matched nonword | 0.000 | 0.000 | 0 → 0 |
 
+[See all 20 inflected searches and their target ranks](QUERY-RESULTS.md).
+
 - **Why eight targets were missed.** In four cases PyOmorfi returned competing dictionary forms. In the other four, it returned a reading that contained more than one lemma. My rule kept the original word in both situations. [Per-query results](retrieval/fiwiki-20261201-retrieval-results.json)
-- **An exact-title trade-off.** The target for `Lehti` moved from first to third when lemmatization was enabled. Across exact-title queries, both systems still put all 20 targets in the top 10. [Per-query results](retrieval/fiwiki-20261201-retrieval-results.json)
+- **An exact-title trade-off.** One target moved up, three moved down, and 16 kept the same rank. For example, `Lehti` moved from first to third. All 20 stayed in the top 10. [Per-query results](retrieval/fiwiki-20261201-retrieval-results.json)
 
 ## Interpretation
 
-Exact-title queries still reached all 20 targets in the top 10, and their MRR@10 fell from 0.867 to 0.838. For the inflected queries, the result covers the combined effect of normalizing query and article text. A later comparison could vary those two steps independently.
+The exact-title check shows why I would track both kinds of searches when changing how words are matched. A method can recover an article for a different word form and still push an exact-title result lower. This run changed both query and article text, so it measures their combined effect. Holding the article index fixed in the next test will isolate the effect of changing the query.
 
-The findings apply to 20 titles, one Finnish grammatical case, and one policy for choosing a lemma. Seven targets were disambiguation pages.
+The findings apply to 20 selected titles, one Finnish grammatical case, and one policy for choosing a lemma. Seven targets were disambiguation pages. Each query has one designated target, so the scores measure where that page ranks. Assessing overall search relevance would also require judging the other results.
 
 ## Reproduce the scored run
 
@@ -88,7 +106,7 @@ I verified a byte-for-byte replay from a fresh checkout on macOS with Apple sili
 
 ## Next experiments
 
-1. **Test how search handles ambiguous words.** I’ll keep the article index and analyzer fixed and compare the current rule with a search that keeps the original word and adds plausible whole-word dictionary forms. I’ll check whether more intended articles reach the top 10, then review the new results for relevance.
+1. **Test how search handles ambiguous words.** I’ll keep the article index and analyzer fixed and compare the current rule with a search that keeps the original word and adds plausible whole-word dictionary forms. I’ll start with these cases to see which ranks change and review the newly retrieved articles for relevance. I’ll then repeat the comparison on a fresh set of searches so I can check whether the trade-off holds beyond this pilot.
 2. **Compare Finnish analyzers.** Use the eight misses from this run as diagnostic examples. On a fresh set of independently attested word forms, measure where Voikko and Omorfi agree, where they return different or multiple readings, and where either returns no usable analysis.
 3. **Examine tokenization and compare retrieval methods.** Reuse the frozen Finnish query–target pairs to see how selected tokenizers split the exact titles and their inflected forms. Then evaluate a multilingual dense retriever using the same article collection, targets, and rank metric as the BM25 runs. Report which queries change rank.
 4. **Apply the evaluation to Estonian.** Reuse the evaluation code and reporting format. Build the test cases and controls from Estonian sources, then see which failure patterns recur.
