@@ -1,6 +1,6 @@
 # Mini-experiment #8 · What token counts miss in Finnish and Estonian
 
-I tested what a count-only check would miss when a search team compares tokenizers. On two Estonian words in a sample of 32 Finnish and Estonian noun pairs, **both tokenizers produced two pieces and split the word at different points.** One tokenizer put the start of the grammatical ending at a token boundary. The other kept it inside a token. [Saved results](results.json#L82-L96)
+I tested a diagnostic question for search teams comparing tokenizers. **Can two tokenizers give the same word the same number of pieces and still split it differently?** This happened on two Estonian words in a sample of 32 Finnish and Estonian noun pairs. In both cases, E5 put the start of the grammatical ending at a token boundary. FinBERT kept it inside a token. [Saved results](results.json#L82-L96)
 
 ## One word, two splits
 
@@ -13,7 +13,9 @@ A tokenizer breaks text into pieces a model can process. For Estonian *juunis* (
 
 ## How I ran the check
 
-I froze 20 Finnish and 12 Estonian pairs from earlier search experiments. Each pair contains a dictionary form and an attested singular **inessive**, a grammatical form that expresses “in” in this test. I lowercased both languages, applied Unicode NFC normalization, and supplied each word in isolation. I used the same pinned tokenizers as in #4. FinBERT is a Finnish-trained reference point that I ran on both samples. [Finnish pairs](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json) · [Estonian pairs](../05-etwiki-retrieval/fixture.json) · [Tokenizer revisions](../04-fiwiki-tokenization-dense/PROTOCOL.md#tokenization)
+I froze 20 Finnish and 12 Estonian pairs from earlier search experiments. Each pair contains a dictionary form and an attested singular **inessive**, a grammatical form that expresses “in” in this test. I lowercased both languages, applied Unicode NFC normalization, and supplied each word in isolation. [Finnish pairs](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json) · [Estonian pairs](../05-etwiki-retrieval/fixture.json)
+
+I reused the pinned E5 and FinBERT tokenizers from #4. E5 is a multilingual model, and FinBERT was trained on Finnish text. I included FinBERT as a Finnish-trained comparison point to exercise the same diagnostic on both samples. The position of the ending describes the split. Its effect on search would need to be measured against a task outcome such as relevance. [E5 model card](https://huggingface.co/intfloat/multilingual-e5-small) · [FinBERT training and vocabulary](https://turkunlp.org/FinBERT/) · [Tokenizer revisions](../04-fiwiki-tokenization-dense/PROTOCOL.md#tokenization)
 
 I saved each token’s label and character span and compared the number of pieces per word. For the inflected form, I checked whether the first character of the grammatical ending falls at a token boundary or inside a token. The comparison uses the same 32 pairs for both tokenizers. [Frozen inputs](fixture.json) · [Measurement protocol](PROTOCOL.md) · [Comparison code](compare.py)
 
@@ -32,7 +34,7 @@ Within each dictionary-form and inessive pair, I also counted how often the ines
 
 ## How I’d use the check in a release review
 
-I’d keep these word pairs and their expected tokenizer outputs in a regression suite. On a candidate release, I’d report which words changed, their old and new counts and spans, and any spans the check couldn’t interpret. A different split is a review item. I’d use the saved pieces to reproduce it and check whether it changes search behavior.
+I’d keep a small set of word pairs and their expected outputs for the tokenizer in use. When comparing the current model and tokenizer with a candidate model and its tokenizer, I’d record counts, pieces, and spans for both. If a search result changes, those records let a teammate check whether the word was split differently before investigating the rest of the search pipeline.
 
 The 32 isolated word pairs came from earlier Wikipedia-title retrieval tests. They provide fixed cases for a component check.
 
@@ -63,4 +65,4 @@ I verified the replay on Apple silicon macOS with a provisioned Python 3.12 envi
 
 ## Next steps
 
-For a rollout decision, I’d compare the current and candidate releases on representative, de-identified queries in their normal format. I’d judge the relevance of the returned results and measure input token counts and truncation. The fixed cases in this study give the team a way to reproduce and inspect tokenizer changes during that review.
+For a Finnish and Estonian rollout decision, I’d compare the current system with a candidate intended to support both languages. I’d use representative, de-identified queries in their normal format, judge the relevance of the results, and measure input token counts and truncation. The tokenizer report would help explain results from that evaluation.
