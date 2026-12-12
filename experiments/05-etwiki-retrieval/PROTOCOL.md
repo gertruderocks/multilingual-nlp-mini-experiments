@@ -15,6 +15,16 @@ Use 12 distinct target articles as the pilot goal, with six queries that add *-s
 
 The [candidate script](prepare_candidates.py) pins SHA-256 for the source files it reads. Save IDs and annotations needed to locate the tokens and revisions. Fetch the full sources for replay.
 
+### Treebank examples
+
+The Estonian-EDT test split annotates the three example words as common nouns (`NOUN`) in the singular inessive (`Case=Ine`, `Number=Sing`). Each row gives the phrase and the location of the annotated word. [Open the pinned test split as raw text](https://raw.githubusercontent.com/UniversalDependencies/UD_Estonian-EDT/e0b08dedc5da11339b98768fcd2acc2f7c8cb68e/et_edt-ud-test.conllu)
+
+| Word | Dictionary form | Phrase and meaning | Sentence ID | Token | Line |
+| --- | --- | --- | --- | ---: | ---: |
+| *majas* | *maja* | *meie majas* (“in our house”) | `aja_pm20000218_230` | 13 | 16839 |
+| *toas* | *tuba* | *ühes toas* (“in one room”) | `aja_ml200247_1923` | 6 | 10556 |
+| *lörtsis* | *lörts* | *põlvini lörtsis* (“knee-deep in slush”) | `aja_pm20000218_136` | 15 | 15328 |
+
 ## Build and freeze the test set
 
 1. Start with single alphabetic common nouns that have a different recorded singular inessive form and a dictionary spelling that matches a Wikipedia title. Normalize Unicode to NFC and compare without regard to capitalization. Preserve Estonian letters such as *õ*, *ä*, *ö*, and *ü*.

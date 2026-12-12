@@ -6,7 +6,7 @@ For example, an exact-word search for *majas* (“in the house”) returned no p
 
 ## How I tested it
 
-I tested singular noun forms that express “in,” known as the **inessive**. Adding *-s* to *maja* gives *majas*, which means “in the house.” The form *toas* (“in the room”) also ends in *-s*, but removing the ending leaves *toa*. A search still has to connect that form to *tuba* (“room”). I chose six targets for which the inflected spelling just adds *-s* and six for which other letters also change or appear. [*majas* in the treebank](https://github.com/UniversalDependencies/UD_Estonian-EDT/blob/e0b08dedc5da11339b98768fcd2acc2f7c8cb68e/et_edt-ud-test.conllu#L16839) · [*toas* in the treebank](https://github.com/UniversalDependencies/UD_Estonian-EDT/blob/e0b08dedc5da11339b98768fcd2acc2f7c8cb68e/et_edt-ud-test.conllu#L10556)
+I tested singular noun forms that express “in,” known as the **inessive**. Adding *-s* to *maja* gives *majas*, which means “in the house.” The form *toas* (“in the room”) also ends in *-s*, but removing the ending leaves *toa*. A search still has to connect that form to *tuba* (“room”). I chose six targets for which the inflected spelling just adds *-s* and six for which other letters also change or appear. [Treebank examples for *majas* and *toas*](PROTOCOL.md#treebank-examples)
 
 I found 196 pairs of dictionary forms and inflected spellings in the Estonian Dependency Treebank test split whose dictionary forms matched titles in the December 1, 2026 Estonian Wikipedia snapshot. A title match can point to the wrong article. The treebank uses *voorus* for a voting round, while the article titled *Voor* describes a glacial hill. I checked the sentence and article opening for the same sense and froze the decisions before scoring. Each target opening contained the title word and omitted the selected inflected form. I added 23 articles linked from the targets and 64 background articles. [Candidate preparation](prepare_candidates.py) · [Sense decisions](sense-reviews.json) · [Frozen inputs](fixture.json)
 
@@ -29,7 +29,7 @@ Each method column shows how many searches put the intended article in the first
 
 All six searches that just added *-s* put the target first with dictionary-form matching. Five of the six searches with other spelling changes put the target in the first ten. [Results by spelling group](results.json#L90-L206)
 
-The remaining miss was *lörtsis*. The source phrase *põlvini lörtsis* means “knee-deep in slush.” Vabamorf saw *lörtsis* on its own and offered two dictionary forms, *lörts* (“wet snow”) and *lörtsima* (“to spoil”). The search kept *lörtsis* and returned no pages. [Source phrase](https://github.com/UniversalDependencies/UD_Estonian-EDT/blob/e0b08dedc5da11339b98768fcd2acc2f7c8cb68e/et_edt-ud-test.conllu#L15327-L15328) · [Sense decision](sense-reviews.json#L89-L95) · [Saved *lörtsis* rankings](results.json#L1322-L1372)
+The remaining miss was *lörtsis*. The source phrase *põlvini lörtsis* means “knee-deep in slush.” Vabamorf saw *lörtsis* on its own and offered two dictionary forms, *lörts* (“wet snow”) and *lörtsima* (“to spoil”). The search kept *lörtsis* and returned no pages. [Treebank example for *lörtsis*](PROTOCOL.md#treebank-examples) · [Sense decision](sense-reviews.json#L89-L95) · [Saved *lörtsis* rankings](results.json#L1322-L1372)
 
 ## What the results cover
 
