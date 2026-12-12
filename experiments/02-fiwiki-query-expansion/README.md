@@ -1,23 +1,30 @@
 # Mini Experiment #2 · Can dictionary forms recover missed Finnish search results?
 
-In my first experiment, I searched for 20 Finnish Wikipedia articles using inflected forms of their titles. I used a dictionary form when the analyzer’s eligible readings agreed and kept the original word when they didn’t. Twelve intended pages reached the top ten. Eight stayed unranked. [Experiment 01](../01-fiwiki-retrieval/README.md)
+Finnish words change form depending on how they’re used in a sentence. A search can miss the article you want if it looks for the word you typed and the article uses another form. I tested whether trying more forms of that word brings back the right page, and what else turns up when it does.
 
-For this follow-up, I kept the article index, analyzer, and BM25 settings fixed. I changed what the query could match. The search for `unionissa` (“in the union”) could now match `unionissa`, `unioni`, or `union`. The intended page moved from unranked to second. The International Union of Pure and Applied Chemistry came first because its English name matched `union`.
+Say you want the Finnish Wikipedia page *Unioni*, which lists meanings of “union,” and you type `unionissa` (“in the union”). A Finnish word analyzer suggests two possible dictionary forms, `unioni` and `union`. For this example, I tried two versions of the search against the same collection of articles.
+
+| Words the search looked for | What it found |
+| --- | --- |
+| `unionissa` alone | Zero pages |
+| `unionissa`, `unioni`, or `union` | The *Unioni* page came second. The International Union of Pure and Applied Chemistry came first because its English name contains `Union`. |
+
+I chose the article in advance for each search. I call that page the *target* and the word I typed the *query*. In experiment 01, I searched for 20 articles using a different form of each title. I used a dictionary form only when the analyzer pointed to a single usable one. Twelve target pages reached the top ten. For the other eight searches, my rule kept the word as typed and the target page never appeared. I reran those eight searches with the new rule and tested it on four new searches. [Experiment 01](../01-fiwiki-retrieval/README.md)
 
 ## Results at a glance
 
-- **Target recovery.** Expansion put all eight previously missed pages into the top ten. The designated page *Teko* is about a Finnish word processor, while the attested noun *teko* means “deed.” With that case excluded, the other seven pages still reached the top ten. All four targets from the fresh queries reached the top ten on the same index. [Per-query rankings](results.json) · [Teko article revision](https://fi.wikipedia.org/w/index.php?oldid=21734885)
+- **Finding the pages I wanted.** Searching the additional forms put all eight previously missed pages into the top ten. The designated page *Teko* is about a Finnish word processor, while the attested noun *teko* means “deed.” With that case excluded, the other seven pages still reached the top ten. All four targets from the fresh queries reached the top ten on the same index. [Per-query rankings](results.json) · [Teko article revision](https://fi.wikipedia.org/w/index.php?oldid=21734885)
 - **Relevance of the returned pages.** In ChatGPT’s first-pass review, the number of relevant results for the eight original misses rose from 6 to 28. The expanded lists also gained 23 off-topic pages among 46 newly surfaced results. Nine of those came from the *Teko* query. Without that query, 14 of 36 newly surfaced results were judged off-topic. [Labels and rationales](relevance-labels.csv)
 
 ## What I built
 
-I set up a comparison that changes only the query. The Python runner verifies the original 60 searches against their saved baseline, checking the query terms, match counts, target scores, and target ranks. It records both query variants, the intended page’s rank, and the terms each top-ten result matched. The fresh query set was saved before either rule was scored on it, and the ranking results replay byte for byte. [Python comparison](compare.py) · [Saved rankings and matching terms](results.json) · [Replay instructions](#replay)
+The Python runner verifies the original 60 searches against their saved baseline, checking the query terms, match counts, target scores, and target ranks. It records both query variants, the intended page’s rank, and the terms each top-ten result matched. The fresh query set was saved before either rule was scored on it, and the ranking results replay byte for byte. [Python comparison](compare.py) · [Saved rankings and matching terms](results.json) · [Replay instructions](#replay)
 
 ## How the comparison worked
 
-Both runs used the same lemmatized index of 576 article bodies from the December 1, 2026 Finnish Wikipedia snapshot. I also kept PyOmorfi 1.0.1 and the BM25 settings fixed.
+Both runs searched the same 576 articles from the December 1, 2026 Finnish Wikipedia snapshot. The searchable copy of the article text already used dictionary forms wherever the rule from experiment 01 allowed it. Both runs used this same index, PyOmorfi 1.0.1, and the same BM25 settings for ordering the results.
 
-PyOmorfi supplied possible dictionary forms, called lemmas. The expanded rule kept the original word and added each distinct alphabetic lemma that appeared on its own in an eligible reading. For `Asemassa`, one reading splits the word into `ase` and `massa`. Expansion used `asema` from a separate reading. Each alternative was scored as a one-term query, and a page received the highest score it earned across those terms. I recorded the last tied position for target ranks and used page ID to break ties in the displayed lists. [Protocol](PROTOCOL.md)
+PyOmorfi supplied possible dictionary forms, called lemmas. The expanded rule kept the original word and added each distinct alphabetic lemma that appeared on its own in an eligible reading. For `Asemassa`, one reading splits the word into `ase` and `massa`. Expansion used `asema` from a separate reading. A page matched when its indexed text contained any of the words the search looked for. BM25 scored each word separately, and the page received its highest score across those words. I recorded the last tied position for target ranks and used page ID to break ties in the displayed lists. [Protocol](PROTOCOL.md)
 
 ## Target ranks
 
