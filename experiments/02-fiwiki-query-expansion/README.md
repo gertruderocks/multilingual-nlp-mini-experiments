@@ -1,24 +1,35 @@
-# Mini Experiment #2 · Can dictionary forms recover missed Finnish search results?
+# Mini Experiment #2 · What happens when Finnish search tries several dictionary forms?
 
-Finnish words change form depending on how they’re used in a sentence. A search can miss the article you want if it looks for the word you typed and the article uses another form. I tested whether trying more forms of that word brings back the right page, and what else turns up when it does.
+**Experiment 01 looked for one word per search. In experiment 02, I kept the typed word, added usable dictionary forms, and checked what else came back.**
 
-Say you want the Finnish Wikipedia page *Unioni*, which lists meanings of “union,” and you type `unionissa` (“in the union”). A Finnish word analyzer suggests two possible dictionary forms, `unioni` and `union`. For this example, I tried two versions of the search against the same collection of articles.
+In experiment 01, I compared exact-word search with a version that converted both the article text and the search word to dictionary forms. For example, if you typed `ruuassa` (“in the food”), the second version would look only for `ruoka` (“food”). When the analyzer offered competing dictionary forms, the rule kept the word you typed. [Experiment 01](../01-fiwiki-retrieval/README.md)
 
-| Words the search looked for | What it found |
-| --- | --- |
-| `unionissa` alone | Zero pages |
-| `unionissa`, `unioni`, or `union` | The *Unioni* page came second. The International Union of Pure and Applied Chemistry came first because its English name contains `Union`. |
+In experiment 02, I reused the article index from that dictionary-form version. This time the search kept the word you typed and also looked for each usable dictionary form the analyzer suggested. I checked whether that brought back the page I wanted and what other pages entered the top ten.
 
-I chose the article in advance for each search. I call that page the *target* and the word I typed the *query*. In experiment 01, I searched for 20 articles using a different form of each title. I used a dictionary form only when the analyzer pointed to a single usable one. Twelve target pages reached the top ten. For the other eight searches, my rule kept the word as typed and the target page never appeared. I reran those eight searches with the new rule and tested it on four new searches. [Experiment 01](../01-fiwiki-retrieval/README.md)
+## One search, two rules
+
+Say you want the Finnish Wikipedia page *Unioni*, which lists meanings of “union,” and you type `unionissa` (“in the union”). The analyzer suggests two possible dictionary forms, `unioni` and `union`. Here’s what the two rules did with them.
+
+| Search rule | Words it looked for | What came back |
+| --- | --- | --- |
+| Dictionary-form rule from experiment 01 | `unionissa` alone | Zero pages |
+| Expanded rule in experiment 02 | `unionissa`, `unioni`, or `union` | The *Unioni* page came second. The International Union of Pure and Applied Chemistry came first because its English name contains `Union`. |
+
+## From 20 articles to 60 searches
+
+I chose 20 articles in experiment 01 and ran three searches for each. One used the exact title, one used a different grammatical form of the title, and one used a made-up word. That gave me 60 searches in all.
+
+The dictionary-form rule found the intended page in the top ten for 12 of the 20 searches that used a different grammatical form. For the remaining eight, the rule kept the typed word and the intended page never appeared. I used those eight cases to see which pages the expanded rule could recover, then repeated the comparison on four new searches on the same index. In the tables below, the *target* is the page I chose in advance and the *query* is the word I typed.
 
 ## Results at a glance
 
-- **Finding the pages I wanted.** Searching the additional forms put all eight previously missed pages into the top ten. The designated page *Teko* is about a Finnish word processor, while the attested noun *teko* means “deed.” With that case excluded, the other seven pages still reached the top ten. All four targets from the fresh queries reached the top ten on the same index. [Per-query rankings](results.json) · [Teko article revision](https://fi.wikipedia.org/w/index.php?oldid=21734885)
-- **Relevance of the returned pages.** In ChatGPT’s first-pass review, the number of relevant results for the eight original misses rose from 6 to 28. The expanded lists also gained 23 off-topic pages among 46 newly surfaced results. Nine of those came from the *Teko* query. Without that query, 14 of 36 newly surfaced results were judged off-topic. [Labels and rationales](relevance-labels.csv)
+Trying several forms brought back the pages I wanted and pulled in other pages, some useful and some off-topic. Across the eight original misses, all eight intended pages reached the top ten. All four intended pages from the new searches did too. [Per-query rankings](results.json)
+
+The first-pass relevance review found more useful results in the longer lists. It also flagged off-topic additions. The chemistry organization at the top of the `unionissa` results is one example. [Labels and rationales](relevance-labels.csv)
 
 ## What I built
 
-The Python runner verifies the original 60 searches against their saved baseline, checking the query terms, match counts, target scores, and target ranks. It records both query variants, the intended page’s rank, and the terms each top-ten result matched. The fresh query set was saved before either rule was scored on it, and the ranking results replay byte for byte. [Python comparison](compare.py) · [Saved rankings and matching terms](results.json) · [Replay instructions](#replay)
+The Python runner checks that the dictionary-form results from experiment 01 reproduce for all 60 searches. It records both query variants, the intended page’s rank, and the terms each top-ten result matched. The fresh query set was saved before either rule was scored on it, and the ranking results replay byte for byte. [Python comparison](compare.py) · [Saved rankings and matching terms](results.json) · [Replay instructions](#replay)
 
 ## How the comparison worked
 
@@ -36,7 +47,9 @@ PyOmorfi supplied possible dictionary forms, called lemmas. The expanded rule ke
 | Original exact titles | 20 | 20 → 20 | 0.838 → 0.833 |
 | Original made-up words | 20 | 0 → 0 | 0.000 → 0.000 |
 
-The recovered original targets landed at ranks 1 to 5. MRR@10 averages the reciprocal of each target rank, assigning zero to targets outside the top ten. [Saved rankings](results.json)
+The recovered original targets landed at ranks 1 to 5. One, *Teko*, is a page about a Finnish word processor, while the attested noun *teko* means “deed.” With that case excluded, the other seven pages still reached the top ten. [Saved rankings](results.json) · [Teko article revision](https://fi.wikipedia.org/w/index.php?oldid=21734885)
+
+MRR@10 averages the reciprocal of each target rank, assigning zero to targets outside the top ten.
 
 The 20 exact-title searches checked whether expansion pushed already findable pages out of the top ten. All 20 stayed in. *Lehti* moved from third to fourth after `lehtiä` brought *Hangon Sanomat* into the list at rank 1. The 20 made-up searches checked whether a spelling change of the same size as each paired Finnish inflection could also produce a match. PyOmorfi supplied no eligible additions for those strings, and both rules returned zero results. [Comparison queries and rankings](results.json)
 
@@ -58,7 +71,7 @@ ChatGPT assessed 101 query–page pairs from the two sets of rankings, using the
 | Original misses | 6 / 15 | 28 / 59 | 46 | 23 |
 | Fresh queries | 1 / 3 | 15 / 40 | 37 | 23 |
 
-The counts pool up to ten results per query. A page counts again if it appears for a different query. Two pages left the top ten across the original eight searches, one relevant and one off-topic. No pairs were labeled unclear. [Per-query relevance totals](relevance-results.json)
+The counts pool up to ten results per query. A page counts again if it appears for a different query. Nine of the 23 newly surfaced pages judged off-topic in the original set came from the `Teossa` search. With that case excluded, 14 of 36 newly surfaced pages were judged off-topic. Two pages left the top ten across the original eight searches, one relevant and one off-topic. No pairs were labeled unclear. [Per-query relevance totals](relevance-results.json)
 
 For `Yölläkin`, *Yö* (“night”) rose to rank 1. Only two of the ten returned pages were judged relevant to night as a time of day. An album and a Batman comic appeared because their titles contained forms of `yö`. For `Aikaani`, a middle-distance runner’s biography ranked above *Aika*. The page used `aika` for race times. [Saved rankings](results.json) · [Labels and rationales](relevance-labels.csv)
 

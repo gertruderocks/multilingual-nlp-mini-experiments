@@ -5,6 +5,6 @@ A series of small, reproducible experiments on language-specific behavior in sea
 | Experiment | What it tests |
 | --- | --- |
 | [01 · Finding articles when Finnish words change form](experiments/01-fiwiki-retrieval/README.md) | Raw versus lemmatized BM25 on a fixed corpus of 576 Finnish Wikipedia articles. |
-| [02 · Can dictionary forms recover missed Finnish search results?](experiments/02-fiwiki-query-expansion/README.md) | Query expansion on the same index, with target ranks and a review of the first ten search results. |
+| [02 · What happens when Finnish search tries several dictionary forms?](experiments/02-fiwiki-query-expansion/README.md) | Searching the typed word plus possible dictionary forms on the same index. |
 
 Each writeup links to its code, results, and replay instructions.
