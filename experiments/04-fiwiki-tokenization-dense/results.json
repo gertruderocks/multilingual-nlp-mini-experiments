@@ -1,0 +1,7099 @@
+{
+  "snapshot": {
+    "wiki": "fiwiki",
+    "dump_date": "2026-12-01",
+    "files": [
+      {
+        "name": "fiwiki-20261201-pages-articles-multistream.xml.bz2",
+        "url": "https://dumps.wikimedia.org/fiwiki/20261201/fiwiki-20261201-pages-articles-multistream.xml.bz2",
+        "sha1": "058723b790a0911ad14fa9a0b4c04291d2b5a47a"
+      },
+      {
+        "name": "fiwiki-20261201-pages-articles-multistream-index.txt.bz2",
+        "url": "https://dumps.wikimedia.org/fiwiki/20261201/fiwiki-20261201-pages-articles-multistream-index.txt.bz2",
+        "sha1": "ea7c11a6d03b3bc74932ab034eb365ea2c457195"
+      }
+    ]
+  },
+  "input_sha256": {
+    "fiwiki-20261201-independent-triplets.json": "c0b0239bb426eaf2dc4a7482aa2acb2a035cda4f46afffa0ae683f6a6f7dd211",
+    "fiwiki-20261201-bm25-corpus.jsonl": "3706630f09f604c73fe6fe69fb45337beb91f6666ac0732cd13738613017c697",
+    "fiwiki-20261201-retrieval-corpus.json": "6017a122de3a77414907bcbbdd25b75f35ce998fa7f09f860bd742c9ae91ebca",
+    "fiwiki-20261201-retrieval-results.json": "8609dd3f70ed925962daf93b7ec5e100fb5bf99f214e1e3babe8b085ce1ae588"
+  },
+  "models": {
+    "e5": {
+      "repository": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "asset_hashes": {
+        "config.json": "git:60a2a84020f1d74cc53ea9e8c4e91cf4af6c2b68",
+        "model.safetensors": "sha256:1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+        "sentencepiece.bpe.model": "sha256:cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+        "special_tokens_map.json": "git:e0b1d18ecd0ae4ff1d47bd297d910c0cf83e504b",
+        "tokenizer.json": "sha256:0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+        "tokenizer_config.json": "git:059214673d9d6d2ee319411e2ffec8c024b816d5"
+      }
+    },
+    "finbert": {
+      "repository": "TurkuNLP/bert-base-finnish-cased-v1",
+      "revision": "87b4eaac147499b3e54d2af200244b502501712c",
+      "asset_hashes": {
+        "config.json": "git:d7f6de58f2bc428024ec5f0394e2ac236a3b11f6",
+        "tokenizer.json": "git:8aaaa84f44a0d448367a3a2c4b1fd3b66c6a4527",
+        "tokenizer_config.json": "git:5bc1b350fc0dccf4699304d62493585cf4448fe6",
+        "vocab.txt": "git:b2966beed26922cdd57856a2c2bd941a63f6c164"
+      }
+    }
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "platform": "Darwin arm64",
+    "packages": {
+      "numpy": "2.2.6",
+      "torch": "2.9.1",
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "safetensors": "0.7.0"
+    }
+  },
+  "corpus": {
+    "pages": 576,
+    "passages": 1125,
+    "multi_passage_pages": 190,
+    "article_windows": [
+      {
+        "page_id": 738,
+        "body_tokens": 2143,
+        "passages": 7
+      },
+      {
+        "page_id": 983,
+        "body_tokens": 1578,
+        "passages": 5
+      },
+      {
+        "page_id": 1180,
+        "body_tokens": 1544,
+        "passages": 5
+      },
+      {
+        "page_id": 4772,
+        "body_tokens": 3859,
+        "passages": 12
+      },
+      {
+        "page_id": 4889,
+        "body_tokens": 3960,
+        "passages": 13
+      },
+      {
+        "page_id": 5451,
+        "body_tokens": 145,
+        "passages": 1
+      },
+      {
+        "page_id": 5616,
+        "body_tokens": 1641,
+        "passages": 5
+      },
+      {
+        "page_id": 6400,
+        "body_tokens": 955,
+        "passages": 3
+      },
+      {
+        "page_id": 6491,
+        "body_tokens": 3499,
+        "passages": 11
+      },
+      {
+        "page_id": 7494,
+        "body_tokens": 1465,
+        "passages": 5
+      },
+      {
+        "page_id": 7809,
+        "body_tokens": 2272,
+        "passages": 7
+      },
+      {
+        "page_id": 8888,
+        "body_tokens": 1960,
+        "passages": 6
+      },
+      {
+        "page_id": 8995,
+        "body_tokens": 2192,
+        "passages": 7
+      },
+      {
+        "page_id": 9428,
+        "body_tokens": 636,
+        "passages": 2
+      },
+      {
+        "page_id": 9429,
+        "body_tokens": 3086,
+        "passages": 10
+      },
+      {
+        "page_id": 11005,
+        "body_tokens": 15,
+        "passages": 1
+      },
+      {
+        "page_id": 11237,
+        "body_tokens": 2644,
+        "passages": 9
+      },
+      {
+        "page_id": 11517,
+        "body_tokens": 3132,
+        "passages": 10
+      },
+      {
+        "page_id": 11632,
+        "body_tokens": 1662,
+        "passages": 5
+      },
+      {
+        "page_id": 13485,
+        "body_tokens": 3842,
+        "passages": 12
+      },
+      {
+        "page_id": 17001,
+        "body_tokens": 158,
+        "passages": 1
+      },
+      {
+        "page_id": 17325,
+        "body_tokens": 823,
+        "passages": 3
+      },
+      {
+        "page_id": 17488,
+        "body_tokens": 110,
+        "passages": 1
+      },
+      {
+        "page_id": 19562,
+        "body_tokens": 2053,
+        "passages": 7
+      },
+      {
+        "page_id": 20450,
+        "body_tokens": 1016,
+        "passages": 3
+      },
+      {
+        "page_id": 21258,
+        "body_tokens": 455,
+        "passages": 2
+      },
+      {
+        "page_id": 21259,
+        "body_tokens": 2021,
+        "passages": 7
+      },
+      {
+        "page_id": 24524,
+        "body_tokens": 673,
+        "passages": 2
+      },
+      {
+        "page_id": 25798,
+        "body_tokens": 6,
+        "passages": 1
+      },
+      {
+        "page_id": 26918,
+        "body_tokens": 918,
+        "passages": 3
+      },
+      {
+        "page_id": 27744,
+        "body_tokens": 543,
+        "passages": 2
+      },
+      {
+        "page_id": 29673,
+        "body_tokens": 621,
+        "passages": 2
+      },
+      {
+        "page_id": 31563,
+        "body_tokens": 1526,
+        "passages": 5
+      },
+      {
+        "page_id": 31839,
+        "body_tokens": 558,
+        "passages": 2
+      },
+      {
+        "page_id": 33944,
+        "body_tokens": 20,
+        "passages": 1
+      },
+      {
+        "page_id": 34120,
+        "body_tokens": 1107,
+        "passages": 4
+      },
+      {
+        "page_id": 34210,
+        "body_tokens": 191,
+        "passages": 1
+      },
+      {
+        "page_id": 39007,
+        "body_tokens": 793,
+        "passages": 3
+      },
+      {
+        "page_id": 43115,
+        "body_tokens": 392,
+        "passages": 2
+      },
+      {
+        "page_id": 45576,
+        "body_tokens": 2418,
+        "passages": 8
+      },
+      {
+        "page_id": 46085,
+        "body_tokens": 8,
+        "passages": 1
+      },
+      {
+        "page_id": 46330,
+        "body_tokens": 6,
+        "passages": 1
+      },
+      {
+        "page_id": 47289,
+        "body_tokens": 232,
+        "passages": 1
+      },
+      {
+        "page_id": 56693,
+        "body_tokens": 737,
+        "passages": 3
+      },
+      {
+        "page_id": 57653,
+        "body_tokens": 418,
+        "passages": 2
+      },
+      {
+        "page_id": 58097,
+        "body_tokens": 216,
+        "passages": 1
+      },
+      {
+        "page_id": 58359,
+        "body_tokens": 330,
+        "passages": 1
+      },
+      {
+        "page_id": 59391,
+        "body_tokens": 333,
+        "passages": 1
+      },
+      {
+        "page_id": 60780,
+        "body_tokens": 1396,
+        "passages": 5
+      },
+      {
+        "page_id": 60787,
+        "body_tokens": 825,
+        "passages": 3
+      },
+      {
+        "page_id": 60925,
+        "body_tokens": 1630,
+        "passages": 5
+      },
+      {
+        "page_id": 61735,
+        "body_tokens": 138,
+        "passages": 1
+      },
+      {
+        "page_id": 61736,
+        "body_tokens": 92,
+        "passages": 1
+      },
+      {
+        "page_id": 62378,
+        "body_tokens": 735,
+        "passages": 3
+      },
+      {
+        "page_id": 69670,
+        "body_tokens": 340,
+        "passages": 1
+      },
+      {
+        "page_id": 72871,
+        "body_tokens": 567,
+        "passages": 2
+      },
+      {
+        "page_id": 73671,
+        "body_tokens": 1243,
+        "passages": 4
+      },
+      {
+        "page_id": 74585,
+        "body_tokens": 273,
+        "passages": 1
+      },
+      {
+        "page_id": 76407,
+        "body_tokens": 925,
+        "passages": 3
+      },
+      {
+        "page_id": 77121,
+        "body_tokens": 239,
+        "passages": 1
+      },
+      {
+        "page_id": 77543,
+        "body_tokens": 575,
+        "passages": 2
+      },
+      {
+        "page_id": 82784,
+        "body_tokens": 343,
+        "passages": 1
+      },
+      {
+        "page_id": 83508,
+        "body_tokens": 212,
+        "passages": 1
+      },
+      {
+        "page_id": 85279,
+        "body_tokens": 238,
+        "passages": 1
+      },
+      {
+        "page_id": 87318,
+        "body_tokens": 630,
+        "passages": 2
+      },
+      {
+        "page_id": 91992,
+        "body_tokens": 169,
+        "passages": 1
+      },
+      {
+        "page_id": 93432,
+        "body_tokens": 873,
+        "passages": 3
+      },
+      {
+        "page_id": 94191,
+        "body_tokens": 7,
+        "passages": 1
+      },
+      {
+        "page_id": 102481,
+        "body_tokens": 3484,
+        "passages": 11
+      },
+      {
+        "page_id": 106020,
+        "body_tokens": 3730,
+        "passages": 12
+      },
+      {
+        "page_id": 107743,
+        "body_tokens": 3699,
+        "passages": 12
+      },
+      {
+        "page_id": 120870,
+        "body_tokens": 598,
+        "passages": 2
+      },
+      {
+        "page_id": 120897,
+        "body_tokens": 529,
+        "passages": 2
+      },
+      {
+        "page_id": 123046,
+        "body_tokens": 34,
+        "passages": 1
+      },
+      {
+        "page_id": 124359,
+        "body_tokens": 595,
+        "passages": 2
+      },
+      {
+        "page_id": 132039,
+        "body_tokens": 649,
+        "passages": 2
+      },
+      {
+        "page_id": 134950,
+        "body_tokens": 1304,
+        "passages": 4
+      },
+      {
+        "page_id": 136374,
+        "body_tokens": 1107,
+        "passages": 4
+      },
+      {
+        "page_id": 138642,
+        "body_tokens": 96,
+        "passages": 1
+      },
+      {
+        "page_id": 139217,
+        "body_tokens": 94,
+        "passages": 1
+      },
+      {
+        "page_id": 142261,
+        "body_tokens": 1480,
+        "passages": 5
+      },
+      {
+        "page_id": 145822,
+        "body_tokens": 1160,
+        "passages": 4
+      },
+      {
+        "page_id": 147473,
+        "body_tokens": 286,
+        "passages": 1
+      },
+      {
+        "page_id": 148674,
+        "body_tokens": 8,
+        "passages": 1
+      },
+      {
+        "page_id": 149633,
+        "body_tokens": 18,
+        "passages": 1
+      },
+      {
+        "page_id": 153823,
+        "body_tokens": 148,
+        "passages": 1
+      },
+      {
+        "page_id": 158916,
+        "body_tokens": 92,
+        "passages": 1
+      },
+      {
+        "page_id": 172362,
+        "body_tokens": 861,
+        "passages": 3
+      },
+      {
+        "page_id": 191602,
+        "body_tokens": 304,
+        "passages": 1
+      },
+      {
+        "page_id": 193071,
+        "body_tokens": 192,
+        "passages": 1
+      },
+      {
+        "page_id": 193772,
+        "body_tokens": 24,
+        "passages": 1
+      },
+      {
+        "page_id": 206157,
+        "body_tokens": 940,
+        "passages": 3
+      },
+      {
+        "page_id": 209317,
+        "body_tokens": 1063,
+        "passages": 4
+      },
+      {
+        "page_id": 209873,
+        "body_tokens": 1809,
+        "passages": 6
+      },
+      {
+        "page_id": 210074,
+        "body_tokens": 2064,
+        "passages": 7
+      },
+      {
+        "page_id": 213102,
+        "body_tokens": 295,
+        "passages": 1
+      },
+      {
+        "page_id": 221055,
+        "body_tokens": 4209,
+        "passages": 13
+      },
+      {
+        "page_id": 222092,
+        "body_tokens": 393,
+        "passages": 2
+      },
+      {
+        "page_id": 224406,
+        "body_tokens": 6,
+        "passages": 1
+      },
+      {
+        "page_id": 227135,
+        "body_tokens": 98,
+        "passages": 1
+      },
+      {
+        "page_id": 227737,
+        "body_tokens": 609,
+        "passages": 2
+      },
+      {
+        "page_id": 227776,
+        "body_tokens": 256,
+        "passages": 1
+      },
+      {
+        "page_id": 231275,
+        "body_tokens": 209,
+        "passages": 1
+      },
+      {
+        "page_id": 231779,
+        "body_tokens": 595,
+        "passages": 2
+      },
+      {
+        "page_id": 241604,
+        "body_tokens": 470,
+        "passages": 2
+      },
+      {
+        "page_id": 243340,
+        "body_tokens": 1340,
+        "passages": 4
+      },
+      {
+        "page_id": 245884,
+        "body_tokens": 2169,
+        "passages": 7
+      },
+      {
+        "page_id": 249558,
+        "body_tokens": 115,
+        "passages": 1
+      },
+      {
+        "page_id": 251474,
+        "body_tokens": 87,
+        "passages": 1
+      },
+      {
+        "page_id": 257211,
+        "body_tokens": 230,
+        "passages": 1
+      },
+      {
+        "page_id": 258635,
+        "body_tokens": 749,
+        "passages": 3
+      },
+      {
+        "page_id": 260717,
+        "body_tokens": 157,
+        "passages": 1
+      },
+      {
+        "page_id": 269799,
+        "body_tokens": 432,
+        "passages": 2
+      },
+      {
+        "page_id": 278426,
+        "body_tokens": 203,
+        "passages": 1
+      },
+      {
+        "page_id": 282598,
+        "body_tokens": 1894,
+        "passages": 6
+      },
+      {
+        "page_id": 285336,
+        "body_tokens": 125,
+        "passages": 1
+      },
+      {
+        "page_id": 285534,
+        "body_tokens": 1583,
+        "passages": 5
+      },
+      {
+        "page_id": 285652,
+        "body_tokens": 187,
+        "passages": 1
+      },
+      {
+        "page_id": 287623,
+        "body_tokens": 77,
+        "passages": 1
+      },
+      {
+        "page_id": 291171,
+        "body_tokens": 262,
+        "passages": 1
+      },
+      {
+        "page_id": 295786,
+        "body_tokens": 776,
+        "passages": 3
+      },
+      {
+        "page_id": 303146,
+        "body_tokens": 872,
+        "passages": 3
+      },
+      {
+        "page_id": 303781,
+        "body_tokens": 87,
+        "passages": 1
+      },
+      {
+        "page_id": 305246,
+        "body_tokens": 333,
+        "passages": 1
+      },
+      {
+        "page_id": 306406,
+        "body_tokens": 742,
+        "passages": 3
+      },
+      {
+        "page_id": 308993,
+        "body_tokens": 2666,
+        "passages": 9
+      },
+      {
+        "page_id": 310294,
+        "body_tokens": 352,
+        "passages": 1
+      },
+      {
+        "page_id": 311824,
+        "body_tokens": 2231,
+        "passages": 7
+      },
+      {
+        "page_id": 315028,
+        "body_tokens": 72,
+        "passages": 1
+      },
+      {
+        "page_id": 323058,
+        "body_tokens": 390,
+        "passages": 2
+      },
+      {
+        "page_id": 323296,
+        "body_tokens": 112,
+        "passages": 1
+      },
+      {
+        "page_id": 326829,
+        "body_tokens": 274,
+        "passages": 1
+      },
+      {
+        "page_id": 328552,
+        "body_tokens": 89,
+        "passages": 1
+      },
+      {
+        "page_id": 330584,
+        "body_tokens": 110,
+        "passages": 1
+      },
+      {
+        "page_id": 330655,
+        "body_tokens": 349,
+        "passages": 1
+      },
+      {
+        "page_id": 339359,
+        "body_tokens": 287,
+        "passages": 1
+      },
+      {
+        "page_id": 347974,
+        "body_tokens": 454,
+        "passages": 2
+      },
+      {
+        "page_id": 350194,
+        "body_tokens": 311,
+        "passages": 1
+      },
+      {
+        "page_id": 351603,
+        "body_tokens": 179,
+        "passages": 1
+      },
+      {
+        "page_id": 354445,
+        "body_tokens": 64,
+        "passages": 1
+      },
+      {
+        "page_id": 367722,
+        "body_tokens": 86,
+        "passages": 1
+      },
+      {
+        "page_id": 371993,
+        "body_tokens": 224,
+        "passages": 1
+      },
+      {
+        "page_id": 375457,
+        "body_tokens": 274,
+        "passages": 1
+      },
+      {
+        "page_id": 389499,
+        "body_tokens": 368,
+        "passages": 1
+      },
+      {
+        "page_id": 394713,
+        "body_tokens": 61,
+        "passages": 1
+      },
+      {
+        "page_id": 399851,
+        "body_tokens": 9,
+        "passages": 1
+      },
+      {
+        "page_id": 403413,
+        "body_tokens": 493,
+        "passages": 2
+      },
+      {
+        "page_id": 410308,
+        "body_tokens": 567,
+        "passages": 2
+      },
+      {
+        "page_id": 410617,
+        "body_tokens": 66,
+        "passages": 1
+      },
+      {
+        "page_id": 411486,
+        "body_tokens": 35,
+        "passages": 1
+      },
+      {
+        "page_id": 413223,
+        "body_tokens": 16,
+        "passages": 1
+      },
+      {
+        "page_id": 414915,
+        "body_tokens": 697,
+        "passages": 2
+      },
+      {
+        "page_id": 421451,
+        "body_tokens": 322,
+        "passages": 1
+      },
+      {
+        "page_id": 428099,
+        "body_tokens": 51,
+        "passages": 1
+      },
+      {
+        "page_id": 428217,
+        "body_tokens": 518,
+        "passages": 2
+      },
+      {
+        "page_id": 434811,
+        "body_tokens": 653,
+        "passages": 2
+      },
+      {
+        "page_id": 435349,
+        "body_tokens": 766,
+        "passages": 3
+      },
+      {
+        "page_id": 440780,
+        "body_tokens": 190,
+        "passages": 1
+      },
+      {
+        "page_id": 444389,
+        "body_tokens": 167,
+        "passages": 1
+      },
+      {
+        "page_id": 447024,
+        "body_tokens": 158,
+        "passages": 1
+      },
+      {
+        "page_id": 447425,
+        "body_tokens": 167,
+        "passages": 1
+      },
+      {
+        "page_id": 449242,
+        "body_tokens": 211,
+        "passages": 1
+      },
+      {
+        "page_id": 451691,
+        "body_tokens": 2072,
+        "passages": 7
+      },
+      {
+        "page_id": 451826,
+        "body_tokens": 586,
+        "passages": 2
+      },
+      {
+        "page_id": 471831,
+        "body_tokens": 247,
+        "passages": 1
+      },
+      {
+        "page_id": 472968,
+        "body_tokens": 275,
+        "passages": 1
+      },
+      {
+        "page_id": 495687,
+        "body_tokens": 79,
+        "passages": 1
+      },
+      {
+        "page_id": 499460,
+        "body_tokens": 130,
+        "passages": 1
+      },
+      {
+        "page_id": 506198,
+        "body_tokens": 380,
+        "passages": 1
+      },
+      {
+        "page_id": 509832,
+        "body_tokens": 135,
+        "passages": 1
+      },
+      {
+        "page_id": 519760,
+        "body_tokens": 137,
+        "passages": 1
+      },
+      {
+        "page_id": 524483,
+        "body_tokens": 125,
+        "passages": 1
+      },
+      {
+        "page_id": 527111,
+        "body_tokens": 39,
+        "passages": 1
+      },
+      {
+        "page_id": 532387,
+        "body_tokens": 62,
+        "passages": 1
+      },
+      {
+        "page_id": 533986,
+        "body_tokens": 123,
+        "passages": 1
+      },
+      {
+        "page_id": 535173,
+        "body_tokens": 1383,
+        "passages": 5
+      },
+      {
+        "page_id": 548283,
+        "body_tokens": 513,
+        "passages": 2
+      },
+      {
+        "page_id": 553683,
+        "body_tokens": 77,
+        "passages": 1
+      },
+      {
+        "page_id": 554744,
+        "body_tokens": 33,
+        "passages": 1
+      },
+      {
+        "page_id": 562728,
+        "body_tokens": 335,
+        "passages": 1
+      },
+      {
+        "page_id": 565200,
+        "body_tokens": 92,
+        "passages": 1
+      },
+      {
+        "page_id": 567383,
+        "body_tokens": 761,
+        "passages": 3
+      },
+      {
+        "page_id": 571659,
+        "body_tokens": 127,
+        "passages": 1
+      },
+      {
+        "page_id": 573830,
+        "body_tokens": 752,
+        "passages": 3
+      },
+      {
+        "page_id": 576494,
+        "body_tokens": 487,
+        "passages": 2
+      },
+      {
+        "page_id": 579995,
+        "body_tokens": 268,
+        "passages": 1
+      },
+      {
+        "page_id": 582844,
+        "body_tokens": 126,
+        "passages": 1
+      },
+      {
+        "page_id": 587203,
+        "body_tokens": 91,
+        "passages": 1
+      },
+      {
+        "page_id": 588039,
+        "body_tokens": 834,
+        "passages": 3
+      },
+      {
+        "page_id": 590333,
+        "body_tokens": 248,
+        "passages": 1
+      },
+      {
+        "page_id": 590614,
+        "body_tokens": 87,
+        "passages": 1
+      },
+      {
+        "page_id": 600304,
+        "body_tokens": 145,
+        "passages": 1
+      },
+      {
+        "page_id": 602583,
+        "body_tokens": 551,
+        "passages": 2
+      },
+      {
+        "page_id": 620428,
+        "body_tokens": 146,
+        "passages": 1
+      },
+      {
+        "page_id": 621417,
+        "body_tokens": 269,
+        "passages": 1
+      },
+      {
+        "page_id": 623219,
+        "body_tokens": 102,
+        "passages": 1
+      },
+      {
+        "page_id": 623705,
+        "body_tokens": 421,
+        "passages": 2
+      },
+      {
+        "page_id": 624413,
+        "body_tokens": 82,
+        "passages": 1
+      },
+      {
+        "page_id": 627858,
+        "body_tokens": 105,
+        "passages": 1
+      },
+      {
+        "page_id": 628907,
+        "body_tokens": 150,
+        "passages": 1
+      },
+      {
+        "page_id": 631029,
+        "body_tokens": 209,
+        "passages": 1
+      },
+      {
+        "page_id": 640787,
+        "body_tokens": 213,
+        "passages": 1
+      },
+      {
+        "page_id": 640991,
+        "body_tokens": 128,
+        "passages": 1
+      },
+      {
+        "page_id": 654285,
+        "body_tokens": 401,
+        "passages": 2
+      },
+      {
+        "page_id": 664163,
+        "body_tokens": 732,
+        "passages": 3
+      },
+      {
+        "page_id": 664806,
+        "body_tokens": 214,
+        "passages": 1
+      },
+      {
+        "page_id": 670296,
+        "body_tokens": 1242,
+        "passages": 4
+      },
+      {
+        "page_id": 672531,
+        "body_tokens": 321,
+        "passages": 1
+      },
+      {
+        "page_id": 683564,
+        "body_tokens": 18,
+        "passages": 1
+      },
+      {
+        "page_id": 685862,
+        "body_tokens": 390,
+        "passages": 2
+      },
+      {
+        "page_id": 688746,
+        "body_tokens": 365,
+        "passages": 1
+      },
+      {
+        "page_id": 688750,
+        "body_tokens": 227,
+        "passages": 1
+      },
+      {
+        "page_id": 694901,
+        "body_tokens": 167,
+        "passages": 1
+      },
+      {
+        "page_id": 695776,
+        "body_tokens": 532,
+        "passages": 2
+      },
+      {
+        "page_id": 701884,
+        "body_tokens": 199,
+        "passages": 1
+      },
+      {
+        "page_id": 705747,
+        "body_tokens": 180,
+        "passages": 1
+      },
+      {
+        "page_id": 714305,
+        "body_tokens": 862,
+        "passages": 3
+      },
+      {
+        "page_id": 719276,
+        "body_tokens": 32,
+        "passages": 1
+      },
+      {
+        "page_id": 720614,
+        "body_tokens": 250,
+        "passages": 1
+      },
+      {
+        "page_id": 721929,
+        "body_tokens": 361,
+        "passages": 1
+      },
+      {
+        "page_id": 721963,
+        "body_tokens": 24,
+        "passages": 1
+      },
+      {
+        "page_id": 729553,
+        "body_tokens": 378,
+        "passages": 1
+      },
+      {
+        "page_id": 732008,
+        "body_tokens": 937,
+        "passages": 3
+      },
+      {
+        "page_id": 734992,
+        "body_tokens": 268,
+        "passages": 1
+      },
+      {
+        "page_id": 739107,
+        "body_tokens": 383,
+        "passages": 1
+      },
+      {
+        "page_id": 741015,
+        "body_tokens": 300,
+        "passages": 1
+      },
+      {
+        "page_id": 746772,
+        "body_tokens": 152,
+        "passages": 1
+      },
+      {
+        "page_id": 747337,
+        "body_tokens": 182,
+        "passages": 1
+      },
+      {
+        "page_id": 750316,
+        "body_tokens": 1281,
+        "passages": 4
+      },
+      {
+        "page_id": 751103,
+        "body_tokens": 409,
+        "passages": 2
+      },
+      {
+        "page_id": 763032,
+        "body_tokens": 99,
+        "passages": 1
+      },
+      {
+        "page_id": 769815,
+        "body_tokens": 491,
+        "passages": 2
+      },
+      {
+        "page_id": 786792,
+        "body_tokens": 269,
+        "passages": 1
+      },
+      {
+        "page_id": 788909,
+        "body_tokens": 106,
+        "passages": 1
+      },
+      {
+        "page_id": 795913,
+        "body_tokens": 925,
+        "passages": 3
+      },
+      {
+        "page_id": 800521,
+        "body_tokens": 852,
+        "passages": 3
+      },
+      {
+        "page_id": 803537,
+        "body_tokens": 507,
+        "passages": 2
+      },
+      {
+        "page_id": 814304,
+        "body_tokens": 224,
+        "passages": 1
+      },
+      {
+        "page_id": 829677,
+        "body_tokens": 660,
+        "passages": 2
+      },
+      {
+        "page_id": 835969,
+        "body_tokens": 190,
+        "passages": 1
+      },
+      {
+        "page_id": 836287,
+        "body_tokens": 565,
+        "passages": 2
+      },
+      {
+        "page_id": 843735,
+        "body_tokens": 59,
+        "passages": 1
+      },
+      {
+        "page_id": 858307,
+        "body_tokens": 36,
+        "passages": 1
+      },
+      {
+        "page_id": 858547,
+        "body_tokens": 120,
+        "passages": 1
+      },
+      {
+        "page_id": 866008,
+        "body_tokens": 63,
+        "passages": 1
+      },
+      {
+        "page_id": 873274,
+        "body_tokens": 268,
+        "passages": 1
+      },
+      {
+        "page_id": 873993,
+        "body_tokens": 110,
+        "passages": 1
+      },
+      {
+        "page_id": 875467,
+        "body_tokens": 330,
+        "passages": 1
+      },
+      {
+        "page_id": 879575,
+        "body_tokens": 523,
+        "passages": 2
+      },
+      {
+        "page_id": 899455,
+        "body_tokens": 12,
+        "passages": 1
+      },
+      {
+        "page_id": 902397,
+        "body_tokens": 596,
+        "passages": 2
+      },
+      {
+        "page_id": 902831,
+        "body_tokens": 85,
+        "passages": 1
+      },
+      {
+        "page_id": 910652,
+        "body_tokens": 334,
+        "passages": 1
+      },
+      {
+        "page_id": 912007,
+        "body_tokens": 101,
+        "passages": 1
+      },
+      {
+        "page_id": 915244,
+        "body_tokens": 451,
+        "passages": 2
+      },
+      {
+        "page_id": 918908,
+        "body_tokens": 118,
+        "passages": 1
+      },
+      {
+        "page_id": 922876,
+        "body_tokens": 337,
+        "passages": 1
+      },
+      {
+        "page_id": 928091,
+        "body_tokens": 932,
+        "passages": 3
+      },
+      {
+        "page_id": 929014,
+        "body_tokens": 95,
+        "passages": 1
+      },
+      {
+        "page_id": 929643,
+        "body_tokens": 224,
+        "passages": 1
+      },
+      {
+        "page_id": 931206,
+        "body_tokens": 303,
+        "passages": 1
+      },
+      {
+        "page_id": 933402,
+        "body_tokens": 466,
+        "passages": 2
+      },
+      {
+        "page_id": 939773,
+        "body_tokens": 297,
+        "passages": 1
+      },
+      {
+        "page_id": 940631,
+        "body_tokens": 103,
+        "passages": 1
+      },
+      {
+        "page_id": 944464,
+        "body_tokens": 29,
+        "passages": 1
+      },
+      {
+        "page_id": 946375,
+        "body_tokens": 306,
+        "passages": 1
+      },
+      {
+        "page_id": 947266,
+        "body_tokens": 149,
+        "passages": 1
+      },
+      {
+        "page_id": 947429,
+        "body_tokens": 178,
+        "passages": 1
+      },
+      {
+        "page_id": 950492,
+        "body_tokens": 53,
+        "passages": 1
+      },
+      {
+        "page_id": 952457,
+        "body_tokens": 104,
+        "passages": 1
+      },
+      {
+        "page_id": 952765,
+        "body_tokens": 113,
+        "passages": 1
+      },
+      {
+        "page_id": 953132,
+        "body_tokens": 205,
+        "passages": 1
+      },
+      {
+        "page_id": 956474,
+        "body_tokens": 356,
+        "passages": 1
+      },
+      {
+        "page_id": 960672,
+        "body_tokens": 40,
+        "passages": 1
+      },
+      {
+        "page_id": 963935,
+        "body_tokens": 485,
+        "passages": 2
+      },
+      {
+        "page_id": 965606,
+        "body_tokens": 113,
+        "passages": 1
+      },
+      {
+        "page_id": 971631,
+        "body_tokens": 1072,
+        "passages": 4
+      },
+      {
+        "page_id": 976775,
+        "body_tokens": 126,
+        "passages": 1
+      },
+      {
+        "page_id": 976861,
+        "body_tokens": 82,
+        "passages": 1
+      },
+      {
+        "page_id": 977214,
+        "body_tokens": 481,
+        "passages": 2
+      },
+      {
+        "page_id": 980694,
+        "body_tokens": 86,
+        "passages": 1
+      },
+      {
+        "page_id": 986918,
+        "body_tokens": 413,
+        "passages": 2
+      },
+      {
+        "page_id": 988148,
+        "body_tokens": 21,
+        "passages": 1
+      },
+      {
+        "page_id": 990185,
+        "body_tokens": 84,
+        "passages": 1
+      },
+      {
+        "page_id": 994752,
+        "body_tokens": 331,
+        "passages": 1
+      },
+      {
+        "page_id": 997993,
+        "body_tokens": 224,
+        "passages": 1
+      },
+      {
+        "page_id": 1003490,
+        "body_tokens": 102,
+        "passages": 1
+      },
+      {
+        "page_id": 1006127,
+        "body_tokens": 135,
+        "passages": 1
+      },
+      {
+        "page_id": 1006982,
+        "body_tokens": 134,
+        "passages": 1
+      },
+      {
+        "page_id": 1010813,
+        "body_tokens": 167,
+        "passages": 1
+      },
+      {
+        "page_id": 1011050,
+        "body_tokens": 108,
+        "passages": 1
+      },
+      {
+        "page_id": 1012967,
+        "body_tokens": 112,
+        "passages": 1
+      },
+      {
+        "page_id": 1018838,
+        "body_tokens": 97,
+        "passages": 1
+      },
+      {
+        "page_id": 1019124,
+        "body_tokens": 141,
+        "passages": 1
+      },
+      {
+        "page_id": 1021030,
+        "body_tokens": 152,
+        "passages": 1
+      },
+      {
+        "page_id": 1026152,
+        "body_tokens": 627,
+        "passages": 2
+      },
+      {
+        "page_id": 1029600,
+        "body_tokens": 429,
+        "passages": 2
+      },
+      {
+        "page_id": 1030985,
+        "body_tokens": 324,
+        "passages": 1
+      },
+      {
+        "page_id": 1042469,
+        "body_tokens": 462,
+        "passages": 2
+      },
+      {
+        "page_id": 1043813,
+        "body_tokens": 298,
+        "passages": 1
+      },
+      {
+        "page_id": 1043867,
+        "body_tokens": 99,
+        "passages": 1
+      },
+      {
+        "page_id": 1044107,
+        "body_tokens": 752,
+        "passages": 3
+      },
+      {
+        "page_id": 1046919,
+        "body_tokens": 1029,
+        "passages": 4
+      },
+      {
+        "page_id": 1051484,
+        "body_tokens": 349,
+        "passages": 1
+      },
+      {
+        "page_id": 1053552,
+        "body_tokens": 72,
+        "passages": 1
+      },
+      {
+        "page_id": 1058934,
+        "body_tokens": 107,
+        "passages": 1
+      },
+      {
+        "page_id": 1060615,
+        "body_tokens": 171,
+        "passages": 1
+      },
+      {
+        "page_id": 1066158,
+        "body_tokens": 15,
+        "passages": 1
+      },
+      {
+        "page_id": 1067162,
+        "body_tokens": 156,
+        "passages": 1
+      },
+      {
+        "page_id": 1067765,
+        "body_tokens": 140,
+        "passages": 1
+      },
+      {
+        "page_id": 1069596,
+        "body_tokens": 416,
+        "passages": 2
+      },
+      {
+        "page_id": 1081109,
+        "body_tokens": 172,
+        "passages": 1
+      },
+      {
+        "page_id": 1082952,
+        "body_tokens": 180,
+        "passages": 1
+      },
+      {
+        "page_id": 1084764,
+        "body_tokens": 378,
+        "passages": 1
+      },
+      {
+        "page_id": 1086497,
+        "body_tokens": 180,
+        "passages": 1
+      },
+      {
+        "page_id": 1089928,
+        "body_tokens": 47,
+        "passages": 1
+      },
+      {
+        "page_id": 1095422,
+        "body_tokens": 25,
+        "passages": 1
+      },
+      {
+        "page_id": 1099726,
+        "body_tokens": 207,
+        "passages": 1
+      },
+      {
+        "page_id": 1106715,
+        "body_tokens": 237,
+        "passages": 1
+      },
+      {
+        "page_id": 1107292,
+        "body_tokens": 217,
+        "passages": 1
+      },
+      {
+        "page_id": 1107356,
+        "body_tokens": 112,
+        "passages": 1
+      },
+      {
+        "page_id": 1109715,
+        "body_tokens": 150,
+        "passages": 1
+      },
+      {
+        "page_id": 1118431,
+        "body_tokens": 246,
+        "passages": 1
+      },
+      {
+        "page_id": 1120916,
+        "body_tokens": 110,
+        "passages": 1
+      },
+      {
+        "page_id": 1121430,
+        "body_tokens": 310,
+        "passages": 1
+      },
+      {
+        "page_id": 1121918,
+        "body_tokens": 461,
+        "passages": 2
+      },
+      {
+        "page_id": 1122744,
+        "body_tokens": 1394,
+        "passages": 5
+      },
+      {
+        "page_id": 1122814,
+        "body_tokens": 8,
+        "passages": 1
+      },
+      {
+        "page_id": 1126228,
+        "body_tokens": 516,
+        "passages": 2
+      },
+      {
+        "page_id": 1128394,
+        "body_tokens": 251,
+        "passages": 1
+      },
+      {
+        "page_id": 1136207,
+        "body_tokens": 58,
+        "passages": 1
+      },
+      {
+        "page_id": 1139593,
+        "body_tokens": 116,
+        "passages": 1
+      },
+      {
+        "page_id": 1140347,
+        "body_tokens": 323,
+        "passages": 1
+      },
+      {
+        "page_id": 1145159,
+        "body_tokens": 571,
+        "passages": 2
+      },
+      {
+        "page_id": 1149913,
+        "body_tokens": 505,
+        "passages": 2
+      },
+      {
+        "page_id": 1150984,
+        "body_tokens": 231,
+        "passages": 1
+      },
+      {
+        "page_id": 1156403,
+        "body_tokens": 810,
+        "passages": 3
+      },
+      {
+        "page_id": 1167327,
+        "body_tokens": 336,
+        "passages": 1
+      },
+      {
+        "page_id": 1167570,
+        "body_tokens": 182,
+        "passages": 1
+      },
+      {
+        "page_id": 1174796,
+        "body_tokens": 289,
+        "passages": 1
+      },
+      {
+        "page_id": 1176692,
+        "body_tokens": 157,
+        "passages": 1
+      },
+      {
+        "page_id": 1176927,
+        "body_tokens": 451,
+        "passages": 2
+      },
+      {
+        "page_id": 1176937,
+        "body_tokens": 208,
+        "passages": 1
+      },
+      {
+        "page_id": 1186149,
+        "body_tokens": 456,
+        "passages": 2
+      },
+      {
+        "page_id": 1196856,
+        "body_tokens": 614,
+        "passages": 2
+      },
+      {
+        "page_id": 1198110,
+        "body_tokens": 476,
+        "passages": 2
+      },
+      {
+        "page_id": 1199140,
+        "body_tokens": 232,
+        "passages": 1
+      },
+      {
+        "page_id": 1211845,
+        "body_tokens": 59,
+        "passages": 1
+      },
+      {
+        "page_id": 1214279,
+        "body_tokens": 2378,
+        "passages": 8
+      },
+      {
+        "page_id": 1218549,
+        "body_tokens": 266,
+        "passages": 1
+      },
+      {
+        "page_id": 1218997,
+        "body_tokens": 13,
+        "passages": 1
+      },
+      {
+        "page_id": 1219446,
+        "body_tokens": 178,
+        "passages": 1
+      },
+      {
+        "page_id": 1226291,
+        "body_tokens": 630,
+        "passages": 2
+      },
+      {
+        "page_id": 1229121,
+        "body_tokens": 55,
+        "passages": 1
+      },
+      {
+        "page_id": 1252695,
+        "body_tokens": 148,
+        "passages": 1
+      },
+      {
+        "page_id": 1263462,
+        "body_tokens": 25,
+        "passages": 1
+      },
+      {
+        "page_id": 1268778,
+        "body_tokens": 515,
+        "passages": 2
+      },
+      {
+        "page_id": 1269349,
+        "body_tokens": 185,
+        "passages": 1
+      },
+      {
+        "page_id": 1270981,
+        "body_tokens": 531,
+        "passages": 2
+      },
+      {
+        "page_id": 1278339,
+        "body_tokens": 661,
+        "passages": 2
+      },
+      {
+        "page_id": 1280256,
+        "body_tokens": 225,
+        "passages": 1
+      },
+      {
+        "page_id": 1281565,
+        "body_tokens": 197,
+        "passages": 1
+      },
+      {
+        "page_id": 1283656,
+        "body_tokens": 1027,
+        "passages": 4
+      },
+      {
+        "page_id": 1284474,
+        "body_tokens": 312,
+        "passages": 1
+      },
+      {
+        "page_id": 1287461,
+        "body_tokens": 130,
+        "passages": 1
+      },
+      {
+        "page_id": 1288282,
+        "body_tokens": 190,
+        "passages": 1
+      },
+      {
+        "page_id": 1291730,
+        "body_tokens": 507,
+        "passages": 2
+      },
+      {
+        "page_id": 1299446,
+        "body_tokens": 527,
+        "passages": 2
+      },
+      {
+        "page_id": 1306979,
+        "body_tokens": 425,
+        "passages": 2
+      },
+      {
+        "page_id": 1316421,
+        "body_tokens": 186,
+        "passages": 1
+      },
+      {
+        "page_id": 1319033,
+        "body_tokens": 210,
+        "passages": 1
+      },
+      {
+        "page_id": 1319407,
+        "body_tokens": 193,
+        "passages": 1
+      },
+      {
+        "page_id": 1319642,
+        "body_tokens": 13,
+        "passages": 1
+      },
+      {
+        "page_id": 1324907,
+        "body_tokens": 490,
+        "passages": 2
+      },
+      {
+        "page_id": 1325006,
+        "body_tokens": 59,
+        "passages": 1
+      },
+      {
+        "page_id": 1330889,
+        "body_tokens": 150,
+        "passages": 1
+      },
+      {
+        "page_id": 1335929,
+        "body_tokens": 165,
+        "passages": 1
+      },
+      {
+        "page_id": 1339222,
+        "body_tokens": 351,
+        "passages": 1
+      },
+      {
+        "page_id": 1339628,
+        "body_tokens": 50,
+        "passages": 1
+      },
+      {
+        "page_id": 1340360,
+        "body_tokens": 98,
+        "passages": 1
+      },
+      {
+        "page_id": 1348072,
+        "body_tokens": 112,
+        "passages": 1
+      },
+      {
+        "page_id": 1359262,
+        "body_tokens": 318,
+        "passages": 1
+      },
+      {
+        "page_id": 1360974,
+        "body_tokens": 77,
+        "passages": 1
+      },
+      {
+        "page_id": 1365433,
+        "body_tokens": 119,
+        "passages": 1
+      },
+      {
+        "page_id": 1366254,
+        "body_tokens": 226,
+        "passages": 1
+      },
+      {
+        "page_id": 1370951,
+        "body_tokens": 1363,
+        "passages": 5
+      },
+      {
+        "page_id": 1375586,
+        "body_tokens": 214,
+        "passages": 1
+      },
+      {
+        "page_id": 1377853,
+        "body_tokens": 131,
+        "passages": 1
+      },
+      {
+        "page_id": 1380005,
+        "body_tokens": 685,
+        "passages": 2
+      },
+      {
+        "page_id": 1383088,
+        "body_tokens": 499,
+        "passages": 2
+      },
+      {
+        "page_id": 1384843,
+        "body_tokens": 2248,
+        "passages": 7
+      },
+      {
+        "page_id": 1398489,
+        "body_tokens": 8,
+        "passages": 1
+      },
+      {
+        "page_id": 1400492,
+        "body_tokens": 1364,
+        "passages": 5
+      },
+      {
+        "page_id": 1403715,
+        "body_tokens": 71,
+        "passages": 1
+      },
+      {
+        "page_id": 1404069,
+        "body_tokens": 938,
+        "passages": 3
+      },
+      {
+        "page_id": 1404387,
+        "body_tokens": 645,
+        "passages": 2
+      },
+      {
+        "page_id": 1404837,
+        "body_tokens": 29,
+        "passages": 1
+      },
+      {
+        "page_id": 1409057,
+        "body_tokens": 62,
+        "passages": 1
+      },
+      {
+        "page_id": 1420685,
+        "body_tokens": 291,
+        "passages": 1
+      },
+      {
+        "page_id": 1424242,
+        "body_tokens": 75,
+        "passages": 1
+      },
+      {
+        "page_id": 1436543,
+        "body_tokens": 12,
+        "passages": 1
+      },
+      {
+        "page_id": 1436612,
+        "body_tokens": 110,
+        "passages": 1
+      },
+      {
+        "page_id": 1436756,
+        "body_tokens": 254,
+        "passages": 1
+      },
+      {
+        "page_id": 1438209,
+        "body_tokens": 398,
+        "passages": 2
+      },
+      {
+        "page_id": 1439107,
+        "body_tokens": 61,
+        "passages": 1
+      },
+      {
+        "page_id": 1439339,
+        "body_tokens": 311,
+        "passages": 1
+      },
+      {
+        "page_id": 1444432,
+        "body_tokens": 365,
+        "passages": 1
+      },
+      {
+        "page_id": 1444892,
+        "body_tokens": 495,
+        "passages": 2
+      },
+      {
+        "page_id": 1449453,
+        "body_tokens": 368,
+        "passages": 1
+      },
+      {
+        "page_id": 1450515,
+        "body_tokens": 1178,
+        "passages": 4
+      },
+      {
+        "page_id": 1450798,
+        "body_tokens": 868,
+        "passages": 3
+      },
+      {
+        "page_id": 1453135,
+        "body_tokens": 231,
+        "passages": 1
+      },
+      {
+        "page_id": 1457884,
+        "body_tokens": 334,
+        "passages": 1
+      },
+      {
+        "page_id": 1460021,
+        "body_tokens": 1320,
+        "passages": 4
+      },
+      {
+        "page_id": 1461007,
+        "body_tokens": 54,
+        "passages": 1
+      },
+      {
+        "page_id": 1467053,
+        "body_tokens": 64,
+        "passages": 1
+      },
+      {
+        "page_id": 1469224,
+        "body_tokens": 302,
+        "passages": 1
+      },
+      {
+        "page_id": 1469303,
+        "body_tokens": 800,
+        "passages": 3
+      },
+      {
+        "page_id": 1472693,
+        "body_tokens": 266,
+        "passages": 1
+      },
+      {
+        "page_id": 1482259,
+        "body_tokens": 131,
+        "passages": 1
+      },
+      {
+        "page_id": 1483114,
+        "body_tokens": 138,
+        "passages": 1
+      },
+      {
+        "page_id": 1484241,
+        "body_tokens": 53,
+        "passages": 1
+      },
+      {
+        "page_id": 1486254,
+        "body_tokens": 53,
+        "passages": 1
+      },
+      {
+        "page_id": 1488205,
+        "body_tokens": 447,
+        "passages": 2
+      },
+      {
+        "page_id": 1491014,
+        "body_tokens": 139,
+        "passages": 1
+      },
+      {
+        "page_id": 1491642,
+        "body_tokens": 286,
+        "passages": 1
+      },
+      {
+        "page_id": 1497314,
+        "body_tokens": 537,
+        "passages": 2
+      },
+      {
+        "page_id": 1497616,
+        "body_tokens": 335,
+        "passages": 1
+      },
+      {
+        "page_id": 1498533,
+        "body_tokens": 267,
+        "passages": 1
+      },
+      {
+        "page_id": 1499235,
+        "body_tokens": 184,
+        "passages": 1
+      },
+      {
+        "page_id": 1503064,
+        "body_tokens": 20,
+        "passages": 1
+      },
+      {
+        "page_id": 1503432,
+        "body_tokens": 146,
+        "passages": 1
+      },
+      {
+        "page_id": 1506489,
+        "body_tokens": 43,
+        "passages": 1
+      },
+      {
+        "page_id": 1508303,
+        "body_tokens": 72,
+        "passages": 1
+      },
+      {
+        "page_id": 1508791,
+        "body_tokens": 145,
+        "passages": 1
+      },
+      {
+        "page_id": 1510216,
+        "body_tokens": 14,
+        "passages": 1
+      },
+      {
+        "page_id": 1511044,
+        "body_tokens": 68,
+        "passages": 1
+      },
+      {
+        "page_id": 1514144,
+        "body_tokens": 112,
+        "passages": 1
+      },
+      {
+        "page_id": 1516116,
+        "body_tokens": 115,
+        "passages": 1
+      },
+      {
+        "page_id": 1520914,
+        "body_tokens": 84,
+        "passages": 1
+      },
+      {
+        "page_id": 1522225,
+        "body_tokens": 108,
+        "passages": 1
+      },
+      {
+        "page_id": 1525568,
+        "body_tokens": 46,
+        "passages": 1
+      },
+      {
+        "page_id": 1526570,
+        "body_tokens": 141,
+        "passages": 1
+      },
+      {
+        "page_id": 1526761,
+        "body_tokens": 139,
+        "passages": 1
+      },
+      {
+        "page_id": 1527673,
+        "body_tokens": 554,
+        "passages": 2
+      },
+      {
+        "page_id": 1528662,
+        "body_tokens": 220,
+        "passages": 1
+      },
+      {
+        "page_id": 1529462,
+        "body_tokens": 158,
+        "passages": 1
+      },
+      {
+        "page_id": 1530363,
+        "body_tokens": 209,
+        "passages": 1
+      },
+      {
+        "page_id": 1539507,
+        "body_tokens": 26,
+        "passages": 1
+      },
+      {
+        "page_id": 1539702,
+        "body_tokens": 370,
+        "passages": 1
+      },
+      {
+        "page_id": 1542675,
+        "body_tokens": 382,
+        "passages": 1
+      },
+      {
+        "page_id": 1545119,
+        "body_tokens": 173,
+        "passages": 1
+      },
+      {
+        "page_id": 1555687,
+        "body_tokens": 114,
+        "passages": 1
+      },
+      {
+        "page_id": 1557754,
+        "body_tokens": 975,
+        "passages": 3
+      },
+      {
+        "page_id": 1558881,
+        "body_tokens": 26,
+        "passages": 1
+      },
+      {
+        "page_id": 1559569,
+        "body_tokens": 206,
+        "passages": 1
+      },
+      {
+        "page_id": 1560177,
+        "body_tokens": 141,
+        "passages": 1
+      },
+      {
+        "page_id": 1560570,
+        "body_tokens": 113,
+        "passages": 1
+      },
+      {
+        "page_id": 1568237,
+        "body_tokens": 2326,
+        "passages": 8
+      },
+      {
+        "page_id": 1569407,
+        "body_tokens": 123,
+        "passages": 1
+      },
+      {
+        "page_id": 1571121,
+        "body_tokens": 254,
+        "passages": 1
+      },
+      {
+        "page_id": 1572299,
+        "body_tokens": 178,
+        "passages": 1
+      },
+      {
+        "page_id": 1572362,
+        "body_tokens": 324,
+        "passages": 1
+      },
+      {
+        "page_id": 1574395,
+        "body_tokens": 246,
+        "passages": 1
+      },
+      {
+        "page_id": 1578366,
+        "body_tokens": 6880,
+        "passages": 22
+      },
+      {
+        "page_id": 1580873,
+        "body_tokens": 2826,
+        "passages": 9
+      },
+      {
+        "page_id": 1581586,
+        "body_tokens": 178,
+        "passages": 1
+      },
+      {
+        "page_id": 1586555,
+        "body_tokens": 155,
+        "passages": 1
+      },
+      {
+        "page_id": 1588703,
+        "body_tokens": 2753,
+        "passages": 9
+      },
+      {
+        "page_id": 1596387,
+        "body_tokens": 4046,
+        "passages": 13
+      },
+      {
+        "page_id": 1613632,
+        "body_tokens": 52,
+        "passages": 1
+      },
+      {
+        "page_id": 1618080,
+        "body_tokens": 238,
+        "passages": 1
+      },
+      {
+        "page_id": 1621364,
+        "body_tokens": 496,
+        "passages": 2
+      },
+      {
+        "page_id": 1623935,
+        "body_tokens": 293,
+        "passages": 1
+      },
+      {
+        "page_id": 1624734,
+        "body_tokens": 189,
+        "passages": 1
+      },
+      {
+        "page_id": 1630251,
+        "body_tokens": 754,
+        "passages": 3
+      },
+      {
+        "page_id": 1634767,
+        "body_tokens": 154,
+        "passages": 1
+      },
+      {
+        "page_id": 1635029,
+        "body_tokens": 1135,
+        "passages": 4
+      },
+      {
+        "page_id": 1639013,
+        "body_tokens": 253,
+        "passages": 1
+      },
+      {
+        "page_id": 1642822,
+        "body_tokens": 226,
+        "passages": 1
+      },
+      {
+        "page_id": 1643095,
+        "body_tokens": 65,
+        "passages": 1
+      },
+      {
+        "page_id": 1643182,
+        "body_tokens": 1066,
+        "passages": 4
+      },
+      {
+        "page_id": 1647266,
+        "body_tokens": 281,
+        "passages": 1
+      },
+      {
+        "page_id": 1658045,
+        "body_tokens": 281,
+        "passages": 1
+      },
+      {
+        "page_id": 1660047,
+        "body_tokens": 237,
+        "passages": 1
+      },
+      {
+        "page_id": 1670129,
+        "body_tokens": 71,
+        "passages": 1
+      },
+      {
+        "page_id": 1681973,
+        "body_tokens": 190,
+        "passages": 1
+      },
+      {
+        "page_id": 1688150,
+        "body_tokens": 140,
+        "passages": 1
+      },
+      {
+        "page_id": 1689693,
+        "body_tokens": 246,
+        "passages": 1
+      },
+      {
+        "page_id": 1690514,
+        "body_tokens": 161,
+        "passages": 1
+      },
+      {
+        "page_id": 1691497,
+        "body_tokens": 430,
+        "passages": 2
+      },
+      {
+        "page_id": 1691598,
+        "body_tokens": 93,
+        "passages": 1
+      },
+      {
+        "page_id": 1693225,
+        "body_tokens": 480,
+        "passages": 2
+      },
+      {
+        "page_id": 1696543,
+        "body_tokens": 136,
+        "passages": 1
+      },
+      {
+        "page_id": 1697094,
+        "body_tokens": 1706,
+        "passages": 6
+      },
+      {
+        "page_id": 1698736,
+        "body_tokens": 233,
+        "passages": 1
+      },
+      {
+        "page_id": 1698876,
+        "body_tokens": 194,
+        "passages": 1
+      },
+      {
+        "page_id": 1698902,
+        "body_tokens": 79,
+        "passages": 1
+      },
+      {
+        "page_id": 1698918,
+        "body_tokens": 82,
+        "passages": 1
+      },
+      {
+        "page_id": 1703267,
+        "body_tokens": 942,
+        "passages": 3
+      },
+      {
+        "page_id": 1707371,
+        "body_tokens": 45,
+        "passages": 1
+      },
+      {
+        "page_id": 1707846,
+        "body_tokens": 20,
+        "passages": 1
+      },
+      {
+        "page_id": 1708756,
+        "body_tokens": 84,
+        "passages": 1
+      },
+      {
+        "page_id": 1709535,
+        "body_tokens": 144,
+        "passages": 1
+      },
+      {
+        "page_id": 1720248,
+        "body_tokens": 10,
+        "passages": 1
+      },
+      {
+        "page_id": 1720873,
+        "body_tokens": 268,
+        "passages": 1
+      },
+      {
+        "page_id": 1726636,
+        "body_tokens": 137,
+        "passages": 1
+      },
+      {
+        "page_id": 1727603,
+        "body_tokens": 88,
+        "passages": 1
+      },
+      {
+        "page_id": 1727797,
+        "body_tokens": 263,
+        "passages": 1
+      },
+      {
+        "page_id": 1729965,
+        "body_tokens": 434,
+        "passages": 2
+      },
+      {
+        "page_id": 1732095,
+        "body_tokens": 831,
+        "passages": 3
+      },
+      {
+        "page_id": 1741918,
+        "body_tokens": 80,
+        "passages": 1
+      },
+      {
+        "page_id": 1746264,
+        "body_tokens": 104,
+        "passages": 1
+      },
+      {
+        "page_id": 1747057,
+        "body_tokens": 1443,
+        "passages": 5
+      },
+      {
+        "page_id": 1750425,
+        "body_tokens": 58,
+        "passages": 1
+      },
+      {
+        "page_id": 1758229,
+        "body_tokens": 300,
+        "passages": 1
+      },
+      {
+        "page_id": 1771712,
+        "body_tokens": 52,
+        "passages": 1
+      },
+      {
+        "page_id": 1775427,
+        "body_tokens": 494,
+        "passages": 2
+      },
+      {
+        "page_id": 1775446,
+        "body_tokens": 750,
+        "passages": 3
+      },
+      {
+        "page_id": 1777893,
+        "body_tokens": 347,
+        "passages": 1
+      },
+      {
+        "page_id": 1778059,
+        "body_tokens": 245,
+        "passages": 1
+      },
+      {
+        "page_id": 1781417,
+        "body_tokens": 7,
+        "passages": 1
+      },
+      {
+        "page_id": 1782817,
+        "body_tokens": 129,
+        "passages": 1
+      },
+      {
+        "page_id": 1785650,
+        "body_tokens": 307,
+        "passages": 1
+      },
+      {
+        "page_id": 1789974,
+        "body_tokens": 79,
+        "passages": 1
+      },
+      {
+        "page_id": 1790186,
+        "body_tokens": 131,
+        "passages": 1
+      },
+      {
+        "page_id": 1794777,
+        "body_tokens": 150,
+        "passages": 1
+      },
+      {
+        "page_id": 1797996,
+        "body_tokens": 344,
+        "passages": 1
+      },
+      {
+        "page_id": 1799433,
+        "body_tokens": 146,
+        "passages": 1
+      },
+      {
+        "page_id": 1801661,
+        "body_tokens": 100,
+        "passages": 1
+      },
+      {
+        "page_id": 1802802,
+        "body_tokens": 129,
+        "passages": 1
+      },
+      {
+        "page_id": 1803974,
+        "body_tokens": 650,
+        "passages": 2
+      },
+      {
+        "page_id": 1804840,
+        "body_tokens": 52,
+        "passages": 1
+      },
+      {
+        "page_id": 1805233,
+        "body_tokens": 691,
+        "passages": 2
+      },
+      {
+        "page_id": 1808496,
+        "body_tokens": 55,
+        "passages": 1
+      },
+      {
+        "page_id": 1818568,
+        "body_tokens": 214,
+        "passages": 1
+      },
+      {
+        "page_id": 1820658,
+        "body_tokens": 608,
+        "passages": 2
+      },
+      {
+        "page_id": 1824854,
+        "body_tokens": 41,
+        "passages": 1
+      },
+      {
+        "page_id": 1831846,
+        "body_tokens": 643,
+        "passages": 2
+      },
+      {
+        "page_id": 1833157,
+        "body_tokens": 116,
+        "passages": 1
+      },
+      {
+        "page_id": 1833386,
+        "body_tokens": 61,
+        "passages": 1
+      },
+      {
+        "page_id": 1834664,
+        "body_tokens": 169,
+        "passages": 1
+      },
+      {
+        "page_id": 1835993,
+        "body_tokens": 110,
+        "passages": 1
+      },
+      {
+        "page_id": 1839702,
+        "body_tokens": 46,
+        "passages": 1
+      },
+      {
+        "page_id": 1842504,
+        "body_tokens": 234,
+        "passages": 1
+      },
+      {
+        "page_id": 1843249,
+        "body_tokens": 227,
+        "passages": 1
+      },
+      {
+        "page_id": 1843801,
+        "body_tokens": 840,
+        "passages": 3
+      },
+      {
+        "page_id": 1846472,
+        "body_tokens": 176,
+        "passages": 1
+      },
+      {
+        "page_id": 1853292,
+        "body_tokens": 8,
+        "passages": 1
+      },
+      {
+        "page_id": 1853456,
+        "body_tokens": 322,
+        "passages": 1
+      },
+      {
+        "page_id": 1857499,
+        "body_tokens": 16,
+        "passages": 1
+      },
+      {
+        "page_id": 1859964,
+        "body_tokens": 29,
+        "passages": 1
+      },
+      {
+        "page_id": 1860932,
+        "body_tokens": 90,
+        "passages": 1
+      },
+      {
+        "page_id": 1861570,
+        "body_tokens": 41,
+        "passages": 1
+      },
+      {
+        "page_id": 1863401,
+        "body_tokens": 7,
+        "passages": 1
+      },
+      {
+        "page_id": 1866206,
+        "body_tokens": 2271,
+        "passages": 7
+      },
+      {
+        "page_id": 1866996,
+        "body_tokens": 557,
+        "passages": 2
+      },
+      {
+        "page_id": 1873221,
+        "body_tokens": 227,
+        "passages": 1
+      },
+      {
+        "page_id": 1878886,
+        "body_tokens": 55,
+        "passages": 1
+      },
+      {
+        "page_id": 1881094,
+        "body_tokens": 153,
+        "passages": 1
+      },
+      {
+        "page_id": 1892764,
+        "body_tokens": 215,
+        "passages": 1
+      },
+      {
+        "page_id": 1894804,
+        "body_tokens": 616,
+        "passages": 2
+      },
+      {
+        "page_id": 1899457,
+        "body_tokens": 222,
+        "passages": 1
+      },
+      {
+        "page_id": 1899608,
+        "body_tokens": 113,
+        "passages": 1
+      },
+      {
+        "page_id": 1903448,
+        "body_tokens": 260,
+        "passages": 1
+      },
+      {
+        "page_id": 1903466,
+        "body_tokens": 82,
+        "passages": 1
+      },
+      {
+        "page_id": 1914845,
+        "body_tokens": 160,
+        "passages": 1
+      },
+      {
+        "page_id": 1917258,
+        "body_tokens": 112,
+        "passages": 1
+      },
+      {
+        "page_id": 1918522,
+        "body_tokens": 100,
+        "passages": 1
+      },
+      {
+        "page_id": 1919122,
+        "body_tokens": 427,
+        "passages": 2
+      },
+      {
+        "page_id": 1922674,
+        "body_tokens": 95,
+        "passages": 1
+      },
+      {
+        "page_id": 1924939,
+        "body_tokens": 90,
+        "passages": 1
+      },
+      {
+        "page_id": 1927877,
+        "body_tokens": 740,
+        "passages": 3
+      },
+      {
+        "page_id": 1928554,
+        "body_tokens": 34,
+        "passages": 1
+      },
+      {
+        "page_id": 1928772,
+        "body_tokens": 50,
+        "passages": 1
+      },
+      {
+        "page_id": 1930542,
+        "body_tokens": 48,
+        "passages": 1
+      }
+    ]
+  },
+  "tokenization": {
+    "e5": {
+      "title_pieces": 47,
+      "inflected_pieces": 61,
+      "inflected_more_pieces": 12,
+      "inflected_same_pieces": 8,
+      "inflected_fewer_pieces": 0
+    },
+    "finbert": {
+      "title_pieces": 27,
+      "inflected_pieces": 42,
+      "inflected_more_pieces": 15,
+      "inflected_same_pieces": 5,
+      "inflected_fewer_pieces": 0
+    }
+  },
+  "rankings": {
+    "exact_title": {
+      "queries": 20,
+      "raw_bm25": {
+        "mrr_at_10": 0.8666666666666667,
+        "hits_at_1": 15,
+        "hits_at_10": 20
+      },
+      "lemmatized_bm25": {
+        "mrr_at_10": 0.8375,
+        "hits_at_1": 15,
+        "hits_at_10": 20
+      },
+      "multilingual_e5_small": {
+        "mrr_at_10": 0.9666666666666667,
+        "hits_at_1": 19,
+        "hits_at_10": 20
+      },
+      "dense_vs_bm25": {
+        "raw_bm25": {
+          "higher_rr_at_10": 5,
+          "same_rr_at_10": 14,
+          "lower_rr_at_10": 1,
+          "mean_rr_at_10_change": 0.1
+        },
+        "lemmatized_bm25": {
+          "higher_rr_at_10": 5,
+          "same_rr_at_10": 14,
+          "lower_rr_at_10": 1,
+          "mean_rr_at_10_change": 0.12916666666666668
+        }
+      }
+    },
+    "finnish_inflection": {
+      "queries": 20,
+      "raw_bm25": {
+        "mrr_at_10": 0.0,
+        "hits_at_1": 0,
+        "hits_at_10": 0
+      },
+      "lemmatized_bm25": {
+        "mrr_at_10": 0.5666666666666667,
+        "hits_at_1": 11,
+        "hits_at_10": 12
+      },
+      "multilingual_e5_small": {
+        "mrr_at_10": 0.8416666666666667,
+        "hits_at_1": 15,
+        "hits_at_10": 19
+      },
+      "dense_vs_bm25": {
+        "raw_bm25": {
+          "higher_rr_at_10": 19,
+          "same_rr_at_10": 1,
+          "lower_rr_at_10": 0,
+          "mean_rr_at_10_change": 0.8416666666666667
+        },
+        "lemmatized_bm25": {
+          "higher_rr_at_10": 8,
+          "same_rr_at_10": 9,
+          "lower_rr_at_10": 3,
+          "mean_rr_at_10_change": 0.275
+        }
+      }
+    },
+    "matched_nonword": {
+      "queries": 20,
+      "raw_bm25": {
+        "mrr_at_10": 0.0,
+        "hits_at_1": 0,
+        "hits_at_10": 0
+      },
+      "lemmatized_bm25": {
+        "mrr_at_10": 0.0,
+        "hits_at_1": 0,
+        "hits_at_10": 0
+      },
+      "multilingual_e5_small": {
+        "mrr_at_10": 0.5695833333333333,
+        "hits_at_1": 9,
+        "hits_at_10": 16
+      },
+      "dense_vs_bm25": {
+        "raw_bm25": {
+          "higher_rr_at_10": 16,
+          "same_rr_at_10": 4,
+          "lower_rr_at_10": 0,
+          "mean_rr_at_10_change": 0.5695833333333333
+        },
+        "lemmatized_bm25": {
+          "higher_rr_at_10": 16,
+          "same_rr_at_10": 4,
+          "lower_rr_at_10": 0,
+          "mean_rr_at_10_change": 0.5695833333333333
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "page_id": 172362,
+      "title": "Hulluus",
+      "revision_id": 24042451,
+      "queries": {
+        "exact_title": {
+          "word": "Hulluus",
+          "raw_bm25": {
+            "query_token": "hulluus",
+            "target_rank_worst": 2
+          },
+          "lemmatized_bm25": {
+            "query_token": "hulluus",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.819503,
+            "top_10": [
+              {
+                "page_id": 172362,
+                "cosine": 0.819503
+              },
+              {
+                "page_id": 428217,
+                "cosine": 0.800026
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.792888
+              },
+              {
+                "page_id": 6491,
+                "cosine": 0.787044
+              },
+              {
+                "page_id": 1218549,
+                "cosine": 0.780473
+              },
+              {
+                "page_id": 1450515,
+                "cosine": 0.779307
+              },
+              {
+                "page_id": 367722,
+                "cosine": 0.778693
+              },
+              {
+                "page_id": 1820658,
+                "cosine": 0.778624
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.778471
+              },
+              {
+                "page_id": 9429,
+                "cosine": 0.777247
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Hul",
+              "lu",
+              "us"
+            ],
+            "finbert": [
+              "Hull",
+              "##uus"
+            ]
+          }
+        },
+        "finnish_inflection": {
+          "word": "Hulluudessa",
+          "raw_bm25": {
+            "query_token": "hulluudessa",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "hulluus",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.842924,
+            "top_10": [
+              {
+                "page_id": 172362,
+                "cosine": 0.842924
+              },
+              {
+                "page_id": 428217,
+                "cosine": 0.832096
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.812683
+              },
+              {
+                "page_id": 5616,
+                "cosine": 0.811348
+              },
+              {
+                "page_id": 1400492,
+                "cosine": 0.810124
+              },
+              {
+                "page_id": 13485,
+                "cosine": 0.808941
+              },
+              {
+                "page_id": 4772,
+                "cosine": 0.807174
+              },
+              {
+                "page_id": 9429,
+                "cosine": 0.80663
+              },
+              {
+                "page_id": 800521,
+                "cosine": 0.805721
+              },
+              {
+                "page_id": 6491,
+                "cosine": 0.805452
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Hul",
+              "l",
+              "uudessa"
+            ],
+            "finbert": [
+              "Hull",
+              "##uudessa"
+            ]
+          }
+        },
+        "matched_nonword": {
+          "word": "Hulluumijse",
+          "raw_bm25": {
+            "query_token": "hulluumijse",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "hulluumijse",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.811189,
+            "top_10": [
+              {
+                "page_id": 172362,
+                "cosine": 0.811189
+              },
+              {
+                "page_id": 428217,
+                "cosine": 0.811166
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.807804
+              },
+              {
+                "page_id": 1044107,
+                "cosine": 0.804108
+              },
+              {
+                "page_id": 1539702,
+                "cosine": 0.802629
+              },
+              {
+                "page_id": 13485,
+                "cosine": 0.799632
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.798356
+              },
+              {
+                "page_id": 750316,
+                "cosine": 0.796727
+              },
+              {
+                "page_id": 145822,
+                "cosine": 0.79663
+              },
+              {
+                "page_id": 1384843,
+                "cosine": 0.794717
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "page_id": 224406,
+      "title": "Liike",
+      "revision_id": 22265925,
+      "queries": {
+        "exact_title": {
+          "word": "Liike",
+          "raw_bm25": {
+            "query_token": "liike",
+            "target_rank_worst": 2
+          },
+          "lemmatized_bm25": {
+            "query_token": "liike",
+            "target_rank_worst": 4
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.924035,
+            "top_10": [
+              {
+                "page_id": 224406,
+                "cosine": 0.924035
+              },
+              {
+                "page_id": 440780,
+                "cosine": 0.8841
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.823485
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.821566
+              },
+              {
+                "page_id": 148674,
+                "cosine": 0.81128
+              },
+              {
+                "page_id": 46330,
+                "cosine": 0.803411
+              },
+              {
+                "page_id": 1574395,
+                "cosine": 0.800387
+              },
+              {
+                "page_id": 738,
+                "cosine": 0.800209
+              },
+              {
+                "page_id": 9428,
+                "cosine": 0.796104
+              },
+              {
+                "page_id": 858547,
+                "cosine": 0.795984
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Liike"
+            ],
+            "finbert": [
+              "Liike"
+            ]
+          }
+        },
+        "finnish_inflection": {
+          "word": "Liikkeessä",
+          "raw_bm25": {
+            "query_token": "liikkeessä",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "liikkeessä",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 25,
+            "target_rank_worst": 25,
+            "target_cosine": 0.808619,
+            "top_10": [
+              {
+                "page_id": 102481,
+                "cosine": 0.84287
+              },
+              {
+                "page_id": 1278339,
+                "cosine": 0.823293
+              },
+              {
+                "page_id": 440780,
+                "cosine": 0.822799
+              },
+              {
+                "page_id": 291171,
+                "cosine": 0.821665
+              },
+              {
+                "page_id": 573830,
+                "cosine": 0.819714
+              },
+              {
+                "page_id": 1196856,
+                "cosine": 0.819269
+              },
+              {
+                "page_id": 6491,
+                "cosine": 0.818945
+              },
+              {
+                "page_id": 915244,
+                "cosine": 0.81773
+              },
+              {
+                "page_id": 654285,
+                "cosine": 0.816576
+              },
+              {
+                "page_id": 4889,
+                "cosine": 0.816229
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Li",
+              "ikke",
+              "essä"
+            ],
+            "finbert": [
+              "Liik",
+              "##keessä"
+            ]
+          }
+        },
+        "matched_nonword": {
+          "word": "Liidköejpo",
+          "raw_bm25": {
+            "query_token": "liidköejpo",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "liidköejpo",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 36,
+            "target_rank_worst": 36,
+            "target_cosine": 0.794557,
+            "top_10": [
+              {
+                "page_id": 102481,
+                "cosine": 0.828407
+              },
+              {
+                "page_id": 750316,
+                "cosine": 0.821906
+              },
+              {
+                "page_id": 6400,
+                "cosine": 0.818162
+              },
+              {
+                "page_id": 836287,
+                "cosine": 0.813553
+              },
+              {
+                "page_id": 147473,
+                "cosine": 0.812552
+              },
+              {
+                "page_id": 59391,
+                "cosine": 0.812347
+              },
+              {
+                "page_id": 1866206,
+                "cosine": 0.80945
+              },
+              {
+                "page_id": 13485,
+                "cosine": 0.808223
+              },
+              {
+                "page_id": 347974,
+                "cosine": 0.807667
+              },
+              {
+                "page_id": 1635029,
+                "cosine": 0.806457
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "page_id": 1348072,
+      "title": "Räjähdys",
+      "revision_id": 23739612,
+      "queries": {
+        "exact_title": {
+          "word": "Räjähdys",
+          "raw_bm25": {
+            "query_token": "räjähdys",
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "räjähdys",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.886905,
+            "top_10": [
+              {
+                "page_id": 1348072,
+                "cosine": 0.886905
+              },
+              {
+                "page_id": 1580873,
+                "cosine": 0.860727
+              },
+              {
+                "page_id": 107743,
+                "cosine": 0.858506
+              },
+              {
+                "page_id": 34210,
+                "cosine": 0.814663
+              },
+              {
+                "page_id": 13485,
+                "cosine": 0.810925
+              },
+              {
+                "page_id": 440780,
+                "cosine": 0.808004
+              },
+              {
+                "page_id": 836287,
+                "cosine": 0.807576
+              },
+              {
+                "page_id": 1450515,
+                "cosine": 0.807309
+              },
+              {
+                "page_id": 323058,
+                "cosine": 0.807159
+              },
+              {
+                "page_id": 46330,
+                "cosine": 0.805928
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁R",
+              "äjä",
+              "hdy",
+              "s"
+            ],
+            "finbert": [
+              "Räjähdys"
+            ]
+          }
+        },
+        "finnish_inflection": {
+          "word": "Räjähdyksessä",
+          "raw_bm25": {
+            "query_token": "räjähdyksessä",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "räjähdys",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.857286,
+            "top_10": [
+              {
+                "page_id": 1348072,
+                "cosine": 0.857286
+              },
+              {
+                "page_id": 107743,
+                "cosine": 0.841039
+              },
+              {
+                "page_id": 1580873,
+                "cosine": 0.839294
+              },
+              {
+                "page_id": 60787,
+                "cosine": 0.813186
+              },
+              {
+                "page_id": 34210,
+                "cosine": 0.812022
+              },
+              {
+                "page_id": 4772,
+                "cosine": 0.811455
+              },
+              {
+                "page_id": 495687,
+                "cosine": 0.807815
+              },
+              {
+                "page_id": 1278339,
+                "cosine": 0.806979
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.806236
+              },
+              {
+                "page_id": 303146,
+                "cosine": 0.803906
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁R",
+              "äjä",
+              "hd",
+              "yksessä"
+            ],
+            "finbert": [
+              "Räjähd",
+              "##yksessä"
+            ]
+          }
+        },
+        "matched_nonword": {
+          "word": "Räjähdyfridsy",
+          "raw_bm25": {
+            "query_token": "räjähdyfridsy",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "räjähdyfridsy",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.845244,
+            "top_10": [
+              {
+                "page_id": 1348072,
+                "cosine": 0.845244
+              },
+              {
+                "page_id": 107743,
+                "cosine": 0.836836
+              },
+              {
+                "page_id": 1580873,
+                "cosine": 0.831674
+              },
+              {
+                "page_id": 4772,
+                "cosine": 0.806533
+              },
+              {
+                "page_id": 13485,
+                "cosine": 0.806121
+              },
+              {
+                "page_id": 6491,
+                "cosine": 0.803147
+              },
+              {
+                "page_id": 77543,
+                "cosine": 0.801662
+              },
+              {
+                "page_id": 1747057,
+                "cosine": 0.80069
+              },
+              {
+                "page_id": 4889,
+                "cosine": 0.799575
+              },
+              {
+                "page_id": 124359,
+                "cosine": 0.798987
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "page_id": 1834664,
+      "title": "Kysymys",
+      "revision_id": 24000766,
+      "queries": {
+        "exact_title": {
+          "word": "Kysymys",
+          "raw_bm25": {
+            "query_token": "kysymys",
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "kysymys",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.864967,
+            "top_10": [
+              {
+                "page_id": 1834664,
+                "cosine": 0.864967
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.84
+              },
+              {
+                "page_id": 9429,
+                "cosine": 0.838216
+              },
+              {
+                "page_id": 451691,
+                "cosine": 0.826574
+              },
+              {
+                "page_id": 77543,
+                "cosine": 0.826156
+              },
+              {
+                "page_id": 11237,
+                "cosine": 0.825943
+              },
+              {
+                "page_id": 1894804,
+                "cosine": 0.824896
+              },
+              {
+                "page_id": 1156403,
+                "cosine": 0.824689
+              },
+              {
+                "page_id": 4889,
+                "cosine": 0.824647
+              },
+              {
+                "page_id": 1278339,
+                "cosine": 0.823665
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Kysy",
+              "mys"
+            ],
+            "finbert": [
+              "Kysymys"
+            ]
+          }
+        },
+        "finnish_inflection": {
+          "word": "Kysymyksessä",
+          "raw_bm25": {
+            "query_token": "kysymyksessä",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "kysymys",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.855628,
+            "top_10": [
+              {
+                "page_id": 1834664,
+                "cosine": 0.855628
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.84378
+              },
+              {
+                "page_id": 9429,
+                "cosine": 0.83962
+              },
+              {
+                "page_id": 1894804,
+                "cosine": 0.833432
+              },
+              {
+                "page_id": 983,
+                "cosine": 0.8315
+              },
+              {
+                "page_id": 11237,
+                "cosine": 0.82944
+              },
+              {
+                "page_id": 451691,
+                "cosine": 0.829049
+              },
+              {
+                "page_id": 1156403,
+                "cosine": 0.826204
+              },
+              {
+                "page_id": 1370951,
+                "cosine": 0.82589
+              },
+              {
+                "page_id": 732008,
+                "cosine": 0.825026
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Kysy",
+              "m",
+              "yksessä"
+            ],
+            "finbert": [
+              "Kysym",
+              "##yksessä"
+            ]
+          }
+        },
+        "matched_nonword": {
+          "word": "Kysymygfulsa",
+          "raw_bm25": {
+            "query_token": "kysymygfulsa",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "kysymygfulsa",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.84174,
+            "top_10": [
+              {
+                "page_id": 1834664,
+                "cosine": 0.84174
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.826956
+              },
+              {
+                "page_id": 9429,
+                "cosine": 0.826122
+              },
+              {
+                "page_id": 6491,
+                "cosine": 0.819983
+              },
+              {
+                "page_id": 1894804,
+                "cosine": 0.819776
+              },
+              {
+                "page_id": 983,
+                "cosine": 0.818886
+              },
+              {
+                "page_id": 11237,
+                "cosine": 0.818417
+              },
+              {
+                "page_id": 367722,
+                "cosine": 0.81384
+              },
+              {
+                "page_id": 4889,
+                "cosine": 0.813053
+              },
+              {
+                "page_id": 732008,
+                "cosine": 0.811772
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "page_id": 25798,
+      "title": "Viesti",
+      "revision_id": 23504287,
+      "queries": {
+        "exact_title": {
+          "word": "Viesti",
+          "raw_bm25": {
+            "query_token": "viesti",
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "viesti",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.918138,
+            "top_10": [
+              {
+                "page_id": 25798,
+                "cosine": 0.918138
+              },
+              {
+                "page_id": 1167570,
+                "cosine": 0.861389
+              },
+              {
+                "page_id": 7494,
+                "cosine": 0.845207
+              },
+              {
+                "page_id": 435349,
+                "cosine": 0.825232
+              },
+              {
+                "page_id": 1122744,
+                "cosine": 0.822671
+              },
+              {
+                "page_id": 410617,
+                "cosine": 0.821477
+              },
+              {
+                "page_id": 858547,
+                "cosine": 0.817068
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.808587
+              },
+              {
+                "page_id": 670296,
+                "cosine": 0.80674
+              },
+              {
+                "page_id": 19562,
+                "cosine": 0.804667
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Viesti"
+            ],
+            "finbert": [
+              "Viesti"
+            ]
+          }
+        },
+        "finnish_inflection": {
+          "word": "Viestissä",
+          "raw_bm25": {
+            "query_token": "viestissä",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "viesti",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.894953,
+            "top_10": [
+              {
+                "page_id": 25798,
+                "cosine": 0.894953
+              },
+              {
+                "page_id": 1167570,
+                "cosine": 0.857764
+              },
+              {
+                "page_id": 7494,
+                "cosine": 0.839973
+              },
+              {
+                "page_id": 435349,
+                "cosine": 0.829196
+              },
+              {
+                "page_id": 1122744,
+                "cosine": 0.827681
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.82118
+              },
+              {
+                "page_id": 410617,
+                "cosine": 0.819532
+              },
+              {
+                "page_id": 1156403,
+                "cosine": 0.817434
+              },
+              {
+                "page_id": 1903448,
+                "cosine": 0.813147
+              },
+              {
+                "page_id": 19562,
+                "cosine": 0.812762
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Viesti",
+              "ssä"
+            ],
+            "finbert": [
+              "Viesti",
+              "##ssä"
+            ]
+          }
+        },
+        "matched_nonword": {
+          "word": "Viestibwa",
+          "raw_bm25": {
+            "query_token": "viestibwa",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "viestibwa",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.831524,
+            "top_10": [
+              {
+                "page_id": 25798,
+                "cosine": 0.831524
+              },
+              {
+                "page_id": 7494,
+                "cosine": 0.80897
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.80397
+              },
+              {
+                "page_id": 435349,
+                "cosine": 0.801728
+              },
+              {
+                "page_id": 1122744,
+                "cosine": 0.800023
+              },
+              {
+                "page_id": 1167570,
+                "cosine": 0.797791
+              },
+              {
+                "page_id": 21259,
+                "cosine": 0.791549
+              },
+              {
+                "page_id": 11237,
+                "cosine": 0.786905
+              },
+              {
+                "page_id": 19562,
+                "cosine": 0.786145
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.786033
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "page_id": 295786,
+      "title": "Syli",
+      "revision_id": 24329662,
+      "queries": {
+        "exact_title": {
+          "word": "Syli",
+          "raw_bm25": {
+            "query_token": "syli",
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "syli",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.830894,
+            "top_10": [
+              {
+                "page_id": 295786,
+                "cosine": 0.830894
+              },
+              {
+                "page_id": 1720248,
+                "cosine": 0.821384
+              },
+              {
+                "page_id": 57653,
+                "cosine": 0.798718
+              },
+              {
+                "page_id": 1539702,
+                "cosine": 0.796936
+              },
+              {
+                "page_id": 224406,
+                "cosine": 0.793846
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.793491
+              },
+              {
+                "page_id": 1006127,
+                "cosine": 0.784094
+              },
+              {
+                "page_id": 1278339,
+                "cosine": 0.783353
+              },
+              {
+                "page_id": 1698902,
+                "cosine": 0.782612
+              },
+              {
+                "page_id": 403413,
+                "cosine": 0.779711
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Sy",
+              "li"
+            ],
+            "finbert": [
+              "Syl",
+              "##i"
+            ]
+          }
+        },
+        "finnish_inflection": {
+          "word": "Sylissä",
+          "raw_bm25": {
+            "query_token": "sylissä",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "syli",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.846497,
+            "top_10": [
+              {
+                "page_id": 295786,
+                "cosine": 0.846497
+              },
+              {
+                "page_id": 57653,
+                "cosine": 0.838226
+              },
+              {
+                "page_id": 688750,
+                "cosine": 0.821999
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.821225
+              },
+              {
+                "page_id": 1720248,
+                "cosine": 0.816253
+              },
+              {
+                "page_id": 1278339,
+                "cosine": 0.812633
+              },
+              {
+                "page_id": 1691598,
+                "cosine": 0.811702
+              },
+              {
+                "page_id": 1574395,
+                "cosine": 0.810931
+              },
+              {
+                "page_id": 132039,
+                "cosine": 0.808569
+              },
+              {
+                "page_id": 403413,
+                "cosine": 0.806234
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Sy",
+              "li",
+              "ssä"
+            ],
+            "finbert": [
+              "Syl",
+              "##issä"
+            ]
+          }
+        },
+        "matched_nonword": {
+          "word": "Sylidra",
+          "raw_bm25": {
+            "query_token": "sylidra",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "sylidra",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 2,
+            "target_rank_worst": 2,
+            "target_cosine": 0.7912,
+            "top_10": [
+              {
+                "page_id": 413223,
+                "cosine": 0.792013
+              },
+              {
+                "page_id": 295786,
+                "cosine": 0.7912
+              },
+              {
+                "page_id": 57653,
+                "cosine": 0.781037
+              },
+              {
+                "page_id": 323058,
+                "cosine": 0.774375
+              },
+              {
+                "page_id": 209317,
+                "cosine": 0.769347
+              },
+              {
+                "page_id": 311824,
+                "cosine": 0.769228
+              },
+              {
+                "page_id": 1472693,
+                "cosine": 0.768188
+              },
+              {
+                "page_id": 403413,
+                "cosine": 0.767984
+              },
+              {
+                "page_id": 132039,
+                "cosine": 0.767561
+              },
+              {
+                "page_id": 91992,
+                "cosine": 0.766565
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "page_id": 8888,
+      "title": "Ruoka",
+      "revision_id": 24389903,
+      "queries": {
+        "exact_title": {
+          "word": "Ruoka",
+          "raw_bm25": {
+            "query_token": "ruoka",
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "ruoka",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.870147,
+            "top_10": [
+              {
+                "page_id": 8888,
+                "cosine": 0.870147
+              },
+              {
+                "page_id": 980694,
+                "cosine": 0.8522
+              },
+              {
+                "page_id": 57653,
+                "cosine": 0.838931
+              },
+              {
+                "page_id": 836287,
+                "cosine": 0.813307
+              },
+              {
+                "page_id": 224406,
+                "cosine": 0.811639
+              },
+              {
+                "page_id": 258635,
+                "cosine": 0.808778
+              },
+              {
+                "page_id": 260717,
+                "cosine": 0.808345
+              },
+              {
+                "page_id": 9428,
+                "cosine": 0.805848
+              },
+              {
+                "page_id": 1643182,
+                "cosine": 0.805701
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.805228
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Ruoka"
+            ],
+            "finbert": [
+              "Ruoka"
+            ]
+          }
+        },
+        "finnish_inflection": {
+          "word": "Ruuassa",
+          "raw_bm25": {
+            "query_token": "ruuassa",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "ruoka",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 3,
+            "target_rank_worst": 3,
+            "target_cosine": 0.819701,
+            "top_10": [
+              {
+                "page_id": 6491,
+                "cosine": 0.824381
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.819822
+              },
+              {
+                "page_id": 8888,
+                "cosine": 0.819701
+              },
+              {
+                "page_id": 565200,
+                "cosine": 0.812898
+              },
+              {
+                "page_id": 980694,
+                "cosine": 0.81107
+              },
+              {
+                "page_id": 57653,
+                "cosine": 0.809324
+              },
+              {
+                "page_id": 24524,
+                "cosine": 0.807601
+              },
+              {
+                "page_id": 1574395,
+                "cosine": 0.807488
+              },
+              {
+                "page_id": 1099726,
+                "cosine": 0.799999
+              },
+              {
+                "page_id": 132039,
+                "cosine": 0.799742
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Ruu",
+              "assa"
+            ],
+            "finbert": [
+              "Ruu",
+              "##assa"
+            ]
+          }
+        },
+        "matched_nonword": {
+          "word": "Reuehpa",
+          "raw_bm25": {
+            "query_token": "reuehpa",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "reuehpa",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 10,
+            "target_rank_worst": 10,
+            "target_cosine": 0.783694,
+            "top_10": [
+              {
+                "page_id": 102481,
+                "cosine": 0.804594
+              },
+              {
+                "page_id": 1539702,
+                "cosine": 0.800546
+              },
+              {
+                "page_id": 132039,
+                "cosine": 0.795026
+              },
+              {
+                "page_id": 13485,
+                "cosine": 0.793398
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.792888
+              },
+              {
+                "page_id": 1698918,
+                "cosine": 0.792257
+              },
+              {
+                "page_id": 311824,
+                "cosine": 0.790755
+              },
+              {
+                "page_id": 6400,
+                "cosine": 0.789323
+              },
+              {
+                "page_id": 60925,
+                "cosine": 0.783909
+              },
+              {
+                "page_id": 8888,
+                "cosine": 0.783694
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "page_id": 61735,
+      "title": "Tulevaisuus",
+      "revision_id": 22816838,
+      "queries": {
+        "exact_title": {
+          "word": "Tulevaisuus",
+          "raw_bm25": {
+            "query_token": "tulevaisuus",
+            "target_rank_worst": 2
+          },
+          "lemmatized_bm25": {
+            "query_token": "tulevaisuus",
+            "target_rank_worst": 2
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.888576,
+            "top_10": [
+              {
+                "page_id": 61735,
+                "cosine": 0.888576
+              },
+              {
+                "page_id": 13485,
+                "cosine": 0.833673
+              },
+              {
+                "page_id": 4772,
+                "cosine": 0.830174
+              },
+              {
+                "page_id": 5616,
+                "cosine": 0.830066
+              },
+              {
+                "page_id": 9428,
+                "cosine": 0.829743
+              },
+              {
+                "page_id": 1404069,
+                "cosine": 0.825507
+              },
+              {
+                "page_id": 77543,
+                "cosine": 0.825441
+              },
+              {
+                "page_id": 61736,
+                "cosine": 0.825345
+              },
+              {
+                "page_id": 11237,
+                "cosine": 0.824784
+              },
+              {
+                "page_id": 4889,
+                "cosine": 0.823957
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Tule",
+              "va",
+              "isuus"
+            ],
+            "finbert": [
+              "Tulevaisuus"
+            ]
+          }
+        },
+        "finnish_inflection": {
+          "word": "Tulevaisuudessa",
+          "raw_bm25": {
+            "query_token": "tulevaisuudessa",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "tulevaisuudessa",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.869718,
+            "top_10": [
+              {
+                "page_id": 61735,
+                "cosine": 0.869718
+              },
+              {
+                "page_id": 1404069,
+                "cosine": 0.839341
+              },
+              {
+                "page_id": 4772,
+                "cosine": 0.834912
+              },
+              {
+                "page_id": 308993,
+                "cosine": 0.830879
+              },
+              {
+                "page_id": 13485,
+                "cosine": 0.827111
+              },
+              {
+                "page_id": 1278339,
+                "cosine": 0.825241
+              },
+              {
+                "page_id": 107743,
+                "cosine": 0.825032
+              },
+              {
+                "page_id": 1703267,
+                "cosine": 0.82336
+              },
+              {
+                "page_id": 4889,
+                "cosine": 0.823266
+              },
+              {
+                "page_id": 1400492,
+                "cosine": 0.82252
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Tule",
+              "va",
+              "isuudessa"
+            ],
+            "finbert": [
+              "Tulevaisuudessa"
+            ]
+          }
+        },
+        "matched_nonword": {
+          "word": "Tulevaisuutäkse",
+          "raw_bm25": {
+            "query_token": "tulevaisuutäkse",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "tulevaisuutäkse",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.867596,
+            "top_10": [
+              {
+                "page_id": 61735,
+                "cosine": 0.867596
+              },
+              {
+                "page_id": 13485,
+                "cosine": 0.837498
+              },
+              {
+                "page_id": 4772,
+                "cosine": 0.821388
+              },
+              {
+                "page_id": 107743,
+                "cosine": 0.821204
+              },
+              {
+                "page_id": 11237,
+                "cosine": 0.820896
+              },
+              {
+                "page_id": 654285,
+                "cosine": 0.81968
+              },
+              {
+                "page_id": 77543,
+                "cosine": 0.819229
+              },
+              {
+                "page_id": 1404069,
+                "cosine": 0.819193
+              },
+              {
+                "page_id": 19562,
+                "cosine": 0.818177
+              },
+              {
+                "page_id": 4889,
+                "cosine": 0.81585
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "page_id": 46085,
+      "title": "Seminaari",
+      "revision_id": 22173809,
+      "queries": {
+        "exact_title": {
+          "word": "Seminaari",
+          "raw_bm25": {
+            "query_token": "seminaari",
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "seminaari",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.905427,
+            "top_10": [
+              {
+                "page_id": 46085,
+                "cosine": 0.905427
+              },
+              {
+                "page_id": 769815,
+                "cosine": 0.849578
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.828502
+              },
+              {
+                "page_id": 243340,
+                "cosine": 0.819892
+              },
+              {
+                "page_id": 19562,
+                "cosine": 0.804818
+              },
+              {
+                "page_id": 472968,
+                "cosine": 0.800226
+              },
+              {
+                "page_id": 145822,
+                "cosine": 0.798147
+              },
+              {
+                "page_id": 11517,
+                "cosine": 0.797178
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.797086
+              },
+              {
+                "page_id": 1643182,
+                "cosine": 0.796302
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Se",
+              "mina",
+              "ari"
+            ],
+            "finbert": [
+              "Semin",
+              "##aari"
+            ]
+          }
+        },
+        "finnish_inflection": {
+          "word": "Seminaarissa",
+          "raw_bm25": {
+            "query_token": "seminaarissa",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "seminaarissa",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.87798,
+            "top_10": [
+              {
+                "page_id": 46085,
+                "cosine": 0.87798
+              },
+              {
+                "page_id": 769815,
+                "cosine": 0.859958
+              },
+              {
+                "page_id": 1324907,
+                "cosine": 0.828849
+              },
+              {
+                "page_id": 243340,
+                "cosine": 0.82882
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.828352
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.826448
+              },
+              {
+                "page_id": 472968,
+                "cosine": 0.822821
+              },
+              {
+                "page_id": 19562,
+                "cosine": 0.821659
+              },
+              {
+                "page_id": 6491,
+                "cosine": 0.818183
+              },
+              {
+                "page_id": 1278339,
+                "cosine": 0.818008
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Se",
+              "mina",
+              "ar",
+              "issa"
+            ],
+            "finbert": [
+              "Semin",
+              "##aarissa"
+            ]
+          }
+        },
+        "matched_nonword": {
+          "word": "Seminaarirgo",
+          "raw_bm25": {
+            "query_token": "seminaarirgo",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "seminaarirgo",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.833139,
+            "top_10": [
+              {
+                "page_id": 46085,
+                "cosine": 0.833139
+              },
+              {
+                "page_id": 769815,
+                "cosine": 0.821974
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.821416
+              },
+              {
+                "page_id": 243340,
+                "cosine": 0.79686
+              },
+              {
+                "page_id": 19562,
+                "cosine": 0.794928
+              },
+              {
+                "page_id": 323058,
+                "cosine": 0.789258
+              },
+              {
+                "page_id": 1324907,
+                "cosine": 0.789189
+              },
+              {
+                "page_id": 1588703,
+                "cosine": 0.786275
+              },
+              {
+                "page_id": 1122744,
+                "cosine": 0.785783
+              },
+              {
+                "page_id": 311824,
+                "cosine": 0.785669
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "page_id": 11237,
+      "title": "Totuus",
+      "revision_id": 24181849,
+      "queries": {
+        "exact_title": {
+          "word": "Totuus",
+          "raw_bm25": {
+            "query_token": "totuus",
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "totuus",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.850548,
+            "top_10": [
+              {
+                "page_id": 11237,
+                "cosine": 0.850548
+              },
+              {
+                "page_id": 9428,
+                "cosine": 0.829925
+              },
+              {
+                "page_id": 9429,
+                "cosine": 0.816696
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.81506
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.809275
+              },
+              {
+                "page_id": 33944,
+                "cosine": 0.808364
+              },
+              {
+                "page_id": 4772,
+                "cosine": 0.806339
+              },
+              {
+                "page_id": 983,
+                "cosine": 0.806051
+              },
+              {
+                "page_id": 573830,
+                "cosine": 0.804713
+              },
+              {
+                "page_id": 1643182,
+                "cosine": 0.804083
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Tot",
+              "uus"
+            ],
+            "finbert": [
+              "Totuus"
+            ]
+          }
+        },
+        "finnish_inflection": {
+          "word": "Totuudessa",
+          "raw_bm25": {
+            "query_token": "totuudessa",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "totuus",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.834226,
+            "top_10": [
+              {
+                "page_id": 11237,
+                "cosine": 0.834226
+              },
+              {
+                "page_id": 9428,
+                "cosine": 0.820878
+              },
+              {
+                "page_id": 9429,
+                "cosine": 0.817003
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.81555
+              },
+              {
+                "page_id": 77543,
+                "cosine": 0.815479
+              },
+              {
+                "page_id": 306406,
+                "cosine": 0.813547
+              },
+              {
+                "page_id": 1578366,
+                "cosine": 0.812494
+              },
+              {
+                "page_id": 1420685,
+                "cosine": 0.811607
+              },
+              {
+                "page_id": 1278339,
+                "cosine": 0.811409
+              },
+              {
+                "page_id": 983,
+                "cosine": 0.811157
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Tot",
+              "uudessa"
+            ],
+            "finbert": [
+              "Tot",
+              "##uudessa"
+            ]
+          }
+        },
+        "matched_nonword": {
+          "word": "Totuuhytsö",
+          "raw_bm25": {
+            "query_token": "totuuhytsö",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "totuuhytsö",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 2,
+            "target_rank_worst": 2,
+            "target_cosine": 0.823199,
+            "top_10": [
+              {
+                "page_id": 9428,
+                "cosine": 0.831988
+              },
+              {
+                "page_id": 11237,
+                "cosine": 0.823199
+              },
+              {
+                "page_id": 13485,
+                "cosine": 0.814954
+              },
+              {
+                "page_id": 1404387,
+                "cosine": 0.814711
+              },
+              {
+                "page_id": 9429,
+                "cosine": 0.814446
+              },
+              {
+                "page_id": 210074,
+                "cosine": 0.814069
+              },
+              {
+                "page_id": 1420685,
+                "cosine": 0.812886
+              },
+              {
+                "page_id": 997993,
+                "cosine": 0.808469
+              },
+              {
+                "page_id": 1180,
+                "cosine": 0.808003
+              },
+              {
+                "page_id": 732008,
+                "cosine": 0.807743
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "page_id": 17488,
+      "title": "Ilma",
+      "revision_id": 23701103,
+      "queries": {
+        "exact_title": {
+          "word": "Ilma",
+          "raw_bm25": {
+            "query_token": "ilma",
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "ilma",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.848042,
+            "top_10": [
+              {
+                "page_id": 17488,
+                "cosine": 0.848042
+              },
+              {
+                "page_id": 13485,
+                "cosine": 0.834111
+              },
+              {
+                "page_id": 1574395,
+                "cosine": 0.804735
+              },
+              {
+                "page_id": 224406,
+                "cosine": 0.797915
+              },
+              {
+                "page_id": 107743,
+                "cosine": 0.794001
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.793493
+              },
+              {
+                "page_id": 5616,
+                "cosine": 0.793029
+              },
+              {
+                "page_id": 91992,
+                "cosine": 0.790305
+              },
+              {
+                "page_id": 9429,
+                "cosine": 0.787811
+              },
+              {
+                "page_id": 1580873,
+                "cosine": 0.785361
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Ilma"
+            ],
+            "finbert": [
+              "Ilma"
+            ]
+          }
+        },
+        "finnish_inflection": {
+          "word": "Ilmassa",
+          "raw_bm25": {
+            "query_token": "ilmassa",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "ilma",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 2,
+            "target_rank_worst": 2,
+            "target_cosine": 0.805161,
+            "top_10": [
+              {
+                "page_id": 13485,
+                "cosine": 0.805451
+              },
+              {
+                "page_id": 17488,
+                "cosine": 0.805161
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.788518
+              },
+              {
+                "page_id": 1511044,
+                "cosine": 0.784572
+              },
+              {
+                "page_id": 26918,
+                "cosine": 0.782004
+              },
+              {
+                "page_id": 1252695,
+                "cosine": 0.781777
+              },
+              {
+                "page_id": 85279,
+                "cosine": 0.779255
+              },
+              {
+                "page_id": 1580873,
+                "cosine": 0.778897
+              },
+              {
+                "page_id": 1574395,
+                "cosine": 0.77798
+              },
+              {
+                "page_id": 7809,
+                "cosine": 0.77586
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Il",
+              "massa"
+            ],
+            "finbert": [
+              "Ilma",
+              "##ssa"
+            ]
+          }
+        },
+        "matched_nonword": {
+          "word": "Ilmowha",
+          "raw_bm25": {
+            "query_token": "ilmowha",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "ilmowha",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 8,
+            "target_rank_worst": 8,
+            "target_cosine": 0.763946,
+            "top_10": [
+              {
+                "page_id": 413223,
+                "cosine": 0.792945
+              },
+              {
+                "page_id": 13485,
+                "cosine": 0.790509
+              },
+              {
+                "page_id": 1539702,
+                "cosine": 0.776997
+              },
+              {
+                "page_id": 1698918,
+                "cosine": 0.774877
+              },
+              {
+                "page_id": 224406,
+                "cosine": 0.768247
+              },
+              {
+                "page_id": 1635029,
+                "cosine": 0.768213
+              },
+              {
+                "page_id": 1122744,
+                "cosine": 0.764463
+              },
+              {
+                "page_id": 17488,
+                "cosine": 0.763946
+              },
+              {
+                "page_id": 1511044,
+                "cosine": 0.7639
+              },
+              {
+                "page_id": 451826,
+                "cosine": 0.763895
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "page_id": 1873221,
+      "title": "Epävarmuus",
+      "revision_id": 24057655,
+      "queries": {
+        "exact_title": {
+          "word": "Epävarmuus",
+          "raw_bm25": {
+            "query_token": "epävarmuus",
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "epävarmuus",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.87088,
+            "top_10": [
+              {
+                "page_id": 1873221,
+                "cosine": 0.87088
+              },
+              {
+                "page_id": 77543,
+                "cosine": 0.810648
+              },
+              {
+                "page_id": 13485,
+                "cosine": 0.809286
+              },
+              {
+                "page_id": 6400,
+                "cosine": 0.807251
+              },
+              {
+                "page_id": 5616,
+                "cosine": 0.801846
+              },
+              {
+                "page_id": 1044107,
+                "cosine": 0.801432
+              },
+              {
+                "page_id": 311824,
+                "cosine": 0.800405
+              },
+              {
+                "page_id": 60925,
+                "cosine": 0.799647
+              },
+              {
+                "page_id": 251474,
+                "cosine": 0.797763
+              },
+              {
+                "page_id": 836287,
+                "cosine": 0.797222
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁E",
+              "pä",
+              "var",
+              "mu",
+              "us"
+            ],
+            "finbert": [
+              "Epä",
+              "##varmuus"
+            ]
+          }
+        },
+        "finnish_inflection": {
+          "word": "Epävarmuudessa",
+          "raw_bm25": {
+            "query_token": "epävarmuudessa",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "epävarmuudessa",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.879212,
+            "top_10": [
+              {
+                "page_id": 1873221,
+                "cosine": 0.879212
+              },
+              {
+                "page_id": 77543,
+                "cosine": 0.82759
+              },
+              {
+                "page_id": 13485,
+                "cosine": 0.825291
+              },
+              {
+                "page_id": 4772,
+                "cosine": 0.821723
+              },
+              {
+                "page_id": 1580873,
+                "cosine": 0.817722
+              },
+              {
+                "page_id": 311824,
+                "cosine": 0.817081
+              },
+              {
+                "page_id": 1278339,
+                "cosine": 0.816626
+              },
+              {
+                "page_id": 60925,
+                "cosine": 0.81458
+              },
+              {
+                "page_id": 107743,
+                "cosine": 0.814433
+              },
+              {
+                "page_id": 5616,
+                "cosine": 0.814396
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁E",
+              "pä",
+              "var",
+              "m",
+              "uudessa"
+            ],
+            "finbert": [
+              "Epä",
+              "##varm",
+              "##uudessa"
+            ]
+          }
+        },
+        "matched_nonword": {
+          "word": "Epävarmuuzymsi",
+          "raw_bm25": {
+            "query_token": "epävarmuuzymsi",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "epävarmuuzymsi",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.847838,
+            "top_10": [
+              {
+                "page_id": 1873221,
+                "cosine": 0.847838
+              },
+              {
+                "page_id": 77543,
+                "cosine": 0.814158
+              },
+              {
+                "page_id": 60925,
+                "cosine": 0.811582
+              },
+              {
+                "page_id": 311824,
+                "cosine": 0.810658
+              },
+              {
+                "page_id": 836287,
+                "cosine": 0.807697
+              },
+              {
+                "page_id": 57653,
+                "cosine": 0.807128
+              },
+              {
+                "page_id": 1044107,
+                "cosine": 0.8058
+              },
+              {
+                "page_id": 1278339,
+                "cosine": 0.804542
+              },
+              {
+                "page_id": 132039,
+                "cosine": 0.802765
+              },
+              {
+                "page_id": 4772,
+                "cosine": 0.800868
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "page_id": 148674,
+      "title": "Unioni",
+      "revision_id": 17353174,
+      "queries": {
+        "exact_title": {
+          "word": "Unioni",
+          "raw_bm25": {
+            "query_token": "unioni",
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "unioni",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.888566,
+            "top_10": [
+              {
+                "page_id": 148674,
+                "cosine": 0.888566
+              },
+              {
+                "page_id": 303781,
+                "cosine": 0.818344
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.811556
+              },
+              {
+                "page_id": 1539702,
+                "cosine": 0.807823
+              },
+              {
+                "page_id": 1280256,
+                "cosine": 0.796817
+              },
+              {
+                "page_id": 1483114,
+                "cosine": 0.79667
+              },
+              {
+                "page_id": 33944,
+                "cosine": 0.79413
+              },
+              {
+                "page_id": 224406,
+                "cosine": 0.791766
+              },
+              {
+                "page_id": 1758229,
+                "cosine": 0.787177
+              },
+              {
+                "page_id": 1919122,
+                "cosine": 0.786995
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Union",
+              "i"
+            ],
+            "finbert": [
+              "Unioni"
+            ]
+          }
+        },
+        "finnish_inflection": {
+          "word": "Unionissa",
+          "raw_bm25": {
+            "query_token": "unionissa",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "unionissa",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.858534,
+            "top_10": [
+              {
+                "page_id": 148674,
+                "cosine": 0.858534
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.826395
+              },
+              {
+                "page_id": 1691598,
+                "cosine": 0.808767
+              },
+              {
+                "page_id": 1831846,
+                "cosine": 0.80635
+              },
+              {
+                "page_id": 1758229,
+                "cosine": 0.806342
+              },
+              {
+                "page_id": 33944,
+                "cosine": 0.801833
+              },
+              {
+                "page_id": 303781,
+                "cosine": 0.800949
+              },
+              {
+                "page_id": 1643182,
+                "cosine": 0.798453
+              },
+              {
+                "page_id": 738,
+                "cosine": 0.797178
+              },
+              {
+                "page_id": 1539702,
+                "cosine": 0.796958
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Union",
+              "issa"
+            ],
+            "finbert": [
+              "Unioni",
+              "##ssa"
+            ]
+          }
+        },
+        "matched_nonword": {
+          "word": "Unionizhe",
+          "raw_bm25": {
+            "query_token": "unionizhe",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "unionizhe",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.816868,
+            "top_10": [
+              {
+                "page_id": 148674,
+                "cosine": 0.816868
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.796191
+              },
+              {
+                "page_id": 1539702,
+                "cosine": 0.788679
+              },
+              {
+                "page_id": 303781,
+                "cosine": 0.78836
+              },
+              {
+                "page_id": 291171,
+                "cosine": 0.787459
+              },
+              {
+                "page_id": 1758229,
+                "cosine": 0.786208
+              },
+              {
+                "page_id": 1643182,
+                "cosine": 0.784831
+              },
+              {
+                "page_id": 1472693,
+                "cosine": 0.782598
+              },
+              {
+                "page_id": 1698918,
+                "cosine": 0.781299
+              },
+              {
+                "page_id": 1596387,
+                "cosine": 0.778789
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "page_id": 94191,
+      "title": "Asema",
+      "revision_id": 23879426,
+      "queries": {
+        "exact_title": {
+          "word": "Asema",
+          "raw_bm25": {
+            "query_token": "asema",
+            "target_rank_worst": 2
+          },
+          "lemmatized_bm25": {
+            "query_token": "asema",
+            "target_rank_worst": 3
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.898897,
+            "top_10": [
+              {
+                "page_id": 94191,
+                "cosine": 0.898897
+              },
+              {
+                "page_id": 222092,
+                "cosine": 0.800583
+              },
+              {
+                "page_id": 1010813,
+                "cosine": 0.791402
+              },
+              {
+                "page_id": 367722,
+                "cosine": 0.790906
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.788434
+              },
+              {
+                "page_id": 27744,
+                "cosine": 0.784172
+              },
+              {
+                "page_id": 76407,
+                "cosine": 0.781314
+              },
+              {
+                "page_id": 952457,
+                "cosine": 0.78009
+              },
+              {
+                "page_id": 13485,
+                "cosine": 0.779862
+              },
+              {
+                "page_id": 60925,
+                "cosine": 0.778841
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁A",
+              "sema"
+            ],
+            "finbert": [
+              "Asema"
+            ]
+          }
+        },
+        "finnish_inflection": {
+          "word": "Asemassa",
+          "raw_bm25": {
+            "query_token": "asemassa",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "asemassa",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.854061,
+            "top_10": [
+              {
+                "page_id": 94191,
+                "cosine": 0.854061
+              },
+              {
+                "page_id": 251474,
+                "cosine": 0.812449
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.802345
+              },
+              {
+                "page_id": 1384843,
+                "cosine": 0.794711
+              },
+              {
+                "page_id": 85279,
+                "cosine": 0.793466
+              },
+              {
+                "page_id": 27744,
+                "cosine": 0.791771
+              },
+              {
+                "page_id": 222092,
+                "cosine": 0.791643
+              },
+              {
+                "page_id": 60925,
+                "cosine": 0.78964
+              },
+              {
+                "page_id": 13485,
+                "cosine": 0.787545
+              },
+              {
+                "page_id": 952457,
+                "cosine": 0.785702
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁A",
+              "se",
+              "massa"
+            ],
+            "finbert": [
+              "Asema",
+              "##ssa"
+            ]
+          }
+        },
+        "matched_nonword": {
+          "word": "Asemäbda",
+          "raw_bm25": {
+            "query_token": "asemäbda",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "asemäbda",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.815778,
+            "top_10": [
+              {
+                "page_id": 94191,
+                "cosine": 0.815778
+              },
+              {
+                "page_id": 142261,
+                "cosine": 0.809719
+              },
+              {
+                "page_id": 367722,
+                "cosine": 0.798984
+              },
+              {
+                "page_id": 1384843,
+                "cosine": 0.79613
+              },
+              {
+                "page_id": 27744,
+                "cosine": 0.79265
+              },
+              {
+                "page_id": 132039,
+                "cosine": 0.792422
+              },
+              {
+                "page_id": 11517,
+                "cosine": 0.791284
+              },
+              {
+                "page_id": 60925,
+                "cosine": 0.790403
+              },
+              {
+                "page_id": 1149913,
+                "cosine": 0.789665
+              },
+              {
+                "page_id": 59391,
+                "cosine": 0.789258
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "page_id": 77121,
+      "title": "Pimeys",
+      "revision_id": 22803441,
+      "queries": {
+        "exact_title": {
+          "word": "Pimeys",
+          "raw_bm25": {
+            "query_token": "pimeys",
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "pimeys",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 3,
+            "target_rank_worst": 3,
+            "target_cosine": 0.769614,
+            "top_10": [
+              {
+                "page_id": 413223,
+                "cosine": 0.790568
+              },
+              {
+                "page_id": 1483114,
+                "cosine": 0.78353
+              },
+              {
+                "page_id": 77121,
+                "cosine": 0.769614
+              },
+              {
+                "page_id": 1539702,
+                "cosine": 0.768427
+              },
+              {
+                "page_id": 1044107,
+                "cosine": 0.767322
+              },
+              {
+                "page_id": 1698902,
+                "cosine": 0.767081
+              },
+              {
+                "page_id": 31563,
+                "cosine": 0.760317
+              },
+              {
+                "page_id": 59391,
+                "cosine": 0.760293
+              },
+              {
+                "page_id": 1555687,
+                "cosine": 0.759278
+              },
+              {
+                "page_id": 1450515,
+                "cosine": 0.758808
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Pi",
+              "me",
+              "ys"
+            ],
+            "finbert": [
+              "Pime",
+              "##ys"
+            ]
+          }
+        },
+        "finnish_inflection": {
+          "word": "Pimeydessä",
+          "raw_bm25": {
+            "query_token": "pimeydessä",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "pimeys",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.823538,
+            "top_10": [
+              {
+                "page_id": 77121,
+                "cosine": 0.823538
+              },
+              {
+                "page_id": 1574395,
+                "cosine": 0.821683
+              },
+              {
+                "page_id": 1044107,
+                "cosine": 0.814562
+              },
+              {
+                "page_id": 8888,
+                "cosine": 0.813679
+              },
+              {
+                "page_id": 107743,
+                "cosine": 0.813273
+              },
+              {
+                "page_id": 1384843,
+                "cosine": 0.812793
+              },
+              {
+                "page_id": 13485,
+                "cosine": 0.81252
+              },
+              {
+                "page_id": 4772,
+                "cosine": 0.812442
+              },
+              {
+                "page_id": 5616,
+                "cosine": 0.812132
+              },
+              {
+                "page_id": 714305,
+                "cosine": 0.811791
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Pi",
+              "me",
+              "yd",
+              "essä"
+            ],
+            "finbert": [
+              "Pime",
+              "##ydessä"
+            ]
+          }
+        },
+        "matched_nonword": {
+          "word": "Pimeybupsy",
+          "raw_bm25": {
+            "query_token": "pimeybupsy",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "pimeybupsy",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 6,
+            "target_rank_worst": 6,
+            "target_cosine": 0.781726,
+            "top_10": [
+              {
+                "page_id": 413223,
+                "cosine": 0.802217
+              },
+              {
+                "page_id": 1539702,
+                "cosine": 0.790723
+              },
+              {
+                "page_id": 1044107,
+                "cosine": 0.787437
+              },
+              {
+                "page_id": 1483114,
+                "cosine": 0.786444
+              },
+              {
+                "page_id": 60925,
+                "cosine": 0.784342
+              },
+              {
+                "page_id": 77121,
+                "cosine": 0.781726
+              },
+              {
+                "page_id": 714305,
+                "cosine": 0.780117
+              },
+              {
+                "page_id": 750316,
+                "cosine": 0.778638
+              },
+              {
+                "page_id": 107743,
+                "cosine": 0.776542
+              },
+              {
+                "page_id": 132039,
+                "cosine": 0.775728
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "page_id": 562728,
+      "title": "Teko",
+      "revision_id": 21734885,
+      "queries": {
+        "exact_title": {
+          "word": "Teko",
+          "raw_bm25": {
+            "query_token": "teko",
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "teko",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.833646,
+            "top_10": [
+              {
+                "page_id": 562728,
+                "cosine": 0.833646
+              },
+              {
+                "page_id": 147473,
+                "cosine": 0.804138
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.791509
+              },
+              {
+                "page_id": 224406,
+                "cosine": 0.775723
+              },
+              {
+                "page_id": 315028,
+                "cosine": 0.775529
+              },
+              {
+                "page_id": 1785650,
+                "cosine": 0.773852
+              },
+              {
+                "page_id": 1444892,
+                "cosine": 0.773651
+              },
+              {
+                "page_id": 915244,
+                "cosine": 0.773073
+              },
+              {
+                "page_id": 7809,
+                "cosine": 0.772852
+              },
+              {
+                "page_id": 1067162,
+                "cosine": 0.772128
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Tek",
+              "o"
+            ],
+            "finbert": [
+              "Teko"
+            ]
+          }
+        },
+        "finnish_inflection": {
+          "word": "Teossa",
+          "raw_bm25": {
+            "query_token": "teossa",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "teossa",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 2,
+            "target_rank_worst": 2,
+            "target_cosine": 0.804006,
+            "top_10": [
+              {
+                "page_id": 9428,
+                "cosine": 0.8048
+              },
+              {
+                "page_id": 562728,
+                "cosine": 0.804006
+              },
+              {
+                "page_id": 251474,
+                "cosine": 0.803141
+              },
+              {
+                "page_id": 13485,
+                "cosine": 0.7976
+              },
+              {
+                "page_id": 573830,
+                "cosine": 0.79731
+              },
+              {
+                "page_id": 5616,
+                "cosine": 0.794152
+              },
+              {
+                "page_id": 1894804,
+                "cosine": 0.793826
+              },
+              {
+                "page_id": 11237,
+                "cosine": 0.793796
+              },
+              {
+                "page_id": 1180,
+                "cosine": 0.793592
+              },
+              {
+                "page_id": 315028,
+                "cosine": 0.793175
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Te",
+              "ossa"
+            ],
+            "finbert": [
+              "Teos",
+              "##sa"
+            ]
+          }
+        },
+        "matched_nonword": {
+          "word": "Teuzpe",
+          "raw_bm25": {
+            "query_token": "teuzpe",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "teuzpe",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 188,
+            "target_rank_worst": 188,
+            "target_cosine": 0.7477,
+            "top_10": [
+              {
+                "page_id": 997993,
+                "cosine": 0.790618
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.788118
+              },
+              {
+                "page_id": 13485,
+                "cosine": 0.787444
+              },
+              {
+                "page_id": 4772,
+                "cosine": 0.782314
+              },
+              {
+                "page_id": 1370951,
+                "cosine": 0.780712
+              },
+              {
+                "page_id": 1375586,
+                "cosine": 0.780299
+              },
+              {
+                "page_id": 1180,
+                "cosine": 0.780029
+              },
+              {
+                "page_id": 1588703,
+                "cosine": 0.777849
+              },
+              {
+                "page_id": 1288282,
+                "cosine": 0.777643
+              },
+              {
+                "page_id": 5616,
+                "cosine": 0.776873
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "page_id": 1720248,
+      "title": "Sali",
+      "revision_id": 20931871,
+      "queries": {
+        "exact_title": {
+          "word": "Sali",
+          "raw_bm25": {
+            "query_token": "sali",
+            "target_rank_worst": 3
+          },
+          "lemmatized_bm25": {
+            "query_token": "sali",
+            "target_rank_worst": 3
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.902883,
+            "top_10": [
+              {
+                "page_id": 1720248,
+                "cosine": 0.902883
+              },
+              {
+                "page_id": 153823,
+                "cosine": 0.825239
+              },
+              {
+                "page_id": 1278339,
+                "cosine": 0.82121
+              },
+              {
+                "page_id": 1635029,
+                "cosine": 0.820366
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.799738
+              },
+              {
+                "page_id": 1927877,
+                "cosine": 0.787423
+              },
+              {
+                "page_id": 339359,
+                "cosine": 0.787208
+              },
+              {
+                "page_id": 295786,
+                "cosine": 0.787058
+              },
+              {
+                "page_id": 750316,
+                "cosine": 0.782685
+              },
+              {
+                "page_id": 6491,
+                "cosine": 0.780404
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Sali"
+            ],
+            "finbert": [
+              "Sali"
+            ]
+          }
+        },
+        "finnish_inflection": {
+          "word": "Salissa",
+          "raw_bm25": {
+            "query_token": "salissa",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "salissa",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.815432,
+            "top_10": [
+              {
+                "page_id": 1720248,
+                "cosine": 0.815432
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.791904
+              },
+              {
+                "page_id": 1278339,
+                "cosine": 0.787481
+              },
+              {
+                "page_id": 85279,
+                "cosine": 0.78621
+              },
+              {
+                "page_id": 1574395,
+                "cosine": 0.784913
+              },
+              {
+                "page_id": 750316,
+                "cosine": 0.778363
+              },
+              {
+                "page_id": 1635029,
+                "cosine": 0.778067
+              },
+              {
+                "page_id": 6491,
+                "cosine": 0.777831
+              },
+              {
+                "page_id": 251474,
+                "cosine": 0.777241
+              },
+              {
+                "page_id": 1930542,
+                "cosine": 0.772684
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Sal",
+              "issa"
+            ],
+            "finbert": [
+              "Sali",
+              "##ssa"
+            ]
+          }
+        },
+        "matched_nonword": {
+          "word": "Saligpu",
+          "raw_bm25": {
+            "query_token": "saligpu",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "saligpu",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 13,
+            "target_rank_worst": 13,
+            "target_cosine": 0.78132,
+            "top_10": [
+              {
+                "page_id": 1866206,
+                "cosine": 0.79119
+              },
+              {
+                "page_id": 295786,
+                "cosine": 0.788771
+              },
+              {
+                "page_id": 670296,
+                "cosine": 0.788627
+              },
+              {
+                "page_id": 24524,
+                "cosine": 0.787955
+              },
+              {
+                "page_id": 323296,
+                "cosine": 0.786388
+              },
+              {
+                "page_id": 1574395,
+                "cosine": 0.78573
+              },
+              {
+                "page_id": 6400,
+                "cosine": 0.785094
+              },
+              {
+                "page_id": 750316,
+                "cosine": 0.784985
+              },
+              {
+                "page_id": 1278339,
+                "cosine": 0.784563
+              },
+              {
+                "page_id": 57653,
+                "cosine": 0.784559
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "page_id": 1720873,
+      "title": "Myymälä",
+      "revision_id": 20953199,
+      "queries": {
+        "exact_title": {
+          "word": "Myymälä",
+          "raw_bm25": {
+            "query_token": "myymälä",
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "myymälä",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.839383,
+            "top_10": [
+              {
+                "page_id": 1720873,
+                "cosine": 0.839383
+              },
+              {
+                "page_id": 210074,
+                "cosine": 0.810369
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.806113
+              },
+              {
+                "page_id": 1568237,
+                "cosine": 0.803704
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.801937
+              },
+              {
+                "page_id": 8995,
+                "cosine": 0.800557
+              },
+              {
+                "page_id": 107743,
+                "cosine": 0.799508
+              },
+              {
+                "page_id": 800521,
+                "cosine": 0.796891
+              },
+              {
+                "page_id": 1703267,
+                "cosine": 0.79611
+              },
+              {
+                "page_id": 435349,
+                "cosine": 0.796103
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁My",
+              "ym",
+              "älä"
+            ],
+            "finbert": [
+              "Myy",
+              "##mälä"
+            ]
+          }
+        },
+        "finnish_inflection": {
+          "word": "Myymälässä",
+          "raw_bm25": {
+            "query_token": "myymälässä",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "myymälä",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.830303,
+            "top_10": [
+              {
+                "page_id": 1720873,
+                "cosine": 0.830303
+              },
+              {
+                "page_id": 1044107,
+                "cosine": 0.815274
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.814564
+              },
+              {
+                "page_id": 59391,
+                "cosine": 0.810911
+              },
+              {
+                "page_id": 210074,
+                "cosine": 0.809445
+              },
+              {
+                "page_id": 1703267,
+                "cosine": 0.809442
+              },
+              {
+                "page_id": 1278339,
+                "cosine": 0.808637
+              },
+              {
+                "page_id": 1539702,
+                "cosine": 0.807312
+              },
+              {
+                "page_id": 172362,
+                "cosine": 0.807251
+              },
+              {
+                "page_id": 800521,
+                "cosine": 0.807056
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁My",
+              "ym",
+              "äl",
+              "ässä"
+            ],
+            "finbert": [
+              "Myy",
+              "##mälä",
+              "##ssä"
+            ]
+          }
+        },
+        "matched_nonword": {
+          "word": "Myymälamvä",
+          "raw_bm25": {
+            "query_token": "myymälamvä",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "myymälamvä",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 2,
+            "target_rank_worst": 2,
+            "target_cosine": 0.812326,
+            "top_10": [
+              {
+                "page_id": 1044107,
+                "cosine": 0.823845
+              },
+              {
+                "page_id": 1720873,
+                "cosine": 0.812326
+              },
+              {
+                "page_id": 59391,
+                "cosine": 0.81225
+              },
+              {
+                "page_id": 1539702,
+                "cosine": 0.810182
+              },
+              {
+                "page_id": 5616,
+                "cosine": 0.805201
+              },
+              {
+                "page_id": 107743,
+                "cosine": 0.804222
+              },
+              {
+                "page_id": 1635029,
+                "cosine": 0.80135
+              },
+              {
+                "page_id": 1709535,
+                "cosine": 0.800714
+              },
+              {
+                "page_id": 132039,
+                "cosine": 0.800274
+              },
+              {
+                "page_id": 4772,
+                "cosine": 0.800024
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "page_id": 714305,
+      "title": "Pahoinvointi",
+      "revision_id": 22518706,
+      "queries": {
+        "exact_title": {
+          "word": "Pahoinvointi",
+          "raw_bm25": {
+            "query_token": "pahoinvointi",
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "pahoinvointi",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.868088,
+            "top_10": [
+              {
+                "page_id": 714305,
+                "cosine": 0.868088
+              },
+              {
+                "page_id": 403413,
+                "cosine": 0.863423
+              },
+              {
+                "page_id": 977214,
+                "cosine": 0.813828
+              },
+              {
+                "page_id": 19562,
+                "cosine": 0.813255
+              },
+              {
+                "page_id": 311824,
+                "cosine": 0.810401
+              },
+              {
+                "page_id": 13485,
+                "cosine": 0.807451
+              },
+              {
+                "page_id": 1580873,
+                "cosine": 0.807155
+              },
+              {
+                "page_id": 1741918,
+                "cosine": 0.806996
+              },
+              {
+                "page_id": 34210,
+                "cosine": 0.806194
+              },
+              {
+                "page_id": 685862,
+                "cosine": 0.805833
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Pa",
+              "ho",
+              "in",
+              "v",
+              "ointi"
+            ],
+            "finbert": [
+              "Pahoin",
+              "##vointi"
+            ]
+          }
+        },
+        "finnish_inflection": {
+          "word": "Pahoinvoinnissa",
+          "raw_bm25": {
+            "query_token": "pahoinvoinnissa",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "pahoinvointi",
+            "target_rank_worst": 1
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 2,
+            "target_rank_worst": 2,
+            "target_cosine": 0.868379,
+            "top_10": [
+              {
+                "page_id": 403413,
+                "cosine": 0.869178
+              },
+              {
+                "page_id": 714305,
+                "cosine": 0.868379
+              },
+              {
+                "page_id": 106020,
+                "cosine": 0.817738
+              },
+              {
+                "page_id": 1741918,
+                "cosine": 0.817134
+              },
+              {
+                "page_id": 1596387,
+                "cosine": 0.815655
+              },
+              {
+                "page_id": 977214,
+                "cosine": 0.812961
+              },
+              {
+                "page_id": 1380005,
+                "cosine": 0.810692
+              },
+              {
+                "page_id": 311824,
+                "cosine": 0.810593
+              },
+              {
+                "page_id": 34210,
+                "cosine": 0.807357
+              },
+              {
+                "page_id": 107743,
+                "cosine": 0.804306
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Pa",
+              "ho",
+              "in",
+              "voi",
+              "nnissa"
+            ],
+            "finbert": [
+              "Pahoin",
+              "##voin",
+              "##nissa"
+            ]
+          }
+        },
+        "matched_nonword": {
+          "word": "Pahoinvoincijre",
+          "raw_bm25": {
+            "query_token": "pahoinvoincijre",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "pahoinvoincijre",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 2,
+            "target_rank_worst": 2,
+            "target_cosine": 0.824373,
+            "top_10": [
+              {
+                "page_id": 403413,
+                "cosine": 0.828464
+              },
+              {
+                "page_id": 714305,
+                "cosine": 0.824373
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.806599
+              },
+              {
+                "page_id": 1596387,
+                "cosine": 0.795202
+              },
+              {
+                "page_id": 1741918,
+                "cosine": 0.791125
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.789198
+              },
+              {
+                "page_id": 106020,
+                "cosine": 0.787219
+              },
+              {
+                "page_id": 107743,
+                "cosine": 0.786092
+              },
+              {
+                "page_id": 34210,
+                "cosine": 0.783576
+              },
+              {
+                "page_id": 311824,
+                "cosine": 0.782775
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "page_id": 46330,
+      "title": "Lehti",
+      "revision_id": 22197930,
+      "queries": {
+        "exact_title": {
+          "word": "Lehti",
+          "raw_bm25": {
+            "query_token": "lehti",
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "lehti",
+            "target_rank_worst": 3
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.926771,
+            "top_10": [
+              {
+                "page_id": 46330,
+                "cosine": 0.926771
+              },
+              {
+                "page_id": 60925,
+                "cosine": 0.827389
+              },
+              {
+                "page_id": 19562,
+                "cosine": 0.822936
+              },
+              {
+                "page_id": 21259,
+                "cosine": 0.812512
+              },
+              {
+                "page_id": 224406,
+                "cosine": 0.807665
+              },
+              {
+                "page_id": 858547,
+                "cosine": 0.80746
+              },
+              {
+                "page_id": 25798,
+                "cosine": 0.805779
+              },
+              {
+                "page_id": 413223,
+                "cosine": 0.805553
+              },
+              {
+                "page_id": 7494,
+                "cosine": 0.80373
+              },
+              {
+                "page_id": 1729965,
+                "cosine": 0.800405
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Lehti"
+            ],
+            "finbert": [
+              "Lehti"
+            ]
+          }
+        },
+        "finnish_inflection": {
+          "word": "Lehdessä",
+          "raw_bm25": {
+            "query_token": "lehdessä",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "lehti",
+            "target_rank_worst": 3
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "target_cosine": 0.866609,
+            "top_10": [
+              {
+                "page_id": 46330,
+                "cosine": 0.866609
+              },
+              {
+                "page_id": 60925,
+                "cosine": 0.840988
+              },
+              {
+                "page_id": 19562,
+                "cosine": 0.826223
+              },
+              {
+                "page_id": 27744,
+                "cosine": 0.823295
+              },
+              {
+                "page_id": 21259,
+                "cosine": 0.821183
+              },
+              {
+                "page_id": 411486,
+                "cosine": 0.820948
+              },
+              {
+                "page_id": 1278339,
+                "cosine": 0.819318
+              },
+              {
+                "page_id": 1729965,
+                "cosine": 0.819116
+              },
+              {
+                "page_id": 102481,
+                "cosine": 0.818776
+              },
+              {
+                "page_id": 1156403,
+                "cosine": 0.818515
+              }
+            ]
+          },
+          "pieces": {
+            "e5": [
+              "▁Leh",
+              "de",
+              "ssä"
+            ],
+            "finbert": [
+              "Lehd",
+              "##essä"
+            ]
+          }
+        },
+        "matched_nonword": {
+          "word": "Lehmordy",
+          "raw_bm25": {
+            "query_token": "lehmordy",
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "lehmordy",
+            "target_rank_worst": null
+          },
+          "multilingual_e5_small": {
+            "target_rank_best": 13,
+            "target_rank_worst": 13,
+            "target_cosine": 0.752496,
+            "top_10": [
+              {
+                "page_id": 413223,
+                "cosine": 0.776242
+              },
+              {
+                "page_id": 258635,
+                "cosine": 0.771097
+              },
+              {
+                "page_id": 931206,
+                "cosine": 0.76682
+              },
+              {
+                "page_id": 965606,
+                "cosine": 0.765355
+              },
+              {
+                "page_id": 21259,
+                "cosine": 0.760123
+              },
+              {
+                "page_id": 1690514,
+                "cosine": 0.758993
+              },
+              {
+                "page_id": 60925,
+                "cosine": 0.758185
+              },
+              {
+                "page_id": 1149913,
+                "cosine": 0.758059
+              },
+              {
+                "page_id": 997993,
+                "cosine": 0.756805
+              },
+              {
+                "page_id": 1581586,
+                "cosine": 0.754427
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
