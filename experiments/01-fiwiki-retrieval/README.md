@@ -85,7 +85,7 @@ Both configurations split queries and article text into tokens, ignore letter ca
 
 ## How I measured results
 
-A top-10 hit means the intended article appears among the first ten results. **Mean reciprocal rank at 10 (MRR@10)** also rewards placing that article higher. A target ranked first earns 1, a target ranked third earns 1/3, and any target that misses the top ten earns zero. I used the last position in any tie and averaged the scores across queries. MRR@10 for the 20 inflected searches was my primary measure.
+**Mean reciprocal rank at 10 (MRR@10)** gives more credit when the intended article ranks higher. A target ranked first earns 1, a target ranked third earns 1/3, and any target that misses the top ten earns zero. I used the last position in any tie and averaged the scores across queries. MRR@10 for the 20 inflected searches was my primary measure.
 
 ## Results
 
