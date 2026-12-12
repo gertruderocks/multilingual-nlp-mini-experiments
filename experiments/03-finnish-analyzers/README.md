@@ -89,4 +89,4 @@ cmp "$study/fresh-queries.json" "$run_dir/fresh-queries.json"
 
 ## Next experiments
 
-The series continues with **#4 · Examine tokenization and compare retrieval methods**, followed by **#5 · Apply the evaluation to Estonian**. [Series roadmap](../../README.md#next-studies) · [Study plans](../02-fiwiki-query-expansion/README.md#next-experiments)
+[Mini-experiment #4](../04-fiwiki-tokenization-dense/README.md) compares Finnish tokenization and tests dense retrieval against the original BM25 runs. Next is **#5 · Apply the evaluation to Estonian**. [Series roadmap](../../README.md#next-studies)
