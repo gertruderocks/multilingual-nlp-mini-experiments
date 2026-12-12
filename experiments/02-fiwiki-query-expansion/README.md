@@ -7,7 +7,7 @@ For this follow-up, I kept the article index, analyzer, and BM25 settings fixed.
 ## Results at a glance
 
 - **Target recovery.** Expansion put all eight previously missed pages into the top ten. The designated page *Teko* is about a Finnish word processor, while the attested noun *teko* means “deed.” With that case excluded, the other seven pages still reached the top ten. All four targets from the fresh queries reached the top ten on the same index. [Per-query rankings](results.json) · [Teko article revision](https://fi.wikipedia.org/w/index.php?oldid=21734885)
-- **Relevance of the returned pages.** In ChatGPT’s first-pass review, the number of relevant results for the eight original misses rose from 6 to 28. The expanded lists also gained 23 off-topic pages among 46 newly surfaced results. Nine of those came from the *Teko* query. Without that query, 14 of 36 newly surfaced results were judged off-topic. The labels are provisional and await independent human review. [Labels and rationales](relevance-labels.csv)
+- **Relevance of the returned pages.** In ChatGPT’s first-pass review, the number of relevant results for the eight original misses rose from 6 to 28. The expanded lists also gained 23 off-topic pages among 46 newly surfaced results. Nine of those came from the *Teko* query. Without that query, 14 of 36 newly surfaced results were judged off-topic. [Labels and rationales](relevance-labels.csv)
 
 ## What I built
 
