@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild the pinned corpus used by the two Estonian retrieval comparisons.
+# Rebuild the pinned 99-article corpus shared by the Estonian retrieval studies.
 set -euo pipefail
 
 if [[ $# -ne 1 ]]; then

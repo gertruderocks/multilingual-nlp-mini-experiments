@@ -8,7 +8,7 @@ Estonian has short and long forms of the **illative**, a grammatical case that c
 
 I screened the pinned Estonian Dependency Treebank train and test splits for singular common nouns attested in both forms. Six pairs had a matching nonredirect article title. I kept four after reading the two source sentences and the article opening for the same noun sense. For example, the *fookusse/fookusesse* sentences use “focus” to mean attention, while the matching article describes focus in optics. [Selection code](build_pairs.py) · [Sense decisions](sense-reviews.json)
 
-I added *perre/peresse* as a separate example from the Estonian Language Institute’s grammar guide. It gives both forms in the same example about bringing a dog into a family. The snapshot redirects *Pere* to *Perekond*, so I used *Perekond* as the intended article for both searches. I started with the 99 article openings from #5, added four target openings, and froze all five pairs before scoring. [Frozen pairs and source records](fixture.json) · [Protocol](PROTOCOL.md)
+I added *perre/peresse* as a separate example from the Estonian Language Institute’s grammar guide. It gives both forms in the same example about bringing a dog into a family. The snapshot redirects *Pere* to *Perekond*, so I used *Perekond* as the intended article for both searches. I started with the 99 article openings from #5, added four target openings, and froze all five pairs before scoring. [Experiment #5](../05-etwiki-retrieval/README.md) · [Frozen pairs and source records](fixture.json) · [Protocol](PROTOCOL.md)
 
 Both methods used the same article openings, ignored letter case, and used the same settings for BM25, a keyword scoring method.
 

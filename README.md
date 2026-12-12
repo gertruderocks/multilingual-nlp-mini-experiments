@@ -27,7 +27,7 @@ These ranks track pages chosen in advance. Some target pages cover a different m
 
 ## Estonian studies
 
-These studies share a set of 99 Estonian Wikipedia article leads. The third adds four leads for its paired searches. I used the Estonian Dependency Treebank to find attested word forms and checked the sense against each intended article. [Estonian Dependency Treebank](https://universaldependencies.org/treebanks/et_edt/index.html)
+These studies share a set of 99 Estonian Wikipedia article leads. Experiment #7 adds four target leads to compare short and long word forms. I used the Estonian Dependency Treebank to find attested word forms and checked the sense against each intended article. [Estonian Dependency Treebank](https://universaldependencies.org/treebanks/et_edt/index.html)
 
 | Experiment | What I tested | What I found |
 | --- | --- | --- |

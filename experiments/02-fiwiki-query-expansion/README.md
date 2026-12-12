@@ -116,4 +116,4 @@ To inspect the relevance pool without ranks or system labels, use the command be
 
 ## Next experiments
 
-5. **Apply the evaluation to Estonian.** I’ll reuse the evaluation code and reporting format, build the test cases and controls from Estonian sources, and see which failure patterns recur.
+I applied the retrieval comparison to Estonian in #5 and tested query expansion on ambiguous Estonian searches in #6. [Experiment #5](../05-etwiki-retrieval/README.md) · [Experiment #6](../06-etwiki-query-expansion/README.md) · [All Estonian studies](../../README.md#estonian-studies)

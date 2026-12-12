@@ -91,4 +91,4 @@ cmp "$study/fresh-queries.json" "$run_dir/fresh-queries.json"
 
 ## Next experiments
 
-[Mini-experiment #4](../04-fiwiki-tokenization-dense/README.md) compares Finnish tokenization and tests dense retrieval against the original BM25 runs. Next is **#5 · Apply the evaluation to Estonian**. [Series roadmap](../../README.md#next-studies)
+Experiment #4 compares Finnish tokenization and tests dense retrieval against the original BM25 runs. In #5, I used the Estonian analyzer Vabamorf for a dictionary-form search on Estonian Wikipedia. [Experiment #4](../04-fiwiki-tokenization-dense/README.md) · [Experiment #5](../05-etwiki-retrieval/README.md) · [All Estonian studies](../../README.md#estonian-studies)

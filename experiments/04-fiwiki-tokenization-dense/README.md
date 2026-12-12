@@ -111,4 +111,4 @@ cmp "$study/results.json" "$run_dir/results.json"
 
 ## Next experiment
 
-Mini-experiment #5 applies the evaluation to Estonian using test cases drawn from Estonian sources. [Series roadmap](../../README.md#next-studies)
+Mini-experiment #5 compares exact-word and dictionary-form search using Estonian Wikipedia articles and word forms from the Estonian Dependency Treebank. [Experiment #5](../05-etwiki-retrieval/README.md) · [All Estonian studies](../../README.md#estonian-studies)
