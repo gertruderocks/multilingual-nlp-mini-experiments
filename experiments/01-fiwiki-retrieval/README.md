@@ -25,7 +25,7 @@ I then tried a made-up word, `Reuehpa`, to see what happened with a spelling cha
 
 ## What I built
 
-I assembled the article collection and saved the 60 one-word searches in a JSON file before running either version. PyOmorfi supplied possible dictionary forms. I wrote the rules for choosing which form to use and implemented the BM25 scorer in Python to rank the articles. I recorded where each intended article ranked and traced the misses to how the search handled ambiguous words.
+I assembled the article collection and designed a fixed set of 60 one-word searches. I saved the searches in a JSON file before running either version. PyOmorfi supplied possible dictionary forms. I wrote the rules for choosing which form to use and implemented the BM25 scorer in Python to rank the articles. I recorded where each intended article ranked and traced the misses to how the search handled ambiguous words.
 
 | Evidence | Project file |
 | --- | --- |
@@ -34,11 +34,11 @@ I assembled the article collection and saved the 60 one-word searches in a JSON 
 | Corpus and ranking settings | [Corpus manifest](retrieval/fiwiki-20261201-retrieval-corpus.json) |
 | Per-query ranks and aggregate scores | [Saved results](retrieval/fiwiki-20261201-retrieval-results.json) |
 
-The repository contains the code, article list, test searches, and saved results. The article text comes from a separate Wikimedia download. [Download and replay instructions](REPRODUCE.md)
+The repository contains the code, article list, test searches, and saved results. The article text comes from a snapshot of Finnish Wikipedia published by Wikimedia. [Download and replay instructions](REPRODUCE.md)
 
 ```mermaid
 flowchart TD
-    dump["Wikimedia snapshot and file index"] --> articles["Extract 576 article bodies"]
+    dump["Finnish Wikipedia snapshot and file index"] --> articles["Extract 576 article bodies"]
     articles --> inputs["Use the same inputs in both runs"]
     queries["60 saved one-word searches"] --> inputs
     inputs --> exact["Index and search original word forms"]
