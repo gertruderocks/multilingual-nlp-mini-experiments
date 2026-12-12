@@ -37,9 +37,13 @@ These studies share a set of 99 Estonian Wikipedia article leads. Experiment #7 
 
 ## Next studies
 
+### Comparative studies
+
+**#8 · Finnish and Estonian tokenization.** I’ll compare how the same tokenizers split dictionary and inflected forms in Finnish and Estonian. [Finnish tokenization study](experiments/04-fiwiki-tokenization-dense/README.md)
+
 ### Estonian follow-up
 
-**#8 · Finnish and Estonian tokenization.** I’ll compare how the same tokenizers split dictionary and inflected forms in Finnish and Estonian. [Estonian follow-ups](experiments/05-etwiki-retrieval/README.md#estonian-follow-ups)
+**#9 · English and Russian influence on Estonian search.** I’ll test how wording influenced by English or Russian affects retrieval for queries written in Estonian. [Estonian follow-ups](experiments/05-etwiki-retrieval/README.md#estonian-follow-ups)
 
 ### Finnish follow-up ideas
 
