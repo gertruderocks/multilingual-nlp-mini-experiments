@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 432" width="820" height="432" role="img" aria-labelledby="title desc">
+  <title id="title">What the search rule kept from each analyzer</title>
+  <desc id="desc">For koulupäivän, PyVoikko gave the whole word koulupäivä and its parts in one reading. The rule skipped that reading. PyOmorfi gave the whole word in its own reading, so the rule kept it.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#14283F">
+    <rect x="1" y="1" width="818" height="430" rx="22" fill="#F5F8FC" stroke="#CBD7E2" stroke-width="2"/>
+    <text x="29" y="52" font-size="27" font-weight="600">Input</text>
+    <text x="111" y="52" font-size="30" font-weight="700" fill="#174A91">koulupäivän</text>
+    <text x="48" y="98" font-size="24" fill="#42556A">What the analyzer returned</text>
+    <text x="523" y="98" font-size="24" fill="#42556A">What the rule kept</text>
+
+    <rect x="28" y="115" width="764" height="131" rx="16" fill="#FFFFFF" stroke="#CBD7E2" stroke-width="2"/>
+    <text x="48" y="156" font-size="27" font-weight="700">PyVoikko</text>
+    <rect x="48" y="171" width="421" height="54" rx="9" fill="#F5F8FC" stroke="#CBD7E2"/>
+    <text x="61" y="205" font-size="23" font-weight="700">koulupäivä</text>
+    <text x="194" y="205" font-size="22" fill="#42556A">with parts koulu + päivä</text>
+    <path d="M495,133 V227" stroke="#CBD7E2" stroke-width="2"/>
+    <rect x="522" y="171" width="242" height="54" rx="9" fill="#F5F8FC" stroke="#CBD7E2" stroke-dasharray="6 4"/>
+    <text x="542" y="205" font-size="24" fill="#42556A">No form kept</text>
+
+    <rect x="28" y="262" width="764" height="149" rx="16" fill="#FFFFFF" stroke="#CBD7E2" stroke-width="2"/>
+    <text x="48" y="302" font-size="27" font-weight="700">PyOmorfi</text>
+    <rect x="48" y="317" width="192" height="55" rx="9" fill="#F5F8FC" stroke="#CBD7E2"/>
+    <text x="61" y="352" font-size="23" fill="#42556A">koulu + päivä</text>
+    <rect x="249" y="317" width="220" height="55" rx="9" fill="#E9F1FC" stroke="#CBD7E2"/>
+    <text x="263" y="352" font-size="23" font-weight="700" fill="#174A91">koulupäivä</text>
+    <text x="250" y="395" font-size="20" fill="#42556A">Separate reading</text>
+    <path d="M495,280 V390" stroke="#CBD7E2" stroke-width="2"/>
+    <rect x="522" y="317" width="242" height="55" rx="9" fill="#E7F4EF" stroke="#A9CDBC"/>
+    <text x="542" y="352" font-size="24" font-weight="700" fill="#125C48">koulupäivä</text>
+  </g>
+</svg>
