@@ -19,7 +19,9 @@ I chose to replace a word only when the analysis pointed to a single usable dict
 
 For `ruuassa`, PyOmorfi, an open-source Finnish word-form analyzer, supplied the dictionary form `ruoka`. For `liikkeessä`, it returned competing dictionary forms, so the system kept the original word. [Ruoka article revision](https://fi.wikipedia.org/w/index.php?oldid=24389903) · [Liike article revision](https://fi.wikipedia.org/w/index.php?oldid=22265925) · [English meanings of *liike*](https://enfi.dict.cc/?s=liike)
 
-The exact-title control `Ruoka` ranked first in both versions. The made-up control `Reuehpa` returned no matches in either version.
+I also searched for the exact title, `Ruoka`, to check what happened when the search word already appeared in the article. Both versions ranked the article first.
+
+I then tried a made-up word, `Reuehpa`, to see what happened with a spelling change of the same size. It takes four letter edits to get from `Ruoka` to `Reuehpa`, the same number it takes to get to `Ruuassa`. Neither version returned any matches for the made-up word.
 
 ## What I built
 
@@ -90,7 +92,7 @@ A top-10 hit means the intended article appears among the first ten results. **M
 | --- | ---: | ---: | ---: |
 | Exact title | 0.867 | 0.838 | 20 → 20 |
 | Valid Finnish inflection | 0.000 | 0.567 | 0 → 12 |
-| Matched nonword | 0.000 | 0.000 | 0 → 0 |
+| Made-up word | 0.000 | 0.000 | 0 → 0 |
 
 [See all 20 inflected searches and their target ranks](QUERY-RESULTS.md).
 
