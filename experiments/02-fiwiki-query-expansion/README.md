@@ -100,7 +100,7 @@ To inspect the relevance pool without ranks or system labels, run `review.py "$r
 
 ## Follow-up study
 
-[Mini-experiment #3](../03-finnish-analyzers/README.md) compares how the search rule handled outputs from Voikko and Omorfi on 60 annotated Finnish words. It also used the search words from experiment #1’s eight misses as diagnostic examples.
+[Mini-experiment #3](../03-finnish-analyzers/README.md) compares how the search rule handled outputs from Voikko and Omorfi on 60 annotated Finnish words. It also uses the search words from experiment #1’s eight misses as diagnostic examples.
 
 ## Next experiments
 
