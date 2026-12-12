@@ -2,9 +2,9 @@
 
 Say you’re looking for the Finnish Wikipedia article *Ruoka* (“food”) and type *ruuassa* (“in the food”). They’re two forms of the same Finnish word. A search engine that matches words exactly can miss the article if its text lacks the form you typed. The same problem matters when an AI assistant uses search to find sources for an answer.
 
-I built a small search system using 576 articles drawn from Finnish Wikipedia. I chose 20 of those articles as targets. Every search looked across the same 576 articles, and I checked where the intended article ranked. The main comparison used a different grammatical form of each target’s title, like *ruuassa* for *Ruoka*.
+I built a small search system using 576 articles drawn from Finnish Wikipedia. I chose 20 of them as targets. For the main comparison, I chose one search term per target, using a different form of its title, like *ruuassa* for *Ruoka*. I ran each search across all 576 articles and recorded where the target ranked.
 
-Each of those 20 search terms was absent from its target article’s text, so exact-word matching missed all 20 by design. **When I converted words in both the search and the articles to dictionary forms, 12 of the 20 targets reached the top 10, including 11 at rank one.** For the other eight searches, the system kept the original word because it couldn’t settle on a single dictionary form.
+By design, each of the 20 search terms in this comparison was absent from its target article’s text. Exact-word matching therefore missed all 20 targets. I ran the same searches again, this time converting the search terms and article words to the form you’d look up in a dictionary, like *running* to *run* in English. **With this change, 12 of the 20 targets reached the top 10, including 11 at rank one.** For the other eight searches, the system kept the original word because it couldn’t settle on a single dictionary form.
 
 [Scoring code](retrieval/score_retrieval.py) · [20 Finnish word forms and ranks](QUERY-RESULTS.md) · [Reproduce the run](REPRODUCE.md)
 
@@ -13,22 +13,37 @@ Each of those 20 search terms was absent from its target article’s text, so ex
 | Search term | Intended article | Exact-word search | Dictionary-form search |
 | --- | --- | --- | --- |
 | `ruuassa` (“in the food”) | *Ruoka* (“food”) | 0 matches | 14 matches, target ranked first |
-| `liikkeessä` | *Liike* (a page listing several meanings of the word) | 3 matches, target absent | 3 matches, target absent |
+| `liikkeessä` | *Liike* (a page for a word that can mean “movement” or “shop”) | 3 matches, target absent | 3 matches, target absent |
 
-For `ruuassa`, PyOmorfi, an open-source Finnish word-form analyzer, supplied the dictionary form `ruoka`. For `liikkeessä`, it returned competing dictionary forms, so the system kept the original word. [Ruoka article revision](https://fi.wikipedia.org/w/index.php?oldid=24389903) · [Liike article revision](https://fi.wikipedia.org/w/index.php?oldid=22265925)
+For `ruuassa`, PyOmorfi, an open-source Finnish word-form analyzer, supplied the dictionary form `ruoka`. For `liikkeessä`, it returned competing dictionary forms, so the system kept the original word. [Ruoka article revision](https://fi.wikipedia.org/w/index.php?oldid=24389903) · [Liike article revision](https://fi.wikipedia.org/w/index.php?oldid=22265925) · [English meanings of *liike*](https://enfi.dict.cc/?s=liike)
 
 The exact-title control `Ruoka` ranked first in both versions. The made-up control `Reuehpa` returned no matches in either version.
 
 ## What I built
 
-I designed and froze a set of 60 one-word searches (queries) and assembled a corpus of 576 articles. I implemented the BM25 scorer in Python and used PyOmorfi to supply possible dictionary forms. I held the article collection and ranking settings fixed, recorded the intended article’s rank for each search, and investigated the misses.
+I assembled the article collection and saved the 60 one-word searches in a JSON file before running either version. PyOmorfi supplied possible dictionary forms. I wrote the rules for choosing which form to use and implemented the BM25 scorer in Python to rank the articles. I recorded where each intended article ranked and traced the misses to how the search handled ambiguous words.
 
 | Evidence | Project file |
 | --- | --- |
 | Ranking and scoring | [Python scorer](retrieval/score_retrieval.py) |
-| Frozen query set | [Frozen query data](fiwiki-20261201-independent-triplets.json) |
+| Test searches | [Fixed set of test searches](fiwiki-20261201-independent-triplets.json) |
 | Corpus and ranking settings | [Corpus manifest](retrieval/fiwiki-20261201-retrieval-corpus.json) |
 | Per-query ranks and aggregate scores | [Saved results](retrieval/fiwiki-20261201-retrieval-results.json) |
+
+The repository contains the code, article list, test searches, and saved results. The article text comes from a separate Wikimedia download. [Download and replay instructions](REPRODUCE.md)
+
+```mermaid
+flowchart TD
+    dump["Wikimedia snapshot and file index"] --> articles["Extract 576 article bodies"]
+    articles --> inputs["Use the same inputs in both runs"]
+    queries["60 saved one-word searches"] --> inputs
+    inputs --> exact["Index and search original word forms"]
+    inputs --> lemma["Index and search dictionary forms"]
+    exact --> rawRank["Rank articles with BM25"]
+    lemma --> lemmaRank["Rank articles with BM25"]
+    rawRank --> results["Compare target ranks and scores"]
+    lemmaRank --> results
+```
 
 ## Why start with Finnish?
 
@@ -48,23 +63,11 @@ I ran three one-word searches per target, for 60 in all. Each had a different pu
 - **A different form of the title.** This is the main test. The form is absent from the article. All 20 use the Finnish singular inessive, the grammatical case that expresses “in” in the opening example.
 - **A made-up word.** This is also absent from the article and takes the same number of character edits to get from the title as the real form. It checks whether a spelling change of similar size can bring back the target.
 
-Finnish-FTB supplied independently attested forms, and a Voikko-based check screened the made-up words. I froze the searches before running either version. [Finnish-FTB attestation source](https://github.com/UniversalDependencies/UD_Finnish-FTB/tree/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746)
-
-```mermaid
-flowchart TD
-    articles["576 Finnish Wikipedia article bodies"] --> inputs["Use the same inputs in both runs"]
-    queries["60 frozen one-word searches"] --> inputs
-    inputs --> exact["Index and search original word forms"]
-    inputs --> lemma["Index and search dictionary forms"]
-    exact --> rawRank["Rank articles with BM25"]
-    lemma --> lemmaRank["Rank articles with BM25"]
-    rawRank --> results["Compare target ranks and scores"]
-    lemmaRank --> results
-```
+Finnish-FTB supplied independently attested forms, and a Voikko-based check screened the made-up words. Both versions use the same saved set of test searches. [Finnish-FTB attestation source](https://github.com/UniversalDependencies/UD_Finnish-FTB/tree/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746)
 
 ## How the ranking works
 
-**BM25** is a scoring method for ranking search results. Given the search term and an index of the article text, it scores each matching article. Articles with higher scores rank higher. The score gives terms that are rarer across the collection more weight, gives diminishing credit for repeated matches, and adjusts for article length.
+**BM25** is a scoring method for ranking search results. Given the search term and an index of the article text, it scores each matching article. Articles with higher scores rank higher. The score gives terms that are rarer across the collection more weight, gives diminishing credit for repeated matches, and adjusts for article length. I used BM25 as a keyword-search baseline and kept its settings fixed across both versions so I could test the effect of changing how words match. [BM25 on the BEIR retrieval benchmark](https://arxiv.org/abs/2104.08663)
 
 **Lemmatization** maps an inflected word to its dictionary form, called a **lemma**. I used PyOmorfi, a Python implementation of the open-source Omorfi analyzer for Finnish. Given a word like `ruuassa`, it returns possible grammatical analyses, called **readings**. Each reading can contain one or more lemmas and information such as grammatical case or number. My search code uses those readings to decide which word form to match. [PyOmorfi documentation](https://pypi.org/project/pyomorfi/)
 
@@ -106,19 +109,17 @@ Follow the [setup instructions](REPRODUCE.md) to install the pinned Python depen
 ./reproduce.sh
 ```
 
-The script rebuilds the background corpus from the frozen article list if needed, verifies the input fingerprints, scores all 60 queries, and compares the resulting JSON with the [saved result](retrieval/fiwiki-20261201-retrieval-results.json).
+The script rebuilds the background corpus from the saved article list if needed, verifies the input fingerprints, scores all 60 queries, and compares the resulting JSON with the [saved result](retrieval/fiwiki-20261201-retrieval-results.json).
 
 I verified a byte-for-byte replay from a fresh checkout on macOS with Apple silicon and Python 3.12.3. The replay used a fresh installation of the pinned dependencies and the verified dump files, and rebuilt all 497 background articles. [Verification details](REPRODUCE.md#3-replay-the-scored-run)
 
 ## Next experiments
 
-1. **Test how search handles ambiguous words.** I’ll keep the article index and analyzer fixed and compare the current rule with a search that keeps the original word and adds plausible whole-word dictionary forms. I’ll start with these cases to see which ranks change and review the newly retrieved articles for relevance. I’ll then repeat the comparison on a fresh set of searches so I can check whether the trade-off holds beyond this pilot.
+1. **Test how search handles ambiguous words.** Can adding plausible dictionary forms recover some of the eight missed articles, and how does that affect the relevance of the top ten results? I’ll keep the article index and analyzer fixed and compare the current rule with a search that keeps the original word and adds plausible whole-word dictionary forms. I’ll check the intended articles’ ranks and review the newly retrieved pages for relevance, then repeat the comparison on fresh searches.
 2. **Compare Finnish analyzers.** Use the eight misses from this run as diagnostic examples. On a fresh set of independently attested word forms, measure where Voikko and Omorfi agree, where they return different or multiple readings, and where either returns no usable analysis.
-3. **Examine tokenization and compare retrieval methods.** Reuse the frozen Finnish query–target pairs to see how selected tokenizers split the exact titles and their inflected forms. Then evaluate a multilingual dense retriever using the same article collection, targets, and rank metric as the BM25 runs. Report which queries change rank.
+3. **Examine tokenization and compare retrieval methods.** Reuse the same Finnish searches and their intended articles to see how selected tokenizers split the exact titles and their inflected forms. Then evaluate a multilingual dense retriever using the same article collection, targets, and rank metric as the BM25 runs. Report which queries change rank.
 4. **Apply the evaluation to Estonian.** Reuse the evaluation code and reporting format. Build the test cases and controls from Estonian sources, then see which failure patterns recur.
 
 ## About this work
 
 I’m interested in AI engineering roles involving search, multilingual NLP, and evaluation. [GitHub profile](https://github.com/gertruderocks)
-
-**How can the search system recover more of the eight missed articles without introducing false matches?**
