@@ -62,7 +62,7 @@ flowchart TD
 
 **Lemmatization** maps an inflected word to its dictionary form, called a **lemma**. I used PyOmorfi, a Python implementation of the open-source Omorfi analyzer for Finnish. Given a word like `ruuassa`, it returns possible grammatical analyses, called **readings**. Each reading can contain one or more lemmas and information such as grammatical case or number. My search code uses those readings to decide which word form to match. [PyOmorfi documentation](https://pypi.org/project/pyomorfi/)
 
-**Stemming** is another way search systems group related word forms. A stemmer typically applies rules such as removing endings to produce a shared stem. Lemmatization aims for a dictionary entry, which is why the word I look for in the example is `ruoka`. [Stemming and lemmatization](https://nlp.stanford.edu/IR-book/html/htmledition/stemming-and-lemmatization-1.html)
+**Stemming** is another way search systems group related word forms. A stemmer typically applies rules such as removing endings to produce a shared stem. Lemmatization aims for a dictionary entry, which is why the word I look for in the example is `ruoka`. [Stemming and lemmatization in the NLTK book](https://www.nltk.org/book/ch03.html#sec-normalizing-text)
 
 Both configurations split queries and article text into tokens, ignore letter case, and use the same BM25 settings (`k1=1.2`, `b=0.75`). The two configurations differ in which word forms they give the scorer.
 
