@@ -2,7 +2,17 @@
 
 A reader looking for the Finnish Wikipedia article *Ruoka* (“food”) might type *ruuassa* (“in the food”). **Can search still find the article when the reader types a different form of the title?**
 
-The multilingual model E5 put the designated article among the first ten results in **19 of 20** inflected searches. The dictionary-form keyword search from experiment #1 did so in **12 of 20**. I built a Python comparison that verifies the original article bodies and searches, records how two tokenizers split the titles and their inflected forms, and saves the designated page’s rank for every search. [Comparison code](compare.py) · [Saved results](results.json)
+I compared two versions of BM25 keyword search with a multilingual retrieval model called E5. E5 put the intended article among the first ten results in **19 of 20** inflected searches. The dictionary-form keyword search from experiment #1 did so in **12 of 20**. I built a Python comparison that verifies the original article bodies and searches, records how two tokenizers split the titles and their inflected forms, and saves the designated page’s rank for every search. [Comparison code](compare.py) · [Saved results](results.json)
+
+## Why compare E5 with BM25?
+
+The first three experiments focused on which forms of a Finnish word to look for. Here I kept the article collection and test searches fixed to see whether a different way of scoring results could find more of the intended articles.
+
+**BM25** is the keyword method I used in experiment #1. It ranks articles based on matches to search terms. One run matched the typed word after normalizing case. The other used a dictionary form when the analyzer and filter yielded a single choice.
+
+**E5** is a text embedding model. It represents the query and each passage as vectors, which are lists of numbers. E5 is trained to give related texts similar vectors. The search code compares those vectors, so a passage can score well even when it uses a different form of the search word.
+
+I chose **multilingual E5-small** because its published retrieval results include Finnish and I could run it locally on a CPU. I kept the two saved BM25 runs as baselines to see which pages E5 recovered and where keyword search ranked the designated page higher. [E5 model card and Finnish benchmark results](https://huggingface.co/intfloat/multilingual-e5-small/blob/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md)
 
 ## One article, two searches
 
@@ -17,14 +27,13 @@ In *ruuassa*, the ending *-ssa* conveys “in.” Both tokenizers grouped it wit
 
 Across the 20 title and inflection pairs, the inflected form used more pieces in 12 cases with E5 and 15 with FinBERT.
 
-All three methods ranked *Ruoka* first for the exact title. For *Ruuassa*, dictionary-form BM25 put *Ruoka* first and E5 put it third. Exact-word BM25 had no match in that article. The ranks describe the whole search setup, including how each method represents and scores articles. I used E5 for the dense rankings.
+All three methods ranked *Ruoka* first for the exact title. For *Ruuassa*, dictionary-form BM25 put *Ruoka* first and E5 put it third. Exact-word BM25 had no match in that article. The ranks describe the whole search setup, including how each method represents and scores articles. I used FinBERT only for the tokenizer comparison.
 
 ## What I compared
 
 I reused the **576 article bodies, 20 designated pages, and 60 searches** from experiment #1. For each page, the fixed set contains an exact title, an inflected form, and a made-up word created by editing the title. The main comparison uses the 20 inflected searches. Those forms were chosen to be absent as exact words in their designated articles. [Original experiment](../01-fiwiki-retrieval/README.md) · [Fixed queries](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json) · [Saved BM25 results](../01-fiwiki-retrieval/retrieval/fiwiki-20261201-retrieval-results.json)
 
-- **BM25** ranks articles by matches to search terms. I reused the two runs from #1. One matched exact words after normalizing case. The other used a dictionary form when the analyzer and filter yielded a single choice.
-- **Dense E5** turns the query and each passage into lists of numbers called vectors and compares their similarity. I cut the same article prose into 1,125 overlapping passages and gave each article its best passage score. Longer articles have more chances to match under this rule. [Comparison protocol](PROTOCOL.md) · [E5 model card](https://huggingface.co/intfloat/multilingual-e5-small/blob/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md)
+For E5, I cut the same article prose into 1,125 overlapping passages and gave each article the score of its best passage. Longer articles have more chances to match under this rule. [Comparison protocol](PROTOCOL.md)
 
 ## Results
 
@@ -38,7 +47,9 @@ Each count is the number of searches in which the designated article reached the
 
 For the inflected searches, the primary metric, **MRR@10**, was **0.842** for E5, **0.567** for dictionary-form BM25, and **0.000** for exact-word BM25. This metric averages the credit for each search. A first-place target gets 1, a third-place target gets 1/3, and a target outside the first ten gets 0.
 
-E5 brought seven of the eight targets missed by dictionary-form BM25 into the first ten. It moved *Lehti* from third to first and moved three previously first-ranked pages down. The remaining missed target, *Liike*, ranked 25th with E5. [Per-query pieces and ranks](results.json)
+E5 brought seven of the eight targets missed by dictionary-form BM25 into the first ten. For *Tulevaisuudessa* (“in the future”), both BM25 runs searched for *tulevaisuudessa* and left the *Tulevaisuus* (“the future”) article unranked. E5 put it first. [Saved Tulevaisuudessa ranks](results.json#L4542-L4559)
+
+E5 also moved three previously first-ranked pages down compared with dictionary-form BM25. The one target still outside the first ten, *Liike*, ranked 25th. [Per-query pieces and ranks](results.json)
 
 ### Context from experiment #2
 
