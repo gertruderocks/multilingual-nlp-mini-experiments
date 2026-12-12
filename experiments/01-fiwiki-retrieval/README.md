@@ -2,9 +2,9 @@
 
 Say you’re looking for the Finnish Wikipedia article *Ruoka* (“food”) and type *ruuassa* (“in the food”). They’re two forms of the same Finnish word. A search engine that matches words exactly can miss the article if its text lacks the form you typed. The same problem matters when an AI assistant uses search to find sources for an answer.
 
-I tested two versions of the same search method on Finnish Wikipedia articles. One matched the original word forms. The other converted words to their dictionary forms before matching. I knew which article I wanted each search to find, so I could compare where it ranked in both versions.
+I built a small search system using 576 articles drawn from Finnish Wikipedia. I chose 20 of those articles as targets. Every search looked across the same 576 articles, and I checked where the intended article ranked. The main comparison used a different grammatical form of each target’s title, like *ruuassa* for *Ruoka*.
 
-I chose 20 searches where the word I typed was a different grammatical form of the title and didn’t appear in the intended article. Exact-word matching missed all 20 targets by design. **Converting words to their dictionary forms brought 12 targets into the top 10, including 11 at rank one.** For the other eight searches, the system kept the original word because it couldn’t settle on a single dictionary form.
+Each of those 20 search terms was absent from its target article’s text, so exact-word matching missed all 20 by design. **When I converted words in both the search and the articles to dictionary forms, 12 of the 20 targets reached the top 10, including 11 at rank one.** For the other eight searches, the system kept the original word because it couldn’t settle on a single dictionary form.
 
 [Scoring code](retrieval/score_retrieval.py) · [20 Finnish word forms and ranks](QUERY-RESULTS.md) · [Reproduce the run](REPRODUCE.md)
 
@@ -40,9 +40,15 @@ Language coverage matters at two points in an AI assistant that searches for sou
 
 ## Design
 
-I used the December 1, 2026 Finnish Wikipedia snapshot to build a fixed corpus of 576 article bodies. It contains 20 target articles, 59 linked competitors, and 497 background articles. The article associated with each title was the designated target. I selected three linked competitors per target and deduplicated the shared articles.
+I built the collection from the December 1, 2026 Finnish Wikipedia snapshot. I started with the 20 targets and chose three pages linked from each target so related articles could compete for the same searches. One linked page was shared, leaving 59 distinct articles. For background, I reused a reproducible sample of 500 pages drawn in an order determined by hashing their page IDs. Of those, 497 yielded usable article text. I kept those 576 articles fixed so both versions of the search faced the same competition. [Corpus manifest](retrieval/fiwiki-20261201-retrieval-corpus.json) · [Background sampling record](fiwiki-20261201-expanded-screen.json)
 
-I tested three queries per target. The exact title appears in the target article’s body. The other two queries use forms absent from the body. One is a valid Finnish inflection in the singular inessive, the case used here to express “in.” The other is a made-up word that takes the same number of character edits to get from the title as the real inflection. It checks whether a similarly sized spelling change can also bring back the target. Finnish-FTB supplied independently attested forms, and a Voikko-based check screened the nonwords. I froze the queries before running either search configuration. [Finnish-FTB attestation source](https://github.com/UniversalDependencies/UD_Finnish-FTB/tree/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746)
+I ran three one-word searches per target, for 60 in all. Each had a different purpose.
+
+- **Exact title.** The title appears in the target article’s text. This checks whether the change affects searches that already have an exact match.
+- **A different form of the title.** This is the main test. The form is absent from the article. All 20 use the Finnish singular inessive, the grammatical case that expresses “in” in the opening example.
+- **A made-up word.** This is also absent from the article and takes the same number of character edits to get from the title as the real form. It checks whether a spelling change of similar size can bring back the target.
+
+Finnish-FTB supplied independently attested forms, and a Voikko-based check screened the made-up words. I froze the searches before running either version. [Finnish-FTB attestation source](https://github.com/UniversalDependencies/UD_Finnish-FTB/tree/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746)
 
 ```mermaid
 flowchart TD
@@ -90,7 +96,7 @@ A top-10 hit means the intended article appears among the first ten results. **M
 
 The exact-title check shows why I would track both kinds of searches when changing how words are matched. A method can recover an article for a different word form and still push an exact-title result lower. This run changed both query and article text, so it measures their combined effect. Holding the article index fixed in the next test will isolate the effect of changing the query.
 
-The findings apply to 20 selected titles, one Finnish grammatical case, and one policy for choosing a lemma. Seven targets were disambiguation pages. Each query has one designated target, so the scores measure where that page ranks. Assessing overall search relevance would also require judging the other results.
+The findings apply to 20 selected titles, one Finnish grammatical case, and one policy for choosing a lemma. Seven targets were disambiguation pages. Each query has one designated target, so the scores measure where that page ranks. Assessing overall search relevance would also require judging the other results. A larger index would let me test whether the same articles still rank well when more pages compete for those searches.
 
 ## Reproduce the scored run
 
