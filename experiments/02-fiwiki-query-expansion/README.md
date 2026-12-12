@@ -10,10 +10,7 @@ In experiment 02, I reused the article index from that dictionary-form version. 
 
 Say you want the Finnish Wikipedia page *Unioni*, which lists meanings of “union,” and you type `unionissa` (“in the union”). The analyzer suggests two possible dictionary forms, `unioni` and `union`. Here’s what the two rules did with them.
 
-| Search rule | Words it looked for | What came back |
-| --- | --- | --- |
-| Dictionary-form rule from experiment 01 | `unionissa` alone | Zero pages |
-| Expanded rule in experiment 02 | `unionissa`, `unioni`, or `union` | The *Unioni* page came second. The International Union of Pure and Applied Chemistry came first because its English name contains `Union`. |
+![Searching for unionissa alone returned no pages. Searching for unionissa, union, or unioni returned nine. The International Union of Pure and Applied Chemistry came first, and the intended page Unioni came second.](unionissa-search-results.svg)
 
 ## From 20 articles to 60 searches
 

@@ -2,6 +2,8 @@
 
 Say you’re looking for the Finnish Wikipedia article *Ruoka* (“food”) and type *ruuassa* (“in the food”). They’re two forms of the same Finnish word. A search engine that matches words exactly can miss the article if its text lacks the form you typed. The same problem matters when an AI assistant uses search to find sources for an answer.
 
+![Exact-word search for ruuassa returned no pages. Dictionary-form search looked for ruoka, returned 14 pages, and ranked the intended article Ruoka first.](ruuassa-search-results.svg)
+
 I built a small search system using 576 articles drawn from Finnish Wikipedia. I chose 20 of them as targets. For the main comparison, I chose one search term per target, using a different form of its title, like *ruuassa* for *Ruoka*. I ran each search across all 576 articles and recorded where the target ranked.
 
 By design, each of the 20 search terms in this comparison was absent from its target article’s text. Exact-word matching therefore missed all 20 targets. I ran the same searches again, this time converting the search terms and article words to the form you’d look up in a dictionary, like *running* to *run* in English. **With this change, 12 of the 20 targets reached the top 10, including 11 at rank one.**
@@ -10,14 +12,9 @@ I chose to replace a word only when the analysis pointed to a single usable dict
 
 [Scoring code](retrieval/score_retrieval.py) · [20 Finnish word forms and ranks](QUERY-RESULTS.md) · [Reproduce the run](REPRODUCE.md)
 
-## Two searches in Finnish
+## How the other searches behaved
 
-| Search term | Intended article | Exact-word search | Dictionary-form search |
-| --- | --- | --- | --- |
-| `ruuassa` (“in the food”) | *Ruoka* (“food”) | 0 matches | 14 matches, target ranked first |
-| `liikkeessä` | *Liike* (a page for a word that can mean “movement” or “shop”) | 3 matches, target absent | 3 matches, target absent |
-
-For `ruuassa`, PyOmorfi, an open-source Finnish word-form analyzer, supplied the dictionary form `ruoka`. For `liikkeessä`, it returned competing dictionary forms, so the system kept the original word. [Ruoka article revision](https://fi.wikipedia.org/w/index.php?oldid=24389903) · [Liike article revision](https://fi.wikipedia.org/w/index.php?oldid=22265925) · [English meanings of *liike*](https://enfi.dict.cc/?s=liike)
+PyOmorfi, the Finnish word-form analyzer, supplied `ruoka` for `ruuassa`. For `liikkeessä`, it suggested competing dictionary forms, so the search kept the word as typed. Both versions returned three pages, and the intended page *Liike* was absent from both lists. [Ruoka article revision](https://fi.wikipedia.org/w/index.php?oldid=24389903) · [Liike article revision](https://fi.wikipedia.org/w/index.php?oldid=22265925) · [English meanings of *liike*](https://enfi.dict.cc/?s=liike)
 
 I also searched for the exact title, `Ruoka`, to check what happened when the search word already appeared in the article. Both versions ranked the article first.
 

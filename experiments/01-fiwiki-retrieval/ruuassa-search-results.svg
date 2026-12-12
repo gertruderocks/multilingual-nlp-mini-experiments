@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 447" width="820" height="447" role="img" aria-labelledby="title desc">
+  <title id="title">Looking for Ruoka by typing ruuassa</title>
+  <desc id="desc">Exact-word search looked for ruuassa and returned zero pages. Dictionary-form search looked for ruoka and returned 14 pages. Rank 1. Ruoka, Page you wanted.</desc>
+  <rect x="1" y="1" width="818" height="445" rx="22" fill="#F5F8FC" stroke="#CBD7E2" stroke-width="2"/>
+  <text x="31" y="55" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="600" fill="#14283F" text-anchor="start">You type</text>
+  <text x="162" y="55" font-family="Menlo, Consolas, monospace" font-size="33" font-weight="700" fill="#174A91" text-anchor="start">ruuassa</text>
+  <text x="461" y="55" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="600" fill="#14283F" text-anchor="start">Looking for</text>
+  <text x="627" y="55" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="700" fill="#14283F" text-anchor="start">Ruoka</text>
+  <rect x="26" y="84" width="768" height="162" rx="17" fill="#FFFFFF" stroke="#CBD7E2" stroke-width="2"/>
+  <text x="51" y="127" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#14283F" text-anchor="start">Exact-word search</text>
+  <text x="51" y="162" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#42556A" text-anchor="start">Searched for</text>
+  <rect x="51" y="175" width="136" height="45" rx="9" fill="#E9F1FC" stroke="none" stroke-width="2"/>
+  <text x="63" y="206" font-family="Menlo, Consolas, monospace" font-size="27" font-weight="400" fill="#174A91" text-anchor="start">ruuassa</text>
+  <path d="M368,106 V224" stroke="#CBD7E2" stroke-width="2"/>
+  <rect x="26" y="262" width="768" height="162" rx="17" fill="#FFFFFF" stroke="#CBD7E2" stroke-width="2"/>
+  <text x="51" y="305" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#14283F" text-anchor="start">Dictionary-form search</text>
+  <text x="51" y="340" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#42556A" text-anchor="start">Searched for</text>
+  <rect x="51" y="353" width="104" height="45" rx="9" fill="#E9F1FC" stroke="none" stroke-width="2"/>
+  <text x="63" y="384" font-family="Menlo, Consolas, monospace" font-size="27" font-weight="400" fill="#174A91" text-anchor="start">ruoka</text>
+  <path d="M368,284 V402" stroke="#CBD7E2" stroke-width="2"/>
+  <rect x="390" y="119" width="378" height="90" rx="12" fill="#F7F9FC" stroke="#CBD7E2" stroke-width="2" stroke-dasharray="8 7"/>
+  <text x="579" y="157" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" fill="#14283F" text-anchor="middle">No pages returned</text>
+  <text x="579" y="191" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400" fill="#42556A" text-anchor="middle">Ruoka missing</text>
+  <text x="390" y="304" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" fill="#42556A" text-anchor="start">First of 14 results</text>
+  <rect x="390" y="320" width="378" height="80" rx="12" fill="#E7F4EF" stroke="#A9CDBC" stroke-width="2"/>
+  <circle cx="418" cy="347" r="16" fill="#FFFFFF" stroke="#A9CDBC" stroke-width="2"/>
+  <text x="418" y="355" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#14283F" text-anchor="middle">1</text>
+  <text x="443" y="353" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#14283F" text-anchor="start">Ruoka</text>
+  <text x="443" y="382" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" fill="#125C48" text-anchor="start">Page you wanted</text>
+  </svg>
