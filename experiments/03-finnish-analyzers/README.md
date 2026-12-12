@@ -1,18 +1,18 @@
 # Mini-experiment #3 · Comparing two Finnish word analyzers
 
-I gave two Finnish **word analyzers**, PyVoikko and PyOmorfi, the same 60 words. Each tool suggested dictionary forms. I checked which forms my code would add to a search, stopping before any articles were retrieved or ranked.
+I tested how my code handles dictionary forms suggested by two **Finnish word analyzers**, PyVoikko and PyOmorfi. I gave both tools the same 60 words, one at a time, and recorded which forms my code kept as possible search terms. The test stopped before retrieving or ranking any articles.
 
-The rule kept a dictionary form only when the analyzer listed it on its own in an entry. If an entry listed the parts of the word, my code skipped the entire entry. The aim was to keep a search for “school day” from also trying “school” or “day” as separate terms.
+**How often did my code keep the dictionary form that fit the original sentence?**
 
-**How often did the filter keep the dictionary form that fits the sentence the word came from?**
+I chose the test words before running either tool. The code kept the expected form from both tools for 40 words and from PyOmorfi alone for 13. PyVoikko had returned the expected form in all 13 cases. My code skipped those entries because they also listed the word’s parts. [Test words](fresh-queries.json) · [Comparison code](compare.py) · [Saved results](results.json)
 
-I saved the test words before running either tool. The rule kept the expected form from both tools for 40 words and from PyOmorfi alone for 13. PyVoikko had returned the expected form in all 13 cases, in entries the rule skipped because they also listed the word’s parts. [Test words](fresh-queries.json) · [Comparison code](compare.py) · [Saved results](results.json)
+A check of the saved PyVoikko output showed that keeping the full dictionary form and leaving out its parts would retain the expected form for **57 of 60 words**, up from **40 of 60**. [Compound audit](#what-the-compound-audit-found)
 
 ## One word, two outputs
 
 I gave both tools *koulupäivän* from *rankan koulupäivän jälkeen* (“after a tough school day”). Its dictionary form is *koulupäivä* (“school day”). It’s a **compound**, a word made by joining two or more words. Here they are *koulu* (“school”) and *päivä* (“day”). [Annotated sentence](https://github.com/UniversalDependencies/UD_Finnish-FTB/blob/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746/fi_ftb-ud-test.conllu#L21446-L21451)
 
-In [experiment #2](../02-fiwiki-query-expansion/README.md), the search kept the word as typed and added dictionary forms from PyOmorfi entries that listed a single form. For experiment #3, I kept that rule for PyOmorfi and decided in advance how to handle PyVoikko’s output.
+In [experiment #2](../02-fiwiki-query-expansion/README.md), the search kept the original word and added dictionary forms from PyOmorfi entries that listed a single form. For experiment #3, I kept that rule for PyOmorfi and decided in advance how to handle PyVoikko’s output. I wanted the code to pass the full word *koulupäivä* to search without also adding *koulu* and *päivä* as separate terms.
 
 - **PyVoikko** returned one entry with *koulupäivä* in the whole-word field (`BASEFORM`) and *koulu* and *päivä* in a separate parts field (`COMPOUND_PARTS`). I set the filter to skip the entire entry when the parts field was filled, so it discarded the full form too. Since the fields are separate, the code could have kept *koulupäivä* and ignored the parts.
 - **PyOmorfi** returned two entries. One listed *koulu* and *päivä*. The other listed *koulupäivä* on its own, so the filter kept it.
@@ -23,7 +23,9 @@ In [experiment #2](../02-fiwiki-query-expansion/README.md), the search kept the 
 
 ## Why it matters for search
 
-A Finnish help center can miss a useful article because a dictionary form drops out before the system ranks any results. Tracing where that happens tells the team whether to investigate the analyzer or the code that reads its output. The same decision matters in retrieval-augmented generation (RAG), where the pages search retrieves can become sources for an AI answer. [How RAG uses search](https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation)
+Suppose someone types *koulupäivän* into a Finnish help center. If the article they need uses the dictionary form *koulupäivä* (“school day”), a search for *koulupäivän* alone can miss it. Adding *koulupäivä* gives the keyword search a way to match the article. To debug a miss like this, I’d check whether the analyzer suggested the right form and whether the search code kept it.
+
+In retrieval-augmented generation (RAG), the pages that search finds can also become sources for an AI answer. [How RAG uses search](https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation)
 
 [Experiment #1](../01-fiwiki-retrieval/README.md) compared exact-word search with dictionary-form matching. Experiment #2 kept the article index fixed and changed which terms the search could try. This experiment looks at the preceding step in the pipeline, where the search code picks which dictionary forms to use.
 
@@ -38,9 +40,9 @@ I tested the Python packages PyVoikko 0.6 and PyOmorfi 1.0.1 and pinned the chec
 
 ## How I tested it
 
-I chose 60 inflected forms of singular common nouns from the Finnish-FTB test set, a collection of annotated Finnish sentences. The sample had 15 words in each of four grammatical cases. I gave both tools each word on its own and checked whether their accepted forms included the dictionary form annotated in the source sentence. Other candidates can be valid readings of the word in isolation.
+I chose 60 inflected forms of singular common nouns from the Finnish-FTB test set, a collection of annotated Finnish sentences. The sample had 15 words in each of four grammatical cases. I gave both tools each word on its own and checked whether their accepted forms included the dictionary form annotated in the source sentence. Other candidates can be valid readings of the word in isolation. I reported the eight search words from experiment #1’s misses separately as diagnostic examples.
 
-I gave each tool the original spelling and also tried the case-folded spelling when it differed. The code kept suggestions made up of letters and counted each distinct form once. A word could still have several suggestions if they came from separate entries that passed the rule. I saved the entries the filter considered, including the ones it skipped. I used the eight search words from experiment #1’s misses as separate diagnostic examples. [Selection code](select_queries.py) · [Exact rules by analyzer](PROTOCOL.md#how-the-saved-run-applied-the-rules)
+Capitalization can change what the tools return, so I tried each word as written and in lowercase when that changed it. For one of the eight earlier searches, I tried both *Unionissa* and *unionissa*. The code kept eligible suggestions made up of letters and counted different capitalizations of the same form as one suggestion. A word could still have several distinct suggestions if they came from separate entries that passed the rule. I saved the entries the filter considered, including the ones it skipped. [Selection code](select_queries.py) · [Exact rules by analyzer](PROTOCOL.md#how-the-saved-run-applied-the-rules)
 
 ## Results
 
@@ -59,7 +61,7 @@ After the run, I used the saved output to check a simpler rule for PyVoikko. Kee
 
 That rule would keep the expected form for **57 of 60 words**, up from **40 of 60**. It recovers the expected form in all 13 cases where only PyOmorfi’s form passed, and in four cases where neither passed. This is a check of how many expected forms the code would pass to search. Its effect on article ranks and relevance is an open question. [Compound audit](results.json#L178-L185)
 
-### How an extra form can affect ranking
+### An earlier ranking example from experiment #2
 
 For *Unionissa* (“in the union”), both tools offered *unioni*. PyOmorfi also offered *Union* as a name. In experiment #2, the search used that extra form as lowercase *union*. It matched the English name of the International Union of Pure and Applied Chemistry, whose page ranked first. The intended article, *Unioni*, came second. [Saved ranking from experiment #2](../02-fiwiki-query-expansion/results.json#L5581-L5624) · [Analyzer outputs for Unionissa](results.json#L3623-L3694)
 
