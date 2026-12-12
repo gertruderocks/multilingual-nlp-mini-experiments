@@ -1,0 +1,352 @@
+{
+  "purpose": "Candidate articles for the Finnish Wikipedia self-retrieval extraction pilot",
+  "snapshot": {
+    "wiki": "fiwiki",
+    "dump_date": "2026-12-01",
+    "files": [
+      {
+        "name": "fiwiki-20261201-pages-articles-multistream.xml.bz2",
+        "url": "https://dumps.wikimedia.org/fiwiki/20261201/fiwiki-20261201-pages-articles-multistream.xml.bz2",
+        "sha1": "058723b790a0911ad14fa9a0b4c04291d2b5a47a"
+      },
+      {
+        "name": "fiwiki-20261201-pages-articles-multistream-index.txt.bz2",
+        "url": "https://dumps.wikimedia.org/fiwiki/20261201/fiwiki-20261201-pages-articles-multistream-index.txt.bz2",
+        "sha1": "ea7c11a6d03b3bc74932ab034eb365ea2c457195"
+      }
+    ]
+  },
+  "sampling": {
+    "seed": "20261201",
+    "method": "Rank all index rows by ascending SHA-256 digest of the ASCII string '20261201:<page_id>', using decimal page IDs without leading zeroes. Break ties by ascending numeric page ID. Take the first 40 pages with namespace ID 0, no XML redirect element, and nonempty revision text.",
+    "index_rows": 1194766,
+    "candidates_examined": 78,
+    "excluded": {
+      "outside_main_namespace": 13,
+      "redirect": 25
+    },
+    "sample_size": 40
+  },
+  "articles": [
+    {
+      "page_id": 1848552,
+      "title": "Jukka Juolahti",
+      "revision_id": 23171601,
+      "revision_timestamp_utc": "2025-04-14T16:43:54Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=23171601",
+      "multistream_offset_bytes": 1010945215
+    },
+    {
+      "page_id": 1080597,
+      "title": "Hugh Roddin",
+      "revision_id": 20848765,
+      "revision_timestamp_utc": "2022-10-08T07:47:13Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=20848765",
+      "multistream_offset_bytes": 586991270
+    },
+    {
+      "page_id": 230049,
+      "title": "Pustoška",
+      "revision_id": 3243153,
+      "revision_timestamp_utc": "2007-07-30T13:56:45Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=3243153",
+      "multistream_offset_bytes": 203605381
+    },
+    {
+      "page_id": 130199,
+      "title": "Haukiputaan kirkonkylä",
+      "revision_id": 24326087,
+      "revision_timestamp_utc": "2026-10-18T17:26:38Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24326087",
+      "multistream_offset_bytes": 144138299
+    },
+    {
+      "page_id": 183647,
+      "title": "Luettelo SYL:n puheenjohtajista",
+      "revision_id": 23766118,
+      "revision_timestamp_utc": "2026-01-08T16:15:44Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=23766118",
+      "multistream_offset_bytes": 177239693
+    },
+    {
+      "page_id": 199788,
+      "title": "Dmitri Ustinov",
+      "revision_id": 21454947,
+      "revision_timestamp_utc": "2023-04-17T11:50:46Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=21454947",
+      "multistream_offset_bytes": 186621966
+    },
+    {
+      "page_id": 188345,
+      "title": "Kristillinen ja demokraattinen unioni – Tšekkoslovakian kansanpuolue",
+      "revision_id": 24042965,
+      "revision_timestamp_utc": "2026-06-04T15:56:03Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24042965",
+      "multistream_offset_bytes": 179753663
+    },
+    {
+      "page_id": 1777412,
+      "title": "Assonanssi",
+      "revision_id": 23052862,
+      "revision_timestamp_utc": "2025-02-26T15:34:41Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=23052862",
+      "multistream_offset_bytes": 969813527
+    },
+    {
+      "page_id": 1761872,
+      "title": "Lars Orup",
+      "revision_id": 22839075,
+      "revision_timestamp_utc": "2024-11-20T19:36:30Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=22839075",
+      "multistream_offset_bytes": 961503515
+    },
+    {
+      "page_id": 763073,
+      "title": "Jarkko Tuomala",
+      "revision_id": 22817009,
+      "revision_timestamp_utc": "2024-11-13T08:45:28Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=22817009",
+      "multistream_offset_bytes": 442516422
+    },
+    {
+      "page_id": 1818401,
+      "title": "Grimslöv",
+      "revision_id": 23898293,
+      "revision_timestamp_utc": "2026-03-17T20:40:43Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=23898293",
+      "multistream_offset_bytes": 993954788
+    },
+    {
+      "page_id": 161720,
+      "title": "2-metyyliheptaani",
+      "revision_id": 22433332,
+      "revision_timestamp_utc": "2024-06-07T17:14:05Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=22433332",
+      "multistream_offset_bytes": 164976545
+    },
+    {
+      "page_id": 1887609,
+      "title": "4313 Bouchet",
+      "revision_id": 24051182,
+      "revision_timestamp_utc": "2026-06-07T13:07:18Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24051182",
+      "multistream_offset_bytes": 1038038512
+    },
+    {
+      "page_id": 953737,
+      "title": "Józef Unrug",
+      "revision_id": 24231156,
+      "revision_timestamp_utc": "2026-09-10T17:57:50Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24231156",
+      "multistream_offset_bytes": 521724219
+    },
+    {
+      "page_id": 909421,
+      "title": "Pohjamaa",
+      "revision_id": 23070310,
+      "revision_timestamp_utc": "2025-02-28T03:30:50Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=23070310",
+      "multistream_offset_bytes": 501589846
+    },
+    {
+      "page_id": 788573,
+      "title": "Sinitäpläkyyhky",
+      "revision_id": 19633309,
+      "revision_timestamp_utc": "2021-03-13T17:20:24Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=19633309",
+      "multistream_offset_bytes": 452031536
+    },
+    {
+      "page_id": 1187220,
+      "title": "Ray Walston",
+      "revision_id": 21512706,
+      "revision_timestamp_utc": "2023-05-03T09:56:23Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=21512706",
+      "multistream_offset_bytes": 642659199
+    },
+    {
+      "page_id": 1929257,
+      "title": "Sinikka Tuohimaa",
+      "revision_id": 24382523,
+      "revision_timestamp_utc": "2026-11-18T05:11:39Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24382523",
+      "multistream_offset_bytes": 1064311364
+    },
+    {
+      "page_id": 1872597,
+      "title": "Assendløse",
+      "revision_id": 24210769,
+      "revision_timestamp_utc": "2026-08-31T18:38:01Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24210769",
+      "multistream_offset_bytes": 1025844081
+    },
+    {
+      "page_id": 567121,
+      "title": "C. H. Greenblatt",
+      "revision_id": 21460891,
+      "revision_timestamp_utc": "2023-04-19T10:34:14Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=21460891",
+      "multistream_offset_bytes": 363273052
+    },
+    {
+      "page_id": 1685607,
+      "title": "Primitive (Soulflyn albumi)",
+      "revision_id": 23788239,
+      "revision_timestamp_utc": "2026-01-15T19:29:38Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=23788239",
+      "multistream_offset_bytes": 917822818
+    },
+    {
+      "page_id": 1442523,
+      "title": "Pelkoa ei voi paeta",
+      "revision_id": 24367013,
+      "revision_timestamp_utc": "2026-11-09T19:35:16Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24367013",
+      "multistream_offset_bytes": 778160369
+    },
+    {
+      "page_id": 1126141,
+      "title": "Saksan 1. panssariarmeija",
+      "revision_id": 24319219,
+      "revision_timestamp_utc": "2026-10-14T18:17:09Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24319219",
+      "multistream_offset_bytes": 609595285
+    },
+    {
+      "page_id": 1189069,
+      "title": "Ratsastuksen maailmanmestaruuskilpailut",
+      "revision_id": 17974996,
+      "revision_timestamp_utc": "2019-03-02T09:41:03Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=17974996",
+      "multistream_offset_bytes": 643692723
+    },
+    {
+      "page_id": 1698701,
+      "title": "Ocala",
+      "revision_id": 24361060,
+      "revision_timestamp_utc": "2026-11-06T19:10:59Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24361060",
+      "multistream_offset_bytes": 925753528
+    },
+    {
+      "page_id": 1114993,
+      "title": "N. F. S. Grundtvig",
+      "revision_id": 23679753,
+      "revision_timestamp_utc": "2025-11-15T15:12:34Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=23679753",
+      "multistream_offset_bytes": 603822601
+    },
+    {
+      "page_id": 1010776,
+      "title": "Jozef Chełmoński",
+      "revision_id": 23146959,
+      "revision_timestamp_utc": "2025-04-02T17:39:55Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=23146959",
+      "multistream_offset_bytes": 551528730
+    },
+    {
+      "page_id": 1507502,
+      "title": "Palolampi (Virrat)",
+      "revision_id": 23294195,
+      "revision_timestamp_utc": "2025-05-25T07:17:26Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=23294195",
+      "multistream_offset_bytes": 813905804
+    },
+    {
+      "page_id": 1820563,
+      "title": "F1 2021",
+      "revision_id": 22830967,
+      "revision_timestamp_utc": "2024-11-17T06:49:06Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=22830967",
+      "multistream_offset_bytes": 995238340
+    },
+    {
+      "page_id": 1730327,
+      "title": "Fauna (albumi)",
+      "revision_id": 24005679,
+      "revision_timestamp_utc": "2026-05-16T05:21:01Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24005679",
+      "multistream_offset_bytes": 943198527
+    },
+    {
+      "page_id": 68676,
+      "title": "Henrik Klaunpoika Fleming",
+      "revision_id": 22928361,
+      "revision_timestamp_utc": "2025-01-01T13:18:11Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=22928361",
+      "multistream_offset_bytes": 96852473
+    },
+    {
+      "page_id": 978407,
+      "title": "Scotty Davidson",
+      "revision_id": 21385828,
+      "revision_timestamp_utc": "2023-03-29T13:12:51Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=21385828",
+      "multistream_offset_bytes": 533551800
+    },
+    {
+      "page_id": 141699,
+      "title": "Rob Zepp",
+      "revision_id": 22161691,
+      "revision_timestamp_utc": "2024-02-03T17:59:28Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=22161691",
+      "multistream_offset_bytes": 151389744
+    },
+    {
+      "page_id": 185851,
+      "title": "Ricardinho",
+      "revision_id": 23238332,
+      "revision_timestamp_utc": "2025-05-15T14:33:40Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=23238332",
+      "multistream_offset_bytes": 178369232
+    },
+    {
+      "page_id": 1408163,
+      "title": "Heikki Nieminen (pikajuoksija)",
+      "revision_id": 21115626,
+      "revision_timestamp_utc": "2022-12-16T15:19:24Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=21115626",
+      "multistream_offset_bytes": 758629490
+    },
+    {
+      "page_id": 1320024,
+      "title": "In the Halls of Awaiting",
+      "revision_id": 23784055,
+      "revision_timestamp_utc": "2026-01-14T14:38:44Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=23784055",
+      "multistream_offset_bytes": 706779572
+    },
+    {
+      "page_id": 980102,
+      "title": "Siiri Åkerberg",
+      "revision_id": 23419651,
+      "revision_timestamp_utc": "2025-07-12T04:49:44Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=23419651",
+      "multistream_offset_bytes": 534394992
+    },
+    {
+      "page_id": 872931,
+      "title": "Abraham Edholm",
+      "revision_id": 24237315,
+      "revision_timestamp_utc": "2026-09-13T15:31:20Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24237315",
+      "multistream_offset_bytes": 486972504
+    },
+    {
+      "page_id": 955863,
+      "title": "Monica von Haartman",
+      "revision_id": 10587433,
+      "revision_timestamp_utc": "2011-08-24T09:30:25Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=10587433",
+      "multistream_offset_bytes": 522862016
+    },
+    {
+      "page_id": 1415609,
+      "title": "GNU C Library",
+      "revision_id": 24108137,
+      "revision_timestamp_utc": "2026-07-09T03:12:16Z",
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24108137",
+      "multistream_offset_bytes": 762959455
+    }
+  ]
+}

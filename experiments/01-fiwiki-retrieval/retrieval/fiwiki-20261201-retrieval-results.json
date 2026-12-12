@@ -1,0 +1,1968 @@
+{
+  "purpose": "Raw and lemmatized BM25 on the frozen Finnish Wikipedia self-retrieval pilot",
+  "snapshot": {
+    "wiki": "fiwiki",
+    "dump_date": "2026-12-01",
+    "files": [
+      {
+        "name": "fiwiki-20261201-pages-articles-multistream.xml.bz2",
+        "url": "https://dumps.wikimedia.org/fiwiki/20261201/fiwiki-20261201-pages-articles-multistream.xml.bz2",
+        "sha1": "058723b790a0911ad14fa9a0b4c04291d2b5a47a"
+      },
+      {
+        "name": "fiwiki-20261201-pages-articles-multistream-index.txt.bz2",
+        "url": "https://dumps.wikimedia.org/fiwiki/20261201/fiwiki-20261201-pages-articles-multistream-index.txt.bz2",
+        "sha1": "ea7c11a6d03b3bc74932ab034eb365ea2c457195"
+      }
+    ]
+  },
+  "input_sha256": {
+    "fiwiki-20261201-independent-triplets.json": "c0b0239bb426eaf2dc4a7482aa2acb2a035cda4f46afffa0ae683f6a6f7dd211",
+    "fiwiki-20261201-bm25-corpus.jsonl": "3706630f09f604c73fe6fe69fb45337beb91f6666ac0732cd13738613017c697",
+    "fiwiki-20261201-bm25-smoke-test.json": "38553f1367d8f8fff7454f62fedb15277eafaeb668e08d910739478974c3d9ca",
+    "fiwiki-20261201-retrieval-corpus.json": "6017a122de3a77414907bcbbdd25b75f35ce998fa7f09f860bd742c9ae91ebca"
+  },
+  "protocol": {
+    "candidate_selection": "Read up to the first 24 distinct mainspace-style wikilink titles in the target body. Keep article and disambiguation links from lists, excluding templates, reference tags and the ancillary sections removed by the existing body extractor. Ignore section fragments. Resolve at most one redirect hop. Require extracted prose and exclude the other query targets from per-target competitor assignments. For disambiguation pages use their original link order. For other pages rank by a direct link back to the target, then Jaccard overlap of outgoing link title sets, original link order and numeric page ID. Choose up to three linked competitors per target.",
+    "corpus": "Use the same union of target, linked competitor and smoke-test background page IDs in both BM25 variants. Deduplicate by page ID. Use the frozen prose extraction rules and verify the revision and extracted body SHA-256 for every target and linked competitor.",
+    "disambiguation": "Keep all 20 frozen targets. Report the pooled primary result plus descriptive breakdowns for targets with and without the disambiguation template.",
+    "primary_metric": "MRR@10",
+    "primary_comparison": "Paired lemmatized minus raw BM25 MRR@10 on the valid inflection queries.",
+    "control_comparison": "Compare the lemmatization gain on valid inflections with the gain on edit-matched nonwords. Use exact titles as the reference condition.",
+    "condition_reporting": "Report MRR@10 for each of the three conditions and both variants. Give zero credit to a target outside the top 10 or with a zero score. Use the least favorable tied rank, consistent with the initial smoke test.",
+    "bm25": {
+      "k1": 1.2,
+      "b": 0.75
+    }
+  },
+  "corpus": {
+    "target_pages": 20,
+    "disambiguation_targets": 7,
+    "background_pages": 497,
+    "target_counts_by_number_of_linked_competitors": {
+      "3": 20
+    },
+    "unique_linked_competitors": 59,
+    "linked_competitors_already_in_background": 0,
+    "unique_corpus_pages": 576,
+    "token_instances": 123725,
+    "token_instances_changed_by_lemmatization": 38320
+  },
+  "summary": {
+    "all_targets": {
+      "exact_title": {
+        "targets": 20,
+        "raw_bm25": {
+          "mrr_at_10": 0.8666666666666667,
+          "hits_at_1": 15,
+          "hits_at_10": 20,
+          "positive_target_scores": 20,
+          "queries_with_a_matching_linked_competitor": 16,
+          "queries_with_only_one_matching_document": 1
+        },
+        "lemmatized_bm25": {
+          "mrr_at_10": 0.8375,
+          "hits_at_1": 15,
+          "hits_at_10": 20,
+          "positive_target_scores": 20,
+          "queries_with_a_matching_linked_competitor": 18,
+          "queries_with_only_one_matching_document": 1
+        },
+        "paired_mrr_at_10_gain": -0.029166666666666667,
+        "improved": 1,
+        "tied": 16,
+        "worsened": 3,
+        "query_normalization": {
+          "ambiguous_lemma": 3,
+          "multiple_lemmas_in_reading": 4,
+          "retained_surface": 13
+        }
+      },
+      "finnish_inflection": {
+        "targets": 20,
+        "raw_bm25": {
+          "mrr_at_10": 0.0,
+          "hits_at_1": 0,
+          "hits_at_10": 0,
+          "positive_target_scores": 0,
+          "queries_with_a_matching_linked_competitor": 7,
+          "queries_with_only_one_matching_document": 5
+        },
+        "lemmatized_bm25": {
+          "mrr_at_10": 0.5666666666666667,
+          "hits_at_1": 11,
+          "hits_at_10": 12,
+          "positive_target_scores": 12,
+          "queries_with_a_matching_linked_competitor": 14,
+          "queries_with_only_one_matching_document": 1
+        },
+        "paired_mrr_at_10_gain": 0.5666666666666667,
+        "improved": 12,
+        "tied": 8,
+        "worsened": 0,
+        "query_normalization": {
+          "ambiguous_lemma": 4,
+          "changed_to_lemma": 12,
+          "multiple_lemmas_in_reading": 4
+        }
+      },
+      "matched_nonword": {
+        "targets": 20,
+        "raw_bm25": {
+          "mrr_at_10": 0.0,
+          "hits_at_1": 0,
+          "hits_at_10": 0,
+          "positive_target_scores": 0,
+          "queries_with_a_matching_linked_competitor": 0,
+          "queries_with_only_one_matching_document": 0
+        },
+        "lemmatized_bm25": {
+          "mrr_at_10": 0.0,
+          "hits_at_1": 0,
+          "hits_at_10": 0,
+          "positive_target_scores": 0,
+          "queries_with_a_matching_linked_competitor": 0,
+          "queries_with_only_one_matching_document": 0
+        },
+        "paired_mrr_at_10_gain": 0.0,
+        "improved": 0,
+        "tied": 20,
+        "worsened": 0,
+        "query_normalization": {
+          "no_accepted_analysis": 20
+        }
+      }
+    },
+    "disambiguation_targets": {
+      "exact_title": {
+        "targets": 7,
+        "raw_bm25": {
+          "mrr_at_10": 0.7619047619047619,
+          "hits_at_1": 4,
+          "hits_at_10": 7,
+          "positive_target_scores": 7,
+          "queries_with_a_matching_linked_competitor": 6,
+          "queries_with_only_one_matching_document": 0
+        },
+        "lemmatized_bm25": {
+          "mrr_at_10": 0.6071428571428571,
+          "hits_at_1": 3,
+          "hits_at_10": 7,
+          "positive_target_scores": 7,
+          "queries_with_a_matching_linked_competitor": 7,
+          "queries_with_only_one_matching_document": 0
+        },
+        "paired_mrr_at_10_gain": -0.15476190476190477,
+        "improved": 0,
+        "tied": 4,
+        "worsened": 3,
+        "query_normalization": {
+          "ambiguous_lemma": 2,
+          "multiple_lemmas_in_reading": 2,
+          "retained_surface": 3
+        }
+      },
+      "finnish_inflection": {
+        "targets": 7,
+        "raw_bm25": {
+          "mrr_at_10": 0.0,
+          "hits_at_1": 0,
+          "hits_at_10": 0,
+          "positive_target_scores": 0,
+          "queries_with_a_matching_linked_competitor": 4,
+          "queries_with_only_one_matching_document": 1
+        },
+        "lemmatized_bm25": {
+          "mrr_at_10": 0.19047619047619047,
+          "hits_at_1": 1,
+          "hits_at_10": 2,
+          "positive_target_scores": 2,
+          "queries_with_a_matching_linked_competitor": 5,
+          "queries_with_only_one_matching_document": 1
+        },
+        "paired_mrr_at_10_gain": 0.19047619047619047,
+        "improved": 2,
+        "tied": 5,
+        "worsened": 0,
+        "query_normalization": {
+          "ambiguous_lemma": 3,
+          "changed_to_lemma": 2,
+          "multiple_lemmas_in_reading": 2
+        }
+      },
+      "matched_nonword": {
+        "targets": 7,
+        "raw_bm25": {
+          "mrr_at_10": 0.0,
+          "hits_at_1": 0,
+          "hits_at_10": 0,
+          "positive_target_scores": 0,
+          "queries_with_a_matching_linked_competitor": 0,
+          "queries_with_only_one_matching_document": 0
+        },
+        "lemmatized_bm25": {
+          "mrr_at_10": 0.0,
+          "hits_at_1": 0,
+          "hits_at_10": 0,
+          "positive_target_scores": 0,
+          "queries_with_a_matching_linked_competitor": 0,
+          "queries_with_only_one_matching_document": 0
+        },
+        "paired_mrr_at_10_gain": 0.0,
+        "improved": 0,
+        "tied": 7,
+        "worsened": 0,
+        "query_normalization": {
+          "no_accepted_analysis": 7
+        }
+      }
+    },
+    "other_targets": {
+      "exact_title": {
+        "targets": 13,
+        "raw_bm25": {
+          "mrr_at_10": 0.9230769230769231,
+          "hits_at_1": 11,
+          "hits_at_10": 13,
+          "positive_target_scores": 13,
+          "queries_with_a_matching_linked_competitor": 10,
+          "queries_with_only_one_matching_document": 1
+        },
+        "lemmatized_bm25": {
+          "mrr_at_10": 0.9615384615384616,
+          "hits_at_1": 12,
+          "hits_at_10": 13,
+          "positive_target_scores": 13,
+          "queries_with_a_matching_linked_competitor": 11,
+          "queries_with_only_one_matching_document": 1
+        },
+        "paired_mrr_at_10_gain": 0.038461538461538464,
+        "improved": 1,
+        "tied": 12,
+        "worsened": 0,
+        "query_normalization": {
+          "ambiguous_lemma": 1,
+          "multiple_lemmas_in_reading": 2,
+          "retained_surface": 10
+        }
+      },
+      "finnish_inflection": {
+        "targets": 13,
+        "raw_bm25": {
+          "mrr_at_10": 0.0,
+          "hits_at_1": 0,
+          "hits_at_10": 0,
+          "positive_target_scores": 0,
+          "queries_with_a_matching_linked_competitor": 3,
+          "queries_with_only_one_matching_document": 4
+        },
+        "lemmatized_bm25": {
+          "mrr_at_10": 0.7692307692307693,
+          "hits_at_1": 10,
+          "hits_at_10": 10,
+          "positive_target_scores": 10,
+          "queries_with_a_matching_linked_competitor": 9,
+          "queries_with_only_one_matching_document": 0
+        },
+        "paired_mrr_at_10_gain": 0.7692307692307693,
+        "improved": 10,
+        "tied": 3,
+        "worsened": 0,
+        "query_normalization": {
+          "ambiguous_lemma": 1,
+          "changed_to_lemma": 10,
+          "multiple_lemmas_in_reading": 2
+        }
+      },
+      "matched_nonword": {
+        "targets": 13,
+        "raw_bm25": {
+          "mrr_at_10": 0.0,
+          "hits_at_1": 0,
+          "hits_at_10": 0,
+          "positive_target_scores": 0,
+          "queries_with_a_matching_linked_competitor": 0,
+          "queries_with_only_one_matching_document": 0
+        },
+        "lemmatized_bm25": {
+          "mrr_at_10": 0.0,
+          "hits_at_1": 0,
+          "hits_at_10": 0,
+          "positive_target_scores": 0,
+          "queries_with_a_matching_linked_competitor": 0,
+          "queries_with_only_one_matching_document": 0
+        },
+        "paired_mrr_at_10_gain": 0.0,
+        "improved": 0,
+        "tied": 13,
+        "worsened": 0,
+        "query_normalization": {
+          "no_accepted_analysis": 13
+        }
+      }
+    }
+  },
+  "paired_gain_inflection_minus_nonword": 0.5666666666666667,
+  "results": [
+    {
+      "page_id": 172362,
+      "revision_id": 24042451,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24042451",
+      "title": "Hulluus",
+      "queries": {
+        "exact_title": {
+          "word": "Hulluus",
+          "raw_bm25": {
+            "query_token": "hulluus",
+            "matching_documents": 2,
+            "target_token_occurrences": 4,
+            "target_score": 7.946172194704236,
+            "target_rank_best": 2,
+            "target_rank_worst": 2,
+            "reciprocal_rank_at_10": 0.5,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "hulluus",
+            "matching_documents": 2,
+            "target_token_occurrences": 11,
+            "target_score": 10.109241320599251,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "retained_surface",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "finnish_inflection": {
+          "word": "Hulluudessa",
+          "raw_bm25": {
+            "query_token": "hulluudessa",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "hulluus",
+            "matching_documents": 2,
+            "target_token_occurrences": 11,
+            "target_score": 10.109241320599251,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "changed_to_lemma",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "matched_nonword": {
+          "word": "Hulluumijse",
+          "raw_bm25": {
+            "query_token": "hulluumijse",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "hulluumijse",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "no_accepted_analysis"
+        }
+      },
+      "is_disambiguation": false
+    },
+    {
+      "page_id": 224406,
+      "revision_id": 22265925,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=22265925",
+      "title": "Liike",
+      "queries": {
+        "exact_title": {
+          "word": "Liike",
+          "raw_bm25": {
+            "query_token": "liike",
+            "matching_documents": 6,
+            "target_token_occurrences": 1,
+            "target_score": 7.4951320476640655,
+            "target_rank_best": 2,
+            "target_rank_worst": 2,
+            "reciprocal_rank_at_10": 0.5,
+            "matching_linked_competitors": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "liike",
+            "matching_documents": 14,
+            "target_token_occurrences": 1,
+            "target_score": 6.154597268787544,
+            "target_rank_best": 4,
+            "target_rank_worst": 4,
+            "reciprocal_rank_at_10": 0.25,
+            "matching_linked_competitors": 1
+          },
+          "normalization_status": "retained_surface",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "finnish_inflection": {
+          "word": "Liikkeessä",
+          "raw_bm25": {
+            "query_token": "liikkeessä",
+            "matching_documents": 3,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "liikkeessä",
+            "matching_documents": 3,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 1
+          },
+          "normalization_status": "ambiguous_lemma",
+          "lemmatized_token_matches_reference_lemma": false
+        },
+        "matched_nonword": {
+          "word": "Liidköejpo",
+          "raw_bm25": {
+            "query_token": "liidköejpo",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "liidköejpo",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "no_accepted_analysis"
+        }
+      },
+      "is_disambiguation": true
+    },
+    {
+      "page_id": 1348072,
+      "revision_id": 23739612,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=23739612",
+      "title": "Räjähdys",
+      "queries": {
+        "exact_title": {
+          "word": "Räjähdys",
+          "raw_bm25": {
+            "query_token": "räjähdys",
+            "matching_documents": 3,
+            "target_token_occurrences": 2,
+            "target_score": 9.056787762723205,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "lemmatized_bm25": {
+            "query_token": "räjähdys",
+            "matching_documents": 5,
+            "target_token_occurrences": 6,
+            "target_score": 9.47828045095364,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 3
+          },
+          "normalization_status": "retained_surface",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "finnish_inflection": {
+          "word": "Räjähdyksessä",
+          "raw_bm25": {
+            "query_token": "räjähdyksessä",
+            "matching_documents": 2,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 2
+          },
+          "lemmatized_bm25": {
+            "query_token": "räjähdys",
+            "matching_documents": 5,
+            "target_token_occurrences": 6,
+            "target_score": 9.47828045095364,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 3
+          },
+          "normalization_status": "changed_to_lemma",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "matched_nonword": {
+          "word": "Räjähdyfridsy",
+          "raw_bm25": {
+            "query_token": "räjähdyfridsy",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "räjähdyfridsy",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "no_accepted_analysis"
+        }
+      },
+      "is_disambiguation": false
+    },
+    {
+      "page_id": 1834664,
+      "revision_id": 24000766,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24000766",
+      "title": "Kysymys",
+      "queries": {
+        "exact_title": {
+          "word": "Kysymys",
+          "raw_bm25": {
+            "query_token": "kysymys",
+            "matching_documents": 6,
+            "target_token_occurrences": 3,
+            "target_score": 8.163599097116872,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "lemmatized_bm25": {
+            "query_token": "kysymys",
+            "matching_documents": 14,
+            "target_token_occurrences": 6,
+            "target_score": 7.33757542768076,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 3
+          },
+          "normalization_status": "retained_surface",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "finnish_inflection": {
+          "word": "Kysymyksessä",
+          "raw_bm25": {
+            "query_token": "kysymyksessä",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "kysymys",
+            "matching_documents": 14,
+            "target_token_occurrences": 6,
+            "target_score": 7.33757542768076,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 3
+          },
+          "normalization_status": "changed_to_lemma",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "matched_nonword": {
+          "word": "Kysymygfulsa",
+          "raw_bm25": {
+            "query_token": "kysymygfulsa",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "kysymygfulsa",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "no_accepted_analysis"
+        }
+      },
+      "is_disambiguation": false
+    },
+    {
+      "page_id": 25798,
+      "revision_id": 23504287,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=23504287",
+      "title": "Viesti",
+      "queries": {
+        "exact_title": {
+          "word": "Viesti",
+          "raw_bm25": {
+            "query_token": "viesti",
+            "matching_documents": 4,
+            "target_token_occurrences": 1,
+            "target_score": 8.109514828286795,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "lemmatized_bm25": {
+            "query_token": "viesti",
+            "matching_documents": 6,
+            "target_token_occurrences": 1,
+            "target_score": 7.4951320476640655,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "normalization_status": "ambiguous_lemma",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "finnish_inflection": {
+          "word": "Viestissä",
+          "raw_bm25": {
+            "query_token": "viestissä",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "viesti",
+            "matching_documents": 6,
+            "target_token_occurrences": 1,
+            "target_score": 7.4951320476640655,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "normalization_status": "changed_to_lemma",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "matched_nonword": {
+          "word": "Viestibwa",
+          "raw_bm25": {
+            "query_token": "viestibwa",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "viestibwa",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "no_accepted_analysis"
+        }
+      },
+      "is_disambiguation": true
+    },
+    {
+      "page_id": 295786,
+      "revision_id": 24329662,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24329662",
+      "title": "Syli",
+      "queries": {
+        "exact_title": {
+          "word": "Syli",
+          "raw_bm25": {
+            "query_token": "syli",
+            "matching_documents": 3,
+            "target_token_occurrences": 14,
+            "target_score": 9.925354450050428,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "lemmatized_bm25": {
+            "query_token": "syli",
+            "matching_documents": 3,
+            "target_token_occurrences": 18,
+            "target_score": 10.188599442994795,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "normalization_status": "retained_surface",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "finnish_inflection": {
+          "word": "Sylissä",
+          "raw_bm25": {
+            "query_token": "sylissä",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "syli",
+            "matching_documents": 3,
+            "target_token_occurrences": 18,
+            "target_score": 10.188599442994795,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "normalization_status": "changed_to_lemma",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "matched_nonword": {
+          "word": "Sylidra",
+          "raw_bm25": {
+            "query_token": "sylidra",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "sylidra",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "no_accepted_analysis"
+        }
+      },
+      "is_disambiguation": false
+    },
+    {
+      "page_id": 8888,
+      "revision_id": 24389903,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24389903",
+      "title": "Ruoka",
+      "queries": {
+        "exact_title": {
+          "word": "Ruoka",
+          "raw_bm25": {
+            "query_token": "ruoka",
+            "matching_documents": 4,
+            "target_token_occurrences": 4,
+            "target_score": 5.254024357339108,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "ruoka",
+            "matching_documents": 14,
+            "target_token_occurrences": 34,
+            "target_score": 7.226413670725649,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 3
+          },
+          "normalization_status": "retained_surface",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "finnish_inflection": {
+          "word": "Ruuassa",
+          "raw_bm25": {
+            "query_token": "ruuassa",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "ruoka",
+            "matching_documents": 14,
+            "target_token_occurrences": 34,
+            "target_score": 7.226413670725649,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 3
+          },
+          "normalization_status": "changed_to_lemma",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "matched_nonword": {
+          "word": "Reuehpa",
+          "raw_bm25": {
+            "query_token": "reuehpa",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "reuehpa",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "no_accepted_analysis"
+        }
+      },
+      "is_disambiguation": false
+    },
+    {
+      "page_id": 61735,
+      "revision_id": 22816838,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=22816838",
+      "title": "Tulevaisuus",
+      "queries": {
+        "exact_title": {
+          "word": "Tulevaisuus",
+          "raw_bm25": {
+            "query_token": "tulevaisuus",
+            "matching_documents": 4,
+            "target_token_occurrences": 1,
+            "target_score": 6.827694685455758,
+            "target_rank_best": 2,
+            "target_rank_worst": 2,
+            "reciprocal_rank_at_10": 0.5,
+            "matching_linked_competitors": 3
+          },
+          "lemmatized_bm25": {
+            "query_token": "tulevaisuus",
+            "matching_documents": 4,
+            "target_token_occurrences": 1,
+            "target_score": 6.827694685455758,
+            "target_rank_best": 2,
+            "target_rank_worst": 2,
+            "reciprocal_rank_at_10": 0.5,
+            "matching_linked_competitors": 3
+          },
+          "normalization_status": "multiple_lemmas_in_reading",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "finnish_inflection": {
+          "word": "Tulevaisuudessa",
+          "raw_bm25": {
+            "query_token": "tulevaisuudessa",
+            "matching_documents": 5,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "tulevaisuudessa",
+            "matching_documents": 5,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "multiple_lemmas_in_reading",
+          "lemmatized_token_matches_reference_lemma": false
+        },
+        "matched_nonword": {
+          "word": "Tulevaisuutäkse",
+          "raw_bm25": {
+            "query_token": "tulevaisuutäkse",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "tulevaisuutäkse",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "no_accepted_analysis"
+        }
+      },
+      "is_disambiguation": false
+    },
+    {
+      "page_id": 46085,
+      "revision_id": 22173809,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=22173809",
+      "title": "Seminaari",
+      "queries": {
+        "exact_title": {
+          "word": "Seminaari",
+          "raw_bm25": {
+            "query_token": "seminaari",
+            "matching_documents": 5,
+            "target_token_occurrences": 1,
+            "target_score": 7.774240659857032,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 3
+          },
+          "lemmatized_bm25": {
+            "query_token": "seminaari",
+            "matching_documents": 5,
+            "target_token_occurrences": 1,
+            "target_score": 7.774240659857032,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 3
+          },
+          "normalization_status": "multiple_lemmas_in_reading",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "finnish_inflection": {
+          "word": "Seminaarissa",
+          "raw_bm25": {
+            "query_token": "seminaarissa",
+            "matching_documents": 2,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 2
+          },
+          "lemmatized_bm25": {
+            "query_token": "seminaarissa",
+            "matching_documents": 2,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 2
+          },
+          "normalization_status": "multiple_lemmas_in_reading",
+          "lemmatized_token_matches_reference_lemma": false
+        },
+        "matched_nonword": {
+          "word": "Seminaarirgo",
+          "raw_bm25": {
+            "query_token": "seminaarirgo",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "seminaarirgo",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "no_accepted_analysis"
+        }
+      },
+      "is_disambiguation": true
+    },
+    {
+      "page_id": 11237,
+      "revision_id": 24181849,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24181849",
+      "title": "Totuus",
+      "queries": {
+        "exact_title": {
+          "word": "Totuus",
+          "raw_bm25": {
+            "query_token": "totuus",
+            "matching_documents": 2,
+            "target_token_occurrences": 17,
+            "target_score": 9.090892464526217,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "totuus",
+            "matching_documents": 6,
+            "target_token_occurrences": 44,
+            "target_score": 8.792847082877314,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "normalization_status": "retained_surface",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "finnish_inflection": {
+          "word": "Totuudessa",
+          "raw_bm25": {
+            "query_token": "totuudessa",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "totuus",
+            "matching_documents": 6,
+            "target_token_occurrences": 44,
+            "target_score": 8.792847082877314,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "normalization_status": "changed_to_lemma",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "matched_nonword": {
+          "word": "Totuuhytsö",
+          "raw_bm25": {
+            "query_token": "totuuhytsö",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "totuuhytsö",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "no_accepted_analysis"
+        }
+      },
+      "is_disambiguation": false
+    },
+    {
+      "page_id": 17488,
+      "revision_id": 23701103,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=23701103",
+      "title": "Ilma",
+      "queries": {
+        "exact_title": {
+          "word": "Ilma",
+          "raw_bm25": {
+            "query_token": "ilma",
+            "matching_documents": 6,
+            "target_token_occurrences": 3,
+            "target_score": 8.396401000562086,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "lemmatized_bm25": {
+            "query_token": "ilma",
+            "matching_documents": 6,
+            "target_token_occurrences": 3,
+            "target_score": 8.396401000562086,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "normalization_status": "retained_surface",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "finnish_inflection": {
+          "word": "Ilmassa",
+          "raw_bm25": {
+            "query_token": "ilmassa",
+            "matching_documents": 1,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "ilma",
+            "matching_documents": 6,
+            "target_token_occurrences": 3,
+            "target_score": 8.396401000562086,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "normalization_status": "changed_to_lemma",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "matched_nonword": {
+          "word": "Ilmowha",
+          "raw_bm25": {
+            "query_token": "ilmowha",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "ilmowha",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "no_accepted_analysis"
+        }
+      },
+      "is_disambiguation": false
+    },
+    {
+      "page_id": 1873221,
+      "revision_id": 24057655,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24057655",
+      "title": "Epävarmuus",
+      "queries": {
+        "exact_title": {
+          "word": "Epävarmuus",
+          "raw_bm25": {
+            "query_token": "epävarmuus",
+            "matching_documents": 1,
+            "target_token_occurrences": 2,
+            "target_score": 9.677146017098707,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "epävarmuus",
+            "matching_documents": 1,
+            "target_token_occurrences": 2,
+            "target_score": 9.677146017098707,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "multiple_lemmas_in_reading",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "finnish_inflection": {
+          "word": "Epävarmuudessa",
+          "raw_bm25": {
+            "query_token": "epävarmuudessa",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "epävarmuudessa",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "multiple_lemmas_in_reading",
+          "lemmatized_token_matches_reference_lemma": false
+        },
+        "matched_nonword": {
+          "word": "Epävarmuuzymsi",
+          "raw_bm25": {
+            "query_token": "epävarmuuzymsi",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "epävarmuuzymsi",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "no_accepted_analysis"
+        }
+      },
+      "is_disambiguation": false
+    },
+    {
+      "page_id": 148674,
+      "revision_id": 17353174,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=17353174",
+      "title": "Unioni",
+      "queries": {
+        "exact_title": {
+          "word": "Unioni",
+          "raw_bm25": {
+            "query_token": "unioni",
+            "matching_documents": 3,
+            "target_token_occurrences": 1,
+            "target_score": 8.529402922869966,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "unioni",
+            "matching_documents": 8,
+            "target_token_occurrences": 1,
+            "target_score": 7.046925174119101,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 1
+          },
+          "normalization_status": "retained_surface",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "finnish_inflection": {
+          "word": "Unionissa",
+          "raw_bm25": {
+            "query_token": "unionissa",
+            "matching_documents": 2,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "unionissa",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "ambiguous_lemma",
+          "lemmatized_token_matches_reference_lemma": false
+        },
+        "matched_nonword": {
+          "word": "Unionizhe",
+          "raw_bm25": {
+            "query_token": "unionizhe",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "unionizhe",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "no_accepted_analysis"
+        }
+      },
+      "is_disambiguation": true
+    },
+    {
+      "page_id": 94191,
+      "revision_id": 23879426,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=23879426",
+      "title": "Asema",
+      "queries": {
+        "exact_title": {
+          "word": "Asema",
+          "raw_bm25": {
+            "query_token": "asema",
+            "matching_documents": 14,
+            "target_token_occurrences": 1,
+            "target_score": 6.154597268787544,
+            "target_rank_best": 2,
+            "target_rank_worst": 2,
+            "reciprocal_rank_at_10": 0.5,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "asema",
+            "matching_documents": 25,
+            "target_token_occurrences": 1,
+            "target_score": 5.211398962074888,
+            "target_rank_best": 3,
+            "target_rank_worst": 3,
+            "reciprocal_rank_at_10": 0.3333333333333333,
+            "matching_linked_competitors": 1
+          },
+          "normalization_status": "multiple_lemmas_in_reading",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "finnish_inflection": {
+          "word": "Asemassa",
+          "raw_bm25": {
+            "query_token": "asemassa",
+            "matching_documents": 4,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "asemassa",
+            "matching_documents": 4,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "multiple_lemmas_in_reading",
+          "lemmatized_token_matches_reference_lemma": false
+        },
+        "matched_nonword": {
+          "word": "Asemäbda",
+          "raw_bm25": {
+            "query_token": "asemäbda",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "asemäbda",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "no_accepted_analysis"
+        }
+      },
+      "is_disambiguation": true
+    },
+    {
+      "page_id": 77121,
+      "revision_id": 22803441,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=22803441",
+      "title": "Pimeys",
+      "queries": {
+        "exact_title": {
+          "word": "Pimeys",
+          "raw_bm25": {
+            "query_token": "pimeys",
+            "matching_documents": 2,
+            "target_token_occurrences": 2,
+            "target_score": 8.454023651933989,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "pimeys",
+            "matching_documents": 3,
+            "target_token_occurrences": 4,
+            "target_score": 9.29709502480839,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "normalization_status": "retained_surface",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "finnish_inflection": {
+          "word": "Pimeydessä",
+          "raw_bm25": {
+            "query_token": "pimeydessä",
+            "matching_documents": 1,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "pimeys",
+            "matching_documents": 3,
+            "target_token_occurrences": 4,
+            "target_score": 9.29709502480839,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "normalization_status": "changed_to_lemma",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "matched_nonword": {
+          "word": "Pimeybupsy",
+          "raw_bm25": {
+            "query_token": "pimeybupsy",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "pimeybupsy",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "no_accepted_analysis"
+        }
+      },
+      "is_disambiguation": false
+    },
+    {
+      "page_id": 562728,
+      "revision_id": 21734885,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=21734885",
+      "title": "Teko",
+      "queries": {
+        "exact_title": {
+          "word": "Teko",
+          "raw_bm25": {
+            "query_token": "teko",
+            "matching_documents": 5,
+            "target_token_occurrences": 7,
+            "target_score": 9.066742760776345,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "lemmatized_bm25": {
+            "query_token": "teko",
+            "matching_documents": 11,
+            "target_token_occurrences": 11,
+            "target_score": 7.960362149515768,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "normalization_status": "ambiguous_lemma",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "finnish_inflection": {
+          "word": "Teossa",
+          "raw_bm25": {
+            "query_token": "teossa",
+            "matching_documents": 1,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "teossa",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "ambiguous_lemma",
+          "lemmatized_token_matches_reference_lemma": false
+        },
+        "matched_nonword": {
+          "word": "Teuzpe",
+          "raw_bm25": {
+            "query_token": "teuzpe",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "teuzpe",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "no_accepted_analysis"
+        }
+      },
+      "is_disambiguation": false
+    },
+    {
+      "page_id": 1720248,
+      "revision_id": 20931871,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=20931871",
+      "title": "Sali",
+      "queries": {
+        "exact_title": {
+          "word": "Sali",
+          "raw_bm25": {
+            "query_token": "sali",
+            "matching_documents": 4,
+            "target_token_occurrences": 1,
+            "target_score": 8.032833258548175,
+            "target_rank_best": 3,
+            "target_rank_worst": 3,
+            "reciprocal_rank_at_10": 0.3333333333333333,
+            "matching_linked_competitors": 3
+          },
+          "lemmatized_bm25": {
+            "query_token": "sali",
+            "matching_documents": 5,
+            "target_token_occurrences": 1,
+            "target_score": 7.700729359866033,
+            "target_rank_best": 3,
+            "target_rank_worst": 3,
+            "reciprocal_rank_at_10": 0.3333333333333333,
+            "matching_linked_competitors": 3
+          },
+          "normalization_status": "retained_surface",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "finnish_inflection": {
+          "word": "Salissa",
+          "raw_bm25": {
+            "query_token": "salissa",
+            "matching_documents": 1,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "salissa",
+            "matching_documents": 1,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 1
+          },
+          "normalization_status": "ambiguous_lemma",
+          "lemmatized_token_matches_reference_lemma": false
+        },
+        "matched_nonword": {
+          "word": "Saligpu",
+          "raw_bm25": {
+            "query_token": "saligpu",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "saligpu",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "no_accepted_analysis"
+        }
+      },
+      "is_disambiguation": true
+    },
+    {
+      "page_id": 1720873,
+      "revision_id": 20953199,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=20953199",
+      "title": "Myymälä",
+      "queries": {
+        "exact_title": {
+          "word": "Myymälä",
+          "raw_bm25": {
+            "query_token": "myymälä",
+            "matching_documents": 3,
+            "target_token_occurrences": 2,
+            "target_score": 8.173110103377644,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "lemmatized_bm25": {
+            "query_token": "myymälä",
+            "matching_documents": 3,
+            "target_token_occurrences": 5,
+            "target_score": 9.769087326948938,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "normalization_status": "retained_surface",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "finnish_inflection": {
+          "word": "Myymälässä",
+          "raw_bm25": {
+            "query_token": "myymälässä",
+            "matching_documents": 1,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "myymälä",
+            "matching_documents": 3,
+            "target_token_occurrences": 5,
+            "target_score": 9.769087326948938,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "normalization_status": "changed_to_lemma",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "matched_nonword": {
+          "word": "Myymälamvä",
+          "raw_bm25": {
+            "query_token": "myymälamvä",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "myymälamvä",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "no_accepted_analysis"
+        }
+      },
+      "is_disambiguation": false
+    },
+    {
+      "page_id": 714305,
+      "revision_id": 22518706,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=22518706",
+      "title": "Pahoinvointi",
+      "queries": {
+        "exact_title": {
+          "word": "Pahoinvointi",
+          "raw_bm25": {
+            "query_token": "pahoinvointi",
+            "matching_documents": 2,
+            "target_token_occurrences": 5,
+            "target_score": 8.786271529895048,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "pahoinvointi",
+            "matching_documents": 4,
+            "target_token_occurrences": 26,
+            "target_score": 9.982370440023729,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 3
+          },
+          "normalization_status": "retained_surface",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "finnish_inflection": {
+          "word": "Pahoinvoinnissa",
+          "raw_bm25": {
+            "query_token": "pahoinvoinnissa",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "pahoinvointi",
+            "matching_documents": 4,
+            "target_token_occurrences": 26,
+            "target_score": 9.982370440023729,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 3
+          },
+          "normalization_status": "changed_to_lemma",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "matched_nonword": {
+          "word": "Pahoinvoincijre",
+          "raw_bm25": {
+            "query_token": "pahoinvoincijre",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "pahoinvoincijre",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "no_accepted_analysis"
+        }
+      },
+      "is_disambiguation": false
+    },
+    {
+      "page_id": 46330,
+      "revision_id": 22197930,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=22197930",
+      "title": "Lehti",
+      "queries": {
+        "exact_title": {
+          "word": "Lehti",
+          "raw_bm25": {
+            "query_token": "lehti",
+            "matching_documents": 9,
+            "target_token_occurrences": 1,
+            "target_score": 6.861092946679163,
+            "target_rank_best": 1,
+            "target_rank_worst": 1,
+            "reciprocal_rank_at_10": 1.0,
+            "matching_linked_competitors": 2
+          },
+          "lemmatized_bm25": {
+            "query_token": "lehti",
+            "matching_documents": 28,
+            "target_token_occurrences": 1,
+            "target_score": 5.0255667346349515,
+            "target_rank_best": 3,
+            "target_rank_worst": 3,
+            "reciprocal_rank_at_10": 0.3333333333333333,
+            "matching_linked_competitors": 3
+          },
+          "normalization_status": "ambiguous_lemma",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "finnish_inflection": {
+          "word": "Lehdessä",
+          "raw_bm25": {
+            "query_token": "lehdessä",
+            "matching_documents": 4,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "lehti",
+            "matching_documents": 28,
+            "target_token_occurrences": 1,
+            "target_score": 5.0255667346349515,
+            "target_rank_best": 3,
+            "target_rank_worst": 3,
+            "reciprocal_rank_at_10": 0.3333333333333333,
+            "matching_linked_competitors": 3
+          },
+          "normalization_status": "changed_to_lemma",
+          "lemmatized_token_matches_reference_lemma": true
+        },
+        "matched_nonword": {
+          "word": "Lehmordy",
+          "raw_bm25": {
+            "query_token": "lehmordy",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "lemmatized_bm25": {
+            "query_token": "lehmordy",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null,
+            "reciprocal_rank_at_10": 0.0,
+            "matching_linked_competitors": 0
+          },
+          "normalization_status": "no_accepted_analysis"
+        }
+      },
+      "is_disambiguation": true
+    }
+  ]
+}

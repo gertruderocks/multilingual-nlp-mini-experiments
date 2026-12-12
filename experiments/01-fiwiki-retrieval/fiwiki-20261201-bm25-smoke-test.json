@@ -1,0 +1,363 @@
+{
+  "purpose": "Local BM25 smoke test for four controlled Finnish Wikipedia query triplets",
+  "snapshot": {
+    "wiki": "fiwiki",
+    "dump_date": "2026-12-01",
+    "files": [
+      {
+        "name": "fiwiki-20261201-pages-articles-multistream.xml.bz2",
+        "url": "https://dumps.wikimedia.org/fiwiki/20261201/fiwiki-20261201-pages-articles-multistream.xml.bz2",
+        "sha1": "058723b790a0911ad14fa9a0b4c04291d2b5a47a"
+      },
+      {
+        "name": "fiwiki-20261201-pages-articles-multistream-index.txt.bz2",
+        "url": "https://dumps.wikimedia.org/fiwiki/20261201/fiwiki-20261201-pages-articles-multistream-index.txt.bz2",
+        "sha1": "ea7c11a6d03b3bc74932ab034eb365ea2c457195"
+      }
+    ]
+  },
+  "input_sha256": {
+    "fiwiki-20261201-expanded-screen.json": "93b70ee61e88d7fd568e538c351bd0a4240c7f9aebe84c510467b25b12e6017c",
+    "fiwiki-20261201-query-triplets.json": "cef9aef0742118e2b615f39c86658e321a99e6effeb9ed01727d6de53246f1f4",
+    "fiwiki-20261201-bm25-corpus.jsonl": "3706630f09f604c73fe6fe69fb45337beb91f6666ac0732cd13738613017c697"
+  },
+  "corpus": {
+    "source_articles": 500,
+    "nonempty_indexed_article_bodies": 497,
+    "targets_verified_by_revision_and_body_sha256": 4,
+    "indexed_token_instances": 87022,
+    "token_instances_changed_by_lemmatization": 27081,
+    "mean_document_tokens": 175.09456740442656
+  },
+  "method": {
+    "index_fields": "Article prose only. Titles are query labels and provenance.",
+    "bm25": {
+      "k1": 1.2,
+      "b": 0.75,
+      "idf": "ln(1 + (N - df + 0.5) / (df + 0.5))",
+      "parameters_reference": "https://lucene.apache.org/core/9_12_1/core/org/apache/lucene/search/similarities/BM25Similarity.html",
+      "score": "idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * doc_len / mean_doc_len))"
+    },
+    "raw_tokens": "Use the recorded prose token rules and NFC casefolded surface tokens.",
+    "lemmatized_tokens": "Apply the same algorithm to each query and document token. Replace an alphabetic token only if all retained recognized analyses provide one and the same single alphabetic lemma. Retain the casefolded surface token otherwise.",
+    "ignored_analyses": "Guesses, nonfinite weights, derivational and stylistically marked readings.",
+    "rank_policy": "Assign ranks only to documents with positive scores. Record both ends of a tie and use its worst rank when computing hit counts and reciprocal rank. A target without positive score contributes zero.",
+    "dependencies": {
+      "mwparserfromhell": "0.7.2",
+      "pyomorfi": "1.0.1",
+      "kfst": "4.3.3",
+      "immutables": "0.21"
+    },
+    "limits": "The four targets are selected for clean edited forms absent from their raw prose. Zero raw scores for the edited forms follow from that design. This run checks the local pipeline and does not estimate general retrieval performance."
+  },
+  "summary": {
+    "raw_bm25": {
+      "exact_title": {
+        "queries": 4,
+        "positive_target_score": 4,
+        "hits_at_1": 4,
+        "hits_at_10": 4,
+        "mean_reciprocal_rank": 1.0
+      },
+      "finnish_inflection": {
+        "queries": 4,
+        "positive_target_score": 0,
+        "hits_at_1": 0,
+        "hits_at_10": 0,
+        "mean_reciprocal_rank": 0.0
+      },
+      "matched_nonword": {
+        "queries": 4,
+        "positive_target_score": 0,
+        "hits_at_1": 0,
+        "hits_at_10": 0,
+        "mean_reciprocal_rank": 0.0
+      }
+    },
+    "lemmatized_bm25": {
+      "exact_title": {
+        "queries": 4,
+        "positive_target_score": 4,
+        "hits_at_1": 4,
+        "hits_at_10": 4,
+        "mean_reciprocal_rank": 1.0
+      },
+      "finnish_inflection": {
+        "queries": 4,
+        "positive_target_score": 4,
+        "hits_at_1": 4,
+        "hits_at_10": 4,
+        "mean_reciprocal_rank": 1.0
+      },
+      "matched_nonword": {
+        "queries": 4,
+        "positive_target_score": 0,
+        "hits_at_1": 0,
+        "hits_at_10": 0,
+        "mean_reciprocal_rank": 0.0
+      }
+    }
+  },
+  "results": [
+    {
+      "page_id": 33944,
+      "revision_id": 23853353,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=23853353",
+      "title": "Evankeliumi",
+      "queries": {
+        "exact_title": {
+          "word": "Evankeliumi",
+          "raw_bm25": {
+            "query_token": "evankeliumi",
+            "matching_documents": 1,
+            "target_token_occurrences": 1,
+            "target_score": 9.596414559953093,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "evankeliumi",
+            "matching_documents": 1,
+            "target_token_occurrences": 1,
+            "target_score": 9.596414559953093,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "finnish_inflection": {
+          "word": "Evankeliumissa",
+          "raw_bm25": {
+            "query_token": "evankeliumissa",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "evankeliumi",
+            "matching_documents": 1,
+            "target_token_occurrences": 1,
+            "target_score": 9.596414559953093,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "matched_nonword": {
+          "word": "Evankeliumitzo",
+          "raw_bm25": {
+            "query_token": "evankeliumitzo",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "evankeliumitzo",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          }
+        }
+      }
+    },
+    {
+      "page_id": 31563,
+      "revision_id": 24041431,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24041431",
+      "title": "Sopraano",
+      "queries": {
+        "exact_title": {
+          "word": "Sopraano",
+          "raw_bm25": {
+            "query_token": "sopraano",
+            "matching_documents": 1,
+            "target_token_occurrences": 15,
+            "target_score": 10.251311148183058,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "sopraano",
+            "matching_documents": 2,
+            "target_token_occurrences": 38,
+            "target_score": 10.617241451494033,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "finnish_inflection": {
+          "word": "Sopraanossa",
+          "raw_bm25": {
+            "query_token": "sopraanossa",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "sopraano",
+            "matching_documents": 2,
+            "target_token_occurrences": 38,
+            "target_score": 10.617241451494033,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "matched_nonword": {
+          "word": "Sopraanodfä",
+          "raw_bm25": {
+            "query_token": "sopraanodfä",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "sopraanodfä",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          }
+        }
+      }
+    },
+    {
+      "page_id": 579995,
+      "revision_id": 24058847,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24058847",
+      "title": "Regentti",
+      "queries": {
+        "exact_title": {
+          "word": "Regentti",
+          "raw_bm25": {
+            "query_token": "regentti",
+            "matching_documents": 1,
+            "target_token_occurrences": 1,
+            "target_score": 6.680703531393642,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "regentti",
+            "matching_documents": 1,
+            "target_token_occurrences": 2,
+            "target_score": 8.772490898689131,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "finnish_inflection": {
+          "word": "Regentissä",
+          "raw_bm25": {
+            "query_token": "regentissä",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "regentti",
+            "matching_documents": 1,
+            "target_token_occurrences": 2,
+            "target_score": 8.772490898689131,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "matched_nonword": {
+          "word": "Regentyzde",
+          "raw_bm25": {
+            "query_token": "regentyzde",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "regentyzde",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          }
+        }
+      }
+    },
+    {
+      "page_id": 6400,
+      "revision_id": 24301683,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24301683",
+      "title": "Järripeippo",
+      "queries": {
+        "exact_title": {
+          "word": "Järripeippo",
+          "raw_bm25": {
+            "query_token": "järripeippo",
+            "matching_documents": 1,
+            "target_token_occurrences": 7,
+            "target_score": 9.487474761851473,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "järripeippo",
+            "matching_documents": 1,
+            "target_token_occurrences": 12,
+            "target_score": 10.625884134040794,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "finnish_inflection": {
+          "word": "Järripeipossa",
+          "raw_bm25": {
+            "query_token": "järripeipossa",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "järripeippo",
+            "matching_documents": 1,
+            "target_token_occurrences": 12,
+            "target_score": 10.625884134040794,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "matched_nonword": {
+          "word": "Järripeipyjgi",
+          "raw_bm25": {
+            "query_token": "järripeipyjgi",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "järripeipyjgi",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          }
+        }
+      }
+    }
+  ]
+}

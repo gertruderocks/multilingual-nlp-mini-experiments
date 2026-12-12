@@ -1,0 +1,306 @@
+{
+  "purpose": "Controlled Finnish Wikipedia title-to-article retrieval pilot",
+  "snapshot": {
+    "wiki": "fiwiki",
+    "dump_date": "2026-12-01",
+    "files": [
+      {
+        "name": "fiwiki-20261201-pages-articles-multistream.xml.bz2",
+        "url": "https://dumps.wikimedia.org/fiwiki/20261201/fiwiki-20261201-pages-articles-multistream.xml.bz2",
+        "sha1": "058723b790a0911ad14fa9a0b4c04291d2b5a47a"
+      },
+      {
+        "name": "fiwiki-20261201-pages-articles-multistream-index.txt.bz2",
+        "url": "https://dumps.wikimedia.org/fiwiki/20261201/fiwiki-20261201-pages-articles-multistream-index.txt.bz2",
+        "sha1": "ea7c11a6d03b3bc74932ab034eb365ea2c457195"
+      }
+    ]
+  },
+  "inputs": {
+    "fiwiki-20261201-expanded-screen.json": "93b70ee61e88d7fd568e538c351bd0a4240c7f9aebe84c510467b25b12e6017c"
+  },
+  "selection": {
+    "single_word_exact_title_sources": 112,
+    "selected_triplets": 4,
+    "excluded": {
+      "no_unambiguous_nominative_singular_common_noun": 108
+    }
+  },
+  "method": {
+    "title_scope": "All eligible single alphabetic word titles with an exact body token from the 500-article expanded screen.",
+    "morphology": "Generate an inessive singular common noun from an unambiguous nominative singular title. Re-analyze both forms, preserving the same lemma, and require a unique inflected surface form.",
+    "control": "Use the character alignment from title to inflection. Preserve untouched characters and edit offsets. For insertions and substitutions, replace the introduced letter with a different vowel or consonant from the same class. Match Levenshtein distance, edit type counts, and edit offsets. Keep the first form the analyzer rejects and the target prose lacks as an exact token.",
+    "alignment_tie_break": "On equal-cost backtracking paths, choose match or substitution before deletion, then insertion.",
+    "offset_convention": "Offsets refer to positions in the NFC and casefolded original title, beginning at 0.",
+    "seed": "20261201",
+    "max_control_attempts_per_item": 128,
+    "letter_choices": {
+      "vowels": "aeiouyäö",
+      "consonants": "bcdfghjklmnprstvwz"
+    },
+    "dependencies": {
+      "mwparserfromhell": "0.7.2",
+      "pyomorfi": "1.0.1",
+      "kfst": "4.3.3",
+      "immutables": "0.21"
+    },
+    "wheel_sha256": {
+      "mwparserfromhell-0.7.2-cp312-cp312-macosx_11_0_arm64.whl": "efe6e5255379ff66a08d2102004b26a456692dafbab0cb1e52bed275a43f1c4c",
+      "immutables-0.21-cp312-cp312-macosx_11_0_arm64.whl": "ce604f81d9d8f26e60b52ebcb56bb5c0462c8ea50fb17868487d15f048a2f13e",
+      "kfst-4.3.3-py3-none-any.whl": "3f8df5d768bdae67390cc2b9a2aa67163d9e3d1740b39bc9646de70b74b1da2d",
+      "pyomorfi-1.0.1-py3-none-any.whl": "792456b74fee6ee1fa32e7b7c4643114195595b959686e2f602a9df4abd06623"
+    },
+    "prose_and_tokenization": {
+      "prose": "Keep lead and remaining body paragraphs. Remove headings, reference and related-link sections, templates, notes, tables, lists, file and category links, and bare URLs. Keep ordinary wikilink display text and adjacent suffixes.",
+      "exact_overlap": "Unicode NFC, casefolded comparison of all letter/number title tokens against body tokens. Internal hyphens and apostrophes remain part of a token. A complete phrase must be contiguous within a single paragraph.",
+      "excluded_sections": [
+        "aiheesta muualla",
+        "external links",
+        "huomautukset",
+        "katso myös",
+        "kirjallisuutta",
+        "kuvia",
+        "lähde",
+        "lähteet",
+        "lähteet ja viitteet",
+        "references",
+        "sources",
+        "ulkoiset linkit",
+        "viitteet",
+        "viitteet ja lähteet"
+      ],
+      "excluded_tag_names": [
+        "gallery",
+        "imagemap",
+        "indicator",
+        "mapframe",
+        "maplink",
+        "math",
+        "ref",
+        "references",
+        "table",
+        "timeline"
+      ],
+      "excluded_link_namespaces": [
+        "category",
+        "file",
+        "image",
+        "kuva",
+        "luokka",
+        "tiedosto"
+      ],
+      "token_pattern": "[^\\W_]+(?:[-‐‑’'][^\\W_]+)*"
+    },
+    "interpretation": "This fixture controls the query changes for a fixed article. Analyzer rejection is the operational definition of a nonword here. Search scores, tokenizer effects and behavior on broader title types require separate evaluation."
+  },
+  "items": [
+    {
+      "page_id": 33944,
+      "revision_id": 23853353,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=23853353",
+      "title": "Evankeliumi",
+      "multistream_offset_bytes": 60560794,
+      "eligible_draw_position": 152,
+      "body_sha256": "89337b4fe532e5e043234367975639b620de4bdb2ddc94594c1adfda4299494b",
+      "queries": {
+        "exact_title": {
+          "word": "Evankeliumi",
+          "lemma": "evankeliumi",
+          "case": "nominative",
+          "number": "singular",
+          "body_token_occurrences": 1
+        },
+        "finnish_inflection": {
+          "word": "Evankeliumissa",
+          "lemma": "evankeliumi",
+          "case": "inessive",
+          "number": "singular",
+          "body_token_occurrences": 0
+        },
+        "matched_nonword": {
+          "word": "Evankeliumitzo",
+          "edit_distance": 3,
+          "edit_operation_counts": {
+            "insert": 3,
+            "delete": 0,
+            "substitute": 0
+          },
+          "edit_operations_at_source_offsets": [
+            {
+              "source_offset": 11,
+              "operation": "insert"
+            },
+            {
+              "source_offset": 11,
+              "operation": "insert"
+            },
+            {
+              "source_offset": 11,
+              "operation": "insert"
+            }
+          ],
+          "body_token_occurrences": 0,
+          "deterministic_attempt": 1
+        }
+      }
+    },
+    {
+      "page_id": 31563,
+      "revision_id": 24041431,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24041431",
+      "title": "Sopraano",
+      "multistream_offset_bytes": 57619884,
+      "eligible_draw_position": 219,
+      "body_sha256": "b4063cb39f82b6b4ff28a77b2a77383fe91a7815d52bf64e91ee11155613536c",
+      "queries": {
+        "exact_title": {
+          "word": "Sopraano",
+          "lemma": "sopraano",
+          "case": "nominative",
+          "number": "singular",
+          "body_token_occurrences": 15
+        },
+        "finnish_inflection": {
+          "word": "Sopraanossa",
+          "lemma": "sopraano",
+          "case": "inessive",
+          "number": "singular",
+          "body_token_occurrences": 0
+        },
+        "matched_nonword": {
+          "word": "Sopraanodfä",
+          "edit_distance": 3,
+          "edit_operation_counts": {
+            "insert": 3,
+            "delete": 0,
+            "substitute": 0
+          },
+          "edit_operations_at_source_offsets": [
+            {
+              "source_offset": 8,
+              "operation": "insert"
+            },
+            {
+              "source_offset": 8,
+              "operation": "insert"
+            },
+            {
+              "source_offset": 8,
+              "operation": "insert"
+            }
+          ],
+          "body_token_occurrences": 0,
+          "deterministic_attempt": 1
+        }
+      }
+    },
+    {
+      "page_id": 579995,
+      "revision_id": 24058847,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24058847",
+      "title": "Regentti",
+      "multistream_offset_bytes": 368749686,
+      "eligible_draw_position": 374,
+      "body_sha256": "2f42e4c6d47ae3ecd5ba3a78f3294218724338210b535a1a7a9cb7dd5cf7000a",
+      "queries": {
+        "exact_title": {
+          "word": "Regentti",
+          "lemma": "regentti",
+          "case": "nominative",
+          "number": "singular",
+          "body_token_occurrences": 1
+        },
+        "finnish_inflection": {
+          "word": "Regentissä",
+          "lemma": "regentti",
+          "case": "inessive",
+          "number": "singular",
+          "body_token_occurrences": 0
+        },
+        "matched_nonword": {
+          "word": "Regentyzde",
+          "edit_distance": 4,
+          "edit_operation_counts": {
+            "insert": 2,
+            "delete": 0,
+            "substitute": 2
+          },
+          "edit_operations_at_source_offsets": [
+            {
+              "source_offset": 6,
+              "operation": "insert"
+            },
+            {
+              "source_offset": 6,
+              "operation": "insert"
+            },
+            {
+              "source_offset": 6,
+              "operation": "substitute"
+            },
+            {
+              "source_offset": 7,
+              "operation": "substitute"
+            }
+          ],
+          "body_token_occurrences": 0,
+          "deterministic_attempt": 1
+        }
+      }
+    },
+    {
+      "page_id": 6400,
+      "revision_id": 24301683,
+      "revision_url": "https://fi.wikipedia.org/w/index.php?oldid=24301683",
+      "title": "Järripeippo",
+      "multistream_offset_bytes": 16633336,
+      "eligible_draw_position": 443,
+      "body_sha256": "9614c3c992db3b2dfd3c0f71133814e65950de84cf9afc49c784e95fea815b1f",
+      "queries": {
+        "exact_title": {
+          "word": "Järripeippo",
+          "lemma": "järripeippo",
+          "case": "nominative",
+          "number": "singular",
+          "body_token_occurrences": 7
+        },
+        "finnish_inflection": {
+          "word": "Järripeipossa",
+          "lemma": "järripeippo",
+          "case": "inessive",
+          "number": "singular",
+          "body_token_occurrences": 0
+        },
+        "matched_nonword": {
+          "word": "Järripeipyjgi",
+          "edit_distance": 4,
+          "edit_operation_counts": {
+            "insert": 2,
+            "delete": 0,
+            "substitute": 2
+          },
+          "edit_operations_at_source_offsets": [
+            {
+              "source_offset": 9,
+              "operation": "insert"
+            },
+            {
+              "source_offset": 9,
+              "operation": "insert"
+            },
+            {
+              "source_offset": 9,
+              "operation": "substitute"
+            },
+            {
+              "source_offset": 10,
+              "operation": "substitute"
+            }
+          ],
+          "body_token_occurrences": 0,
+          "deterministic_attempt": 1
+        }
+      }
+    }
+  ]
+}
