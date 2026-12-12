@@ -1,0 +1,122 @@
+[
+  {
+    "page_id": 31920,
+    "form": "luules",
+    "decision": "include",
+    "source_line": 3002,
+    "reason": "The sentence contrasts what appears in the author's poetry with what appears in the titles. The article defines poetry."
+  },
+  {
+    "page_id": 426149,
+    "form": "intervjuus",
+    "decision": "include",
+    "source_line": 19713,
+    "reason": "The source describes a statement made during a media interview. The article covers the journalistic interview."
+  },
+  {
+    "page_id": 795,
+    "form": "muusikas",
+    "decision": "exclude",
+    "reason": "Both recorded occurrences are part of the name of a television show. The article covers music as an art form."
+  },
+  {
+    "page_id": 4378,
+    "form": "juunis",
+    "decision": "include",
+    "source_line": 13509,
+    "reason": "The sentence gives June as a deadline. The article describes the calendar month."
+  },
+  {
+    "page_id": 266460,
+    "form": "kodus",
+    "decision": "include",
+    "source_line": 20912,
+    "reason": "Children grow up in a home with one parent. The article defines a home as a permanent place to live."
+  },
+  {
+    "page_id": 421025,
+    "form": "majas",
+    "decision": "include",
+    "source_line": 16839,
+    "reason": "The speaker contrasts home visits with people physically coming to the organization's building. The article covers buildings where people live or work."
+  },
+  {
+    "page_id": 30667,
+    "form": "külas",
+    "decision": "include",
+    "source_line": 33254,
+    "reason": "The source places a farm in Härgla village. The article defines a village as a rural settlement."
+  },
+  {
+    "page_id": 28360,
+    "form": "struktuuris",
+    "decision": "include",
+    "source_line": 53259,
+    "reason": "The sentence refers to the structure of an economy. The article defines structure in terms of the relations between parts of a system."
+  },
+  {
+    "page_id": 366158,
+    "form": "lauas",
+    "decision": "include",
+    "source_line": 678,
+    "reason": "The guests sit at a table while a waiter pours wine. The article defines the piece of furniture."
+  },
+  {
+    "page_id": 307094,
+    "form": "kontekstis",
+    "decision": "exclude",
+    "reason": "The source uses the broad settings of art history or a festival. The article defines context specifically in relation to language and text."
+  },
+  {
+    "page_id": 7387,
+    "form": "keeles",
+    "decision": "include",
+    "source_line": 31389,
+    "reason": "The source describes a report published in the Estonian language. The article defines language as a system for communication."
+  },
+  {
+    "page_id": 200939,
+    "form": "televiisoris",
+    "decision": "exclude",
+    "reason": "The source discusses quizzes and games as television programming. The article defines the receiver."
+  },
+  {
+    "page_id": 65150,
+    "form": "voorus",
+    "decision": "exclude",
+    "reason": "The source refers to a voting round. The article describes a hill formed by a glacier."
+  },
+  {
+    "page_id": 187402,
+    "form": "lörtsis",
+    "decision": "include",
+    "source_line": 15328,
+    "reason": "The source describes knee-deep wet snow. The Estonian Language Institute lists accumulated wet snow under the same sense as mixed snow-and-rain precipitation, which the article describes."
+  },
+  {
+    "page_id": 18035,
+    "form": "rannas",
+    "decision": "include",
+    "source_line": 29056,
+    "reason": "The source describes a phone falling in the water at the beach. The article describes the strip of land along the water."
+  },
+  {
+    "page_id": 81243,
+    "form": "väärtuses",
+    "decision": "exclude",
+    "reason": "The source describes a monetary value in kroons. The article lead defines value in ethics and philosophy."
+  },
+  {
+    "page_id": 152462,
+    "form": "ajas",
+    "decision": "exclude",
+    "reason": "The source uses a form of the noun for time. The page covers an electrical equipment manufacturer."
+  },
+  {
+    "page_id": 138178,
+    "form": "tänavas",
+    "decision": "include",
+    "source_line": 15113,
+    "reason": "The source describes where someone lives on Urva Street. The article defines a street used by vehicles or pedestrians."
+  }
+]

@@ -1,8 +1,8 @@
 # Multilingual NLP mini-experiments
 
-I build small, reproducible evaluations of multilingual search and other NLP tasks. I publish the test inputs, scoring code, individual results, and replay instructions so readers can see where a method helped and where it failed. The first four studies are in Finnish. Estonian is next.
+I build small, reproducible evaluations of multilingual search and other NLP tasks. I publish the test inputs, scoring code, individual results, and replay instructions so readers can see where a method helped and where it failed. The series starts with four studies in Finnish and continues in Estonian.
 
-[Finnish results](#finnish-studies) · [Next study in Estonian](#estonian-study) · [Finnish follow-up ideas](#finnish-follow-up-ideas)
+[Finnish studies](#finnish-studies) · [Estonian studies](#estonian-studies) · [Next studies](#next-studies)
 
 ## Finnish studies
 
@@ -23,13 +23,22 @@ The post-run comparison in #4 uses the same 20 inflected searches. Expanded BM25
 
 These ranks track pages chosen in advance. Some target pages cover a different meaning from the source sentence, as with the word processor page *Teko*. Experiment #2 assessed the relevance of other returned pages with first-pass model labels. Comparing expanded keyword search and E5 on the relevance of their first results is still an open question. [What the ranks measure](experiments/04-fiwiki-tokenization-dense/README.md#what-the-ranks-measure) · [Relevance review](experiments/02-fiwiki-query-expansion/README.md#relevance-of-the-top-ten)
 
+<a name="estonian-study"></a>
+
+## Estonian studies
+
+Both studies use 99 Estonian Wikipedia article leads. I used the Estonian Dependency Treebank to find attested word forms and checked the sense against each intended article. [Estonian Dependency Treebank](https://universaldependencies.org/treebanks/et_edt/index.html)
+
+| Experiment | What I tested | What I found |
+| --- | --- | --- |
+| [05 · Exact-word and dictionary-form search](experiments/05-etwiki-retrieval/README.md) | I compared exact-word search with dictionary-form search for 12 inflected queries. | Dictionary-form search put **11 of 12** targets in the first ten. Vabamorf returned two readings for *lörtsis*, so the search kept the typed word and missed *Lörts*. |
+| [06 · Query expansion for ambiguous words](experiments/06-etwiki-query-expansion/README.md) | On the same index, I searched the typed word and its candidate dictionary forms. | Expansion put *Lörts* first after the original search missed it. Two of three fresh targets also ranked first. A first-pass review found 10 off-topic additions across the fresh searches. |
+
 ## Next studies
 
-### Estonian study
+### Estonian follow-up
 
-**#5 · Apply the evaluation to Estonian.** I’ll build a new set of test cases from Estonian sources. Each article will have three searches modeled on #1. One will use the exact title, one an attested grammatical form, and one a made-up word with the same number of character edits as the real form. Before scoring, I’ll check that each article covers the meaning used in the source sentence.
-
-I’ll start by comparing exact-word and dictionary-form search on the same Estonian articles. I’ll reuse the rank measures and look at whether ambiguous forms and compounds cause similar misses. One source for finding attested forms is the Estonian Dependency Treebank. [Estonian Dependency Treebank](https://universaldependencies.org/treebanks/et_edt/index.html)
+**#7 · Short and long word forms.** I’ll test whether forms such as *perre* and *peresse* (“into the family”) retrieve the same article. [Estonian follow-ups](experiments/05-etwiki-retrieval/README.md#estonian-follow-ups)
 
 ### Finnish follow-up ideas
 

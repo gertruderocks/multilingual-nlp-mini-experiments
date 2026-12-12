@@ -1,0 +1,30 @@
+[
+  {
+    "page_id": 68796,
+    "word": "lumme",
+    "source_line": 35215,
+    "decision": "include",
+    "reason": "The sentence describes someone throwing himself into snow. The Lumi lead defines snow and describes it falling and accumulating on the ground."
+  },
+  {
+    "page_id": 68796,
+    "word": "lumeta",
+    "source_line": 15398,
+    "decision": "include",
+    "reason": "The sentence describes temperatures below freezing without snow to cover the plant. The Lumi lead covers snow and ground snow cover."
+  },
+  {
+    "page_id": 128925,
+    "word": "talus",
+    "source_line": 33660,
+    "decision": "include",
+    "reason": "The sentence mentions people at a farm. The Talu lead defines a family farm as a dwelling and agricultural property and includes the farmyard and buildings."
+  },
+  {
+    "page_id": 8252,
+    "word": "aastasse",
+    "source_line": 19974,
+    "decision": "include",
+    "reason": "The phrase describes a change recurring from year to year. The Aasta lead defines the year as a unit of time."
+  }
+]

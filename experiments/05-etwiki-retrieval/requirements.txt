@@ -1,0 +1,2 @@
+-r ../01-fiwiki-retrieval/requirements.txt
+estnltk==1.7.5

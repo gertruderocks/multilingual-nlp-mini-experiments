@@ -1,0 +1,66 @@
+{
+  "reference": {
+    "file": "et_edt-ud-test.conllu",
+    "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+    "sha256": "ad138953e46b36ea378c28b21a70265dba56c6696ec9f7418adae01d5dfb1525"
+  },
+  "seed": "etwiki-exp06",
+  "eligible_pairs": 4,
+  "eligible_titles": 3,
+  "items": [
+    {
+      "page_id": 68796,
+      "title": "Lumi",
+      "revision_id": 6866855,
+      "word": "lumme",
+      "lemma": "lumi",
+      "candidate_lemmas": [
+        "lumi",
+        "lumm"
+      ],
+      "attestation": {
+        "sentence_id": "arborest-test_19",
+        "token_id": 6,
+        "source_line": 35215,
+        "case": "Add"
+      },
+      "sense_note": "The sentence describes someone throwing himself into snow. The Lumi lead defines snow and describes it falling and accumulating on the ground."
+    },
+    {
+      "page_id": 128925,
+      "title": "Talu",
+      "revision_id": 7027596,
+      "word": "talus",
+      "lemma": "talu",
+      "candidate_lemmas": [
+        "talu",
+        "taluma"
+      ],
+      "attestation": {
+        "sentence_id": "aja_pm20000218_1143",
+        "token_id": 11,
+        "source_line": 33660,
+        "case": "Ine"
+      },
+      "sense_note": "The sentence mentions people at a farm. The Talu lead defines a family farm as a dwelling and agricultural property and includes the farmyard and buildings."
+    },
+    {
+      "page_id": 8252,
+      "title": "Aasta",
+      "revision_id": 6478015,
+      "word": "aastasse",
+      "lemma": "aasta",
+      "candidate_lemmas": [
+        "aasta",
+        "aastane"
+      ],
+      "attestation": {
+        "sentence_id": "aja_pm20000218_410",
+        "token_id": 6,
+        "source_line": 19974,
+        "case": "Ill"
+      },
+      "sense_note": "The phrase describes a change recurring from year to year. The Aasta lead defines the year as a unit of time."
+    }
+  ]
+}

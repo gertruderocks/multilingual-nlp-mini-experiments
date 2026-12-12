@@ -1,0 +1,1416 @@
+{
+  "reference": {
+    "file": "et_edt-ud-test.conllu",
+    "revision": "e0b08dedc5da11339b98768fcd2acc2f7c8cb68e",
+    "sha256": "ad138953e46b36ea378c28b21a70265dba56c6696ec9f7418adae01d5dfb1525"
+  },
+  "snapshot": {
+    "date": "20261201",
+    "index_sha256": "606210b468f668ab6946e72cf813043c86e4a1fddbf100a66885703815c0dd04",
+    "xml_sha1": "e5e1718c2800888d98c9a84e5c00dd6b056a8e85"
+  },
+  "seed": "etwiki-exp05",
+  "target_group_counts": {
+    "adds_s": 6,
+    "other_change": 6
+  },
+  "exclusions_before_sense_review": {
+    "disambiguation": 19,
+    "inflection_present_in_lead": 20,
+    "redirect": 18,
+    "title_absent_in_lead": 2
+  },
+  "targets": [
+    {
+      "page_id": 31920,
+      "title": "Luule",
+      "lemma": "luule",
+      "spelling_change": "adds_s",
+      "attestation": {
+        "sentence_id": "aja_ee199920_2144",
+        "token_id": 10,
+        "source_line": 3002
+      },
+      "sense_note": "The sentence contrasts what appears in the author's poetry with what appears in the titles. The article defines poetry.",
+      "queries": {
+        "exact_title": "Luule",
+        "estonian_inflection": "luules",
+        "matched_nonword": "Luulem"
+      },
+      "control": {
+        "word": "Luulem",
+        "edit_distance": 1,
+        "edit_operation_counts": {
+          "insert": 1,
+          "delete": 0,
+          "substitute": 0
+        },
+        "edit_operations_at_source_offsets": [
+          {
+            "source_offset": 5,
+            "operation": "insert"
+          }
+        ],
+        "body_token_occurrences": 0,
+        "deterministic_attempt": 1
+      }
+    },
+    {
+      "page_id": 426149,
+      "title": "Intervjuu",
+      "lemma": "intervjuu",
+      "spelling_change": "adds_s",
+      "attestation": {
+        "sentence_id": "aja_pm20000218_393",
+        "token_id": 7,
+        "source_line": 19713
+      },
+      "sense_note": "The source describes a statement made during a media interview. The article covers the journalistic interview.",
+      "queries": {
+        "exact_title": "Intervjuu",
+        "estonian_inflection": "intervjuus",
+        "matched_nonword": "Intervjuum"
+      },
+      "control": {
+        "word": "Intervjuum",
+        "edit_distance": 1,
+        "edit_operation_counts": {
+          "insert": 1,
+          "delete": 0,
+          "substitute": 0
+        },
+        "edit_operations_at_source_offsets": [
+          {
+            "source_offset": 9,
+            "operation": "insert"
+          }
+        ],
+        "body_token_occurrences": 0,
+        "deterministic_attempt": 1
+      }
+    },
+    {
+      "page_id": 4378,
+      "title": "Juuni",
+      "lemma": "juuni",
+      "spelling_change": "adds_s",
+      "attestation": {
+        "sentence_id": "aja_pm20000218_39",
+        "token_id": 19,
+        "source_line": 13509
+      },
+      "sense_note": "The sentence gives June as a deadline. The article describes the calendar month.",
+      "queries": {
+        "exact_title": "Juuni",
+        "estonian_inflection": "juunis",
+        "matched_nonword": "Juuniv"
+      },
+      "control": {
+        "word": "Juuniv",
+        "edit_distance": 1,
+        "edit_operation_counts": {
+          "insert": 1,
+          "delete": 0,
+          "substitute": 0
+        },
+        "edit_operations_at_source_offsets": [
+          {
+            "source_offset": 5,
+            "operation": "insert"
+          }
+        ],
+        "body_token_occurrences": 0,
+        "deterministic_attempt": 1
+      }
+    },
+    {
+      "page_id": 266460,
+      "title": "Kodu",
+      "lemma": "kodu",
+      "spelling_change": "adds_s",
+      "attestation": {
+        "sentence_id": "aja_pm20000218_462",
+        "token_id": 8,
+        "source_line": 20912
+      },
+      "sense_note": "Children grow up in a home with one parent. The article defines a home as a permanent place to live.",
+      "queries": {
+        "exact_title": "Kodu",
+        "estonian_inflection": "kodus",
+        "matched_nonword": "Koduh"
+      },
+      "control": {
+        "word": "Koduh",
+        "edit_distance": 1,
+        "edit_operation_counts": {
+          "insert": 1,
+          "delete": 0,
+          "substitute": 0
+        },
+        "edit_operations_at_source_offsets": [
+          {
+            "source_offset": 4,
+            "operation": "insert"
+          }
+        ],
+        "body_token_occurrences": 0,
+        "deterministic_attempt": 1
+      }
+    },
+    {
+      "page_id": 421025,
+      "title": "Maja",
+      "lemma": "maja",
+      "spelling_change": "adds_s",
+      "attestation": {
+        "sentence_id": "aja_pm20000218_230",
+        "token_id": 13,
+        "source_line": 16839
+      },
+      "sense_note": "The speaker contrasts home visits with people physically coming to the organization's building. The article covers buildings where people live or work.",
+      "queries": {
+        "exact_title": "Maja",
+        "estonian_inflection": "majas",
+        "matched_nonword": "Majaz"
+      },
+      "control": {
+        "word": "Majaz",
+        "edit_distance": 1,
+        "edit_operation_counts": {
+          "insert": 1,
+          "delete": 0,
+          "substitute": 0
+        },
+        "edit_operations_at_source_offsets": [
+          {
+            "source_offset": 4,
+            "operation": "insert"
+          }
+        ],
+        "body_token_occurrences": 0,
+        "deterministic_attempt": 1
+      }
+    },
+    {
+      "page_id": 30667,
+      "title": "Küla",
+      "lemma": "küla",
+      "spelling_change": "adds_s",
+      "attestation": {
+        "sentence_id": "aja_pm20000218_1127",
+        "token_id": 29,
+        "source_line": 33254
+      },
+      "sense_note": "The source places a farm in Härgla village. The article defines a village as a rural settlement.",
+      "queries": {
+        "exact_title": "Küla",
+        "estonian_inflection": "külas",
+        "matched_nonword": "Külab"
+      },
+      "control": {
+        "word": "Külab",
+        "edit_distance": 1,
+        "edit_operation_counts": {
+          "insert": 1,
+          "delete": 0,
+          "substitute": 0
+        },
+        "edit_operations_at_source_offsets": [
+          {
+            "source_offset": 4,
+            "operation": "insert"
+          }
+        ],
+        "body_token_occurrences": 0,
+        "deterministic_attempt": 1
+      }
+    },
+    {
+      "page_id": 28360,
+      "title": "Struktuur",
+      "lemma": "struktuur",
+      "spelling_change": "other_change",
+      "attestation": {
+        "sentence_id": "tea_dr8020_264",
+        "token_id": 10,
+        "source_line": 53259
+      },
+      "sense_note": "The sentence refers to the structure of an economy. The article defines structure in terms of the relations between parts of a system.",
+      "queries": {
+        "exact_title": "Struktuur",
+        "estonian_inflection": "struktuuris",
+        "matched_nonword": "Struktuuroj"
+      },
+      "control": {
+        "word": "Struktuuroj",
+        "edit_distance": 2,
+        "edit_operation_counts": {
+          "insert": 2,
+          "delete": 0,
+          "substitute": 0
+        },
+        "edit_operations_at_source_offsets": [
+          {
+            "source_offset": 9,
+            "operation": "insert"
+          },
+          {
+            "source_offset": 9,
+            "operation": "insert"
+          }
+        ],
+        "body_token_occurrences": 0,
+        "deterministic_attempt": 1
+      }
+    },
+    {
+      "page_id": 366158,
+      "title": "Laud",
+      "lemma": "laud",
+      "spelling_change": "other_change",
+      "attestation": {
+        "sentence_id": "aja_ee199920_2024",
+        "token_id": 14,
+        "source_line": 678
+      },
+      "sense_note": "The guests sit at a table while a waiter pours wine. The article defines the piece of furniture.",
+      "queries": {
+        "exact_title": "Laud",
+        "estonian_inflection": "lauas",
+        "matched_nonword": "Lauöf"
+      },
+      "control": {
+        "word": "Lauöf",
+        "edit_distance": 2,
+        "edit_operation_counts": {
+          "insert": 1,
+          "delete": 0,
+          "substitute": 1
+        },
+        "edit_operations_at_source_offsets": [
+          {
+            "source_offset": 3,
+            "operation": "insert"
+          },
+          {
+            "source_offset": 3,
+            "operation": "substitute"
+          }
+        ],
+        "body_token_occurrences": 0,
+        "deterministic_attempt": 1
+      }
+    },
+    {
+      "page_id": 7387,
+      "title": "Keel",
+      "lemma": "keel",
+      "spelling_change": "other_change",
+      "attestation": {
+        "sentence_id": "aja_pm20000218_1010",
+        "token_id": 12,
+        "source_line": 31389
+      },
+      "sense_note": "The source describes a report published in the Estonian language. The article defines language as a system for communication.",
+      "queries": {
+        "exact_title": "Keel",
+        "estonian_inflection": "keeles",
+        "matched_nonword": "Keelör"
+      },
+      "control": {
+        "word": "Keelör",
+        "edit_distance": 2,
+        "edit_operation_counts": {
+          "insert": 2,
+          "delete": 0,
+          "substitute": 0
+        },
+        "edit_operations_at_source_offsets": [
+          {
+            "source_offset": 4,
+            "operation": "insert"
+          },
+          {
+            "source_offset": 4,
+            "operation": "insert"
+          }
+        ],
+        "body_token_occurrences": 0,
+        "deterministic_attempt": 1
+      }
+    },
+    {
+      "page_id": 187402,
+      "title": "Lörts",
+      "lemma": "lörts",
+      "spelling_change": "other_change",
+      "attestation": {
+        "sentence_id": "aja_pm20000218_136",
+        "token_id": 15,
+        "source_line": 15328
+      },
+      "sense_note": "The source describes knee-deep wet snow. The Estonian Language Institute lists accumulated wet snow under the same sense as mixed snow-and-rain precipitation, which the article describes.",
+      "queries": {
+        "exact_title": "Lörts",
+        "estonian_inflection": "lörtsis",
+        "matched_nonword": "Lörtkäs"
+      },
+      "control": {
+        "word": "Lörtkäs",
+        "edit_distance": 2,
+        "edit_operation_counts": {
+          "insert": 2,
+          "delete": 0,
+          "substitute": 0
+        },
+        "edit_operations_at_source_offsets": [
+          {
+            "source_offset": 4,
+            "operation": "insert"
+          },
+          {
+            "source_offset": 4,
+            "operation": "insert"
+          }
+        ],
+        "body_token_occurrences": 0,
+        "deterministic_attempt": 1
+      }
+    },
+    {
+      "page_id": 18035,
+      "title": "Rand",
+      "lemma": "rand",
+      "spelling_change": "other_change",
+      "attestation": {
+        "sentence_id": "aja_pm20000218_869",
+        "token_id": 9,
+        "source_line": 29056
+      },
+      "sense_note": "The source describes a phone falling in the water at the beach. The article describes the strip of land along the water.",
+      "queries": {
+        "exact_title": "Rand",
+        "estonian_inflection": "rannas",
+        "matched_nonword": "Rajnük"
+      },
+      "control": {
+        "word": "Rajnük",
+        "edit_distance": 3,
+        "edit_operation_counts": {
+          "insert": 2,
+          "delete": 0,
+          "substitute": 1
+        },
+        "edit_operations_at_source_offsets": [
+          {
+            "source_offset": 2,
+            "operation": "insert"
+          },
+          {
+            "source_offset": 3,
+            "operation": "insert"
+          },
+          {
+            "source_offset": 3,
+            "operation": "substitute"
+          }
+        ],
+        "body_token_occurrences": 0,
+        "deterministic_attempt": 1
+      }
+    },
+    {
+      "page_id": 138178,
+      "title": "Tänav",
+      "lemma": "tänav",
+      "spelling_change": "other_change",
+      "attestation": {
+        "sentence_id": "aja_pm20000218_122",
+        "token_id": 6,
+        "source_line": 15113
+      },
+      "sense_note": "The source describes where someone lives on Urva Street. The article defines a street used by vehicles or pedestrians.",
+      "queries": {
+        "exact_title": "Tänav",
+        "estonian_inflection": "tänavas",
+        "matched_nonword": "Tänavud"
+      },
+      "control": {
+        "word": "Tänavud",
+        "edit_distance": 2,
+        "edit_operation_counts": {
+          "insert": 2,
+          "delete": 0,
+          "substitute": 0
+        },
+        "edit_operations_at_source_offsets": [
+          {
+            "source_offset": 5,
+            "operation": "insert"
+          },
+          {
+            "source_offset": 5,
+            "operation": "insert"
+          }
+        ],
+        "body_token_occurrences": 0,
+        "deterministic_attempt": 1
+      }
+    }
+  ],
+  "documents": [
+    {
+      "page_id": 2,
+      "revision_id": 7094991,
+      "title": "Ajakirjandus",
+      "offset": 581,
+      "lead_sha256": "4a5d0353944bb29d02ae9627b1818399d51fad5e9cfed6b390faae9cb385d22a",
+      "source": "linked"
+    },
+    {
+      "page_id": 427,
+      "revision_id": 6970919,
+      "title": "Gregoriuse kalender",
+      "offset": 1135661,
+      "lead_sha256": "16668f857666192c6bb14854b21868126f4408e7a7926cdee3553f3393d1dd18",
+      "source": "linked"
+    },
+    {
+      "page_id": 518,
+      "revision_id": 7149538,
+      "title": "Inglise keel",
+      "offset": 1438958,
+      "lead_sha256": "2b96735cbc0c7aaa683b6c4f634dfb611be12725689c4f89e897d9ab22c93d42",
+      "source": "linked"
+    },
+    {
+      "page_id": 709,
+      "revision_id": 6939134,
+      "title": "Ladina keel",
+      "offset": 1964740,
+      "lead_sha256": "b42a62b1aa697f0e44ca2b9fc6383ba60b3f1c3d0810af743eee81b25f0e7f6f",
+      "source": "linked"
+    },
+    {
+      "page_id": 4378,
+      "revision_id": 7171830,
+      "title": "Juuni",
+      "offset": 5690455,
+      "lead_sha256": "9d763b3f6ac2d7b1be39cd510636c13be4267c4ef80c3d7e165798bcb3d62635",
+      "source": "target"
+    },
+    {
+      "page_id": 4965,
+      "revision_id": 7166693,
+      "title": "8. september",
+      "offset": 6423130,
+      "lead_sha256": "0a3601d2abc771b8eb4a03389ebdbd7c6056cd05e801802483f47b0e81404434",
+      "source": "background"
+    },
+    {
+      "page_id": 7387,
+      "revision_id": 7284178,
+      "title": "Keel",
+      "offset": 9561502,
+      "lead_sha256": "759cf7bcabdba9f4a3b80e4c30a26066127ee13ba58966dec34cf39e31c1fd6b",
+      "source": "target"
+    },
+    {
+      "page_id": 8252,
+      "revision_id": 6478015,
+      "title": "Aasta",
+      "offset": 10324366,
+      "lead_sha256": "6a6fe6bb9a9999814d266793b814123d9eacc2cbd904d984692207b24cc892e8",
+      "source": "linked"
+    },
+    {
+      "page_id": 13950,
+      "revision_id": 5093380,
+      "title": "Märgisüsteem",
+      "offset": 14827605,
+      "lead_sha256": "61c4b21236b1c94986ff0cf53b2d2d29e0c819da69cab0ee64c7b3911ae074d2",
+      "source": "linked"
+    },
+    {
+      "page_id": 16269,
+      "revision_id": 7236507,
+      "title": "Linn",
+      "offset": 16578614,
+      "lead_sha256": "752fa0a63f487b883b2eed7847b2842ecf056ff3ca24567447d7ba094230768b",
+      "source": "linked"
+    },
+    {
+      "page_id": 18032,
+      "revision_id": 5285661,
+      "title": "Randla",
+      "offset": 17384797,
+      "lead_sha256": "57f9753df6e60c0132dfe7e1614c86f326e577004ada39cf3986c5d0eeb75164",
+      "source": "linked"
+    },
+    {
+      "page_id": 18035,
+      "revision_id": 6038819,
+      "title": "Rand",
+      "offset": 17384797,
+      "lead_sha256": "a9b0daea82a7242092c67290e7614efd192ff8b6b315154ca584aa75ca975c47",
+      "source": "target"
+    },
+    {
+      "page_id": 18156,
+      "revision_id": 7080233,
+      "title": "Arafati mägi",
+      "offset": 17502629,
+      "lead_sha256": "cf5d6c14055fbf6d8e861fbc80194246d13598dac3573aaf6ed4d51bdf41b22d",
+      "source": "background"
+    },
+    {
+      "page_id": 22470,
+      "revision_id": 5574348,
+      "title": "NTFS",
+      "offset": 20407734,
+      "lead_sha256": "3cbc7b7c42e88563d1296b5a4fa384634a3c5d3f45f0c7cad0149561b525664e",
+      "source": "background"
+    },
+    {
+      "page_id": 23302,
+      "revision_id": 7268116,
+      "title": "Inimene",
+      "offset": 20951958,
+      "lead_sha256": "aae9fe216b8e24fbc3bb7b4daefc5e8bfc0de47200dfdfb1a907c3118f435352",
+      "source": "linked"
+    },
+    {
+      "page_id": 26652,
+      "revision_id": 7172140,
+      "title": "Värss",
+      "offset": 22612740,
+      "lead_sha256": "9669212fc086a531761f7c0d089528b49dda3d80491e9cfdc915b7e629111b08",
+      "source": "linked"
+    },
+    {
+      "page_id": 28360,
+      "revision_id": 7083885,
+      "title": "Struktuur",
+      "offset": 23530755,
+      "lead_sha256": "332010fcf7e2bca4447dc7fd5d591a4d940b8d03806266e9bf378e5acd9d760e",
+      "source": "target"
+    },
+    {
+      "page_id": 30667,
+      "revision_id": 6893538,
+      "title": "Küla",
+      "offset": 24892028,
+      "lead_sha256": "dce5ff642db628d4dee7d7600a23163018075d05417a8923bbf251668011f68a",
+      "source": "target"
+    },
+    {
+      "page_id": 31920,
+      "revision_id": 7072445,
+      "title": "Luule",
+      "offset": 25751861,
+      "lead_sha256": "a6f2d170e2a52ed395b5be41c0bee09bb7cc860509093051195b411163439e89",
+      "source": "target"
+    },
+    {
+      "page_id": 33281,
+      "revision_id": 6892536,
+      "title": "Sensoorne deprivatsioon",
+      "offset": 26630255,
+      "lead_sha256": "15e6f5e8dbb58e324b031de18cb59c372aad2f945bade1fa54b25643ae8f3c58",
+      "source": "background"
+    },
+    {
+      "page_id": 68789,
+      "revision_id": 6737576,
+      "title": "Sademed",
+      "offset": 45611441,
+      "lead_sha256": "a6da7be9505080cb953dbf1b319e9cd78c3938ef65b5833c23cd3e0892dc8f06",
+      "source": "linked"
+    },
+    {
+      "page_id": 68796,
+      "revision_id": 6866855,
+      "title": "Lumi",
+      "offset": 45611441,
+      "lead_sha256": "d98bd935974f04df64e30289c361c4e57846baf69dcb94265020b34df53d5767",
+      "source": "linked"
+    },
+    {
+      "page_id": 69892,
+      "revision_id": 6939125,
+      "title": "Rannajoon",
+      "offset": 46157955,
+      "lead_sha256": "b7425d0b71452d4e482bac6e8548fadf460af0f0688d3134b1e20de6c43f43ff",
+      "source": "linked"
+    },
+    {
+      "page_id": 73076,
+      "revision_id": 6770015,
+      "title": "Mürgised imetajad",
+      "offset": 47821411,
+      "lead_sha256": "c36c5c81e0a24ce24721927d990cb0ac6a32f9ee8f20aecb3d1c4885f0a3aca5",
+      "source": "background"
+    },
+    {
+      "page_id": 74560,
+      "revision_id": 7078773,
+      "title": "Kõne (keeleteadus)",
+      "offset": 48412021,
+      "lead_sha256": "cb6e0c2d09e93835574dbec4acf29abc519c50e289a020ad1087ee527318a3ff",
+      "source": "linked"
+    },
+    {
+      "page_id": 79111,
+      "revision_id": 6741309,
+      "title": "Eramu",
+      "offset": 50462306,
+      "lead_sha256": "7ae3a99e855c3d3f2eaa028e41894946d78628d40f3977a917f303e1c6ac4869",
+      "source": "linked"
+    },
+    {
+      "page_id": 86425,
+      "revision_id": 6284699,
+      "title": "Kahekümnesendine münt (1935)",
+      "offset": 53502266,
+      "lead_sha256": "8141fa4edff599010b4bfbf4db8f191de12ce7eec70160f7ae80c83ad5af6470",
+      "source": "background"
+    },
+    {
+      "page_id": 91069,
+      "revision_id": 6480083,
+      "title": "Hoone",
+      "offset": 55665437,
+      "lead_sha256": "8bd4b3e4348f95ec4807769057069b42fa9df98e062fdc2450c4e99091ab1625",
+      "source": "linked"
+    },
+    {
+      "page_id": 98378,
+      "revision_id": 6490130,
+      "title": "Asula",
+      "offset": 58671375,
+      "lead_sha256": "6a330c86293385a6bf019b86d03bd3d416f18b6b1c63a617a5cce590aaaa3a30",
+      "source": "linked"
+    },
+    {
+      "page_id": 98940,
+      "revision_id": 3774426,
+      "title": "Eesti peekon",
+      "offset": 58918172,
+      "lead_sha256": "35e9c1e69a96ebf031246e73112c8f4ee52d99e2fe608dbea453f9a98422b71f",
+      "source": "background"
+    },
+    {
+      "page_id": 107190,
+      "revision_id": 6215630,
+      "title": "Viivi Timm",
+      "offset": 62527572,
+      "lead_sha256": "af355bf7de79556e1ebee1fd84f0a3f72c2f990cc7c494ed17e1b587dc841151",
+      "source": "background"
+    },
+    {
+      "page_id": 128925,
+      "revision_id": 7027596,
+      "title": "Talu",
+      "offset": 72304421,
+      "lead_sha256": "24b8746294c4b16fcd92145ebff7a7f4ac84ded084714105a56dedb52bd00a94",
+      "source": "linked"
+    },
+    {
+      "page_id": 130308,
+      "revision_id": 6409969,
+      "title": "California osariigi pitsat",
+      "offset": 72872267,
+      "lead_sha256": "4e9e62d94b1ef89b582ae412ba9260f8b02046b3c50c8cbf950639c95d8e8451",
+      "source": "background"
+    },
+    {
+      "page_id": 135014,
+      "revision_id": 5482354,
+      "title": "Köyliö vald",
+      "offset": 74933372,
+      "lead_sha256": "21531a770dde612f08aacab307b97dede0052a2dd2fdcef069c2ca35368dad01",
+      "source": "background"
+    },
+    {
+      "page_id": 138178,
+      "revision_id": 7204090,
+      "title": "Tänav",
+      "offset": 76265995,
+      "lead_sha256": "42a42f3e8b06ccba535c506eb7d165f2803db02b76a031e063626932c979bfe2",
+      "source": "target"
+    },
+    {
+      "page_id": 170964,
+      "revision_id": 6783818,
+      "title": "Øvre Eikeri vald",
+      "offset": 90130254,
+      "lead_sha256": "d2b4e97c85c105f5d8be05118ee2947a3de2e9a4956f0d92628e08388c5c166d",
+      "source": "background"
+    },
+    {
+      "page_id": 183306,
+      "revision_id": 6164313,
+      "title": "Pokuti oja",
+      "offset": 95136496,
+      "lead_sha256": "736191a065d88f7f0d6addbc2ac29064dc673f384f5457b7e563a1fd4e57d276",
+      "source": "background"
+    },
+    {
+      "page_id": 187402,
+      "revision_id": 6491350,
+      "title": "Lörts",
+      "offset": 96654371,
+      "lead_sha256": "6ac035f28d50171df7244a5391f552e6cd692cc63f6b26e50605f200ec743090",
+      "source": "target"
+    },
+    {
+      "page_id": 195580,
+      "revision_id": 5208630,
+      "title": "Skåne hertsog",
+      "offset": 100139961,
+      "lead_sha256": "063b3e82c4387a87e169ed5935c2805a10fee47e22790184116418e0612b72a6",
+      "source": "background"
+    },
+    {
+      "page_id": 198832,
+      "revision_id": 5687036,
+      "title": "Tiheasustusala",
+      "offset": 101508054,
+      "lead_sha256": "77e22d0a27b578af90837b892389550b4f13a3af50a935973aadf31650c31137",
+      "source": "linked"
+    },
+    {
+      "page_id": 200461,
+      "revision_id": 7006753,
+      "title": "Sulev Vedler",
+      "offset": 102160008,
+      "lead_sha256": "6b62fff002b0d355c96b076f8ba0b8d4e18162651798b8ef3446107afd1691eb",
+      "source": "background"
+    },
+    {
+      "page_id": 229084,
+      "revision_id": 4421598,
+      "title": "Kadunud sugupõlv",
+      "offset": 113545698,
+      "lead_sha256": "a36a59cdaf65d6fa7d72e386c1c70c7e06471bae784ff17ec69f354380808faf",
+      "source": "background"
+    },
+    {
+      "page_id": 240793,
+      "revision_id": 7277226,
+      "title": "Klorometüülalküüleetrid",
+      "offset": 118146673,
+      "lead_sha256": "ad53b64718701e7909417307f1e9cf95862bedd0570f8cd1de21772dcaba612a",
+      "source": "background"
+    },
+    {
+      "page_id": 251318,
+      "revision_id": 6361829,
+      "title": "Jätkusuutlikkuse teadus",
+      "offset": 122944975,
+      "lead_sha256": "9286a3ba9ded20a78ef6ccf15bd0f907397104e29470b9ac4c3ea73c1d0a4d61",
+      "source": "background"
+    },
+    {
+      "page_id": 257928,
+      "revision_id": 7207445,
+      "title": "Spartacus: veri ja liiv",
+      "offset": 125776438,
+      "lead_sha256": "352d488dadf706d813bd967fa34531d9b5df900bb70a15aaf1b1d70c63194ae2",
+      "source": "background"
+    },
+    {
+      "page_id": 266460,
+      "revision_id": 5610997,
+      "title": "Kodu",
+      "offset": 130421773,
+      "lead_sha256": "7aefa7515497375fa3b1570053feddc644c88f97735b772f6aaa45a7a8624353",
+      "source": "target"
+    },
+    {
+      "page_id": 268420,
+      "revision_id": 6088843,
+      "title": "Astor",
+      "offset": 131364948,
+      "lead_sha256": "e1c0452b29506db4fb55ed1762791f5f02861078ad55a32fb4f57501d294632c",
+      "source": "background"
+    },
+    {
+      "page_id": 296586,
+      "revision_id": 7268238,
+      "title": "Putuktoidulised",
+      "offset": 142692289,
+      "lead_sha256": "80b409889a6c090f939a7934f576868398c8798b7ed7371f9e9cf9c5303f2bc0",
+      "source": "background"
+    },
+    {
+      "page_id": 306183,
+      "revision_id": 7267715,
+      "title": "Kalmar (eesnimi)",
+      "offset": 146339825,
+      "lead_sha256": "cc0f9ba659ea756346e2e556334aa0efa87b105a31b7d34d0fdddd9eca0e5957",
+      "source": "background"
+    },
+    {
+      "page_id": 307854,
+      "revision_id": 6219729,
+      "title": "Prototeadus",
+      "offset": 147339373,
+      "lead_sha256": "8da4a306aaab0745064d1e807ffea1bf91b09fd45370bd027a0b48042bd96a58",
+      "source": "background"
+    },
+    {
+      "page_id": 329850,
+      "revision_id": 6311135,
+      "title": "Gray maakond",
+      "offset": 156511974,
+      "lead_sha256": "9f419b157088b1e299b3dc4e9674ed5272489a725bf318a377c429c35d138fe2",
+      "source": "background"
+    },
+    {
+      "page_id": 338075,
+      "revision_id": 6767354,
+      "title": "Harilik peniseen",
+      "offset": 157885992,
+      "lead_sha256": "a70cc57606bfd0c560d9a3d30f06da8608a9de7b7ee37e66e3c95892881af752",
+      "source": "background"
+    },
+    {
+      "page_id": 339953,
+      "revision_id": 4693598,
+      "title": "Bandiit",
+      "offset": 158614377,
+      "lead_sha256": "17b77ccce7613e59c63b3e473b6b312e9f8df1de4de0bc1ff23b42301bd0d6d2",
+      "source": "background"
+    },
+    {
+      "page_id": 353431,
+      "revision_id": 3794364,
+      "title": "Arpa",
+      "offset": 164321125,
+      "lead_sha256": "3f58ef26d1513aadbf7413216c975125ad1e136e33bf6df7e75c6ad9f3250269",
+      "source": "background"
+    },
+    {
+      "page_id": 355954,
+      "revision_id": 7056359,
+      "title": "Tervik",
+      "offset": 165516186,
+      "lead_sha256": "43300288865167e21fa890192b7d2ac24a68a47dd4be8b51ee7a5683d82d1b2f",
+      "source": "linked"
+    },
+    {
+      "page_id": 356621,
+      "revision_id": 5582099,
+      "title": "Jänesepaelad",
+      "offset": 165797310,
+      "lead_sha256": "88cdf9fd3d91f75cce7894c497ed831474b3b2e729b6189472442c0504943a51",
+      "source": "background"
+    },
+    {
+      "page_id": 364982,
+      "revision_id": 5426994,
+      "title": "Morogoro piirkond",
+      "offset": 169148422,
+      "lead_sha256": "e80d3fe2b34b51b9fa21a214c68d0f539b344dac4e27d2ed171d825bb00ad0fc",
+      "source": "background"
+    },
+    {
+      "page_id": 366158,
+      "revision_id": 6924552,
+      "title": "Laud",
+      "offset": 169759636,
+      "lead_sha256": "cfdb94d7f2382ba7a20b8b802cc4d55ec86b2a82cdd568b4d6828511cb66629c",
+      "source": "target"
+    },
+    {
+      "page_id": 385395,
+      "revision_id": 4104937,
+      "title": "Amvrakía laht",
+      "offset": 179186084,
+      "lead_sha256": "08655c4e843d8bf00f437dda8e7525dc7dfd906b7c0e1a25cd96bde691bf7c52",
+      "source": "background"
+    },
+    {
+      "page_id": 387149,
+      "revision_id": 6788580,
+      "title": "Karl Vestel",
+      "offset": 180073749,
+      "lead_sha256": "60c4d3c44dcc5564eee0a5660043b59c632bcd10624fcf68354dd81725abe37c",
+      "source": "background"
+    },
+    {
+      "page_id": 387532,
+      "revision_id": 6830514,
+      "title": "Erich Altosaar",
+      "offset": 180323610,
+      "lead_sha256": "0ae7f1b6ca9b7072c32a08643022fc38ddab24edba26b70267b8380ec2cf2f1e",
+      "source": "background"
+    },
+    {
+      "page_id": 388697,
+      "revision_id": 7033195,
+      "title": "Surnud 29. novembril",
+      "offset": 180891049,
+      "lead_sha256": "adfeb1c44be8619aad2698b67d4c4a990305ca5a15f55f113f3cf17e8709e199",
+      "source": "background"
+    },
+    {
+      "page_id": 402268,
+      "revision_id": 6874555,
+      "title": "Jaroslav Holík",
+      "offset": 185833773,
+      "lead_sha256": "303533b7b886e85dd61b40c1056acfa7282757f9cac5a10a1537e60cdf13bb3c",
+      "source": "background"
+    },
+    {
+      "page_id": 409413,
+      "revision_id": 7222411,
+      "title": "Novõi Zagoriv",
+      "offset": 188917822,
+      "lead_sha256": "13753a4f9340ebeae03996fbb16e14e6f3d21d3baf2cb87cc05f3b1a2252851a",
+      "source": "background"
+    },
+    {
+      "page_id": 421025,
+      "revision_id": 7117006,
+      "title": "Maja",
+      "offset": 193718332,
+      "lead_sha256": "d518a22fbba7435a75ff073709e66db98a772dd571936b097398e5ebda6e0974",
+      "source": "target"
+    },
+    {
+      "page_id": 426149,
+      "revision_id": 7050296,
+      "title": "Intervjuu",
+      "offset": 196248703,
+      "lead_sha256": "67429d41244dadd3c699a3f13e7a68a0c6f7ad5e53169c416c9a8dae62eb04c6",
+      "source": "target"
+    },
+    {
+      "page_id": 426599,
+      "revision_id": 5944246,
+      "title": "Harald Toomsalu",
+      "offset": 196407705,
+      "lead_sha256": "639dd3ced8c508e3b53b507141ce6d93508d8158bbb4fbcd8599b3b8b766899b",
+      "source": "background"
+    },
+    {
+      "page_id": 428138,
+      "revision_id": 7203001,
+      "title": "Claude Shannon",
+      "offset": 197044337,
+      "lead_sha256": "264501f959ca7e7cf5243eae437d24f5e3489ef701e9798a1495afdc61a91e05",
+      "source": "background"
+    },
+    {
+      "page_id": 429872,
+      "revision_id": 5272597,
+      "title": "57 eKr",
+      "offset": 197658043,
+      "lead_sha256": "3e5ed891cd815aa16f211f14af380466514b2d5637d5f61377c5b1077d72060a",
+      "source": "background"
+    },
+    {
+      "page_id": 435823,
+      "revision_id": 7165305,
+      "title": "OnePlus 2",
+      "offset": 201017232,
+      "lead_sha256": "2fe0d62e20d83e7401513101ba9b21813c9b40d7138d9e7dccc2f3a4c0823c73",
+      "source": "background"
+    },
+    {
+      "page_id": 448453,
+      "revision_id": 6781029,
+      "title": "Aino Sillaots",
+      "offset": 206307729,
+      "lead_sha256": "f5c6a486b993ae3cfdf4bd1aa22ccef9112ff5aad9bf4d8eb201db5fc9f12a2d",
+      "source": "background"
+    },
+    {
+      "page_id": 450601,
+      "revision_id": 5723285,
+      "title": "Meta Girard de Soucanton",
+      "offset": 207438254,
+      "lead_sha256": "077750349638a67ca8e76e66a7e3c5bea87f31d0ac8643bef139a5b4959995e1",
+      "source": "background"
+    },
+    {
+      "page_id": 455568,
+      "revision_id": 7282266,
+      "title": "Pelgupaik",
+      "offset": 209749911,
+      "lead_sha256": "8611e28961687fb1da193f30c9d4bb255120e29601c79e50c288fa3a6404f9ab",
+      "source": "linked"
+    },
+    {
+      "page_id": 466625,
+      "revision_id": 5296507,
+      "title": "Lehtmäe tänav",
+      "offset": 215319577,
+      "lead_sha256": "d12131c21b523001d663b99248efcc82ce251516113e164e21d5bd1d5f65f76a",
+      "source": "background"
+    },
+    {
+      "page_id": 476629,
+      "revision_id": 5617646,
+      "title": "Znamenskoje rajoon (Orjoli oblast)",
+      "offset": 219435638,
+      "lead_sha256": "2ce9a3ad7d99d6fee487568dc8aad173202b1661368c4b0e039f5c1d5fa0aa3a",
+      "source": "background"
+    },
+    {
+      "page_id": 496135,
+      "revision_id": 5869105,
+      "title": "Sopho Gelovani",
+      "offset": 226918540,
+      "lead_sha256": "d5379f4aef9df18641e3ad87b7f1964203db3259005732864ff876a0af22483e",
+      "source": "background"
+    },
+    {
+      "page_id": 502940,
+      "revision_id": 7222965,
+      "title": "Leonpolise mõis",
+      "offset": 229959386,
+      "lead_sha256": "0ebf90772aa572ac4bdda9bb8975ca1bfc09a3e4ef64432f84ee70b6795e20ab",
+      "source": "background"
+    },
+    {
+      "page_id": 505815,
+      "revision_id": 6724922,
+      "title": "Valgerahu (Saunja laht)",
+      "offset": 231159019,
+      "lead_sha256": "5bb7a2a852f7462915c9845add05dd101a9266cf2d806f752e8f3a4a9986ce5a",
+      "source": "background"
+    },
+    {
+      "page_id": 509803,
+      "revision_id": 5234807,
+      "title": "Zwischenahner Meer",
+      "offset": 232848049,
+      "lead_sha256": "26dcaee869f42ef478870ce6bc89ca4774f26c0c1bc92e48be247d00b31464ad",
+      "source": "background"
+    },
+    {
+      "page_id": 513814,
+      "revision_id": 7231588,
+      "title": "Special Air Service",
+      "offset": 235025580,
+      "lead_sha256": "c8a31db409dd02dd3773eb294e294509e8baca0985afc82a58e5fb0b0a5329ec",
+      "source": "background"
+    },
+    {
+      "page_id": 527110,
+      "revision_id": 6349158,
+      "title": "Odendaalsrus",
+      "offset": 240024652,
+      "lead_sha256": "c3d9d29db4d737cf24c1b01ea85233e0931cc873a68264f6ea6a4a9a855b88d4",
+      "source": "background"
+    },
+    {
+      "page_id": 533160,
+      "revision_id": 6635190,
+      "title": "Martín Vizcarra",
+      "offset": 243137081,
+      "lead_sha256": "414bc40beee113d27a89dcb25b6b0d8173c5caf5c4f056854104aceef5c887f8",
+      "source": "background"
+    },
+    {
+      "page_id": 562377,
+      "revision_id": 6627279,
+      "title": "Korter",
+      "offset": 253251328,
+      "lead_sha256": "1523506bf6d1476eb69c8c9382bd818c298859fcc5dc8e22e59d9cf3bc3cd980",
+      "source": "linked"
+    },
+    {
+      "page_id": 573736,
+      "revision_id": 6385114,
+      "title": "Mihus",
+      "offset": 259164694,
+      "lead_sha256": "2c54e018ff0413b9e91e3509e73e7a7edb9325dc4f53bee9ec2f41d806596e3a",
+      "source": "background"
+    },
+    {
+      "page_id": 581086,
+      "revision_id": 6334063,
+      "title": "Ergonoomiline töölaud",
+      "offset": 262911269,
+      "lead_sha256": "24be2bfc087dc0483a89f31b75ce58d450036869ee4663a0d299749d4b2c2489",
+      "source": "linked"
+    },
+    {
+      "page_id": 603824,
+      "revision_id": 6300092,
+      "title": "Wrzeszczów",
+      "offset": 274041848,
+      "lead_sha256": "f0d4355d0a2a44c3a80c601e9859d2acf11db566a2c8abb11eae6def731a3ee9",
+      "source": "background"
+    },
+    {
+      "page_id": 626552,
+      "revision_id": 6763911,
+      "title": "David Crosby",
+      "offset": 285311923,
+      "lead_sha256": "b0c6fa75db943b861b4bd7dbcf00037b28becfde60461193d07cd3c462563d9a",
+      "source": "background"
+    },
+    {
+      "page_id": 628696,
+      "revision_id": 6554415,
+      "title": "Mohammed Salisu",
+      "offset": 286424440,
+      "lead_sha256": "bb01dd206e0a6419a7c4b7844b423648b7ed1c53875dc5f6d255c484a8839a6c",
+      "source": "background"
+    },
+    {
+      "page_id": 629605,
+      "revision_id": 7250324,
+      "title": "Keskküla (perekonnanimi)",
+      "offset": 287030970,
+      "lead_sha256": "b4240e54a0032723ce567bfe4dc0f1eaf85a3280b614a6415bfab0e9ef946048",
+      "source": "background"
+    },
+    {
+      "page_id": 635722,
+      "revision_id": 7270002,
+      "title": "Nafissatou Thiam",
+      "offset": 289882481,
+      "lead_sha256": "5b5e29910682f1a59e963533f92c41fbd12631a8c944147aac0ac39ab78ee5bf",
+      "source": "background"
+    },
+    {
+      "page_id": 641918,
+      "revision_id": 6268135,
+      "title": "Kuortane vald",
+      "offset": 292775228,
+      "lead_sha256": "d9116b1cbfd6d4d96fa2bbc4d8ee506a5145fa189c0180850d130dcd217f9fca",
+      "source": "background"
+    },
+    {
+      "page_id": 645497,
+      "revision_id": 7259149,
+      "title": "Craoni lahing",
+      "offset": 294308317,
+      "lead_sha256": "4e59c6132bdaa906474c6bad6c8210e9ac29797d3f74edeb2eace71bd286bd50",
+      "source": "background"
+    },
+    {
+      "page_id": 646436,
+      "revision_id": 7180149,
+      "title": "Laudario di Cortona",
+      "offset": 294684193,
+      "lead_sha256": "d1fc4e711665c0471f88cb362e61d8e3b208dc88094b724aea35dc9a604be73d",
+      "source": "background"
+    },
+    {
+      "page_id": 663639,
+      "revision_id": 7158779,
+      "title": "Kelly Vask",
+      "offset": 303117950,
+      "lead_sha256": "7b927c745d54770e605c6219a6fcfda7bfca522a2b1a1352be10ae4523429577",
+      "source": "background"
+    },
+    {
+      "page_id": 666602,
+      "revision_id": 7042640,
+      "title": "Siniraalised",
+      "offset": 304963416,
+      "lead_sha256": "9188b5d65251259a2bad5ff4fa4c951151fb11bf465d23d421814d153eb4bd51",
+      "source": "background"
+    },
+    {
+      "page_id": 689329,
+      "revision_id": 7024629,
+      "title": "Steve Bannon",
+      "offset": 318279561,
+      "lead_sha256": "f8489d73f1741fd09be37bc8a5b47267a9146a658bb7800a3e4c8671b3948955",
+      "source": "background"
+    },
+    {
+      "page_id": 701333,
+      "revision_id": 7046447,
+      "title": "Infoeetika",
+      "offset": 324322458,
+      "lead_sha256": "b16528b614486819bfe947963daa5d3222221e75225da04f26ca23c7981a5dfb",
+      "source": "background"
+    },
+    {
+      "page_id": 702096,
+      "revision_id": 6991121,
+      "title": "Pedesaar",
+      "offset": 324644456,
+      "lead_sha256": "55bdda9e74ec28f36c7ebc0c809fd623fc295976723a75cb1932ff155d6a6a70",
+      "source": "background"
+    },
+    {
+      "page_id": 724137,
+      "revision_id": 7281076,
+      "title": "Kārlis Arnolds Avots",
+      "offset": 338348985,
+      "lead_sha256": "95ffbf9aeee7c13509c2828cb8830e16ced5e5fc346fd0184664e80c15e09f37",
+      "source": "background"
+    }
+  ],
+  "linked_assignments": [
+    {
+      "target_page_id": 31920,
+      "linked_pages": [
+        26652,
+        74560
+      ]
+    },
+    {
+      "target_page_id": 426149,
+      "linked_pages": [
+        518,
+        2
+      ]
+    },
+    {
+      "target_page_id": 4378,
+      "linked_pages": [
+        427,
+        8252
+      ]
+    },
+    {
+      "target_page_id": 266460,
+      "linked_pages": [
+        455568,
+        562377
+      ]
+    },
+    {
+      "target_page_id": 421025,
+      "linked_pages": [
+        91069,
+        79111
+      ]
+    },
+    {
+      "target_page_id": 30667,
+      "linked_pages": [
+        98378,
+        128925
+      ]
+    },
+    {
+      "target_page_id": 28360,
+      "linked_pages": [
+        709,
+        355954
+      ]
+    },
+    {
+      "target_page_id": 366158,
+      "linked_pages": [
+        581086
+      ]
+    },
+    {
+      "target_page_id": 7387,
+      "linked_pages": [
+        23302,
+        13950
+      ]
+    },
+    {
+      "target_page_id": 187402,
+      "linked_pages": [
+        68789,
+        68796
+      ]
+    },
+    {
+      "target_page_id": 18035,
+      "linked_pages": [
+        18032,
+        69892
+      ]
+    },
+    {
+      "target_page_id": 138178,
+      "linked_pages": [
+        16269,
+        198832
+      ]
+    }
+  ],
+  "background_page_ids": [
+    466625,
+    356621,
+    33281,
+    724137,
+    388697,
+    701333,
+    702096,
+    629605,
+    387149,
+    296586,
+    603824,
+    635722,
+    107190,
+    329850,
+    435823,
+    626552,
+    268420,
+    338075,
+    307854,
+    689329,
+    448453,
+    339953,
+    364982,
+    496135,
+    306183,
+    509803,
+    240793,
+    628696,
+    409413,
+    527110,
+    353431,
+    229084,
+    645497,
+    428138,
+    646436,
+    251318,
+    98940,
+    573736,
+    86425,
+    385395,
+    476629,
+    429872,
+    533160,
+    663639,
+    183306,
+    402268,
+    502940,
+    135014,
+    513814,
+    450601,
+    22470,
+    426599,
+    4965,
+    666602,
+    18156,
+    505815,
+    641918,
+    170964,
+    200461,
+    387532,
+    73076,
+    130308,
+    195580,
+    257928
+  ],
+  "background_exclusions": {
+    "disambiguation": 5,
+    "outside_article_namespace": 6,
+    "redirect": 58
+  },
+  "corpus_counts": {
+    "linked": 23,
+    "target": 12,
+    "background": 64
+  }
+}

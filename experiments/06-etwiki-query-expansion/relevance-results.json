@@ -1,0 +1,154 @@
+{
+  "original_miss": {
+    "totals": {
+      "baseline": {
+        "relevant": 0,
+        "irrelevant": 0,
+        "unclear": 0,
+        "returned": 0
+      },
+      "expanded": {
+        "relevant": 1,
+        "irrelevant": 0,
+        "unclear": 0,
+        "returned": 1
+      },
+      "entered": {
+        "relevant": 1,
+        "irrelevant": 0,
+        "unclear": 0,
+        "returned": 1
+      },
+      "left": {
+        "relevant": 0,
+        "irrelevant": 0,
+        "unclear": 0,
+        "returned": 0
+      }
+    },
+    "queries": [
+      {
+        "query": "lörtsis",
+        "baseline": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        },
+        "expanded": {
+          "relevant": 1,
+          "irrelevant": 0,
+          "unclear": 0
+        },
+        "entered": {
+          "relevant": 1,
+          "irrelevant": 0,
+          "unclear": 0
+        },
+        "left": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      }
+    ]
+  },
+  "fresh_ambiguous": {
+    "totals": {
+      "baseline": {
+        "relevant": 0,
+        "irrelevant": 1,
+        "unclear": 0,
+        "returned": 1
+      },
+      "expanded": {
+        "relevant": 4,
+        "irrelevant": 11,
+        "unclear": 0,
+        "returned": 15
+      },
+      "entered": {
+        "relevant": 4,
+        "irrelevant": 10,
+        "unclear": 0,
+        "returned": 14
+      },
+      "left": {
+        "relevant": 0,
+        "irrelevant": 0,
+        "unclear": 0,
+        "returned": 0
+      }
+    },
+    "queries": [
+      {
+        "query": "lumme",
+        "baseline": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        },
+        "expanded": {
+          "relevant": 3,
+          "irrelevant": 0,
+          "unclear": 0
+        },
+        "entered": {
+          "relevant": 3,
+          "irrelevant": 0,
+          "unclear": 0
+        },
+        "left": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      },
+      {
+        "query": "talus",
+        "baseline": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        },
+        "expanded": {
+          "relevant": 1,
+          "irrelevant": 1,
+          "unclear": 0
+        },
+        "entered": {
+          "relevant": 1,
+          "irrelevant": 1,
+          "unclear": 0
+        },
+        "left": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      },
+      {
+        "query": "aastasse",
+        "baseline": {
+          "relevant": 0,
+          "irrelevant": 1,
+          "unclear": 0
+        },
+        "expanded": {
+          "relevant": 0,
+          "irrelevant": 10,
+          "unclear": 0
+        },
+        "entered": {
+          "relevant": 0,
+          "irrelevant": 9,
+          "unclear": 0
+        },
+        "left": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      }
+    ]
+  }
+}

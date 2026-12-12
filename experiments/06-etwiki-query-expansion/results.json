@@ -1,0 +1,3512 @@
+{
+  "input_sha256": {
+    "fixture": "6a435287094ff84becfb2114c3ec344230cd28ba81c8d91e9892e4509fbe8ec3",
+    "corpus": "084205c497976cbe20071903d44a20f65378b4864899b7988d1e0f182be57b4c",
+    "previous": "c72f672e51ab07fe1917b09ff29f11921cec618d73498116206da18a51b4405c",
+    "fresh": "afe0c4f63da4fba1001af87948ae9acd2f8653ddad95437bbc62f4438865bad5"
+  },
+  "analyzer": {
+    "estnltk": "1.7.5",
+    "options": {
+      "disambiguate": false,
+      "guess": false,
+      "propername": false,
+      "compound": false
+    }
+  },
+  "bm25": {
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "corpus": {
+    "pages": 99,
+    "token_instances": 7441,
+    "token_normalization": {
+      "ambiguous_lemma": 1180,
+      "changed_to_lemma": 3080,
+      "no_analysis": 687,
+      "not_alphabetic": 537,
+      "retained_surface": 1957
+    }
+  },
+  "top_k": 10,
+  "baseline_queries_verified": 36,
+  "summary": {
+    "exact_title": {
+      "queries": 12,
+      "baseline": {
+        "hits_at_10": 12,
+        "mrr_at_10": 0.9027777777777778,
+        "ranked": 12
+      },
+      "expanded": {
+        "hits_at_10": 12,
+        "mrr_at_10": 0.9027777777777778,
+        "ranked": 12
+      }
+    },
+    "estonian_inflection": {
+      "queries": 11,
+      "baseline": {
+        "hits_at_10": 11,
+        "mrr_at_10": 0.8939393939393939,
+        "ranked": 11
+      },
+      "expanded": {
+        "hits_at_10": 11,
+        "mrr_at_10": 0.8939393939393939,
+        "ranked": 11
+      }
+    },
+    "matched_nonword": {
+      "queries": 12,
+      "baseline": {
+        "hits_at_10": 0,
+        "mrr_at_10": 0.0,
+        "ranked": 0
+      },
+      "expanded": {
+        "hits_at_10": 0,
+        "mrr_at_10": 0.0,
+        "ranked": 0
+      }
+    },
+    "original_miss": {
+      "queries": 1,
+      "baseline": {
+        "hits_at_10": 0,
+        "mrr_at_10": 0.0,
+        "ranked": 0
+      },
+      "expanded": {
+        "hits_at_10": 1,
+        "mrr_at_10": 1.0,
+        "ranked": 1
+      }
+    },
+    "fresh_ambiguous": {
+      "queries": 3,
+      "baseline": {
+        "hits_at_10": 0,
+        "mrr_at_10": 0.0,
+        "ranked": 0
+      },
+      "expanded": {
+        "hits_at_10": 2,
+        "mrr_at_10": 0.6666666666666666,
+        "ranked": 3
+      }
+    }
+  },
+  "cohorts": {
+    "exact_title": [
+      {
+        "word": "Luule",
+        "target_page_id": 31920,
+        "target_title": "Luule",
+        "target_revision_id": 7072445,
+        "normalization": {
+          "term": "luule",
+          "status": "ambiguous_lemma",
+          "candidate_lemmas": [
+            "luu",
+            "luul",
+            "luule"
+          ],
+          "readings": [
+            {
+              "lemma": "luu",
+              "root_tokens": [
+                "luu"
+              ],
+              "partofspeech": "S",
+              "form": "sg all"
+            },
+            {
+              "lemma": "luul",
+              "root_tokens": [
+                "luul"
+              ],
+              "partofspeech": "S",
+              "form": "pl p"
+            },
+            {
+              "lemma": "luule",
+              "root_tokens": [
+                "luule"
+              ],
+              "partofspeech": "S",
+              "form": "sg g"
+            },
+            {
+              "lemma": "luule",
+              "root_tokens": [
+                "luule"
+              ],
+              "partofspeech": "S",
+              "form": "sg n"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "luule"
+          ],
+          "matching_documents": 1,
+          "target_score": 5.650020304395099,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 31920,
+              "title": "Luule",
+              "revision_id": 7072445,
+              "score": 5.650020304395099,
+              "matched_terms": [
+                "luule"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "luule",
+            "luu",
+            "luul"
+          ],
+          "matching_documents": 1,
+          "target_score": 5.650020304395099,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 31920,
+              "title": "Luule",
+              "revision_id": 7072445,
+              "score": 5.650020304395099,
+              "matched_terms": [
+                "luule"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Intervjuu",
+        "target_page_id": 426149,
+        "target_title": "Intervjuu",
+        "target_revision_id": 7050296,
+        "normalization": {
+          "term": "intervjuu",
+          "status": "retained_surface",
+          "candidate_lemmas": [
+            "intervjuu"
+          ],
+          "readings": [
+            {
+              "lemma": "intervjuu",
+              "root_tokens": [
+                "intervjuu"
+              ],
+              "partofspeech": "S",
+              "form": "sg g"
+            },
+            {
+              "lemma": "intervjuu",
+              "root_tokens": [
+                "intervjuu"
+              ],
+              "partofspeech": "S",
+              "form": "sg n"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "intervjuu"
+          ],
+          "matching_documents": 1,
+          "target_score": 7.358136445609734,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 426149,
+              "title": "Intervjuu",
+              "revision_id": 7050296,
+              "score": 7.358136445609734,
+              "matched_terms": [
+                "intervjuu"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "intervjuu"
+          ],
+          "matching_documents": 1,
+          "target_score": 7.358136445609734,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 426149,
+              "title": "Intervjuu",
+              "revision_id": 7050296,
+              "score": 7.358136445609734,
+              "matched_terms": [
+                "intervjuu"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Juuni",
+        "target_page_id": 4378,
+        "target_title": "Juuni",
+        "target_revision_id": 7171830,
+        "normalization": {
+          "term": "juuni",
+          "status": "retained_surface",
+          "candidate_lemmas": [
+            "juuni"
+          ],
+          "readings": [
+            {
+              "lemma": "juuni",
+              "root_tokens": [
+                "juuni"
+              ],
+              "partofspeech": "S",
+              "form": "sg g"
+            },
+            {
+              "lemma": "juuni",
+              "root_tokens": [
+                "juuni"
+              ],
+              "partofspeech": "S",
+              "form": "sg n"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "juuni"
+          ],
+          "matching_documents": 2,
+          "target_score": 5.575140740032494,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 4378,
+              "title": "Juuni",
+              "revision_id": 7171830,
+              "score": 5.575140740032494,
+              "matched_terms": [
+                "juuni"
+              ]
+            },
+            {
+              "page_id": 135014,
+              "title": "Köyliö vald",
+              "revision_id": 5482354,
+              "score": 2.737652865589031,
+              "matched_terms": [
+                "juuni"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "juuni"
+          ],
+          "matching_documents": 2,
+          "target_score": 5.575140740032494,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 4378,
+              "title": "Juuni",
+              "revision_id": 7171830,
+              "score": 5.575140740032494,
+              "matched_terms": [
+                "juuni"
+              ]
+            },
+            {
+              "page_id": 135014,
+              "title": "Köyliö vald",
+              "revision_id": 5482354,
+              "score": 2.737652865589031,
+              "matched_terms": [
+                "juuni"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Kodu",
+        "target_page_id": 266460,
+        "target_title": "Kodu",
+        "target_revision_id": 5610997,
+        "normalization": {
+          "term": "kodu",
+          "status": "retained_surface",
+          "candidate_lemmas": [
+            "kodu"
+          ],
+          "readings": [
+            {
+              "lemma": "kodu",
+              "root_tokens": [
+                "kodu"
+              ],
+              "partofspeech": "S",
+              "form": "sg g"
+            },
+            {
+              "lemma": "kodu",
+              "root_tokens": [
+                "kodu"
+              ],
+              "partofspeech": "S",
+              "form": "sg n"
+            },
+            {
+              "lemma": "kodu",
+              "root_tokens": [
+                "kodu"
+              ],
+              "partofspeech": "S",
+              "form": "sg p"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "kodu"
+          ],
+          "matching_documents": 1,
+          "target_score": 7.462718254311482,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 266460,
+              "title": "Kodu",
+              "revision_id": 5610997,
+              "score": 7.462718254311482,
+              "matched_terms": [
+                "kodu"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "kodu"
+          ],
+          "matching_documents": 1,
+          "target_score": 7.462718254311482,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 266460,
+              "title": "Kodu",
+              "revision_id": 5610997,
+              "score": 7.462718254311482,
+              "matched_terms": [
+                "kodu"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Maja",
+        "target_page_id": 421025,
+        "target_title": "Maja",
+        "target_revision_id": 7117006,
+        "normalization": {
+          "term": "maja",
+          "status": "retained_surface",
+          "candidate_lemmas": [
+            "maja"
+          ],
+          "readings": [
+            {
+              "lemma": "maja",
+              "root_tokens": [
+                "maja"
+              ],
+              "partofspeech": "S",
+              "form": "sg g"
+            },
+            {
+              "lemma": "maja",
+              "root_tokens": [
+                "maja"
+              ],
+              "partofspeech": "S",
+              "form": "sg n"
+            },
+            {
+              "lemma": "maja",
+              "root_tokens": [
+                "maja"
+              ],
+              "partofspeech": "S",
+              "form": "sg p"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "maja"
+          ],
+          "matching_documents": 4,
+          "target_score": 4.53749635126522,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 421025,
+              "title": "Maja",
+              "revision_id": 7117006,
+              "score": 4.53749635126522,
+              "matched_terms": [
+                "maja"
+              ]
+            },
+            {
+              "page_id": 689329,
+              "title": "Steve Bannon",
+              "revision_id": 7024629,
+              "score": 3.68616597404536,
+              "matched_terms": [
+                "maja"
+              ]
+            },
+            {
+              "page_id": 266460,
+              "title": "Kodu",
+              "revision_id": 5610997,
+              "score": 2.3488740036161744,
+              "matched_terms": [
+                "maja"
+              ]
+            },
+            {
+              "page_id": 502940,
+              "title": "Leonpolise mõis",
+              "revision_id": 7222965,
+              "score": 1.7183832559746026,
+              "matched_terms": [
+                "maja"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "maja"
+          ],
+          "matching_documents": 4,
+          "target_score": 4.53749635126522,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 421025,
+              "title": "Maja",
+              "revision_id": 7117006,
+              "score": 4.53749635126522,
+              "matched_terms": [
+                "maja"
+              ]
+            },
+            {
+              "page_id": 689329,
+              "title": "Steve Bannon",
+              "revision_id": 7024629,
+              "score": 3.68616597404536,
+              "matched_terms": [
+                "maja"
+              ]
+            },
+            {
+              "page_id": 266460,
+              "title": "Kodu",
+              "revision_id": 5610997,
+              "score": 2.3488740036161744,
+              "matched_terms": [
+                "maja"
+              ]
+            },
+            {
+              "page_id": 502940,
+              "title": "Leonpolise mõis",
+              "revision_id": 7222965,
+              "score": 1.7183832559746026,
+              "matched_terms": [
+                "maja"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Küla",
+        "target_page_id": 30667,
+        "target_title": "Küla",
+        "target_revision_id": 6893538,
+        "normalization": {
+          "term": "küla",
+          "status": "retained_surface",
+          "candidate_lemmas": [
+            "küla"
+          ],
+          "readings": [
+            {
+              "lemma": "küla",
+              "root_tokens": [
+                "küla"
+              ],
+              "partofspeech": "S",
+              "form": "sg g"
+            },
+            {
+              "lemma": "küla",
+              "root_tokens": [
+                "küla"
+              ],
+              "partofspeech": "S",
+              "form": "sg n"
+            },
+            {
+              "lemma": "küla",
+              "root_tokens": [
+                "küla"
+              ],
+              "partofspeech": "S",
+              "form": "sg p"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "küla"
+          ],
+          "matching_documents": 8,
+          "target_score": 4.634594193412288,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 30667,
+              "title": "Küla",
+              "revision_id": 6893538,
+              "score": 4.634594193412288,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 409413,
+              "title": "Novõi Zagoriv",
+              "revision_id": 7222411,
+              "score": 4.39605495514487,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 183306,
+              "title": "Pokuti oja",
+              "revision_id": 6164313,
+              "score": 3.736954065674165,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 603824,
+              "title": "Wrzeszczów",
+              "revision_id": 6300092,
+              "score": 3.4164638340793965,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 505815,
+              "title": "Valgerahu (Saunja laht)",
+              "revision_id": 6724922,
+              "score": 2.8562704549730404,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 476629,
+              "title": "Znamenskoje rajoon (Orjoli oblast)",
+              "revision_id": 5617646,
+              "score": 2.480788719838419,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 266460,
+              "title": "Kodu",
+              "revision_id": 5610997,
+              "score": 1.8671543059865543,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 135014,
+              "title": "Köyliö vald",
+              "revision_id": 5482354,
+              "score": 1.8294441916836188,
+              "matched_terms": [
+                "küla"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "küla"
+          ],
+          "matching_documents": 8,
+          "target_score": 4.634594193412288,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 30667,
+              "title": "Küla",
+              "revision_id": 6893538,
+              "score": 4.634594193412288,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 409413,
+              "title": "Novõi Zagoriv",
+              "revision_id": 7222411,
+              "score": 4.39605495514487,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 183306,
+              "title": "Pokuti oja",
+              "revision_id": 6164313,
+              "score": 3.736954065674165,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 603824,
+              "title": "Wrzeszczów",
+              "revision_id": 6300092,
+              "score": 3.4164638340793965,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 505815,
+              "title": "Valgerahu (Saunja laht)",
+              "revision_id": 6724922,
+              "score": 2.8562704549730404,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 476629,
+              "title": "Znamenskoje rajoon (Orjoli oblast)",
+              "revision_id": 5617646,
+              "score": 2.480788719838419,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 266460,
+              "title": "Kodu",
+              "revision_id": 5610997,
+              "score": 1.8671543059865543,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 135014,
+              "title": "Köyliö vald",
+              "revision_id": 5482354,
+              "score": 1.8294441916836188,
+              "matched_terms": [
+                "küla"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Struktuur",
+        "target_page_id": 28360,
+        "target_title": "Struktuur",
+        "target_revision_id": 7083885,
+        "normalization": {
+          "term": "struktuur",
+          "status": "retained_surface",
+          "candidate_lemmas": [
+            "struktuur"
+          ],
+          "readings": [
+            {
+              "lemma": "struktuur",
+              "root_tokens": [
+                "struktuur"
+              ],
+              "partofspeech": "S",
+              "form": "sg n"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "struktuur"
+          ],
+          "matching_documents": 4,
+          "target_score": 5.681884710097546,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 28360,
+              "title": "Struktuur",
+              "revision_id": 7083885,
+              "score": 5.681884710097546,
+              "matched_terms": [
+                "struktuur"
+              ]
+            },
+            {
+              "page_id": 31920,
+              "title": "Luule",
+              "revision_id": 7072445,
+              "score": 4.1720161058797425,
+              "matched_terms": [
+                "struktuur"
+              ]
+            },
+            {
+              "page_id": 251318,
+              "title": "Jätkusuutlikkuse teadus",
+              "revision_id": 6361829,
+              "score": 2.8266503250604296,
+              "matched_terms": [
+                "struktuur"
+              ]
+            },
+            {
+              "page_id": 240793,
+              "title": "Klorometüülalküüleetrid",
+              "revision_id": 7277226,
+              "score": 2.680375569726833,
+              "matched_terms": [
+                "struktuur"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "struktuur"
+          ],
+          "matching_documents": 4,
+          "target_score": 5.681884710097546,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 28360,
+              "title": "Struktuur",
+              "revision_id": 7083885,
+              "score": 5.681884710097546,
+              "matched_terms": [
+                "struktuur"
+              ]
+            },
+            {
+              "page_id": 31920,
+              "title": "Luule",
+              "revision_id": 7072445,
+              "score": 4.1720161058797425,
+              "matched_terms": [
+                "struktuur"
+              ]
+            },
+            {
+              "page_id": 251318,
+              "title": "Jätkusuutlikkuse teadus",
+              "revision_id": 6361829,
+              "score": 2.8266503250604296,
+              "matched_terms": [
+                "struktuur"
+              ]
+            },
+            {
+              "page_id": 240793,
+              "title": "Klorometüülalküüleetrid",
+              "revision_id": 7277226,
+              "score": 2.680375569726833,
+              "matched_terms": [
+                "struktuur"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Laud",
+        "target_page_id": 366158,
+        "target_title": "Laud",
+        "target_revision_id": 6924552,
+        "normalization": {
+          "term": "laud",
+          "status": "ambiguous_lemma",
+          "candidate_lemmas": [
+            "laud",
+            "laug"
+          ],
+          "readings": [
+            {
+              "lemma": "laud",
+              "root_tokens": [
+                "laud"
+              ],
+              "partofspeech": "S",
+              "form": "sg n"
+            },
+            {
+              "lemma": "laug",
+              "root_tokens": [
+                "laug"
+              ],
+              "partofspeech": "S",
+              "form": "pl n"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "laud"
+          ],
+          "matching_documents": 2,
+          "target_score": 4.856111941693549,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 366158,
+              "title": "Laud",
+              "revision_id": 6924552,
+              "score": 4.856111941693549,
+              "matched_terms": [
+                "laud"
+              ]
+            },
+            {
+              "page_id": 646436,
+              "title": "Laudario di Cortona",
+              "revision_id": 7180149,
+              "score": 4.561934415608619,
+              "matched_terms": [
+                "laud"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "laud",
+            "laug"
+          ],
+          "matching_documents": 2,
+          "target_score": 4.856111941693549,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 366158,
+              "title": "Laud",
+              "revision_id": 6924552,
+              "score": 4.856111941693549,
+              "matched_terms": [
+                "laud"
+              ]
+            },
+            {
+              "page_id": 646436,
+              "title": "Laudario di Cortona",
+              "revision_id": 7180149,
+              "score": 4.561934415608619,
+              "matched_terms": [
+                "laud"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Keel",
+        "target_page_id": 7387,
+        "target_title": "Keel",
+        "target_revision_id": 7284178,
+        "normalization": {
+          "term": "keel",
+          "status": "ambiguous_lemma",
+          "candidate_lemmas": [
+            "kee",
+            "keel"
+          ],
+          "readings": [
+            {
+              "lemma": "kee",
+              "root_tokens": [
+                "kee"
+              ],
+              "partofspeech": "S",
+              "form": "sg ad"
+            },
+            {
+              "lemma": "keel",
+              "root_tokens": [
+                "keel"
+              ],
+              "partofspeech": "S",
+              "form": "sg n"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "keel"
+          ],
+          "matching_documents": 14,
+          "target_score": 3.302337064502811,
+          "target_rank_best": 3,
+          "target_rank_worst": 3,
+          "top_10": [
+            {
+              "page_id": 709,
+              "title": "Ladina keel",
+              "revision_id": 6939134,
+              "score": 3.7060444099478485,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 518,
+              "title": "Inglise keel",
+              "revision_id": 7149538,
+              "score": 3.6816403995749085,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 7387,
+              "title": "Keel",
+              "revision_id": 7284178,
+              "score": 3.302337064502811,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 353431,
+              "title": "Arpa",
+              "revision_id": 3794364,
+              "score": 2.84875490089849,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 13950,
+              "title": "Märgisüsteem",
+              "revision_id": 5093380,
+              "score": 2.5789910222416292,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 229084,
+              "title": "Kadunud sugupõlv",
+              "revision_id": 4421598,
+              "score": 2.50612107232036,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 496135,
+              "title": "Sopho Gelovani",
+              "revision_id": 5869105,
+              "score": 2.488542495518283,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 385395,
+              "title": "Amvrakía laht",
+              "revision_id": 4104937,
+              "score": 2.3563198358480935,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 74560,
+              "title": "Kõne (keeleteadus)",
+              "revision_id": 7078773,
+              "score": 2.251638893798799,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 476629,
+              "title": "Znamenskoje rajoon (Orjoli oblast)",
+              "revision_id": 5617646,
+              "score": 1.9433080316118265,
+              "matched_terms": [
+                "keel"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "keel",
+            "kee"
+          ],
+          "matching_documents": 14,
+          "target_score": 3.302337064502811,
+          "target_rank_best": 3,
+          "target_rank_worst": 3,
+          "top_10": [
+            {
+              "page_id": 709,
+              "title": "Ladina keel",
+              "revision_id": 6939134,
+              "score": 3.7060444099478485,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 518,
+              "title": "Inglise keel",
+              "revision_id": 7149538,
+              "score": 3.6816403995749085,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 7387,
+              "title": "Keel",
+              "revision_id": 7284178,
+              "score": 3.302337064502811,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 353431,
+              "title": "Arpa",
+              "revision_id": 3794364,
+              "score": 2.84875490089849,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 13950,
+              "title": "Märgisüsteem",
+              "revision_id": 5093380,
+              "score": 2.5789910222416292,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 229084,
+              "title": "Kadunud sugupõlv",
+              "revision_id": 4421598,
+              "score": 2.50612107232036,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 496135,
+              "title": "Sopho Gelovani",
+              "revision_id": 5869105,
+              "score": 2.488542495518283,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 385395,
+              "title": "Amvrakía laht",
+              "revision_id": 4104937,
+              "score": 2.3563198358480935,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 74560,
+              "title": "Kõne (keeleteadus)",
+              "revision_id": 7078773,
+              "score": 2.251638893798799,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 476629,
+              "title": "Znamenskoje rajoon (Orjoli oblast)",
+              "revision_id": 5617646,
+              "score": 1.9433080316118265,
+              "matched_terms": [
+                "keel"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Lörts",
+        "target_page_id": 187402,
+        "target_title": "Lörts",
+        "target_revision_id": 6491350,
+        "normalization": {
+          "term": "lörts",
+          "status": "retained_surface",
+          "candidate_lemmas": [
+            "lörts"
+          ],
+          "readings": [
+            {
+              "lemma": "lörts",
+              "root_tokens": [
+                "lörts"
+              ],
+              "partofspeech": "A",
+              "form": "sg n"
+            },
+            {
+              "lemma": "lörts",
+              "root_tokens": [
+                "lörts"
+              ],
+              "partofspeech": "S",
+              "form": "sg n"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "lörts"
+          ],
+          "matching_documents": 1,
+          "target_score": 6.836579629075595,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 187402,
+              "title": "Lörts",
+              "revision_id": 6491350,
+              "score": 6.836579629075595,
+              "matched_terms": [
+                "lörts"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "lörts"
+          ],
+          "matching_documents": 1,
+          "target_score": 6.836579629075595,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 187402,
+              "title": "Lörts",
+              "revision_id": 6491350,
+              "score": 6.836579629075595,
+              "matched_terms": [
+                "lörts"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Rand",
+        "target_page_id": 18035,
+        "target_title": "Rand",
+        "target_revision_id": 6038819,
+        "normalization": {
+          "term": "rand",
+          "status": "retained_surface",
+          "candidate_lemmas": [
+            "rand"
+          ],
+          "readings": [
+            {
+              "lemma": "rand",
+              "root_tokens": [
+                "rand"
+              ],
+              "partofspeech": "S",
+              "form": "sg n"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "rand"
+          ],
+          "matching_documents": 2,
+          "target_score": 6.452331640469489,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 18035,
+              "title": "Rand",
+              "revision_id": 6038819,
+              "score": 6.452331640469489,
+              "matched_terms": [
+                "rand"
+              ]
+            },
+            {
+              "page_id": 18032,
+              "title": "Randla",
+              "revision_id": 5285661,
+              "score": 4.787506694340709,
+              "matched_terms": [
+                "rand"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "rand"
+          ],
+          "matching_documents": 2,
+          "target_score": 6.452331640469489,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 18035,
+              "title": "Rand",
+              "revision_id": 6038819,
+              "score": 6.452331640469489,
+              "matched_terms": [
+                "rand"
+              ]
+            },
+            {
+              "page_id": 18032,
+              "title": "Randla",
+              "revision_id": 5285661,
+              "score": 4.787506694340709,
+              "matched_terms": [
+                "rand"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Tänav",
+        "target_page_id": 138178,
+        "target_title": "Tänav",
+        "target_revision_id": 7204090,
+        "normalization": {
+          "term": "tänav",
+          "status": "ambiguous_lemma",
+          "candidate_lemmas": [
+            "tänama",
+            "tänav"
+          ],
+          "readings": [
+            {
+              "lemma": "tänama",
+              "root_tokens": [
+                "täna"
+              ],
+              "partofspeech": "V",
+              "form": "v"
+            },
+            {
+              "lemma": "tänav",
+              "root_tokens": [
+                "tänav"
+              ],
+              "partofspeech": "A",
+              "form": "sg n"
+            },
+            {
+              "lemma": "tänav",
+              "root_tokens": [
+                "tänav"
+              ],
+              "partofspeech": "S",
+              "form": "sg n"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "tänav"
+          ],
+          "matching_documents": 2,
+          "target_score": 5.53086968115329,
+          "target_rank_best": 2,
+          "target_rank_worst": 2,
+          "top_10": [
+            {
+              "page_id": 466625,
+              "title": "Lehtmäe tänav",
+              "revision_id": 5296507,
+              "score": 7.0949191014094,
+              "matched_terms": [
+                "tänav"
+              ]
+            },
+            {
+              "page_id": 138178,
+              "title": "Tänav",
+              "revision_id": 7204090,
+              "score": 5.53086968115329,
+              "matched_terms": [
+                "tänav"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "tänav",
+            "tänama"
+          ],
+          "matching_documents": 2,
+          "target_score": 5.53086968115329,
+          "target_rank_best": 2,
+          "target_rank_worst": 2,
+          "top_10": [
+            {
+              "page_id": 466625,
+              "title": "Lehtmäe tänav",
+              "revision_id": 5296507,
+              "score": 7.0949191014094,
+              "matched_terms": [
+                "tänav"
+              ]
+            },
+            {
+              "page_id": 138178,
+              "title": "Tänav",
+              "revision_id": 7204090,
+              "score": 5.53086968115329,
+              "matched_terms": [
+                "tänav"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      }
+    ],
+    "estonian_inflection": [
+      {
+        "word": "luules",
+        "target_page_id": 31920,
+        "target_title": "Luule",
+        "target_revision_id": 7072445,
+        "normalization": {
+          "term": "luule",
+          "status": "changed_to_lemma",
+          "candidate_lemmas": [
+            "luule"
+          ],
+          "readings": [
+            {
+              "lemma": "luule",
+              "root_tokens": [
+                "luule"
+              ],
+              "partofspeech": "S",
+              "form": "sg in"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "luule"
+          ],
+          "matching_documents": 1,
+          "target_score": 5.650020304395099,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 31920,
+              "title": "Luule",
+              "revision_id": 7072445,
+              "score": 5.650020304395099,
+              "matched_terms": [
+                "luule"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "luules",
+            "luule"
+          ],
+          "matching_documents": 1,
+          "target_score": 5.650020304395099,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 31920,
+              "title": "Luule",
+              "revision_id": 7072445,
+              "score": 5.650020304395099,
+              "matched_terms": [
+                "luule"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "intervjuus",
+        "target_page_id": 426149,
+        "target_title": "Intervjuu",
+        "target_revision_id": 7050296,
+        "normalization": {
+          "term": "intervjuu",
+          "status": "changed_to_lemma",
+          "candidate_lemmas": [
+            "intervjuu"
+          ],
+          "readings": [
+            {
+              "lemma": "intervjuu",
+              "root_tokens": [
+                "intervjuu"
+              ],
+              "partofspeech": "S",
+              "form": "sg in"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "intervjuu"
+          ],
+          "matching_documents": 1,
+          "target_score": 7.358136445609734,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 426149,
+              "title": "Intervjuu",
+              "revision_id": 7050296,
+              "score": 7.358136445609734,
+              "matched_terms": [
+                "intervjuu"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "intervjuus",
+            "intervjuu"
+          ],
+          "matching_documents": 1,
+          "target_score": 7.358136445609734,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 426149,
+              "title": "Intervjuu",
+              "revision_id": 7050296,
+              "score": 7.358136445609734,
+              "matched_terms": [
+                "intervjuu"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "juunis",
+        "target_page_id": 4378,
+        "target_title": "Juuni",
+        "target_revision_id": 7171830,
+        "normalization": {
+          "term": "juuni",
+          "status": "changed_to_lemma",
+          "candidate_lemmas": [
+            "juuni"
+          ],
+          "readings": [
+            {
+              "lemma": "juuni",
+              "root_tokens": [
+                "juuni"
+              ],
+              "partofspeech": "S",
+              "form": "sg in"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "juuni"
+          ],
+          "matching_documents": 2,
+          "target_score": 5.575140740032494,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 4378,
+              "title": "Juuni",
+              "revision_id": 7171830,
+              "score": 5.575140740032494,
+              "matched_terms": [
+                "juuni"
+              ]
+            },
+            {
+              "page_id": 135014,
+              "title": "Köyliö vald",
+              "revision_id": 5482354,
+              "score": 2.737652865589031,
+              "matched_terms": [
+                "juuni"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "juunis",
+            "juuni"
+          ],
+          "matching_documents": 2,
+          "target_score": 5.575140740032494,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 4378,
+              "title": "Juuni",
+              "revision_id": 7171830,
+              "score": 5.575140740032494,
+              "matched_terms": [
+                "juuni"
+              ]
+            },
+            {
+              "page_id": 135014,
+              "title": "Köyliö vald",
+              "revision_id": 5482354,
+              "score": 2.737652865589031,
+              "matched_terms": [
+                "juuni"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "kodus",
+        "target_page_id": 266460,
+        "target_title": "Kodu",
+        "target_revision_id": 5610997,
+        "normalization": {
+          "term": "kodu",
+          "status": "changed_to_lemma",
+          "candidate_lemmas": [
+            "kodu"
+          ],
+          "readings": [
+            {
+              "lemma": "kodu",
+              "root_tokens": [
+                "kodu"
+              ],
+              "partofspeech": "S",
+              "form": "sg in"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "kodu"
+          ],
+          "matching_documents": 1,
+          "target_score": 7.462718254311482,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 266460,
+              "title": "Kodu",
+              "revision_id": 5610997,
+              "score": 7.462718254311482,
+              "matched_terms": [
+                "kodu"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "kodus",
+            "kodu"
+          ],
+          "matching_documents": 1,
+          "target_score": 7.462718254311482,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 266460,
+              "title": "Kodu",
+              "revision_id": 5610997,
+              "score": 7.462718254311482,
+              "matched_terms": [
+                "kodu"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "majas",
+        "target_page_id": 421025,
+        "target_title": "Maja",
+        "target_revision_id": 7117006,
+        "normalization": {
+          "term": "maja",
+          "status": "changed_to_lemma",
+          "candidate_lemmas": [
+            "maja"
+          ],
+          "readings": [
+            {
+              "lemma": "maja",
+              "root_tokens": [
+                "maja"
+              ],
+              "partofspeech": "S",
+              "form": "sg in"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "maja"
+          ],
+          "matching_documents": 4,
+          "target_score": 4.53749635126522,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 421025,
+              "title": "Maja",
+              "revision_id": 7117006,
+              "score": 4.53749635126522,
+              "matched_terms": [
+                "maja"
+              ]
+            },
+            {
+              "page_id": 689329,
+              "title": "Steve Bannon",
+              "revision_id": 7024629,
+              "score": 3.68616597404536,
+              "matched_terms": [
+                "maja"
+              ]
+            },
+            {
+              "page_id": 266460,
+              "title": "Kodu",
+              "revision_id": 5610997,
+              "score": 2.3488740036161744,
+              "matched_terms": [
+                "maja"
+              ]
+            },
+            {
+              "page_id": 502940,
+              "title": "Leonpolise mõis",
+              "revision_id": 7222965,
+              "score": 1.7183832559746026,
+              "matched_terms": [
+                "maja"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "majas",
+            "maja"
+          ],
+          "matching_documents": 4,
+          "target_score": 4.53749635126522,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 421025,
+              "title": "Maja",
+              "revision_id": 7117006,
+              "score": 4.53749635126522,
+              "matched_terms": [
+                "maja"
+              ]
+            },
+            {
+              "page_id": 689329,
+              "title": "Steve Bannon",
+              "revision_id": 7024629,
+              "score": 3.68616597404536,
+              "matched_terms": [
+                "maja"
+              ]
+            },
+            {
+              "page_id": 266460,
+              "title": "Kodu",
+              "revision_id": 5610997,
+              "score": 2.3488740036161744,
+              "matched_terms": [
+                "maja"
+              ]
+            },
+            {
+              "page_id": 502940,
+              "title": "Leonpolise mõis",
+              "revision_id": 7222965,
+              "score": 1.7183832559746026,
+              "matched_terms": [
+                "maja"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "külas",
+        "target_page_id": 30667,
+        "target_title": "Küla",
+        "target_revision_id": 6893538,
+        "normalization": {
+          "term": "küla",
+          "status": "changed_to_lemma",
+          "candidate_lemmas": [
+            "küla"
+          ],
+          "readings": [
+            {
+              "lemma": "küla",
+              "root_tokens": [
+                "küla"
+              ],
+              "partofspeech": "S",
+              "form": "sg in"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "küla"
+          ],
+          "matching_documents": 8,
+          "target_score": 4.634594193412288,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 30667,
+              "title": "Küla",
+              "revision_id": 6893538,
+              "score": 4.634594193412288,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 409413,
+              "title": "Novõi Zagoriv",
+              "revision_id": 7222411,
+              "score": 4.39605495514487,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 183306,
+              "title": "Pokuti oja",
+              "revision_id": 6164313,
+              "score": 3.736954065674165,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 603824,
+              "title": "Wrzeszczów",
+              "revision_id": 6300092,
+              "score": 3.4164638340793965,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 505815,
+              "title": "Valgerahu (Saunja laht)",
+              "revision_id": 6724922,
+              "score": 2.8562704549730404,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 476629,
+              "title": "Znamenskoje rajoon (Orjoli oblast)",
+              "revision_id": 5617646,
+              "score": 2.480788719838419,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 266460,
+              "title": "Kodu",
+              "revision_id": 5610997,
+              "score": 1.8671543059865543,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 135014,
+              "title": "Köyliö vald",
+              "revision_id": 5482354,
+              "score": 1.8294441916836188,
+              "matched_terms": [
+                "küla"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "külas",
+            "küla"
+          ],
+          "matching_documents": 8,
+          "target_score": 4.634594193412288,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 30667,
+              "title": "Küla",
+              "revision_id": 6893538,
+              "score": 4.634594193412288,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 409413,
+              "title": "Novõi Zagoriv",
+              "revision_id": 7222411,
+              "score": 4.39605495514487,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 183306,
+              "title": "Pokuti oja",
+              "revision_id": 6164313,
+              "score": 3.736954065674165,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 603824,
+              "title": "Wrzeszczów",
+              "revision_id": 6300092,
+              "score": 3.4164638340793965,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 505815,
+              "title": "Valgerahu (Saunja laht)",
+              "revision_id": 6724922,
+              "score": 2.8562704549730404,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 476629,
+              "title": "Znamenskoje rajoon (Orjoli oblast)",
+              "revision_id": 5617646,
+              "score": 2.480788719838419,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 266460,
+              "title": "Kodu",
+              "revision_id": 5610997,
+              "score": 1.8671543059865543,
+              "matched_terms": [
+                "küla"
+              ]
+            },
+            {
+              "page_id": 135014,
+              "title": "Köyliö vald",
+              "revision_id": 5482354,
+              "score": 1.8294441916836188,
+              "matched_terms": [
+                "küla"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "struktuuris",
+        "target_page_id": 28360,
+        "target_title": "Struktuur",
+        "target_revision_id": 7083885,
+        "normalization": {
+          "term": "struktuur",
+          "status": "changed_to_lemma",
+          "candidate_lemmas": [
+            "struktuur"
+          ],
+          "readings": [
+            {
+              "lemma": "struktuur",
+              "root_tokens": [
+                "struktuur"
+              ],
+              "partofspeech": "S",
+              "form": "sg in"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "struktuur"
+          ],
+          "matching_documents": 4,
+          "target_score": 5.681884710097546,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 28360,
+              "title": "Struktuur",
+              "revision_id": 7083885,
+              "score": 5.681884710097546,
+              "matched_terms": [
+                "struktuur"
+              ]
+            },
+            {
+              "page_id": 31920,
+              "title": "Luule",
+              "revision_id": 7072445,
+              "score": 4.1720161058797425,
+              "matched_terms": [
+                "struktuur"
+              ]
+            },
+            {
+              "page_id": 251318,
+              "title": "Jätkusuutlikkuse teadus",
+              "revision_id": 6361829,
+              "score": 2.8266503250604296,
+              "matched_terms": [
+                "struktuur"
+              ]
+            },
+            {
+              "page_id": 240793,
+              "title": "Klorometüülalküüleetrid",
+              "revision_id": 7277226,
+              "score": 2.680375569726833,
+              "matched_terms": [
+                "struktuur"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "struktuuris",
+            "struktuur"
+          ],
+          "matching_documents": 4,
+          "target_score": 5.681884710097546,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 28360,
+              "title": "Struktuur",
+              "revision_id": 7083885,
+              "score": 5.681884710097546,
+              "matched_terms": [
+                "struktuur"
+              ]
+            },
+            {
+              "page_id": 31920,
+              "title": "Luule",
+              "revision_id": 7072445,
+              "score": 4.1720161058797425,
+              "matched_terms": [
+                "struktuur"
+              ]
+            },
+            {
+              "page_id": 251318,
+              "title": "Jätkusuutlikkuse teadus",
+              "revision_id": 6361829,
+              "score": 2.8266503250604296,
+              "matched_terms": [
+                "struktuur"
+              ]
+            },
+            {
+              "page_id": 240793,
+              "title": "Klorometüülalküüleetrid",
+              "revision_id": 7277226,
+              "score": 2.680375569726833,
+              "matched_terms": [
+                "struktuur"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "lauas",
+        "target_page_id": 366158,
+        "target_title": "Laud",
+        "target_revision_id": 6924552,
+        "normalization": {
+          "term": "laud",
+          "status": "changed_to_lemma",
+          "candidate_lemmas": [
+            "laud"
+          ],
+          "readings": [
+            {
+              "lemma": "laud",
+              "root_tokens": [
+                "laud"
+              ],
+              "partofspeech": "S",
+              "form": "sg in"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "laud"
+          ],
+          "matching_documents": 2,
+          "target_score": 4.856111941693549,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 366158,
+              "title": "Laud",
+              "revision_id": 6924552,
+              "score": 4.856111941693549,
+              "matched_terms": [
+                "laud"
+              ]
+            },
+            {
+              "page_id": 646436,
+              "title": "Laudario di Cortona",
+              "revision_id": 7180149,
+              "score": 4.561934415608619,
+              "matched_terms": [
+                "laud"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "lauas",
+            "laud"
+          ],
+          "matching_documents": 2,
+          "target_score": 4.856111941693549,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 366158,
+              "title": "Laud",
+              "revision_id": 6924552,
+              "score": 4.856111941693549,
+              "matched_terms": [
+                "laud"
+              ]
+            },
+            {
+              "page_id": 646436,
+              "title": "Laudario di Cortona",
+              "revision_id": 7180149,
+              "score": 4.561934415608619,
+              "matched_terms": [
+                "laud"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "keeles",
+        "target_page_id": 7387,
+        "target_title": "Keel",
+        "target_revision_id": 7284178,
+        "normalization": {
+          "term": "keel",
+          "status": "changed_to_lemma",
+          "candidate_lemmas": [
+            "keel"
+          ],
+          "readings": [
+            {
+              "lemma": "keel",
+              "root_tokens": [
+                "keel"
+              ],
+              "partofspeech": "S",
+              "form": "sg in"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "keel"
+          ],
+          "matching_documents": 14,
+          "target_score": 3.302337064502811,
+          "target_rank_best": 3,
+          "target_rank_worst": 3,
+          "top_10": [
+            {
+              "page_id": 709,
+              "title": "Ladina keel",
+              "revision_id": 6939134,
+              "score": 3.7060444099478485,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 518,
+              "title": "Inglise keel",
+              "revision_id": 7149538,
+              "score": 3.6816403995749085,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 7387,
+              "title": "Keel",
+              "revision_id": 7284178,
+              "score": 3.302337064502811,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 353431,
+              "title": "Arpa",
+              "revision_id": 3794364,
+              "score": 2.84875490089849,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 13950,
+              "title": "Märgisüsteem",
+              "revision_id": 5093380,
+              "score": 2.5789910222416292,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 229084,
+              "title": "Kadunud sugupõlv",
+              "revision_id": 4421598,
+              "score": 2.50612107232036,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 496135,
+              "title": "Sopho Gelovani",
+              "revision_id": 5869105,
+              "score": 2.488542495518283,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 385395,
+              "title": "Amvrakía laht",
+              "revision_id": 4104937,
+              "score": 2.3563198358480935,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 74560,
+              "title": "Kõne (keeleteadus)",
+              "revision_id": 7078773,
+              "score": 2.251638893798799,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 476629,
+              "title": "Znamenskoje rajoon (Orjoli oblast)",
+              "revision_id": 5617646,
+              "score": 1.9433080316118265,
+              "matched_terms": [
+                "keel"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "keeles",
+            "keel"
+          ],
+          "matching_documents": 14,
+          "target_score": 3.302337064502811,
+          "target_rank_best": 3,
+          "target_rank_worst": 3,
+          "top_10": [
+            {
+              "page_id": 709,
+              "title": "Ladina keel",
+              "revision_id": 6939134,
+              "score": 3.7060444099478485,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 518,
+              "title": "Inglise keel",
+              "revision_id": 7149538,
+              "score": 3.6816403995749085,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 7387,
+              "title": "Keel",
+              "revision_id": 7284178,
+              "score": 3.302337064502811,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 353431,
+              "title": "Arpa",
+              "revision_id": 3794364,
+              "score": 2.84875490089849,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 13950,
+              "title": "Märgisüsteem",
+              "revision_id": 5093380,
+              "score": 2.5789910222416292,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 229084,
+              "title": "Kadunud sugupõlv",
+              "revision_id": 4421598,
+              "score": 2.50612107232036,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 496135,
+              "title": "Sopho Gelovani",
+              "revision_id": 5869105,
+              "score": 2.488542495518283,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 385395,
+              "title": "Amvrakía laht",
+              "revision_id": 4104937,
+              "score": 2.3563198358480935,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 74560,
+              "title": "Kõne (keeleteadus)",
+              "revision_id": 7078773,
+              "score": 2.251638893798799,
+              "matched_terms": [
+                "keel"
+              ]
+            },
+            {
+              "page_id": 476629,
+              "title": "Znamenskoje rajoon (Orjoli oblast)",
+              "revision_id": 5617646,
+              "score": 1.9433080316118265,
+              "matched_terms": [
+                "keel"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "rannas",
+        "target_page_id": 18035,
+        "target_title": "Rand",
+        "target_revision_id": 6038819,
+        "normalization": {
+          "term": "rand",
+          "status": "changed_to_lemma",
+          "candidate_lemmas": [
+            "rand"
+          ],
+          "readings": [
+            {
+              "lemma": "rand",
+              "root_tokens": [
+                "rand"
+              ],
+              "partofspeech": "S",
+              "form": "sg in"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "rand"
+          ],
+          "matching_documents": 2,
+          "target_score": 6.452331640469489,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 18035,
+              "title": "Rand",
+              "revision_id": 6038819,
+              "score": 6.452331640469489,
+              "matched_terms": [
+                "rand"
+              ]
+            },
+            {
+              "page_id": 18032,
+              "title": "Randla",
+              "revision_id": 5285661,
+              "score": 4.787506694340709,
+              "matched_terms": [
+                "rand"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "rannas",
+            "rand"
+          ],
+          "matching_documents": 2,
+          "target_score": 6.452331640469489,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 18035,
+              "title": "Rand",
+              "revision_id": 6038819,
+              "score": 6.452331640469489,
+              "matched_terms": [
+                "rand"
+              ]
+            },
+            {
+              "page_id": 18032,
+              "title": "Randla",
+              "revision_id": 5285661,
+              "score": 4.787506694340709,
+              "matched_terms": [
+                "rand"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "tänavas",
+        "target_page_id": 138178,
+        "target_title": "Tänav",
+        "target_revision_id": 7204090,
+        "normalization": {
+          "term": "tänav",
+          "status": "changed_to_lemma",
+          "candidate_lemmas": [
+            "tänav"
+          ],
+          "readings": [
+            {
+              "lemma": "tänav",
+              "root_tokens": [
+                "tänav"
+              ],
+              "partofspeech": "S",
+              "form": "sg in"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "tänav"
+          ],
+          "matching_documents": 2,
+          "target_score": 5.53086968115329,
+          "target_rank_best": 2,
+          "target_rank_worst": 2,
+          "top_10": [
+            {
+              "page_id": 466625,
+              "title": "Lehtmäe tänav",
+              "revision_id": 5296507,
+              "score": 7.0949191014094,
+              "matched_terms": [
+                "tänav"
+              ]
+            },
+            {
+              "page_id": 138178,
+              "title": "Tänav",
+              "revision_id": 7204090,
+              "score": 5.53086968115329,
+              "matched_terms": [
+                "tänav"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "tänavas",
+            "tänav"
+          ],
+          "matching_documents": 2,
+          "target_score": 5.53086968115329,
+          "target_rank_best": 2,
+          "target_rank_worst": 2,
+          "top_10": [
+            {
+              "page_id": 466625,
+              "title": "Lehtmäe tänav",
+              "revision_id": 5296507,
+              "score": 7.0949191014094,
+              "matched_terms": [
+                "tänav"
+              ]
+            },
+            {
+              "page_id": 138178,
+              "title": "Tänav",
+              "revision_id": 7204090,
+              "score": 5.53086968115329,
+              "matched_terms": [
+                "tänav"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      }
+    ],
+    "matched_nonword": [
+      {
+        "word": "Luulem",
+        "target_page_id": 31920,
+        "target_title": "Luule",
+        "target_revision_id": 7072445,
+        "normalization": {
+          "term": "luulem",
+          "status": "no_analysis",
+          "candidate_lemmas": [],
+          "readings": []
+        },
+        "baseline": {
+          "query_terms": [
+            "luulem"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "luulem"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Intervjuum",
+        "target_page_id": 426149,
+        "target_title": "Intervjuu",
+        "target_revision_id": 7050296,
+        "normalization": {
+          "term": "intervjuum",
+          "status": "no_analysis",
+          "candidate_lemmas": [],
+          "readings": []
+        },
+        "baseline": {
+          "query_terms": [
+            "intervjuum"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "intervjuum"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Juuniv",
+        "target_page_id": 4378,
+        "target_title": "Juuni",
+        "target_revision_id": 7171830,
+        "normalization": {
+          "term": "juuniv",
+          "status": "no_analysis",
+          "candidate_lemmas": [],
+          "readings": []
+        },
+        "baseline": {
+          "query_terms": [
+            "juuniv"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "juuniv"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Koduh",
+        "target_page_id": 266460,
+        "target_title": "Kodu",
+        "target_revision_id": 5610997,
+        "normalization": {
+          "term": "koduh",
+          "status": "no_analysis",
+          "candidate_lemmas": [],
+          "readings": []
+        },
+        "baseline": {
+          "query_terms": [
+            "koduh"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "koduh"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Majaz",
+        "target_page_id": 421025,
+        "target_title": "Maja",
+        "target_revision_id": 7117006,
+        "normalization": {
+          "term": "majaz",
+          "status": "no_analysis",
+          "candidate_lemmas": [],
+          "readings": []
+        },
+        "baseline": {
+          "query_terms": [
+            "majaz"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "majaz"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Külab",
+        "target_page_id": 30667,
+        "target_title": "Küla",
+        "target_revision_id": 6893538,
+        "normalization": {
+          "term": "külab",
+          "status": "no_analysis",
+          "candidate_lemmas": [],
+          "readings": []
+        },
+        "baseline": {
+          "query_terms": [
+            "külab"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "külab"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Struktuuroj",
+        "target_page_id": 28360,
+        "target_title": "Struktuur",
+        "target_revision_id": 7083885,
+        "normalization": {
+          "term": "struktuuroj",
+          "status": "no_analysis",
+          "candidate_lemmas": [],
+          "readings": []
+        },
+        "baseline": {
+          "query_terms": [
+            "struktuuroj"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "struktuuroj"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Lauöf",
+        "target_page_id": 366158,
+        "target_title": "Laud",
+        "target_revision_id": 6924552,
+        "normalization": {
+          "term": "lauöf",
+          "status": "no_analysis",
+          "candidate_lemmas": [],
+          "readings": []
+        },
+        "baseline": {
+          "query_terms": [
+            "lauöf"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "lauöf"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Keelör",
+        "target_page_id": 7387,
+        "target_title": "Keel",
+        "target_revision_id": 7284178,
+        "normalization": {
+          "term": "keelör",
+          "status": "no_analysis",
+          "candidate_lemmas": [],
+          "readings": []
+        },
+        "baseline": {
+          "query_terms": [
+            "keelör"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "keelör"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Lörtkäs",
+        "target_page_id": 187402,
+        "target_title": "Lörts",
+        "target_revision_id": 6491350,
+        "normalization": {
+          "term": "lörtkäs",
+          "status": "no_analysis",
+          "candidate_lemmas": [],
+          "readings": []
+        },
+        "baseline": {
+          "query_terms": [
+            "lörtkäs"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "lörtkäs"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Rajnük",
+        "target_page_id": 18035,
+        "target_title": "Rand",
+        "target_revision_id": 6038819,
+        "normalization": {
+          "term": "rajnük",
+          "status": "no_analysis",
+          "candidate_lemmas": [],
+          "readings": []
+        },
+        "baseline": {
+          "query_terms": [
+            "rajnük"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "rajnük"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Tänavud",
+        "target_page_id": 138178,
+        "target_title": "Tänav",
+        "target_revision_id": 7204090,
+        "normalization": {
+          "term": "tänavud",
+          "status": "no_analysis",
+          "candidate_lemmas": [],
+          "readings": []
+        },
+        "baseline": {
+          "query_terms": [
+            "tänavud"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "tänavud"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      }
+    ],
+    "original_miss": [
+      {
+        "word": "lörtsis",
+        "target_page_id": 187402,
+        "target_title": "Lörts",
+        "target_revision_id": 6491350,
+        "normalization": {
+          "term": "lörtsis",
+          "status": "ambiguous_lemma",
+          "candidate_lemmas": [
+            "lörts",
+            "lörtsima"
+          ],
+          "readings": [
+            {
+              "lemma": "lörts",
+              "root_tokens": [
+                "lörts"
+              ],
+              "partofspeech": "A",
+              "form": "sg in"
+            },
+            {
+              "lemma": "lörts",
+              "root_tokens": [
+                "lörts"
+              ],
+              "partofspeech": "S",
+              "form": "sg in"
+            },
+            {
+              "lemma": "lörtsima",
+              "root_tokens": [
+                "lörtsi"
+              ],
+              "partofspeech": "V",
+              "form": "s"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "lörtsis"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "lörtsis",
+            "lörts",
+            "lörtsima"
+          ],
+          "matching_documents": 1,
+          "target_score": 6.836579629075595,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 187402,
+              "title": "Lörts",
+              "revision_id": 6491350,
+              "score": 6.836579629075595,
+              "matched_terms": [
+                "lörts"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [
+          187402
+        ],
+        "left_top_10": []
+      }
+    ],
+    "fresh_ambiguous": [
+      {
+        "word": "lumme",
+        "target_page_id": 68796,
+        "target_title": "Lumi",
+        "target_revision_id": 6866855,
+        "normalization": {
+          "term": "lumme",
+          "status": "ambiguous_lemma",
+          "candidate_lemmas": [
+            "lumi",
+            "lumm"
+          ],
+          "readings": [
+            {
+              "lemma": "lumm",
+              "root_tokens": [
+                "lumm"
+              ],
+              "partofspeech": "S",
+              "form": "pl p"
+            },
+            {
+              "lemma": "lumi",
+              "root_tokens": [
+                "lumi"
+              ],
+              "partofspeech": "S",
+              "form": "adt"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "lumme"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "lumme",
+            "lumi",
+            "lumm"
+          ],
+          "matching_documents": 3,
+          "target_score": 5.781970882558013,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 68796,
+              "title": "Lumi",
+              "revision_id": 6866855,
+              "score": 5.781970882558013,
+              "matched_terms": [
+                "lumi"
+              ]
+            },
+            {
+              "page_id": 187402,
+              "title": "Lörts",
+              "revision_id": 6491350,
+              "score": 3.590044655567581,
+              "matched_terms": [
+                "lumi"
+              ]
+            },
+            {
+              "page_id": 68789,
+              "title": "Sademed",
+              "revision_id": 6737576,
+              "score": 1.9768872658299674,
+              "matched_terms": [
+                "lumi"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [
+          68789,
+          68796,
+          187402
+        ],
+        "left_top_10": []
+      },
+      {
+        "word": "talus",
+        "target_page_id": 128925,
+        "target_title": "Talu",
+        "target_revision_id": 7027596,
+        "normalization": {
+          "term": "talus",
+          "status": "ambiguous_lemma",
+          "candidate_lemmas": [
+            "talu",
+            "taluma"
+          ],
+          "readings": [
+            {
+              "lemma": "talu",
+              "root_tokens": [
+                "talu"
+              ],
+              "partofspeech": "S",
+              "form": "sg in"
+            },
+            {
+              "lemma": "taluma",
+              "root_tokens": [
+                "talu"
+              ],
+              "partofspeech": "V",
+              "form": "s"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "talus"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "talus",
+            "talu",
+            "taluma"
+          ],
+          "matching_documents": 2,
+          "target_score": 6.055482575883033,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 128925,
+              "title": "Talu",
+              "revision_id": 7027596,
+              "score": 6.055482575883033,
+              "matched_terms": [
+                "talu"
+              ]
+            },
+            {
+              "page_id": 466625,
+              "title": "Lehtmäe tänav",
+              "revision_id": 5296507,
+              "score": 5.151390855248492,
+              "matched_terms": [
+                "talu"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [
+          128925,
+          466625
+        ],
+        "left_top_10": []
+      },
+      {
+        "word": "aastasse",
+        "target_page_id": 8252,
+        "target_title": "Aasta",
+        "target_revision_id": 6478015,
+        "normalization": {
+          "term": "aastasse",
+          "status": "ambiguous_lemma",
+          "candidate_lemmas": [
+            "aasta",
+            "aastane"
+          ],
+          "readings": [
+            {
+              "lemma": "aasta",
+              "root_tokens": [
+                "aasta"
+              ],
+              "partofspeech": "S",
+              "form": "sg ill"
+            },
+            {
+              "lemma": "aastane",
+              "root_tokens": [
+                "aastane"
+              ],
+              "partofspeech": "A",
+              "form": "adt"
+            }
+          ]
+        },
+        "baseline": {
+          "query_terms": [
+            "aastasse"
+          ],
+          "matching_documents": 1,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": [
+            {
+              "page_id": 513814,
+              "title": "Special Air Service",
+              "revision_id": 7231588,
+              "score": 2.83088451499895,
+              "matched_terms": [
+                "aastasse"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "aastasse",
+            "aasta",
+            "aastane"
+          ],
+          "matching_documents": 36,
+          "target_score": 1.263397616250529,
+          "target_rank_best": 22,
+          "target_rank_worst": 23,
+          "top_10": [
+            {
+              "page_id": 68789,
+              "title": "Sademed",
+              "revision_id": 6737576,
+              "score": 3.9060731367841237,
+              "matched_terms": [
+                "aasta",
+                "aastane"
+              ]
+            },
+            {
+              "page_id": 513814,
+              "title": "Special Air Service",
+              "revision_id": 7231588,
+              "score": 2.83088451499895,
+              "matched_terms": [
+                "aastasse",
+                "aasta"
+              ]
+            },
+            {
+              "page_id": 448453,
+              "title": "Aino Sillaots",
+              "revision_id": 6781029,
+              "score": 1.8160656996614117,
+              "matched_terms": [
+                "aasta"
+              ]
+            },
+            {
+              "page_id": 402268,
+              "title": "Jaroslav Holík",
+              "revision_id": 6874555,
+              "score": 1.7382016045657118,
+              "matched_terms": [
+                "aasta"
+              ]
+            },
+            {
+              "page_id": 635722,
+              "title": "Nafissatou Thiam",
+              "revision_id": 7270002,
+              "score": 1.7166386075481959,
+              "matched_terms": [
+                "aasta"
+              ]
+            },
+            {
+              "page_id": 409413,
+              "title": "Novõi Zagoriv",
+              "revision_id": 7222411,
+              "score": 1.6905930619699647,
+              "matched_terms": [
+                "aasta"
+              ]
+            },
+            {
+              "page_id": 628696,
+              "title": "Mohammed Salisu",
+              "revision_id": 6554415,
+              "score": 1.6779643138296674,
+              "matched_terms": [
+                "aasta"
+              ]
+            },
+            {
+              "page_id": 429872,
+              "title": "57 eKr",
+              "revision_id": 5272597,
+              "score": 1.6597424511978431,
+              "matched_terms": [
+                "aasta"
+              ]
+            },
+            {
+              "page_id": 135014,
+              "title": "Köyliö vald",
+              "revision_id": 5482354,
+              "score": 1.5918694893672285,
+              "matched_terms": [
+                "aasta"
+              ]
+            },
+            {
+              "page_id": 476629,
+              "title": "Znamenskoje rajoon (Orjoli oblast)",
+              "revision_id": 5617646,
+              "score": 1.5890392674857006,
+              "matched_terms": [
+                "aasta"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [
+          68789,
+          135014,
+          402268,
+          409413,
+          429872,
+          448453,
+          476629,
+          628696,
+          635722
+        ],
+        "left_top_10": []
+      }
+    ]
+  }
+}

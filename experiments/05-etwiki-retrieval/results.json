@@ -1,0 +1,1632 @@
+{
+  "input_sha256": {
+    "fixture": "6a435287094ff84becfb2114c3ec344230cd28ba81c8d91e9892e4509fbe8ec3",
+    "corpus": "084205c497976cbe20071903d44a20f65378b4864899b7988d1e0f182be57b4c"
+  },
+  "analyzer": {
+    "estnltk": "1.7.5",
+    "options": {
+      "disambiguate": false,
+      "guess": false,
+      "propername": false,
+      "compound": false
+    }
+  },
+  "bm25": {
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "primary_metric": "MRR@10",
+  "corpus": {
+    "pages": 99,
+    "token_instances": 7441,
+    "token_normalization": {
+      "ambiguous_lemma": 1180,
+      "changed_to_lemma": 3080,
+      "no_analysis": 687,
+      "not_alphabetic": 537,
+      "retained_surface": 1957
+    }
+  },
+  "summary": {
+    "all_targets": {
+      "exact_title": {
+        "queries": 12,
+        "raw_bm25": {
+          "hits_at_1": 10,
+          "hits_at_10": 12,
+          "ranked": 12,
+          "mrr_at_10": 0.8958333333333334
+        },
+        "lemmatized_bm25": {
+          "hits_at_1": 10,
+          "hits_at_10": 12,
+          "ranked": 12,
+          "mrr_at_10": 0.9027777777777778
+        },
+        "query_normalization": {
+          "ambiguous_lemma": 4,
+          "retained_surface": 8
+        }
+      },
+      "estonian_inflection": {
+        "queries": 12,
+        "raw_bm25": {
+          "hits_at_1": 0,
+          "hits_at_10": 0,
+          "ranked": 0,
+          "mrr_at_10": 0.0
+        },
+        "lemmatized_bm25": {
+          "hits_at_1": 9,
+          "hits_at_10": 11,
+          "ranked": 11,
+          "mrr_at_10": 0.8194444444444444
+        },
+        "query_normalization": {
+          "ambiguous_lemma": 1,
+          "changed_to_lemma": 11
+        }
+      },
+      "matched_nonword": {
+        "queries": 12,
+        "raw_bm25": {
+          "hits_at_1": 0,
+          "hits_at_10": 0,
+          "ranked": 0,
+          "mrr_at_10": 0.0
+        },
+        "lemmatized_bm25": {
+          "hits_at_1": 0,
+          "hits_at_10": 0,
+          "ranked": 0,
+          "mrr_at_10": 0.0
+        },
+        "query_normalization": {
+          "no_analysis": 12
+        }
+      }
+    },
+    "by_spelling_change": {
+      "adds_s": {
+        "exact_title": {
+          "queries": 6,
+          "raw_bm25": {
+            "hits_at_1": 6,
+            "hits_at_10": 6,
+            "ranked": 6,
+            "mrr_at_10": 1.0
+          },
+          "lemmatized_bm25": {
+            "hits_at_1": 6,
+            "hits_at_10": 6,
+            "ranked": 6,
+            "mrr_at_10": 1.0
+          },
+          "query_normalization": {
+            "ambiguous_lemma": 1,
+            "retained_surface": 5
+          }
+        },
+        "estonian_inflection": {
+          "queries": 6,
+          "raw_bm25": {
+            "hits_at_1": 0,
+            "hits_at_10": 0,
+            "ranked": 0,
+            "mrr_at_10": 0.0
+          },
+          "lemmatized_bm25": {
+            "hits_at_1": 6,
+            "hits_at_10": 6,
+            "ranked": 6,
+            "mrr_at_10": 1.0
+          },
+          "query_normalization": {
+            "changed_to_lemma": 6
+          }
+        },
+        "matched_nonword": {
+          "queries": 6,
+          "raw_bm25": {
+            "hits_at_1": 0,
+            "hits_at_10": 0,
+            "ranked": 0,
+            "mrr_at_10": 0.0
+          },
+          "lemmatized_bm25": {
+            "hits_at_1": 0,
+            "hits_at_10": 0,
+            "ranked": 0,
+            "mrr_at_10": 0.0
+          },
+          "query_normalization": {
+            "no_analysis": 6
+          }
+        }
+      },
+      "other_change": {
+        "exact_title": {
+          "queries": 6,
+          "raw_bm25": {
+            "hits_at_1": 4,
+            "hits_at_10": 6,
+            "ranked": 6,
+            "mrr_at_10": 0.7916666666666666
+          },
+          "lemmatized_bm25": {
+            "hits_at_1": 4,
+            "hits_at_10": 6,
+            "ranked": 6,
+            "mrr_at_10": 0.8055555555555556
+          },
+          "query_normalization": {
+            "ambiguous_lemma": 3,
+            "retained_surface": 3
+          }
+        },
+        "estonian_inflection": {
+          "queries": 6,
+          "raw_bm25": {
+            "hits_at_1": 0,
+            "hits_at_10": 0,
+            "ranked": 0,
+            "mrr_at_10": 0.0
+          },
+          "lemmatized_bm25": {
+            "hits_at_1": 3,
+            "hits_at_10": 5,
+            "ranked": 5,
+            "mrr_at_10": 0.6388888888888888
+          },
+          "query_normalization": {
+            "ambiguous_lemma": 1,
+            "changed_to_lemma": 5
+          }
+        },
+        "matched_nonword": {
+          "queries": 6,
+          "raw_bm25": {
+            "hits_at_1": 0,
+            "hits_at_10": 0,
+            "ranked": 0,
+            "mrr_at_10": 0.0
+          },
+          "lemmatized_bm25": {
+            "hits_at_1": 0,
+            "hits_at_10": 0,
+            "ranked": 0,
+            "mrr_at_10": 0.0
+          },
+          "query_normalization": {
+            "no_analysis": 6
+          }
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "page_id": 31920,
+      "title": "Luule",
+      "lemma": "luule",
+      "spelling_change": "adds_s",
+      "revision_id": 7072445,
+      "queries": {
+        "exact_title": {
+          "word": "Luule",
+          "normalization": {
+            "term": "luule",
+            "status": "ambiguous_lemma",
+            "candidate_lemmas": [
+              "luu",
+              "luul",
+              "luule"
+            ],
+            "readings": [
+              {
+                "lemma": "luu",
+                "root_tokens": [
+                  "luu"
+                ],
+                "partofspeech": "S",
+                "form": "sg all"
+              },
+              {
+                "lemma": "luul",
+                "root_tokens": [
+                  "luul"
+                ],
+                "partofspeech": "S",
+                "form": "pl p"
+              },
+              {
+                "lemma": "luule",
+                "root_tokens": [
+                  "luule"
+                ],
+                "partofspeech": "S",
+                "form": "sg g"
+              },
+              {
+                "lemma": "luule",
+                "root_tokens": [
+                  "luule"
+                ],
+                "partofspeech": "S",
+                "form": "sg n"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "luule",
+            "matching_documents": 1,
+            "target_token_occurrences": 1,
+            "target_score": 5.650020304395099,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "luule",
+            "matching_documents": 1,
+            "target_token_occurrences": 1,
+            "target_score": 5.650020304395099,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "estonian_inflection": {
+          "word": "luules",
+          "normalization": {
+            "term": "luule",
+            "status": "changed_to_lemma",
+            "candidate_lemmas": [
+              "luule"
+            ],
+            "readings": [
+              {
+                "lemma": "luule",
+                "root_tokens": [
+                  "luule"
+                ],
+                "partofspeech": "S",
+                "form": "sg in"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "luules",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "luule",
+            "matching_documents": 1,
+            "target_token_occurrences": 1,
+            "target_score": 5.650020304395099,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "matched_nonword": {
+          "word": "Luulem",
+          "normalization": {
+            "term": "luulem",
+            "status": "no_analysis",
+            "candidate_lemmas": [],
+            "readings": []
+          },
+          "raw_bm25": {
+            "query_token": "luulem",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "luulem",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          }
+        }
+      }
+    },
+    {
+      "page_id": 426149,
+      "title": "Intervjuu",
+      "lemma": "intervjuu",
+      "spelling_change": "adds_s",
+      "revision_id": 7050296,
+      "queries": {
+        "exact_title": {
+          "word": "Intervjuu",
+          "normalization": {
+            "term": "intervjuu",
+            "status": "retained_surface",
+            "candidate_lemmas": [
+              "intervjuu"
+            ],
+            "readings": [
+              {
+                "lemma": "intervjuu",
+                "root_tokens": [
+                  "intervjuu"
+                ],
+                "partofspeech": "S",
+                "form": "sg g"
+              },
+              {
+                "lemma": "intervjuu",
+                "root_tokens": [
+                  "intervjuu"
+                ],
+                "partofspeech": "S",
+                "form": "sg n"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "intervjuu",
+            "matching_documents": 1,
+            "target_token_occurrences": 3,
+            "target_score": 7.358136445609734,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "intervjuu",
+            "matching_documents": 1,
+            "target_token_occurrences": 3,
+            "target_score": 7.358136445609734,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "estonian_inflection": {
+          "word": "intervjuus",
+          "normalization": {
+            "term": "intervjuu",
+            "status": "changed_to_lemma",
+            "candidate_lemmas": [
+              "intervjuu"
+            ],
+            "readings": [
+              {
+                "lemma": "intervjuu",
+                "root_tokens": [
+                  "intervjuu"
+                ],
+                "partofspeech": "S",
+                "form": "sg in"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "intervjuus",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "intervjuu",
+            "matching_documents": 1,
+            "target_token_occurrences": 3,
+            "target_score": 7.358136445609734,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "matched_nonword": {
+          "word": "Intervjuum",
+          "normalization": {
+            "term": "intervjuum",
+            "status": "no_analysis",
+            "candidate_lemmas": [],
+            "readings": []
+          },
+          "raw_bm25": {
+            "query_token": "intervjuum",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "intervjuum",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          }
+        }
+      }
+    },
+    {
+      "page_id": 4378,
+      "title": "Juuni",
+      "lemma": "juuni",
+      "spelling_change": "adds_s",
+      "revision_id": 7171830,
+      "queries": {
+        "exact_title": {
+          "word": "Juuni",
+          "normalization": {
+            "term": "juuni",
+            "status": "retained_surface",
+            "candidate_lemmas": [
+              "juuni"
+            ],
+            "readings": [
+              {
+                "lemma": "juuni",
+                "root_tokens": [
+                  "juuni"
+                ],
+                "partofspeech": "S",
+                "form": "sg g"
+              },
+              {
+                "lemma": "juuni",
+                "root_tokens": [
+                  "juuni"
+                ],
+                "partofspeech": "S",
+                "form": "sg n"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "juuni",
+            "matching_documents": 2,
+            "target_token_occurrences": 1,
+            "target_score": 5.575140740032494,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "juuni",
+            "matching_documents": 2,
+            "target_token_occurrences": 1,
+            "target_score": 5.575140740032494,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "estonian_inflection": {
+          "word": "juunis",
+          "normalization": {
+            "term": "juuni",
+            "status": "changed_to_lemma",
+            "candidate_lemmas": [
+              "juuni"
+            ],
+            "readings": [
+              {
+                "lemma": "juuni",
+                "root_tokens": [
+                  "juuni"
+                ],
+                "partofspeech": "S",
+                "form": "sg in"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "juunis",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "juuni",
+            "matching_documents": 2,
+            "target_token_occurrences": 1,
+            "target_score": 5.575140740032494,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "matched_nonword": {
+          "word": "Juuniv",
+          "normalization": {
+            "term": "juuniv",
+            "status": "no_analysis",
+            "candidate_lemmas": [],
+            "readings": []
+          },
+          "raw_bm25": {
+            "query_token": "juuniv",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "juuniv",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          }
+        }
+      }
+    },
+    {
+      "page_id": 266460,
+      "title": "Kodu",
+      "lemma": "kodu",
+      "spelling_change": "adds_s",
+      "revision_id": 5610997,
+      "queries": {
+        "exact_title": {
+          "word": "Kodu",
+          "normalization": {
+            "term": "kodu",
+            "status": "retained_surface",
+            "candidate_lemmas": [
+              "kodu"
+            ],
+            "readings": [
+              {
+                "lemma": "kodu",
+                "root_tokens": [
+                  "kodu"
+                ],
+                "partofspeech": "S",
+                "form": "sg g"
+              },
+              {
+                "lemma": "kodu",
+                "root_tokens": [
+                  "kodu"
+                ],
+                "partofspeech": "S",
+                "form": "sg n"
+              },
+              {
+                "lemma": "kodu",
+                "root_tokens": [
+                  "kodu"
+                ],
+                "partofspeech": "S",
+                "form": "sg p"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "kodu",
+            "matching_documents": 1,
+            "target_token_occurrences": 4,
+            "target_score": 6.259147988165432,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "kodu",
+            "matching_documents": 1,
+            "target_token_occurrences": 8,
+            "target_score": 7.462718254311482,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "estonian_inflection": {
+          "word": "kodus",
+          "normalization": {
+            "term": "kodu",
+            "status": "changed_to_lemma",
+            "candidate_lemmas": [
+              "kodu"
+            ],
+            "readings": [
+              {
+                "lemma": "kodu",
+                "root_tokens": [
+                  "kodu"
+                ],
+                "partofspeech": "S",
+                "form": "sg in"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "kodus",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "kodu",
+            "matching_documents": 1,
+            "target_token_occurrences": 8,
+            "target_score": 7.462718254311482,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "matched_nonword": {
+          "word": "Koduh",
+          "normalization": {
+            "term": "koduh",
+            "status": "no_analysis",
+            "candidate_lemmas": [],
+            "readings": []
+          },
+          "raw_bm25": {
+            "query_token": "koduh",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "koduh",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          }
+        }
+      }
+    },
+    {
+      "page_id": 421025,
+      "title": "Maja",
+      "lemma": "maja",
+      "spelling_change": "adds_s",
+      "revision_id": 7117006,
+      "queries": {
+        "exact_title": {
+          "word": "Maja",
+          "normalization": {
+            "term": "maja",
+            "status": "retained_surface",
+            "candidate_lemmas": [
+              "maja"
+            ],
+            "readings": [
+              {
+                "lemma": "maja",
+                "root_tokens": [
+                  "maja"
+                ],
+                "partofspeech": "S",
+                "form": "sg g"
+              },
+              {
+                "lemma": "maja",
+                "root_tokens": [
+                  "maja"
+                ],
+                "partofspeech": "S",
+                "form": "sg n"
+              },
+              {
+                "lemma": "maja",
+                "root_tokens": [
+                  "maja"
+                ],
+                "partofspeech": "S",
+                "form": "sg p"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "maja",
+            "matching_documents": 4,
+            "target_token_occurrences": 1,
+            "target_score": 4.53749635126522,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "maja",
+            "matching_documents": 4,
+            "target_token_occurrences": 1,
+            "target_score": 4.53749635126522,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "estonian_inflection": {
+          "word": "majas",
+          "normalization": {
+            "term": "maja",
+            "status": "changed_to_lemma",
+            "candidate_lemmas": [
+              "maja"
+            ],
+            "readings": [
+              {
+                "lemma": "maja",
+                "root_tokens": [
+                  "maja"
+                ],
+                "partofspeech": "S",
+                "form": "sg in"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "majas",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "maja",
+            "matching_documents": 4,
+            "target_token_occurrences": 1,
+            "target_score": 4.53749635126522,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "matched_nonword": {
+          "word": "Majaz",
+          "normalization": {
+            "term": "majaz",
+            "status": "no_analysis",
+            "candidate_lemmas": [],
+            "readings": []
+          },
+          "raw_bm25": {
+            "query_token": "majaz",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "majaz",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          }
+        }
+      }
+    },
+    {
+      "page_id": 30667,
+      "title": "Küla",
+      "lemma": "küla",
+      "spelling_change": "adds_s",
+      "revision_id": 6893538,
+      "queries": {
+        "exact_title": {
+          "word": "Küla",
+          "normalization": {
+            "term": "küla",
+            "status": "retained_surface",
+            "candidate_lemmas": [
+              "küla"
+            ],
+            "readings": [
+              {
+                "lemma": "küla",
+                "root_tokens": [
+                  "küla"
+                ],
+                "partofspeech": "S",
+                "form": "sg g"
+              },
+              {
+                "lemma": "küla",
+                "root_tokens": [
+                  "küla"
+                ],
+                "partofspeech": "S",
+                "form": "sg n"
+              },
+              {
+                "lemma": "küla",
+                "root_tokens": [
+                  "küla"
+                ],
+                "partofspeech": "S",
+                "form": "sg p"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "küla",
+            "matching_documents": 6,
+            "target_token_occurrences": 3,
+            "target_score": 4.684784373053701,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "küla",
+            "matching_documents": 8,
+            "target_token_occurrences": 5,
+            "target_score": 4.634594193412288,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "estonian_inflection": {
+          "word": "külas",
+          "normalization": {
+            "term": "küla",
+            "status": "changed_to_lemma",
+            "candidate_lemmas": [
+              "küla"
+            ],
+            "readings": [
+              {
+                "lemma": "küla",
+                "root_tokens": [
+                  "küla"
+                ],
+                "partofspeech": "S",
+                "form": "sg in"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "külas",
+            "matching_documents": 3,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "küla",
+            "matching_documents": 8,
+            "target_token_occurrences": 5,
+            "target_score": 4.634594193412288,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "matched_nonword": {
+          "word": "Külab",
+          "normalization": {
+            "term": "külab",
+            "status": "no_analysis",
+            "candidate_lemmas": [],
+            "readings": []
+          },
+          "raw_bm25": {
+            "query_token": "külab",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "külab",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          }
+        }
+      }
+    },
+    {
+      "page_id": 28360,
+      "title": "Struktuur",
+      "lemma": "struktuur",
+      "spelling_change": "other_change",
+      "revision_id": 7083885,
+      "queries": {
+        "exact_title": {
+          "word": "Struktuur",
+          "normalization": {
+            "term": "struktuur",
+            "status": "retained_surface",
+            "candidate_lemmas": [
+              "struktuur"
+            ],
+            "readings": [
+              {
+                "lemma": "struktuur",
+                "root_tokens": [
+                  "struktuur"
+                ],
+                "partofspeech": "S",
+                "form": "sg n"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "struktuur",
+            "matching_documents": 4,
+            "target_token_occurrences": 2,
+            "target_score": 4.868075581037595,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "struktuur",
+            "matching_documents": 4,
+            "target_token_occurrences": 4,
+            "target_score": 5.681884710097546,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "estonian_inflection": {
+          "word": "struktuuris",
+          "normalization": {
+            "term": "struktuur",
+            "status": "changed_to_lemma",
+            "candidate_lemmas": [
+              "struktuur"
+            ],
+            "readings": [
+              {
+                "lemma": "struktuur",
+                "root_tokens": [
+                  "struktuur"
+                ],
+                "partofspeech": "S",
+                "form": "sg in"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "struktuuris",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "struktuur",
+            "matching_documents": 4,
+            "target_token_occurrences": 4,
+            "target_score": 5.681884710097546,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "matched_nonword": {
+          "word": "Struktuuroj",
+          "normalization": {
+            "term": "struktuuroj",
+            "status": "no_analysis",
+            "candidate_lemmas": [],
+            "readings": []
+          },
+          "raw_bm25": {
+            "query_token": "struktuuroj",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "struktuuroj",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          }
+        }
+      }
+    },
+    {
+      "page_id": 366158,
+      "title": "Laud",
+      "lemma": "laud",
+      "spelling_change": "other_change",
+      "revision_id": 6924552,
+      "queries": {
+        "exact_title": {
+          "word": "Laud",
+          "normalization": {
+            "term": "laud",
+            "status": "ambiguous_lemma",
+            "candidate_lemmas": [
+              "laud",
+              "laug"
+            ],
+            "readings": [
+              {
+                "lemma": "laud",
+                "root_tokens": [
+                  "laud"
+                ],
+                "partofspeech": "S",
+                "form": "sg n"
+              },
+              {
+                "lemma": "laug",
+                "root_tokens": [
+                  "laug"
+                ],
+                "partofspeech": "S",
+                "form": "pl n"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "laud",
+            "matching_documents": 1,
+            "target_token_occurrences": 1,
+            "target_score": 5.5285726286174945,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "laud",
+            "matching_documents": 2,
+            "target_token_occurrences": 1,
+            "target_score": 4.856111941693549,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "estonian_inflection": {
+          "word": "lauas",
+          "normalization": {
+            "term": "laud",
+            "status": "changed_to_lemma",
+            "candidate_lemmas": [
+              "laud"
+            ],
+            "readings": [
+              {
+                "lemma": "laud",
+                "root_tokens": [
+                  "laud"
+                ],
+                "partofspeech": "S",
+                "form": "sg in"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "lauas",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "laud",
+            "matching_documents": 2,
+            "target_token_occurrences": 1,
+            "target_score": 4.856111941693549,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "matched_nonword": {
+          "word": "Lauöf",
+          "normalization": {
+            "term": "lauöf",
+            "status": "no_analysis",
+            "candidate_lemmas": [],
+            "readings": []
+          },
+          "raw_bm25": {
+            "query_token": "lauöf",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "lauöf",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          }
+        }
+      }
+    },
+    {
+      "page_id": 7387,
+      "title": "Keel",
+      "lemma": "keel",
+      "spelling_change": "other_change",
+      "revision_id": 7284178,
+      "queries": {
+        "exact_title": {
+          "word": "Keel",
+          "normalization": {
+            "term": "keel",
+            "status": "ambiguous_lemma",
+            "candidate_lemmas": [
+              "kee",
+              "keel"
+            ],
+            "readings": [
+              {
+                "lemma": "kee",
+                "root_tokens": [
+                  "kee"
+                ],
+                "partofspeech": "S",
+                "form": "sg ad"
+              },
+              {
+                "lemma": "keel",
+                "root_tokens": [
+                  "keel"
+                ],
+                "partofspeech": "S",
+                "form": "sg n"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "keel",
+            "matching_documents": 5,
+            "target_token_occurrences": 4,
+            "target_score": 3.4318800704078054,
+            "target_rank_best": 4,
+            "target_rank_worst": 4
+          },
+          "lemmatized_bm25": {
+            "query_token": "keel",
+            "matching_documents": 14,
+            "target_token_occurrences": 12,
+            "target_score": 3.302337064502811,
+            "target_rank_best": 3,
+            "target_rank_worst": 3
+          }
+        },
+        "estonian_inflection": {
+          "word": "keeles",
+          "normalization": {
+            "term": "keel",
+            "status": "changed_to_lemma",
+            "candidate_lemmas": [
+              "keel"
+            ],
+            "readings": [
+              {
+                "lemma": "keel",
+                "root_tokens": [
+                  "keel"
+                ],
+                "partofspeech": "S",
+                "form": "sg in"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "keeles",
+            "matching_documents": 10,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "keel",
+            "matching_documents": 14,
+            "target_token_occurrences": 12,
+            "target_score": 3.302337064502811,
+            "target_rank_best": 3,
+            "target_rank_worst": 3
+          }
+        },
+        "matched_nonword": {
+          "word": "Keelör",
+          "normalization": {
+            "term": "keelör",
+            "status": "no_analysis",
+            "candidate_lemmas": [],
+            "readings": []
+          },
+          "raw_bm25": {
+            "query_token": "keelör",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "keelör",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          }
+        }
+      }
+    },
+    {
+      "page_id": 187402,
+      "title": "Lörts",
+      "lemma": "lörts",
+      "spelling_change": "other_change",
+      "revision_id": 6491350,
+      "queries": {
+        "exact_title": {
+          "word": "Lörts",
+          "normalization": {
+            "term": "lörts",
+            "status": "retained_surface",
+            "candidate_lemmas": [
+              "lörts"
+            ],
+            "readings": [
+              {
+                "lemma": "lörts",
+                "root_tokens": [
+                  "lörts"
+                ],
+                "partofspeech": "A",
+                "form": "sg n"
+              },
+              {
+                "lemma": "lörts",
+                "root_tokens": [
+                  "lörts"
+                ],
+                "partofspeech": "S",
+                "form": "sg n"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "lörts",
+            "matching_documents": 1,
+            "target_token_occurrences": 3,
+            "target_score": 6.836579629075595,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "lörts",
+            "matching_documents": 1,
+            "target_token_occurrences": 3,
+            "target_score": 6.836579629075595,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "estonian_inflection": {
+          "word": "lörtsis",
+          "normalization": {
+            "term": "lörtsis",
+            "status": "ambiguous_lemma",
+            "candidate_lemmas": [
+              "lörts",
+              "lörtsima"
+            ],
+            "readings": [
+              {
+                "lemma": "lörts",
+                "root_tokens": [
+                  "lörts"
+                ],
+                "partofspeech": "A",
+                "form": "sg in"
+              },
+              {
+                "lemma": "lörts",
+                "root_tokens": [
+                  "lörts"
+                ],
+                "partofspeech": "S",
+                "form": "sg in"
+              },
+              {
+                "lemma": "lörtsima",
+                "root_tokens": [
+                  "lörtsi"
+                ],
+                "partofspeech": "V",
+                "form": "s"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "lörtsis",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "lörtsis",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          }
+        },
+        "matched_nonword": {
+          "word": "Lörtkäs",
+          "normalization": {
+            "term": "lörtkäs",
+            "status": "no_analysis",
+            "candidate_lemmas": [],
+            "readings": []
+          },
+          "raw_bm25": {
+            "query_token": "lörtkäs",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "lörtkäs",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          }
+        }
+      }
+    },
+    {
+      "page_id": 18035,
+      "title": "Rand",
+      "lemma": "rand",
+      "spelling_change": "other_change",
+      "revision_id": 6038819,
+      "queries": {
+        "exact_title": {
+          "word": "Rand",
+          "normalization": {
+            "term": "rand",
+            "status": "retained_surface",
+            "candidate_lemmas": [
+              "rand"
+            ],
+            "readings": [
+              {
+                "lemma": "rand",
+                "root_tokens": [
+                  "rand"
+                ],
+                "partofspeech": "S",
+                "form": "sg n"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "rand",
+            "matching_documents": 1,
+            "target_token_occurrences": 1,
+            "target_score": 6.096426569411461,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          },
+          "lemmatized_bm25": {
+            "query_token": "rand",
+            "matching_documents": 2,
+            "target_token_occurrences": 2,
+            "target_score": 6.452331640469489,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "estonian_inflection": {
+          "word": "rannas",
+          "normalization": {
+            "term": "rand",
+            "status": "changed_to_lemma",
+            "candidate_lemmas": [
+              "rand"
+            ],
+            "readings": [
+              {
+                "lemma": "rand",
+                "root_tokens": [
+                  "rand"
+                ],
+                "partofspeech": "S",
+                "form": "sg in"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "rannas",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "rand",
+            "matching_documents": 2,
+            "target_token_occurrences": 2,
+            "target_score": 6.452331640469489,
+            "target_rank_best": 1,
+            "target_rank_worst": 1
+          }
+        },
+        "matched_nonword": {
+          "word": "Rajnük",
+          "normalization": {
+            "term": "rajnük",
+            "status": "no_analysis",
+            "candidate_lemmas": [],
+            "readings": []
+          },
+          "raw_bm25": {
+            "query_token": "rajnük",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "rajnük",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          }
+        }
+      }
+    },
+    {
+      "page_id": 138178,
+      "title": "Tänav",
+      "lemma": "tänav",
+      "spelling_change": "other_change",
+      "revision_id": 7204090,
+      "queries": {
+        "exact_title": {
+          "word": "Tänav",
+          "normalization": {
+            "term": "tänav",
+            "status": "ambiguous_lemma",
+            "candidate_lemmas": [
+              "tänama",
+              "tänav"
+            ],
+            "readings": [
+              {
+                "lemma": "tänama",
+                "root_tokens": [
+                  "täna"
+                ],
+                "partofspeech": "V",
+                "form": "v"
+              },
+              {
+                "lemma": "tänav",
+                "root_tokens": [
+                  "tänav"
+                ],
+                "partofspeech": "A",
+                "form": "sg n"
+              },
+              {
+                "lemma": "tänav",
+                "root_tokens": [
+                  "tänav"
+                ],
+                "partofspeech": "S",
+                "form": "sg n"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "tänav",
+            "matching_documents": 2,
+            "target_token_occurrences": 2,
+            "target_score": 5.53086968115329,
+            "target_rank_best": 2,
+            "target_rank_worst": 2
+          },
+          "lemmatized_bm25": {
+            "query_token": "tänav",
+            "matching_documents": 2,
+            "target_token_occurrences": 2,
+            "target_score": 5.53086968115329,
+            "target_rank_best": 2,
+            "target_rank_worst": 2
+          }
+        },
+        "estonian_inflection": {
+          "word": "tänavas",
+          "normalization": {
+            "term": "tänav",
+            "status": "changed_to_lemma",
+            "candidate_lemmas": [
+              "tänav"
+            ],
+            "readings": [
+              {
+                "lemma": "tänav",
+                "root_tokens": [
+                  "tänav"
+                ],
+                "partofspeech": "S",
+                "form": "sg in"
+              }
+            ]
+          },
+          "raw_bm25": {
+            "query_token": "tänavas",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "tänav",
+            "matching_documents": 2,
+            "target_token_occurrences": 2,
+            "target_score": 5.53086968115329,
+            "target_rank_best": 2,
+            "target_rank_worst": 2
+          }
+        },
+        "matched_nonword": {
+          "word": "Tänavud",
+          "normalization": {
+            "term": "tänavud",
+            "status": "no_analysis",
+            "candidate_lemmas": [],
+            "readings": []
+          },
+          "raw_bm25": {
+            "query_token": "tänavud",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          },
+          "lemmatized_bm25": {
+            "query_token": "tänavud",
+            "matching_documents": 0,
+            "target_token_occurrences": 0,
+            "target_score": 0.0,
+            "target_rank_best": null,
+            "target_rank_worst": null
+          }
+        }
+      }
+    }
+  ]
+}

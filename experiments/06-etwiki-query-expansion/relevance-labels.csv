@@ -1,0 +1,17 @@
+query,page_id,label,rationale
+lörtsis,187402,relevant,The assigned article defines wet snow mixed with rain and explains how it forms.
+lumme,68789,relevant,The precipitation article describes solid precipitation in detail and gives sizes for snowflakes and snow grains.
+lumme,68796,relevant,The assigned article explains how snow forms and describes snowfall and ground cover.
+lumme,187402,relevant,The article explains a snow and rain mixture that the snow article identifies as a form of snowfall.
+talus,128925,relevant,The assigned article describes what a farm property includes and how people use it.
+talus,466625,irrelevant,The article mentions a farm in explaining how a street got its name.
+aastasse,68789,irrelevant,The precipitation article uses years as units for reporting climate statistics.
+aastasse,135014,irrelevant,The municipality article uses years to date local events and population estimates.
+aastasse,402268,irrelevant,The ice hockey biography uses years to date events in the athlete's career.
+aastasse,409413,irrelevant,The village article uses years to date events in local history.
+aastasse,429872,irrelevant,The lead identifies one calendar year and gives no information about the year as a unit of time.
+aastasse,448453,irrelevant,The coaching biography uses years to date events in the subject's life and career.
+aastasse,476629,irrelevant,The district article uses years to date population counts.
+aastasse,513814,irrelevant,The article uses the search form in a date for the military unit's history.
+aastasse,628696,irrelevant,The football biography uses years for dates and the length of an employment contract.
+aastasse,635722,irrelevant,The athletics biography uses years to date personal and sporting events.
