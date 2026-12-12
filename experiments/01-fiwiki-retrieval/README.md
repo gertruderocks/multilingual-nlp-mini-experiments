@@ -90,7 +90,7 @@ Both configurations split queries and article text into tokens and match terms w
 [See all 20 inflected searches and their target ranks](QUERY-RESULTS.md).
 
 - **Why eight targets were missed.** In four cases PyOmorfi returned competing dictionary forms. In the other four, it returned a reading that contained more than one lemma. My rule kept the original word in both situations. [Per-query results](retrieval/fiwiki-20261201-retrieval-results.json)
-- **An exact-title trade-off.** One target moved up, three moved down, and 16 kept the same rank. For example, `Lehti` moved from first to third. All 20 stayed in the top 10. [Per-query results](retrieval/fiwiki-20261201-retrieval-results.json)
+- **An exact-title trade-off.** One target moved up, three moved down, and 16 kept the same rank. For example, *Lehti* (“leaf” or “publication”) moved from first to third. All 20 stayed in the top 10. [Per-query results](retrieval/fiwiki-20261201-retrieval-results.json)
 
 ## Interpretation
 

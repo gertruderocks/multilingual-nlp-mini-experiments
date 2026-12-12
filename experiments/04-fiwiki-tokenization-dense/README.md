@@ -49,7 +49,7 @@ For the inflected searches, the primary metric, **MRR@10**, was **0.842** for E5
 
 E5 brought seven of the eight targets missed by dictionary-form BM25 into the first ten. For *Tulevaisuudessa* (“in the future”), both BM25 runs searched for *tulevaisuudessa* and left the *Tulevaisuus* (“the future”) article unranked. E5 put it first. [Saved Tulevaisuudessa ranks](results.json#L4542-L4559)
 
-E5 also moved three previously first-ranked pages down compared with dictionary-form BM25. The one target still outside the first ten, *Liike*, ranked 25th. [Per-query pieces and ranks](results.json)
+E5 also moved three previously first-ranked pages down compared with dictionary-form BM25. The one target still outside the first ten was *Liike* (“movement”), which ranked 25th. [Per-query pieces and ranks](results.json)
 
 ### Context from experiment #2
 

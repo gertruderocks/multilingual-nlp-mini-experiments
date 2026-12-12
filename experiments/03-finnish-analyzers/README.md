@@ -38,7 +38,7 @@ I tested the Python packages PyVoikko 0.6 and PyOmorfi 1.0.1 and pinned the chec
 
 I chose 60 inflected forms of singular common nouns from the Finnish-FTB test set, a collection of annotated Finnish sentences. The sample had 15 words in each of four grammatical cases. I gave both tools each word on its own and checked whether their accepted forms included the dictionary form annotated in the source sentence. Other candidates can be valid readings of the word in isolation. The test ends at query-term selection. I report the eight search words from experiment #1’s misses separately from the 60-word comparison.
 
-Capitalization can change what the tools return, so I tried each word as written and in lowercase when that changed it. For one of the eight earlier searches, I tried both *Unionissa* and *unionissa*. The code kept eligible suggestions made up of letters and counted different capitalizations of the same form as one suggestion. A word could still have several distinct suggestions if they came from separate entries that passed the rule. I saved the entries the filter considered, including the ones it skipped. [Selection code](select_queries.py) · [Exact rules by analyzer](PROTOCOL.md#how-the-saved-run-applied-the-rules)
+Capitalization can change what the tools return, so I tried each word as written and in lowercase when that changed it. For one of the eight earlier searches, I tried *Unionissa* (“in the union”) and its lowercase form *unionissa*. The code kept eligible suggestions made up of letters and counted different capitalizations of the same form as one suggestion. A word could still have several distinct suggestions if they came from separate entries that passed the rule. I saved the entries the filter considered, including the ones it skipped. [Selection code](select_queries.py) · [Exact rules by analyzer](PROTOCOL.md#how-the-saved-run-applied-the-rules)
 
 ## Results
 
@@ -59,7 +59,7 @@ That rule would keep the expected form for **57 of 60 words**, up from **40 of 6
 
 ### An earlier ranking example from experiment #2
 
-For *Unionissa* (“in the union”), both tools offered *unioni*. PyOmorfi also offered *Union* as a name. In experiment #2, the search used that extra form as lowercase *union*. It matched the English name of the International Union of Pure and Applied Chemistry, whose page ranked first. The intended article, *Unioni*, came second. [Saved ranking from experiment #2](../02-fiwiki-query-expansion/results.json#L5581-L5624) · [Analyzer outputs for Unionissa](results.json#L3623-L3694)
+For *Unionissa*, both tools offered *unioni*. PyOmorfi also offered *Union* as a name. In experiment #2, the search used that extra form as lowercase *union*. It matched the English name of the International Union of Pure and Applied Chemistry, whose page ranked first. The intended article, *Unioni*, came second. [Saved ranking from experiment #2](../02-fiwiki-query-expansion/results.json#L5581-L5624) · [Analyzer outputs for Unionissa](results.json#L3623-L3694)
 
 ## Open question about compounds
 
