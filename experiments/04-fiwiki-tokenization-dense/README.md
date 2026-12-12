@@ -1,45 +1,56 @@
 # Mini-experiment #4 · Finnish tokenization and retrieval
 
-A reader looking for the Finnish Wikipedia article *Ruoka* (“food”) might type *ruuassa* (“in the food”). A tokenizer splits those words into pieces a model can read. How do the pieces change when the word changes form? Can search still find the intended article?
+A reader looking for the Finnish Wikipedia article *Ruoka* (“food”) might type *ruuassa* (“in the food”). **Can search still find the article when the reader types a different form of the title?**
 
-I compared three search methods on the same articles. For the 20 inflected searches, multilingual E5 brought the intended article into the first ten results in **19 of 20** cases. Dictionary-form BM25 did so in **12 of 20** cases, and exact-word BM25 missed all 20 in this group.
+The multilingual model E5 put the designated article among the first ten results in **19 of 20** inflected searches. The dictionary-form keyword search from experiment #1 did so in **12 of 20**. I built a Python comparison that verifies the original article bodies and searches, records how two tokenizers split the titles and their inflected forms, and saves the designated page’s rank for every search. [Comparison code](compare.py) · [Saved results](results.json)
 
 ## One article, two searches
 
-I chose *Ruoka* and *Ruuassa* as the example before running the comparison. These are the pieces each tokenizer sees when given the word on its own.
+I picked *Ruoka* and *Ruuassa* as the worked example before running the comparison. A tokenizer breaks text into the pieces a model reads. Here are the pieces the two tokenizers returned for each word on its own.
 
-| Search word | E5 pieces | FinBERT pieces | Exact-word BM25 rank | Dictionary-form BM25 rank | Dense E5 rank |
-| --- | --- | --- | ---: | ---: | ---: |
-| *Ruoka* | `▁Ruoka` | `Ruoka` | 1 | 1 | 1 |
-| *Ruuassa* | `▁Ruu` + `assa` | `Ruu` + `##assa` | Unranked | 1 | 3 |
+| Search word | E5 pieces | FinBERT pieces |
+| --- | --- | --- |
+| *Ruoka* | `▁Ruoka` | `Ruoka` |
+| *Ruuassa* | `▁Ruu` + `assa` | `Ruu` + `##assa` |
 
-Both tokenizers used one piece for *Ruoka* and two for *Ruuassa*. E5 put the intended article third for *Ruuassa*, and dictionary-form BM25 put it first.
+In *ruuassa*, the ending *-ssa* conveys “in.” Both tokenizers grouped it with the preceding *a*. E5 uses `▁` to mark a space or the start of the input. FinBERT uses `##` to mark a piece that continues a word. I used both tokenizers to inspect words in isolation. The E5 search adds its required query prefix before encoding the word. [FinBERT model card](https://huggingface.co/TurkuNLP/bert-base-finnish-cased-v1/blob/87b4eaac147499b3e54d2af200244b502501712c/README.md)
 
-E5 marks the start of a word with `▁`. FinBERT marks pieces that continue the same word with `##`. I used FinBERT for tokenization and E5 for tokenization and retrieval.
+Across the 20 title and inflection pairs, the inflected form used more pieces in 12 cases with E5 and 15 with FinBERT.
+
+All three methods ranked *Ruoka* first for the exact title. For *Ruuassa*, dictionary-form BM25 put *Ruoka* first and E5 put it third. Exact-word BM25 had no match in that article. The ranks describe the whole search setup, including how each method represents and scores articles. I used E5 for the dense rankings.
 
 ## What I compared
 
-I reused the **576 article bodies, 20 intended pages, and 60 searches** from experiment #1. Each intended page has three searches. One uses the exact title, one uses an inflected form, and one uses a made-up word. I used the 20 inflected searches for the main comparison. In the original test, each inflected search word was chosen to be absent as an exact word in its intended article. [Original experiment](../01-fiwiki-retrieval/README.md) · [Fixed queries](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json) · [Saved BM25 results](../01-fiwiki-retrieval/retrieval/fiwiki-20261201-retrieval-results.json)
+I reused the **576 article bodies, 20 designated pages, and 60 searches** from experiment #1. For each page, the fixed set contains an exact title, an inflected form, and a made-up word created by editing the title. The main comparison uses the 20 inflected searches. Those forms were chosen to be absent as exact words in their designated articles. [Original experiment](../01-fiwiki-retrieval/README.md) · [Fixed queries](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json) · [Saved BM25 results](../01-fiwiki-retrieval/retrieval/fiwiki-20261201-retrieval-results.json)
 
-BM25 scores matches between search terms and article words. The first version matched exact words after converting them to a common case. The second converted words to dictionary forms when its rule found one to use. Dense retrieval converts the query and article prose into lists of numbers called vectors and ranks them by how similar their vectors are. I used multilingual E5-small to score 1,125 overlapping passages covering the full article bodies. Each article kept the score of its best passage. That gives longer articles more chances to match. [Comparison protocol](PROTOCOL.md) · [Scoring code](compare.py) · [Model card](https://huggingface.co/intfloat/multilingual-e5-small/blob/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md)
+- **BM25** ranks articles by matches to search terms. I reused the two runs from #1. One matched exact words after normalizing case. The other used a dictionary form when the analyzer and filter yielded a single choice.
+- **Dense E5** turns the query and each passage into lists of numbers called vectors and compares their similarity. I cut the same article prose into 1,125 overlapping passages and gave each article its best passage score. Longer articles have more chances to match under this rule. [Comparison protocol](PROTOCOL.md) · [E5 model card](https://huggingface.co/intfloat/multilingual-e5-small/blob/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md)
 
 ## Results
 
-Each row shows how many intended articles reached the first ten results and the mean reciprocal rank at 10 (MRR@10). MRR@10 gives more credit for hits near the top and zero for a target outside the first ten. Each group has 20 searches.
+Each count is the number of searches in which the designated article reached the first ten results.
 
 | Search group | Exact-word BM25 | Dictionary-form BM25 | Dense E5 |
 | --- | ---: | ---: | ---: |
-| Exact titles | 20/20 · 0.867 | 20/20 · 0.838 | 20/20 · 0.967 |
-| Inflected words | 0/20 · 0.000 | 12/20 · 0.567 | 19/20 · 0.842 |
-| Made-up words | 0/20 · 0.000 | 0/20 · 0.000 | 16/20 · 0.570 |
+| Exact titles | 20/20 | 20/20 | 20/20 |
+| Inflected words | 0/20 | 12/20 | 19/20 |
+| Made-up words | 0/20 | 0/20 | 16/20 |
 
-E5 brought seven of the eight targets missed by dictionary-form BM25 into the first ten. It moved *Lehti* from third to first and moved three previously first-ranked pages down. The remaining missed target, *Liike*, ranked 25th with E5.
+For the inflected searches, the primary metric, **MRR@10**, was **0.842** for E5, **0.567** for dictionary-form BM25, and **0.000** for exact-word BM25. This metric averages the credit for each search. A first-place target gets 1, a third-place target gets 1/3, and a target outside the first ten gets 0.
 
-For these 20 title and inflection pairs, the inflected word split into more pieces in 12 cases with E5 and 15 with FinBERT. Across all 40 forms, FinBERT used 69 pieces and E5 used 108.
+E5 brought seven of the eight targets missed by dictionary-form BM25 into the first ten. It moved *Lehti* from third to first and moved three previously first-ranked pages down. The remaining missed target, *Liike*, ranked 25th with E5. [Per-query pieces and ranks](results.json)
 
-The made-up words were constructed by editing the titles. For example, E5 ranked *Ruoka* tenth when given *Reuehpa*. I used the paired article’s rank to measure how the retriever responds to those edits.
+### Context from experiment #2
 
-Dense retrieval scored every article, including for the made-up words. BM25 left a page unranked when its score was zero. These scores measure how high the designated article appears. The rank differences reflect the full retrieval setups, including how each method represents and scores article text. [Per-query token pieces and ranks](results.json)
+After the run, I checked the same 20 inflected searches in experiment #2’s saved results. That experiment let BM25 search for the typed word and several dictionary forms. It brought all 20 targets into the first ten, including *Liike* at rank five, and scored 0.810 MRR@10. [Query expansion results](../02-fiwiki-query-expansion/results.json#L25-L69) · [How the expanded query worked](../02-fiwiki-query-expansion/README.md#how-the-comparison-worked)
+
+### What the ranks measure
+
+Each search had a page assigned in advance. For *Teossa*, the assigned *Teko* page describes a word processor. The word in the source sentence is a form of the Finnish noun meaning “deed.” E5 ranked the software page second. Across the other 19 inflected searches, E5 placed 18 designated pages in the first ten, and dictionary-form BM25 placed 12. [Original target note](../02-fiwiki-query-expansion/README.md#target-ranks)
+
+The made-up strings were edits of the titles, so the paired articles can still share spelling clues with the queries. E5 scored every article for every query, including *Reuehpa*, for which it ranked *Ruoka* tenth. The run measured designated article ranks. A relevance review would need to judge what the other pages offer the reader.
+
+E5’s training data included Wikipedia title–passage pairs. This experiment measures its behavior on this fixed collection. [Training details](https://huggingface.co/intfloat/multilingual-e5-small/blob/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md)
 
 <details>
 <summary>Ranks for all 20 inflected searches</summary>
@@ -71,7 +82,7 @@ Dense retrieval scored every article, including for the made-up words. BM25 left
 
 ## Reproduce the comparison
 
-Set up the verified Wikipedia snapshot and original article bodies using [experiment #1’s replay](../01-fiwiki-retrieval/REPRODUCE.md). Then run the commands below from the repository root. The reference run used Python 3.12.3 on macOS with Apple silicon. The model download uses the pinned Hugging Face revisions and checks the files against their recorded digests. Retrieval runs locally on CPU.
+Set up the verified Wikipedia snapshot and original article bodies using [experiment #1’s replay](../01-fiwiki-retrieval/REPRODUCE.md). Then run the commands below from the repository root. The reference run used Python 3.12.3 on macOS with Apple silicon. The model download uses pinned Hugging Face revisions and checks the files against their recorded digests. Retrieval runs locally on CPU. The final command checks for a byte-for-byte match in the reference environment, including the runtime details recorded in the JSON.
 
 ```sh
 base=experiments/01-fiwiki-retrieval
