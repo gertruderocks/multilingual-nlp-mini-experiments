@@ -1,4 +1,4 @@
-# Mini Experiment #1 · How Finnish word forms affect Wikipedia search
+# Mini Experiment #1 · Testing dictionary-form matching in Finnish search
 
 Say you’re looking for the Finnish Wikipedia article *Ruoka* (“food”) and type *ruuassa* (“in the food”). They’re two forms of the same Finnish word. A search engine that matches words exactly can miss the article if its text lacks the form you typed. The same problem matters when an AI assistant uses search to find sources for an answer.
 
@@ -8,21 +8,20 @@ I chose 20 searches where the word I typed was a different grammatical form of t
 
 [Scoring code](retrieval/score_retrieval.py) · [Per-query results](retrieval/fiwiki-20261201-retrieval-results.json) · [Reproduce the run](REPRODUCE.md)
 
-## Worked example in Finnish
+## Two searches in Finnish
 
-The target was *Ruoka* (“food”). The illustrative sentence *Ruuassa on suolaa* means “There is salt in the food.” For this test, the search term was the single word `Ruuassa`. [Pinned article revision](https://fi.wikipedia.org/w/index.php?oldid=24389903)
+| Search term | Intended article | Exact-word search | Dictionary-form search |
+| --- | --- | --- | --- |
+| `ruuassa` (“in the food”) | *Ruoka* (“food”) | 0 matches | 14 matches, target ranked first |
+| `liikkeessä` | *Liike* (a page listing several meanings of the word) | 3 matches, target absent | 3 matches, target absent |
 
-| Finnish query | Condition | Rank with exact words | Rank with dictionary forms |
-| --- | --- | ---: | ---: |
-| `Ruoka` | Exact title | 1 | 1 |
-| `Ruuassa` | Different word form, “in the food” | Target absent | 1 |
-| `Reuehpa` | Made-up comparison word | Target absent | Target absent |
+For `ruuassa`, the Finnish word-form analyzer PyOmorfi supplied the dictionary form `ruoka`. For `liikkeessä`, it returned competing dictionary forms, so the system kept the original word. [Ruoka article revision](https://fi.wikipedia.org/w/index.php?oldid=24389903) · [Liike article revision](https://fi.wikipedia.org/w/index.php?oldid=22265925)
 
-PyOmorfi, a tool for analyzing Finnish word forms, mapped `ruuassa` to `ruoka`. The normalized search matched 14 pages and ranked the target first. “Target absent” means the intended page received no positive score in that run.
+The exact-title control `Ruoka` ranked first in both versions. The made-up control `Reuehpa` returned no matches in either version.
 
 ## What I built
 
-I designed and froze a set of 60 one-word searches (queries), assembled a corpus of 576 articles, and implemented both search configurations in Python. Both used BM25 to score and rank matching articles. I held the article collection and ranking settings fixed, recorded the intended article’s rank for each search, and investigated the misses.
+I designed and froze a set of 60 one-word searches (queries) and assembled a corpus of 576 articles. I implemented the BM25 scorer in Python and used PyOmorfi to supply possible dictionary forms. I held the article collection and ranking settings fixed, recorded the intended article’s rank for each search, and investigated the misses.
 
 | Evidence | Project file |
 | --- | --- |
@@ -66,7 +65,7 @@ The primary metric was mean reciprocal rank at 10 (MRR@10) for the valid inflect
 | Valid Finnish inflection | 0.000 | 0.567 | 0 → 12 |
 | Matched nonword | 0.000 | 0.000 | 0 → 0 |
 
-- **A miss.** For `Liikkeessä`, PyOmorfi returned competing lemmas, so the system kept `liikkeessä`. Both configurations matched three other pages and left the designated *Liike* disambiguation page unranked. [Pinned Liike revision](https://fi.wikipedia.org/w/index.php?oldid=22265925)
+- **Why eight targets were missed.** In four cases PyOmorfi returned competing dictionary forms. In the other four, it returned a reading that contained more than one lemma. My rule kept the original word in both situations. [Per-query results](retrieval/fiwiki-20261201-retrieval-results.json)
 - **An exact-title trade-off.** The target for `Lehti` moved from first to third when lemmatization was enabled. Across exact-title queries, both systems still put all 20 targets in the top 10. [Per-query results](retrieval/fiwiki-20261201-retrieval-results.json)
 
 ## Interpretation
@@ -89,9 +88,10 @@ I verified a byte-for-byte replay from a fresh checkout on macOS with Apple sili
 
 ## Next experiments
 
-1. **Compare Finnish analyzers.** Use the eight misses from this run as diagnostic examples. On a fresh set of independently attested word forms, measure where Voikko and Omorfi agree, where they return different or multiple readings, and where either returns no usable analysis.
-2. **Examine tokenization and compare retrieval methods.** Reuse the frozen Finnish query–target pairs to see how selected tokenizers split the exact titles and their inflected forms. Then evaluate a multilingual dense retriever using the same article collection, targets, and rank metric as the BM25 runs. Report which queries change rank.
-3. **Apply the evaluation to Estonian.** Reuse the evaluation code and reporting format. Build the test cases and controls from Estonian sources, then see which failure patterns recur.
+1. **Test how search handles ambiguous words.** I’ll keep the article index and analyzer fixed and compare the current rule with a search that keeps the original word and adds plausible whole-word dictionary forms. I’ll check whether more intended articles reach the top 10, then review the new results for relevance.
+2. **Compare Finnish analyzers.** Use the eight misses from this run as diagnostic examples. On a fresh set of independently attested word forms, measure where Voikko and Omorfi agree, where they return different or multiple readings, and where either returns no usable analysis.
+3. **Examine tokenization and compare retrieval methods.** Reuse the frozen Finnish query–target pairs to see how selected tokenizers split the exact titles and their inflected forms. Then evaluate a multilingual dense retriever using the same article collection, targets, and rank metric as the BM25 runs. Report which queries change rank.
+4. **Apply the evaluation to Estonian.** Reuse the evaluation code and reporting format. Build the test cases and controls from Estonian sources, then see which failure patterns recur.
 
 ## About this work
 
