@@ -1,0 +1,3935 @@
+{
+  "analyzers": {
+    "packages": {
+      "pyomorfi": "1.0.1",
+      "pyvoikko": "0.6",
+      "kfst": "4.3.3",
+      "immutables": "0.21"
+    },
+    "models": {
+      "pyomorfi": {
+        "file": "omorfi.describe.kfst",
+        "sha256": "752013cc5e67d49befe1206f5e93890d8f8bd0ed653dbfff5a7c325776d8cc02"
+      },
+      "pyvoikko": {
+        "file": "voikko.kfst",
+        "sha256": "54a755be0b08aa2324b8a6ab6dd1d2877d62659d193a8e36f9ce207211875b28"
+      }
+    }
+  },
+  "fresh_fixture_sha256": "2f988883284994c0617724c60afd68216af7272bc387744a5e027459af436ec3",
+  "experiment_01_results_sha256": "8609dd3f70ed925962daf93b7ec5e100fb5bf99f214e1e3babe8b085ce1ae588",
+  "summary": {
+    "fresh": {
+      "queries": 60,
+      "coverage": {
+        "both": 40,
+        "neither": 7,
+        "omorfi_only": 13
+      },
+      "set_relation": {
+        "both_empty": 7,
+        "identical_nonempty": 34,
+        "one_empty": 13,
+        "overlapping": 6
+      },
+      "by_analyzer": {
+        "voikko": {
+          "zero_candidates": 20,
+          "one_candidate": 37,
+          "multiple_candidates": 3
+        },
+        "omorfi": {
+          "zero_candidates": 7,
+          "one_candidate": 45,
+          "multiple_candidates": 8
+        }
+      }
+    },
+    "fresh_by_case": {
+      "Gen": {
+        "queries": 15,
+        "coverage": {
+          "both": 11,
+          "omorfi_only": 4
+        },
+        "set_relation": {
+          "identical_nonempty": 10,
+          "one_empty": 4,
+          "overlapping": 1
+        },
+        "by_analyzer": {
+          "voikko": {
+            "zero_candidates": 4,
+            "one_candidate": 11,
+            "multiple_candidates": 0
+          },
+          "omorfi": {
+            "zero_candidates": 0,
+            "one_candidate": 14,
+            "multiple_candidates": 1
+          }
+        }
+      },
+      "Par": {
+        "queries": 15,
+        "coverage": {
+          "both": 10,
+          "neither": 3,
+          "omorfi_only": 2
+        },
+        "set_relation": {
+          "both_empty": 3,
+          "identical_nonempty": 7,
+          "one_empty": 2,
+          "overlapping": 3
+        },
+        "by_analyzer": {
+          "voikko": {
+            "zero_candidates": 5,
+            "one_candidate": 7,
+            "multiple_candidates": 3
+          },
+          "omorfi": {
+            "zero_candidates": 3,
+            "one_candidate": 7,
+            "multiple_candidates": 5
+          }
+        }
+      },
+      "Ine": {
+        "queries": 15,
+        "coverage": {
+          "both": 10,
+          "neither": 2,
+          "omorfi_only": 3
+        },
+        "set_relation": {
+          "both_empty": 2,
+          "identical_nonempty": 9,
+          "one_empty": 3,
+          "overlapping": 1
+        },
+        "by_analyzer": {
+          "voikko": {
+            "zero_candidates": 5,
+            "one_candidate": 10,
+            "multiple_candidates": 0
+          },
+          "omorfi": {
+            "zero_candidates": 2,
+            "one_candidate": 12,
+            "multiple_candidates": 1
+          }
+        }
+      },
+      "Ill": {
+        "queries": 15,
+        "coverage": {
+          "both": 9,
+          "neither": 2,
+          "omorfi_only": 4
+        },
+        "set_relation": {
+          "both_empty": 2,
+          "identical_nonempty": 8,
+          "one_empty": 4,
+          "overlapping": 1
+        },
+        "by_analyzer": {
+          "voikko": {
+            "zero_candidates": 6,
+            "one_candidate": 9,
+            "multiple_candidates": 0
+          },
+          "omorfi": {
+            "zero_candidates": 2,
+            "one_candidate": 12,
+            "multiple_candidates": 1
+          }
+        }
+      }
+    },
+    "original_misses": {
+      "queries": 8,
+      "coverage": {
+        "both": 7,
+        "omorfi_only": 1
+      },
+      "set_relation": {
+        "identical_nonempty": 2,
+        "one_empty": 1,
+        "overlapping": 5
+      },
+      "by_analyzer": {
+        "voikko": {
+          "zero_candidates": 1,
+          "one_candidate": 7,
+          "multiple_candidates": 0
+        },
+        "omorfi": {
+          "zero_candidates": 0,
+          "one_candidate": 3,
+          "multiple_candidates": 5
+        }
+      }
+    }
+  },
+  "voikko_split_baseform_audit": {
+    "status": "post_run_diagnostic",
+    "queries": 60,
+    "voikko_primary_coverage": 40,
+    "attested_voikko_baseform_in_excluded_split": 17,
+    "among_omorfi_only": 13,
+    "voikko_coverage_if_split_baseforms_retained": 57
+  },
+  "fresh": [
+    {
+      "word": "haastattelussa",
+      "lemma": "haastattelu",
+      "case": "Ine",
+      "sentence_id": "jl7a1-12349",
+      "token_id": 4,
+      "input_spellings": [
+        "haastattelussa"
+      ],
+      "reference_lemma": "haastattelu",
+      "coverage": "both",
+      "set_relation": "overlapping",
+      "voikko": {
+        "candidates": [
+          "haastattelu"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "haastattelu",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Lt][Xp]haastattaa[X]haastat[Xj]ella[X]tel[Ln][Xj]u[X]u[Sine][Ny]ssa",
+            "candidate": "haastattelu",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "haastatella",
+          "haastattelu"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "haastatella"
+            ],
+            "pos": "VERB",
+            "raw": "[WORD_ID=haastatella][UPOS=VERB][DRV=U][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "haastatella",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "haastattelu"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=haastattelu][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "haastattelu",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "Tarhan",
+      "lemma": "tarha",
+      "case": "Gen",
+      "sentence_id": "bq02e-11677",
+      "token_id": 1,
+      "input_spellings": [
+        "Tarhan",
+        "tarhan"
+      ],
+      "reference_lemma": "tarha",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "tarha"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "tarha",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]tarha[X]tarh[Sg][Ny]an",
+            "candidate": "tarha",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "tarha"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "Tarha"
+            ],
+            "pos": "PROPN",
+            "raw": "[WORD_ID=Tarha][UPOS=PROPN][BLACKLIST=PROPN-BLOCKING][PROPER=GEO][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": "tarha",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "Tarha"
+            ],
+            "pos": "PROPN",
+            "raw": "[WORD_ID=Tarha][UPOS=PROPN][BLACKLIST=PROPN-BLOCKING][PROPER=ORG][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": "tarha",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "tarha"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=tarha][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": "tarha",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "Pankin",
+      "lemma": "pankki",
+      "case": "Gen",
+      "sentence_id": "mjtdn-9969",
+      "token_id": 1,
+      "input_spellings": [
+        "Pankin",
+        "pankin"
+      ],
+      "reference_lemma": "pankki",
+      "coverage": "both",
+      "set_relation": "overlapping",
+      "voikko": {
+        "candidates": [
+          "pankki"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "pankki",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]pankki[X]pank[Sg][Ny]in",
+            "candidate": "pankki",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "pa",
+          "pan",
+          "pankki"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "Pa"
+            ],
+            "pos": "PROPN",
+            "raw": "[WORD_ID=Pa][UPOS=PROPN][NUM=SG][CASE=GEN][CLIT=KIN][WEIGHT=0.000000]",
+            "candidate": "pa",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "Pan"
+            ],
+            "pos": "PROPN",
+            "raw": "[WORD_ID=Pan][UPOS=PROPN][PROPER=MISC][NUM=SG][CASE=NOM][CLIT=KIN][WEIGHT=0.000000]",
+            "candidate": "pan",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "Pankki"
+            ],
+            "pos": "PROPN",
+            "raw": "[WORD_ID=Pankki][UPOS=PROPN][BLACKLIST=PROPN-BLOCKING][PROPER=GEO][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": "pankki",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "pankki"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=pankki][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": "pankki",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "uskomuksen",
+      "lemma": "uskomus",
+      "case": "Gen",
+      "sentence_id": "crefu-10734",
+      "token_id": 5,
+      "input_spellings": [
+        "uskomuksen"
+      ],
+      "reference_lemma": "uskomus",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "uskomus"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "uskomus",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]uskomus[X]uskomu[Sg][Ny]ksen",
+            "candidate": "uskomus",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "uskomus"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "uskomus"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=uskomus][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": "uskomus",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "koulupäivän",
+      "lemma": "koulupäivä",
+      "case": "Gen",
+      "sentence_id": "tdf25-16801",
+      "token_id": 4,
+      "input_spellings": [
+        "koulupäivän"
+      ],
+      "reference_lemma": "koulupäivä",
+      "coverage": "omorfi_only",
+      "set_relation": "one_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "baseform": "koulupäivä",
+            "class": "nimisana",
+            "parts": [
+              "koulu",
+              "päivä"
+            ],
+            "raw": "[Ln][Ica][Ion][Xp]koulu[X]koulu[Sn][Ny][Bh][Bc][Ln][Xp]päivä[X]päiv[Sg][Ny]än",
+            "candidate": null,
+            "exclusion": "compound_split"
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "koulupäivä"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "koulu",
+              "päivä"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=koulu][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=päivä][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "koulupäivä"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=koulupäivä][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": "koulupäivä",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "arkkitehtuurin",
+      "lemma": "arkkitehtuuri",
+      "case": "Gen",
+      "sentence_id": "gqnej-8108",
+      "token_id": 6,
+      "input_spellings": [
+        "arkkitehtuurin"
+      ],
+      "reference_lemma": "arkkitehtuuri",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "arkkitehtuuri"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "arkkitehtuuri",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]arkkitehtuuri[X]arkkitehtuur[Sg][Ny]in",
+            "candidate": "arkkitehtuuri",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "arkkitehtuuri"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "arkkitehtuuri"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=arkkitehtuuri][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": "arkkitehtuuri",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "älyn",
+      "lemma": "äly",
+      "case": "Gen",
+      "sentence_id": "jv9ok-13514",
+      "token_id": 10,
+      "input_spellings": [
+        "älyn"
+      ],
+      "reference_lemma": "äly",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "äly"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "äly",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]äly[X]äly[Sg][Ny]n",
+            "candidate": "äly",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "äly"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "äly"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=äly][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": "äly",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "maailmassa",
+      "lemma": "maailma",
+      "case": "Ine",
+      "sentence_id": "u2gr3-5950",
+      "token_id": 11,
+      "input_spellings": [
+        "maailmassa"
+      ],
+      "reference_lemma": "maailma",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "maailma"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "maailma",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]maailma[X]maailma[Sine][Ny]ssa",
+            "candidate": "maailma",
+            "exclusion": null
+          },
+          {
+            "baseform": "maailma",
+            "class": "nimisana",
+            "parts": [
+              "maa",
+              "ilma"
+            ],
+            "raw": "[Ln][Ica][Xp]maa[X]maa[Sn][Ny][Bh][Bc][Ln][Xp]ilma[X]ilma[Sine][Ny]ssa",
+            "candidate": null,
+            "exclusion": "compound_split"
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "maailma"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "maa",
+              "ilma"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=maa][UPOS=NOUN][BLACKLIST=TOOSHORTFORCOMPOUND][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=ilma][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "maailma"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=maailma][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "maailma",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "luonnosuojelua",
+      "lemma": "luonnosuojelu",
+      "case": "Par",
+      "sentence_id": "lfd7k-6715",
+      "token_id": 5,
+      "input_spellings": [
+        "luonnosuojelua"
+      ],
+      "reference_lemma": "luonnosuojelu",
+      "coverage": "neither",
+      "set_relation": "both_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": []
+      },
+      "omorfi": {
+        "candidates": [],
+        "recognized_readings": []
+      }
+    },
+    {
+      "word": "paitaa",
+      "lemma": "paita",
+      "case": "Par",
+      "sentence_id": "oo4qa-1747",
+      "token_id": 3,
+      "input_spellings": [
+        "paitaa"
+      ],
+      "reference_lemma": "paita",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "paita"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "paita",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]paita[X]pait[Sp][Ny]aa",
+            "candidate": "paita",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "paita"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "paita"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=paita][UPOS=NOUN][NUM=SG][CASE=PAR][WEIGHT=0.000000]",
+            "candidate": "paita",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "ottoa",
+      "lemma": "otto",
+      "case": "Par",
+      "sentence_id": "gy8en-5633",
+      "token_id": 3,
+      "input_spellings": [
+        "ottoa"
+      ],
+      "reference_lemma": "otto",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "otto"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "otto",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]otto[X]otto[Sp][Ny]a",
+            "candidate": "otto",
+            "exclusion": null
+          },
+          {
+            "baseform": "otto",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Lt][Xp]ottaa[X]ot[Ln][Xj]to[X]to[Sp][Ny]a",
+            "candidate": "otto",
+            "exclusion": null
+          },
+          {
+            "baseform": "Otto",
+            "class": "etunimi",
+            "parts": [],
+            "raw": "[Lee][Xp]Otto[X]otto[Sp][Ny]a",
+            "candidate": "otto",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "otto"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "otto"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=otto][UPOS=NOUN][NUM=SG][CASE=PAR][WEIGHT=0.000000]",
+            "candidate": "otto",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "kilpailulajin",
+      "lemma": "kilpailulaji",
+      "case": "Gen",
+      "sentence_id": "rvgo7-10817",
+      "token_id": 3,
+      "input_spellings": [
+        "kilpailulajin"
+      ],
+      "reference_lemma": "kilpailulaji",
+      "coverage": "omorfi_only",
+      "set_relation": "one_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "baseform": "kilpailulaji",
+            "class": "nimisana",
+            "parts": [
+              "kilpailu",
+              "laji"
+            ],
+            "raw": "[Lt][Xp]kilpailla[X]kilpail[Ln][Xj]u[X]u[Sn][Ny][Bh][Bc][Ln][Xp]laji[X]laj[Sg][Ny]in",
+            "candidate": null,
+            "exclusion": "compound_split"
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "kilpailulaji"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "kilpailu",
+              "laji"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=kilpailu][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=laji][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "kilpailulaji"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=kilpailulaji][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": "kilpailulaji",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "näyttelijää",
+      "lemma": "näyttelijä",
+      "case": "Par",
+      "sentence_id": "dawt9-16544",
+      "token_id": 2,
+      "input_spellings": [
+        "näyttelijää"
+      ],
+      "reference_lemma": "näyttelijä",
+      "coverage": "both",
+      "set_relation": "overlapping",
+      "voikko": {
+        "candidates": [
+          "näyttelijä"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "näyttelijä",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Lt][Xp]näytellä[X]näytteli[Ln][Xj]jä[X][Sp][Ny]jää",
+            "candidate": "näyttelijä",
+            "exclusion": null
+          },
+          {
+            "baseform": "näyttelijä",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Lt][Xp]näyttää[X]näyt[Xj]ellä[X]teli[Ln][Xj]jä[X][Sp][Ny]jää",
+            "candidate": "näyttelijä",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "näytellä",
+          "näyttelijä"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "näytellä"
+            ],
+            "pos": "VERB",
+            "raw": "[WORD_ID=näytellä][UPOS=VERB][DRV=JA][NUM=SG][CASE=PAR][WEIGHT=0.000000]",
+            "candidate": "näytellä",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "näyttelijä"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=näyttelijä][UPOS=NOUN][NUM=SG][CASE=PAR][WEIGHT=0.000000]",
+            "candidate": "näyttelijä",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "yhteyden",
+      "lemma": "yhteys",
+      "case": "Gen",
+      "sentence_id": "gy8en-5633",
+      "token_id": 2,
+      "input_spellings": [
+        "yhteyden"
+      ],
+      "reference_lemma": "yhteys",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "yhteys"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "yhteys",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]yhteys[X]yhtey[Sg][Ny]den",
+            "candidate": "yhteys",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "yhteys"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "yhteys"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=yhteys][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": "yhteys",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "vettä",
+      "lemma": "vesi",
+      "case": "Par",
+      "sentence_id": "fkhc9-2233",
+      "token_id": 2,
+      "input_spellings": [
+        "vettä"
+      ],
+      "reference_lemma": "vesi",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "vesi"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "vesi",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Ica][Xp]vesi[X]ve[Sp][Ny]ttä",
+            "candidate": "vesi",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "vesi"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "vesi"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=vesi][UPOS=NOUN][NUM=SG][CASE=PAR][WEIGHT=0.000000]",
+            "candidate": "vesi",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "politiikan",
+      "lemma": "politiikka",
+      "case": "Gen",
+      "sentence_id": "amsz4-14228",
+      "token_id": 3,
+      "input_spellings": [
+        "politiikan"
+      ],
+      "reference_lemma": "politiikka",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "politiikka"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "politiikka",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]politiikka[X]politiik[Sg][Ny]an",
+            "candidate": "politiikka",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "politiikka"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "politiikka"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=politiikka][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": "politiikka",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "helteessä",
+      "lemma": "helle",
+      "case": "Ine",
+      "sentence_id": "ndeaz-11529",
+      "token_id": 3,
+      "input_spellings": [
+        "helteessä"
+      ],
+      "reference_lemma": "helle",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "helle"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "helle",
+            "class": "nimisana_laatusana",
+            "parts": [],
+            "raw": "[Lnl][Xp]helle[X]heltee[Sine][Ny]ssä",
+            "candidate": "helle",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "helle"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "helle"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=helle][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "helle",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "vertailun",
+      "lemma": "vertailu",
+      "case": "Gen",
+      "sentence_id": "aq1hi-4844",
+      "token_id": 4,
+      "input_spellings": [
+        "vertailun"
+      ],
+      "reference_lemma": "vertailu",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "vertailu"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "vertailu",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Lt][Xp]verrata[X]vertail[Xj]la[X][Ln][Xj]u[X]u[Sg][Ny]n",
+            "candidate": "vertailu",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "vertailu"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "vertailu"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=vertailu][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": "vertailu",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "omakotialueen",
+      "lemma": "omakotialue",
+      "case": "Gen",
+      "sentence_id": "dm1uo-8780",
+      "token_id": 4,
+      "input_spellings": [
+        "omakotialueen"
+      ],
+      "reference_lemma": "omakotialue",
+      "coverage": "omorfi_only",
+      "set_relation": "one_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "baseform": "omakotialue",
+            "class": "nimisana",
+            "parts": [
+              "oma",
+              "koti",
+              "alue"
+            ],
+            "raw": "[Lnl][Xp]oma[X]om[Sn][Ny]a[Bh][Bc][Ln][Xp]koti[X]kot[Sn][Ny]i[Bh][Bc][Ln][Xp]alue[X]alue[Sg][Ny]en",
+            "candidate": null,
+            "exclusion": "compound_split"
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "omakotialue"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "oma",
+              "koti",
+              "alue"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=oma][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=koti][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=alue][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "oma",
+              "kotialue"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=oma][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=kotialue][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "omakoti-",
+              "alue"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=omakoti-][UPOS=NOUN][BOUNDARY=COMPOUND][WORD_ID=alue][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "omakotialue"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=omakotialue][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": "omakotialue",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "ajoitukseen",
+      "lemma": "ajoitus",
+      "case": "Ill",
+      "sentence_id": "x9hju-3136",
+      "token_id": 6,
+      "input_spellings": [
+        "ajoitukseen"
+      ],
+      "reference_lemma": "ajoitus",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "ajoitus"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "ajoitus",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Lt][Xp]ajoittaa[X]ajoit[Ln][Xj]us[X]u[Sill][Ny]kseen",
+            "candidate": "ajoitus",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "ajoitus"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "ajoitus"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=ajoitus][UPOS=NOUN][NUM=SG][CASE=ILL][WEIGHT=0.000000]",
+            "candidate": "ajoitus",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "kilpikonnapunkkilajia",
+      "lemma": "kilpikonnapunkkilaji",
+      "case": "Par",
+      "sentence_id": "iswqo-9860",
+      "token_id": 2,
+      "input_spellings": [
+        "kilpikonnapunkkilajia"
+      ],
+      "reference_lemma": "kilpikonnapunkkilaji",
+      "coverage": "neither",
+      "set_relation": "both_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "baseform": "kilpikonnapunkkilaji",
+            "class": "nimisana",
+            "parts": [
+              "kilpi",
+              "konna",
+              "punkki",
+              "laji"
+            ],
+            "raw": "[Ln][Xp]kilpi[X]kilp[Sn][Ny]i[Bh][Bc][Ln][Xp]konna[X]konn[Sn][Ny]a[Bh][Bc][Ln][Xp]punkki[X]punkk[Sn][Ny]i[Bh][Bc][Ln][Xp]laji[X]laj[Sp][Ny]ia",
+            "candidate": null,
+            "exclusion": "compound_split"
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "kilpi",
+              "konna",
+              "punkki",
+              "laji"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=kilpi][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=konna][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=punkki][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=laji][UPOS=NOUN][NUM=SG][CASE=PAR][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "kilpikonna",
+              "punkki",
+              "laji"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=kilpikonna][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=punkki][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=laji][UPOS=NOUN][NUM=SG][CASE=PAR][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          }
+        ]
+      }
+    },
+    {
+      "word": "seinän",
+      "lemma": "seinä",
+      "case": "Gen",
+      "sentence_id": "fj8qz-3166",
+      "token_id": 11,
+      "input_spellings": [
+        "seinän"
+      ],
+      "reference_lemma": "seinä",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "seinä"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "seinä",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]seinä[X]sein[Sg][Ny]än",
+            "candidate": "seinä",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "seinä"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "seinä"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=seinä][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": "seinä",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "keskuslukitusta",
+      "lemma": "keskuslukitus",
+      "case": "Par",
+      "sentence_id": "yv123-13140",
+      "token_id": 2,
+      "input_spellings": [
+        "keskuslukitusta"
+      ],
+      "reference_lemma": "keskuslukitus",
+      "coverage": "omorfi_only",
+      "set_relation": "one_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "baseform": "keskuslukittu",
+            "class": "laatusana",
+            "parts": [
+              "keskus",
+              "lukittu"
+            ],
+            "raw": "[Ln][Ion][Xp]keskus[X]kesku[Sn][Ny]s[Bh][Bc][Lt][Xp]lukita[X]luki[Ll][Rt]t[Xj]tu[X]u[Sela][Ny]sta",
+            "candidate": null,
+            "exclusion": "compound_split"
+          },
+          {
+            "baseform": "keskuslukitus",
+            "class": "nimisana",
+            "parts": [
+              "keskus",
+              "lukitus"
+            ],
+            "raw": "[Ln][Ion][Xp]keskus[X]kesku[Sn][Ny]s[Bh][Bc][Ln][Xp]lukitus[X]lukitu[Sp][Ny]sta",
+            "candidate": null,
+            "exclusion": "compound_split"
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "keskuslukitus"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "keskus",
+              "lukittu"
+            ],
+            "pos": "ADJ",
+            "raw": "[WORD_ID=keskus][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=lukittu][UPOS=ADJ][CMP=POS][NUM=SG][CASE=ELA][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "keskus",
+              "lukitus"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=keskus][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=lukitus][UPOS=NOUN][NUM=SG][CASE=PAR][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "keskuslukitus"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=keskuslukitus][UPOS=NOUN][NUM=SG][CASE=PAR][WEIGHT=0.000000]",
+            "candidate": "keskuslukitus",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "väliäkös",
+      "lemma": "väli",
+      "case": "Par",
+      "sentence_id": "x37l5-6820",
+      "token_id": 5,
+      "input_spellings": [
+        "väliäkös"
+      ],
+      "reference_lemma": "väli",
+      "coverage": "both",
+      "set_relation": "overlapping",
+      "voikko": {
+        "candidates": [
+          "väli"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "väli",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]väli[X]väl[Sp][Ny]iä[Fko][Ef]kös",
+            "candidate": "väli",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "väli",
+          "väliä"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "väli"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=väli][UPOS=NOUN][NUM=SG][CASE=PAR][CLIT=KO][CLIT=S][WEIGHT=0.000000]",
+            "candidate": "väli",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "väliä"
+            ],
+            "pos": "ADV",
+            "raw": "[WORD_ID=väliä][UPOS=ADV][CLIT=KO][CLIT=S][WEIGHT=0.000000]",
+            "candidate": "väliä",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "rahan",
+      "lemma": "raha",
+      "case": "Gen",
+      "sentence_id": "jpury-3835",
+      "token_id": 1,
+      "input_spellings": [
+        "rahan"
+      ],
+      "reference_lemma": "raha",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "raha"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "raha",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]raha[X]rah[Sg][Ny]an",
+            "candidate": "raha",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "raha"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "raha"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=raha][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": "raha",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "avainnipun",
+      "lemma": "avainnippu",
+      "case": "Gen",
+      "sentence_id": "aljri-6322",
+      "token_id": 13,
+      "input_spellings": [
+        "avainnipun"
+      ],
+      "reference_lemma": "avainnippu",
+      "coverage": "omorfi_only",
+      "set_relation": "one_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "baseform": "avainnippu",
+            "class": "nimisana",
+            "parts": [
+              "avain",
+              "nippu"
+            ],
+            "raw": "[Ln][Xp]avain[X]avain[Sn][Ny][Bh][Bc][Ln][Xp]nippu[X]nipu[Sg][Ny]n",
+            "candidate": null,
+            "exclusion": "compound_split"
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "avainnippu"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "avain",
+              "nippu"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=avain][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=nippu][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "avainnippu"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=avainnippu][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": "avainnippu",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "Kierrätyksen",
+      "lemma": "kierrätys",
+      "case": "Gen",
+      "sentence_id": "th13f-9130",
+      "token_id": 1,
+      "input_spellings": [
+        "Kierrätyksen",
+        "kierrätyksen"
+      ],
+      "reference_lemma": "kierrätys",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "kierrätys"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "kierrätys",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Lt][Xp]kierrättää[X]kierrät[Ln][Xj]ys[X]y[Sg][Ny]ksen",
+            "candidate": "kierrätys",
+            "exclusion": null
+          },
+          {
+            "baseform": "kierrätys",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]kierrätys[X]kierräty[Sg][Ny]ksen",
+            "candidate": "kierrätys",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "kierrätys"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "kierrätys"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=kierrätys][UPOS=NOUN][NUM=SG][CASE=GEN][WEIGHT=0.000000]",
+            "candidate": "kierrätys",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "juttuu",
+      "lemma": "juttu",
+      "case": "Par",
+      "sentence_id": "sr4zs-9546",
+      "token_id": 59,
+      "input_spellings": [
+        "juttuu"
+      ],
+      "reference_lemma": "juttu",
+      "coverage": "neither",
+      "set_relation": "both_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": []
+      },
+      "omorfi": {
+        "candidates": [],
+        "recognized_readings": []
+      }
+    },
+    {
+      "word": "syntymäkunnassa",
+      "lemma": "syntymäkunta",
+      "case": "Ine",
+      "sentence_id": "died8-9395",
+      "token_id": 7,
+      "input_spellings": [
+        "syntymäkunnassa"
+      ],
+      "reference_lemma": "syntymäkunta",
+      "coverage": "neither",
+      "set_relation": "both_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "baseform": "syntymäkunta",
+            "class": "nimisana",
+            "parts": [
+              "syntymä",
+              "kunta"
+            ],
+            "raw": "[Ln][Xp]syntymä[X]syntym[Sn][Ny]ä[Bh][Bc][Ln][Xp]kunta[X]kunna[Sine][Ny]ssa",
+            "candidate": null,
+            "exclusion": "compound_split"
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "syntymä",
+              "kunta"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=syntymä][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=kunta][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          }
+        ]
+      }
+    },
+    {
+      "word": "tuoteselosteessa",
+      "lemma": "tuoteseloste",
+      "case": "Ine",
+      "sentence_id": "ekzdq-3236",
+      "token_id": 3,
+      "input_spellings": [
+        "tuoteselosteessa"
+      ],
+      "reference_lemma": "tuoteseloste",
+      "coverage": "omorfi_only",
+      "set_relation": "one_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "baseform": "tuoteseloste",
+            "class": "nimisana",
+            "parts": [
+              "tuote",
+              "seloste"
+            ],
+            "raw": "[Ln][Xp]tuote[X]tuote[Sn][Ny][Bh][Bc][Ln][Xp]seloste[X]selostee[Sine][Ny]ssa",
+            "candidate": null,
+            "exclusion": "compound_split"
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "tuoteseloste"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "tuote",
+              "seloste"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=tuote][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=seloste][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "tuoteseloste"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=tuoteseloste][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "tuoteseloste",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "painetta",
+      "lemma": "paine",
+      "case": "Par",
+      "sentence_id": "ll8gq-12635",
+      "token_id": 4,
+      "input_spellings": [
+        "painetta"
+      ],
+      "reference_lemma": "paine",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "paine"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "paine",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]paine[X]paine[Sp][Ny]tta",
+            "candidate": "paine",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "paine"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "paine"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=paine][UPOS=NOUN][NUM=SG][CASE=PAR][WEIGHT=0.000000]",
+            "candidate": "paine",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "vuodessa",
+      "lemma": "vuosi",
+      "case": "Ine",
+      "sentence_id": "jr3c8-9704",
+      "token_id": 7,
+      "input_spellings": [
+        "vuodessa"
+      ],
+      "reference_lemma": "vuosi",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "vuosi"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "vuosi",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]vuosi[X]vuode[Sine][Ny]ssa",
+            "candidate": "vuosi",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "vuosi"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "vuosi"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=vuosi][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "vuosi",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "leikkiä",
+      "lemma": "leikki",
+      "case": "Par",
+      "sentence_id": "s8irt-16831",
+      "token_id": 5,
+      "input_spellings": [
+        "leikkiä"
+      ],
+      "reference_lemma": "leikki",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "leikki",
+          "leikkiä"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "leikki",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]leikki[X]leikk[Sp][Ny]iä",
+            "candidate": "leikki",
+            "exclusion": null
+          },
+          {
+            "baseform": "leikkiä",
+            "class": "teonsana",
+            "parts": [],
+            "raw": "[Lt][Xp]leikkiä[X]leikki[Tn1][Eb]ä",
+            "candidate": "leikkiä",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "leikki",
+          "leikkiä"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "leikkiä"
+            ],
+            "pos": "VERB",
+            "raw": "[WORD_ID=leikkiä][UPOS=VERB][VOICE=ACT][INF=A][NUM=SG][CASE=LAT][WEIGHT=0.000000]",
+            "candidate": "leikkiä",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "leikkiä"
+            ],
+            "pos": "VERB",
+            "raw": "[WORD_ID=leikkiä][UPOS=VERB][VOICE=ACT][INF=A][NUM=PL][CASE=LAT][WEIGHT=0.000000]",
+            "candidate": "leikkiä",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "leikki"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=leikki][UPOS=NOUN][NUM=SG][CASE=PAR][WEIGHT=0.000000]",
+            "candidate": "leikki",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "sponsorointiin",
+      "lemma": "sponsorointi",
+      "case": "Ill",
+      "sentence_id": "wiylf-4415",
+      "token_id": 4,
+      "input_spellings": [
+        "sponsorointiin"
+      ],
+      "reference_lemma": "sponsorointi",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "sponsorointi"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "sponsorointi",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Lt][Xp]sponsoroida[X]sponsoroi[Ln]n[Xj]ti[X]t[Sill][Ny]iin",
+            "candidate": "sponsorointi",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "sponsorointi"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "sponsorointi"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=sponsorointi][UPOS=NOUN][NUM=SG][CASE=ILL][WEIGHT=0.000000]",
+            "candidate": "sponsorointi",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "omakotitaloon",
+      "lemma": "omakotitalo",
+      "case": "Ill",
+      "sentence_id": "acp3f-15368.2",
+      "token_id": 5,
+      "input_spellings": [
+        "omakotitaloon"
+      ],
+      "reference_lemma": "omakotitalo",
+      "coverage": "omorfi_only",
+      "set_relation": "one_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "baseform": "omakotitalo",
+            "class": "nimisana",
+            "parts": [
+              "oma",
+              "koti",
+              "talo"
+            ],
+            "raw": "[Lnl][Xp]oma[X]om[Sn][Ny]a[Bh][Bc][Ln][Xp]koti[X]kot[Sn][Ny]i[Bh][Bc][Ln][Ica][Xp]talo[X]taloo[Sill][Ny]n",
+            "candidate": null,
+            "exclusion": "compound_split"
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "omakotitalo"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "oma",
+              "koti",
+              "talo"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=oma][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=koti][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=talo][UPOS=NOUN][NUM=SG][CASE=ILL][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "oma",
+              "kotitalo"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=oma][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=kotitalo][UPOS=NOUN][NUM=SG][CASE=ILL][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "omakoti-",
+              "talo"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=omakoti-][UPOS=NOUN][BOUNDARY=COMPOUND][WORD_ID=talo][UPOS=NOUN][NUM=SG][CASE=ILL][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "omakotitalo"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=omakotitalo][UPOS=NOUN][NUM=SG][CASE=ILL][WEIGHT=0.000000]",
+            "candidate": "omakotitalo",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "Jouluun",
+      "lemma": "joulu",
+      "case": "Ill",
+      "sentence_id": "ol7un-14455",
+      "token_id": 1,
+      "input_spellings": [
+        "Jouluun",
+        "jouluun"
+      ],
+      "reference_lemma": "joulu",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "joulu"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "joulu",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]joulu[X]jouluu[Sill][Ny]n",
+            "candidate": "joulu",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "joulu"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "joulu"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=joulu][UPOS=NOUN][NUM=SG][CASE=ILL][WEIGHT=0.000000]",
+            "candidate": "joulu",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "ammattikouluun",
+      "lemma": "ammattikoulu",
+      "case": "Ill",
+      "sentence_id": "vbtxs-5839",
+      "token_id": 4,
+      "input_spellings": [
+        "ammattikouluun"
+      ],
+      "reference_lemma": "ammattikoulu",
+      "coverage": "omorfi_only",
+      "set_relation": "one_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "baseform": "ammattikoulu",
+            "class": "nimisana",
+            "parts": [
+              "ammatti",
+              "koulu"
+            ],
+            "raw": "[Ln][Xp]ammatti[X]ammatt[Sn][Ny]i[Bh][Bc][Ln][Ica][Ion][Xp]koulu[X]kouluu[Sill][Ny]n",
+            "candidate": null,
+            "exclusion": "compound_split"
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "ammattikoulu"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "ammatti",
+              "koulu"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=ammatti][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=koulu][UPOS=NOUN][NUM=SG][CASE=ILL][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "ammatti-",
+              "koulu"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=ammatti-][UPOS=NOUN][BOUNDARY=COMPOUND][WORD_ID=koulu][UPOS=NOUN][NUM=SG][CASE=ILL][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "ammattikoulu"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=ammattikoulu][UPOS=NOUN][NUM=SG][CASE=ILL][WEIGHT=0.000000]",
+            "candidate": "ammattikoulu",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "ennätystehtailuun",
+      "lemma": "ennätystehtailu",
+      "case": "Ill",
+      "sentence_id": "khj4w-7657",
+      "token_id": 2,
+      "input_spellings": [
+        "ennätystehtailuun"
+      ],
+      "reference_lemma": "ennätystehtailu",
+      "coverage": "neither",
+      "set_relation": "both_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "baseform": "ennätystehtailu",
+            "class": "nimisana",
+            "parts": [
+              "ennätys",
+              "tehtailu"
+            ],
+            "raw": "[Lt][Xp]ennättää[X]ennät[Ln][Xj]ys[X]y[Sn][Ny]s[Bh][Bc][Lt][Xp]tehtailla[X]tehtail[Ln][Xj]u[X]uu[Sill][Ny]n",
+            "candidate": null,
+            "exclusion": "compound_split"
+          },
+          {
+            "baseform": "ennätystehtailu",
+            "class": "nimisana",
+            "parts": [
+              "ennätys",
+              "tehtailu"
+            ],
+            "raw": "[Ln][Xp]ennätys[X]ennäty[Sn][Ny]s[Bh][Bc][Lt][Xp]tehtailla[X]tehtail[Ln][Xj]u[X]uu[Sill][Ny]n",
+            "candidate": null,
+            "exclusion": "compound_split"
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "ennätys",
+              "tehtailu"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=ennätys][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=tehtailu][UPOS=NOUN][NUM=SG][CASE=ILL][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          }
+        ]
+      }
+    },
+    {
+      "word": "apumiestä",
+      "lemma": "apumies",
+      "case": "Par",
+      "sentence_id": "tj48c-12542",
+      "token_id": 10,
+      "input_spellings": [
+        "apumiestä"
+      ],
+      "reference_lemma": "apumies",
+      "coverage": "omorfi_only",
+      "set_relation": "one_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "baseform": "apumies",
+            "class": "nimisana",
+            "parts": [
+              "apu",
+              "mies"
+            ],
+            "raw": "[Ln][Xp]apu[X]apu[Sn][Ny][Bh][Bc][Ln][Xp]mies[X]mies[Sp][Ny]tä",
+            "candidate": null,
+            "exclusion": "compound_split"
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "apumies"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "apu",
+              "mies"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=apu][UPOS=NOUN][BLACKLIST=TOOSHORTFORCOMPOUND][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=mies][UPOS=NOUN][NUM=SG][CASE=PAR][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "apumies"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=apumies][UPOS=NOUN][NUM=SG][CASE=PAR][WEIGHT=0.000000]",
+            "candidate": "apumies",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "päätänsä",
+      "lemma": "pää",
+      "case": "Par",
+      "sentence_id": "bejur-7411",
+      "token_id": 9,
+      "input_spellings": [
+        "päätänsä"
+      ],
+      "reference_lemma": "pää",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "pää"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "pää",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Ica][Xp]pää[X]pää[Sp][Ny]tä[O3]nsä",
+            "candidate": "pää",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "pää"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "pää"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=pää][UPOS=NOUN][BLACKLIST=TOOSHORTFORCOMPOUND][NUM=SG][CASE=PAR][POSS=3][WEIGHT=0.000000]",
+            "candidate": "pää",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "merkitystä",
+      "lemma": "merkitys",
+      "case": "Par",
+      "sentence_id": "dbe68-10608",
+      "token_id": 6,
+      "input_spellings": [
+        "merkitystä"
+      ],
+      "reference_lemma": "merkitys",
+      "coverage": "both",
+      "set_relation": "overlapping",
+      "voikko": {
+        "candidates": [
+          "merkitty",
+          "merkitys"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "merkitys",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]merkitys[X]merkity[Sp][Ny]stä",
+            "candidate": "merkitys",
+            "exclusion": null
+          },
+          {
+            "baseform": "merkitty",
+            "class": "laatusana",
+            "parts": [],
+            "raw": "[Lt][Xp]merkitä[X]merki[Ll][Rt]t[Xj]ty[X]y[Sela][Ny]stä",
+            "candidate": "merkitty",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "merkitty",
+          "merkitys",
+          "merkitä"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "merkitä"
+            ],
+            "pos": "VERB",
+            "raw": "[WORD_ID=merkitä][UPOS=VERB][VOICE=PSS][PCP=NUT][CMP=POS][NUM=SG][CASE=ELA][WEIGHT=0.000000]",
+            "candidate": "merkitä",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "merkitty"
+            ],
+            "pos": "ADJ",
+            "raw": "[WORD_ID=merkitty][UPOS=ADJ][CMP=POS][NUM=SG][CASE=ELA][WEIGHT=0.000000]",
+            "candidate": "merkitty",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "merkitys"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=merkitys][UPOS=NOUN][NUM=SG][CASE=PAR][WEIGHT=0.000000]",
+            "candidate": "merkitys",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "päivää",
+      "lemma": "päivä",
+      "case": "Par",
+      "sentence_id": "ljgpq-2549",
+      "token_id": 9,
+      "input_spellings": [
+        "päivää"
+      ],
+      "reference_lemma": "päivä",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "päivä",
+          "päivätä"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "päivätä",
+            "class": "teonsana",
+            "parts": [],
+            "raw": "[Lt][Xp]päivätä[X]päivä[Tt][Ap][P3][Ny][Eb]ä",
+            "candidate": "päivätä",
+            "exclusion": null
+          },
+          {
+            "baseform": "päivä",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]päivä[X]päiv[Sp][Ny]ää",
+            "candidate": "päivä",
+            "exclusion": null
+          },
+          {
+            "baseform": "Päivä",
+            "class": "etunimi",
+            "parts": [],
+            "raw": "[Lee][Xp]Päivä[X]päiv[Sp][Ny]ää",
+            "candidate": "päivä",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "päivä",
+          "päivätä"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "päivä"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=päivä][UPOS=NOUN][NUM=SG][CASE=PAR][WEIGHT=0.000000]",
+            "candidate": "päivä",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "päivätä"
+            ],
+            "pos": "VERB",
+            "raw": "[WORD_ID=päivätä][UPOS=VERB][VOICE=ACT][MOOD=IMPV][PERS=SG2][WEIGHT=0.000000]",
+            "candidate": "päivätä",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "päivätä"
+            ],
+            "pos": "VERB",
+            "raw": "[WORD_ID=päivätä][UPOS=VERB][VOICE=ACT][MOOD=INDV][TENSE=PRESENT][PERS=SG3][WEIGHT=0.000000]",
+            "candidate": "päivätä",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "päivätä"
+            ],
+            "pos": "VERB",
+            "raw": "[WORD_ID=päivätä][UPOS=VERB][VOICE=ACT][MOOD=INDV][TENSE=PRESENT][PERS=SG0][WEIGHT=0.000000]",
+            "candidate": "päivätä",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "päivätä"
+            ],
+            "pos": "VERB",
+            "raw": "[WORD_ID=päivätä][UPOS=VERB][VOICE=ACT][MOOD=INDV][TENSE=PRESENT][NEG=CON][WEIGHT=0.000000]",
+            "candidate": "päivätä",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "työntekoon",
+      "lemma": "työnteko",
+      "case": "Ill",
+      "sentence_id": "e09fx-4066",
+      "token_id": 7,
+      "input_spellings": [
+        "työntekoon"
+      ],
+      "reference_lemma": "työnteko",
+      "coverage": "omorfi_only",
+      "set_relation": "one_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "baseform": "työnteko",
+            "class": "nimisana",
+            "parts": [
+              "työ",
+              "teko"
+            ],
+            "raw": "[Ln][Xp]työ[X]työ[Sg][Ny]n[Bh][Bc][Ln][Xp]teko[X]tekoo[Sill][Ny]n",
+            "candidate": null,
+            "exclusion": "compound_split"
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "työnteko"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "työ",
+              "teko"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=työ][UPOS=NOUN][BLACKLIST=TOOSHORTFORCOMPOUND][NUM=SG][CASE=GEN][BOUNDARY=COMPOUND][WORD_ID=teko][UPOS=NOUN][NUM=SG][CASE=ILL][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "työnteko"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=työnteko][UPOS=NOUN][NUM=SG][CASE=ILL][WEIGHT=0.000000]",
+            "candidate": "työnteko",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "tilanteessa",
+      "lemma": "tilanne",
+      "case": "Ine",
+      "sentence_id": "gzn2i-6166",
+      "token_id": 5,
+      "input_spellings": [
+        "tilanteessa"
+      ],
+      "reference_lemma": "tilanne",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "tilanne"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "tilanne",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]tilanne[X]tilantee[Sine][Ny]ssa",
+            "candidate": "tilanne",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "tilanne"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "tilanne"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=tilanne][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "tilanne",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "Maajoukkueessa",
+      "lemma": "maajoukkue",
+      "case": "Ine",
+      "sentence_id": "l5cvx-7865",
+      "token_id": 1,
+      "input_spellings": [
+        "Maajoukkueessa",
+        "maajoukkueessa"
+      ],
+      "reference_lemma": "maajoukkue",
+      "coverage": "omorfi_only",
+      "set_relation": "one_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "baseform": "maajoukkue",
+            "class": "nimisana",
+            "parts": [
+              "maa",
+              "joukkue"
+            ],
+            "raw": "[Ln][Ica][Xp]maa[X]maa[Sn][Ny][Bh][Bc][Ln][Xp]joukkue[X]joukkuee[Sine][Ny]ssa",
+            "candidate": null,
+            "exclusion": "compound_split"
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "maajoukkue"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "Maajoukkue"
+            ],
+            "pos": "PROPN",
+            "raw": "[WORD_ID=Maajoukkue][UPOS=PROPN][BLACKLIST=PROPN-BLOCKING][PROPER=CULTGRP][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "maajoukkue",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "maa",
+              "joukkue"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=maa][UPOS=NOUN][BLACKLIST=TOOSHORTFORCOMPOUND][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=joukkue][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "maajoukkue"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=maajoukkue][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "maajoukkue",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "hoitoon",
+      "lemma": "hoito",
+      "case": "Ill",
+      "sentence_id": "jf86n-9865",
+      "token_id": 6,
+      "input_spellings": [
+        "hoitoon"
+      ],
+      "reference_lemma": "hoito",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "hoito"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "hoito",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Lt][Xp]hoitaa[X]hoi[Ln][Xj]to[X]too[Sill][Ny]n",
+            "candidate": "hoito",
+            "exclusion": null
+          },
+          {
+            "baseform": "hoito",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]hoito[X]hoitoo[Sill][Ny]n",
+            "candidate": "hoito",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "hoito"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "hoito"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=hoito][UPOS=NOUN][NUM=SG][CASE=ILL][WEIGHT=0.000000]",
+            "candidate": "hoito",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "hetkessä",
+      "lemma": "hetki",
+      "case": "Ine",
+      "sentence_id": "pf8rz-11559",
+      "token_id": 3,
+      "input_spellings": [
+        "hetkessä"
+      ],
+      "reference_lemma": "hetki",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "hetki"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "hetki",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]hetki[X]hetke[Sine][Ny]ssä",
+            "candidate": "hetki",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "hetki"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "hetki"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=hetki][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "hetki",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "mikroistumiskilvassa",
+      "lemma": "mikroistumiskilpa",
+      "case": "Ine",
+      "sentence_id": "p5xds-10402",
+      "token_id": 9,
+      "input_spellings": [
+        "mikroistumiskilvassa"
+      ],
+      "reference_lemma": "mikroistumiskilpa",
+      "coverage": "neither",
+      "set_relation": "both_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "baseform": "mikroistumiskilpa",
+            "class": "nimisana",
+            "parts": [
+              "mikro",
+              "istua",
+              "kilpa"
+            ],
+            "raw": "[Ln][Xp]mikro[X]mikro[Sn][Ny][Bh][Bc][Lt][Xp]istua[X]istu[Tn4]mis[Bh][Bc][Ln][Xp]kilpa[X]kilva[Sine][Ny]ssa",
+            "candidate": null,
+            "exclusion": "compound_split"
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "mikro",
+              "istuminen",
+              "kilpa"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=mikro][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=istuminen][UPOS=NOUN][DRV=S][BOUNDARY=COMPOUND][WORD_ID=kilpa][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "mikro-",
+              "istuminen",
+              "kilpa"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=mikro-][UPOS=NOUN][BOUNDARY=COMPOUND][WORD_ID=istuminen][UPOS=NOUN][DRV=S][BOUNDARY=COMPOUND][WORD_ID=kilpa][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          }
+        ]
+      }
+    },
+    {
+      "word": "jalakaan",
+      "lemma": "jalka",
+      "case": "Ill",
+      "sentence_id": "oiecq-6899",
+      "token_id": 18,
+      "input_spellings": [
+        "jalakaan"
+      ],
+      "reference_lemma": "jalka",
+      "coverage": "neither",
+      "set_relation": "both_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": []
+      },
+      "omorfi": {
+        "candidates": [],
+        "recognized_readings": []
+      }
+    },
+    {
+      "word": "kansanmurhaan",
+      "lemma": "kansanmurha",
+      "case": "Ill",
+      "sentence_id": "g8u6d-13677",
+      "token_id": 10,
+      "input_spellings": [
+        "kansanmurhaan"
+      ],
+      "reference_lemma": "kansanmurha",
+      "coverage": "omorfi_only",
+      "set_relation": "one_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "baseform": "kansanmurha",
+            "class": "nimisana",
+            "parts": [
+              "kansa",
+              "murha"
+            ],
+            "raw": "[Ln][Xp]kansa[X]kans[Sg][Ny]an[Bh][Bc][Ln][Xp]murha[X]murh[Sill][Ny]aan",
+            "candidate": null,
+            "exclusion": "compound_split"
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "kansanmurha"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "kansa",
+              "murha"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=kansa][UPOS=NOUN][NUM=SG][CASE=GEN][BOUNDARY=COMPOUND][WORD_ID=murha][UPOS=NOUN][NUM=SG][CASE=ILL][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "kansanmurha"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=kansanmurha][UPOS=NOUN][NUM=SG][CASE=ILL][WEIGHT=0.000000]",
+            "candidate": "kansanmurha",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "numerossa",
+      "lemma": "numero",
+      "case": "Ine",
+      "sentence_id": "yjkrv-16221",
+      "token_id": 9,
+      "input_spellings": [
+        "numerossa"
+      ],
+      "reference_lemma": "numero",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "numero"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "numero",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]numero[X]numero[Sine][Ny]ssa",
+            "candidate": "numero",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "numero"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "numero"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=numero][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "numero",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "meiningissä",
+      "lemma": "meininki",
+      "case": "Ine",
+      "sentence_id": "b950o-1047",
+      "token_id": 5,
+      "input_spellings": [
+        "meiningissä"
+      ],
+      "reference_lemma": "meininki",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "meininki"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "meininki",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]meininki[X]meiningi[Sine][Ny]ssä",
+            "candidate": "meininki",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "meininki"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "meininki"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=meininki][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "meininki",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "vastuussa",
+      "lemma": "vastuu",
+      "case": "Ine",
+      "sentence_id": "rw9f5-14064",
+      "token_id": 9,
+      "input_spellings": [
+        "vastuussa"
+      ],
+      "reference_lemma": "vastuu",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "vastuu"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "vastuu",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]vastuu[X]vastuu[Sine][Ny]ssa",
+            "candidate": "vastuu",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "vastuu"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "vastuu"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=vastuu][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "vastuu",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "asiaan",
+      "lemma": "asia",
+      "case": "Ill",
+      "sentence_id": "pzdt3-3112",
+      "token_id": 5,
+      "input_spellings": [
+        "asiaan"
+      ],
+      "reference_lemma": "asia",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "asia"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "asia",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]asia[X]asiaa[Sill][Ny]n",
+            "candidate": "asia",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "asia"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "asia"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=asia][UPOS=NOUN][NUM=SG][CASE=ILL][WEIGHT=0.000000]",
+            "candidate": "asia",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "Kotimaassa",
+      "lemma": "kotimaa",
+      "case": "Ine",
+      "sentence_id": "kkuni-3418",
+      "token_id": 1,
+      "input_spellings": [
+        "Kotimaassa",
+        "kotimaassa"
+      ],
+      "reference_lemma": "kotimaa",
+      "coverage": "omorfi_only",
+      "set_relation": "one_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "baseform": "kotimaa",
+            "class": "nimisana",
+            "parts": [
+              "koti",
+              "maa"
+            ],
+            "raw": "[Ln][Xp]koti[X]kot[Sn][Ny]i[Bh][Bc][Ln][Ica][Xp]maa[X]maa[Sine][Ny]ssa",
+            "candidate": null,
+            "exclusion": "compound_split"
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "kotimaa"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "Kotimaa"
+            ],
+            "pos": "PROPN",
+            "raw": "[WORD_ID=Kotimaa][UPOS=PROPN][BLACKLIST=PROPN-BLOCKING][PROPER=GEO][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "kotimaa",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "koti",
+              "maa"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=koti][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=maa][UPOS=NOUN][BLACKLIST=TOOSHORTFORCOMPOUND][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "kotimaa"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=kotimaa][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "kotimaa",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "selkääni",
+      "lemma": "selkä",
+      "case": "Ill",
+      "sentence_id": "r5qcl-6055",
+      "token_id": 3,
+      "input_spellings": [
+        "selkääni"
+      ],
+      "reference_lemma": "selkä",
+      "coverage": "both",
+      "set_relation": "overlapping",
+      "voikko": {
+        "candidates": [
+          "selkä"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "selkä",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Ica][Xp]selkä[X]selk[Sp][Ny]ää[O1y]ni",
+            "candidate": "selkä",
+            "exclusion": null
+          },
+          {
+            "baseform": "selkä",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Ica][Xp]selkä[X]selk[Sill][Ny]ää[O1y]ni",
+            "candidate": "selkä",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "selkä",
+          "selkään"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "selkä"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=selkä][UPOS=NOUN][NUM=SG][CASE=ILL][POSS=SG1][WEIGHT=0.000000]",
+            "candidate": "selkä",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "selkä"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=selkä][UPOS=NOUN][NUM=SG][CASE=PAR][POSS=SG1][WEIGHT=0.000000]",
+            "candidate": "selkä",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "selkään"
+            ],
+            "pos": "ADP",
+            "raw": "[WORD_ID=selkään][UPOS=ADP][ADPTYPE=POST][POSS=SG1][WEIGHT=0.000000]",
+            "candidate": "selkään",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "paniikkiin",
+      "lemma": "paniikki",
+      "case": "Ill",
+      "sentence_id": "a6nyb-8591",
+      "token_id": 3,
+      "input_spellings": [
+        "paniikkiin"
+      ],
+      "reference_lemma": "paniikki",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "paniikki"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "paniikki",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]paniikki[X]paniikk[Sill][Ny]iin",
+            "candidate": "paniikki",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "paniikki"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "paniikki"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=paniikki][UPOS=NOUN][NUM=SG][CASE=ILL][WEIGHT=0.000000]",
+            "candidate": "paniikki",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "junassa",
+      "lemma": "juna",
+      "case": "Ine",
+      "sentence_id": "g9xu7-13791",
+      "token_id": 12,
+      "input_spellings": [
+        "junassa"
+      ],
+      "reference_lemma": "juna",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "juna"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "juna",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]juna[X]juna[Sine][Ny]ssa",
+            "candidate": "juna",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "juna"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "juna"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=juna][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "juna",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "parlamenttiin",
+      "lemma": "parlamentti",
+      "case": "Ill",
+      "sentence_id": "c3bjh-14234",
+      "token_id": 17,
+      "input_spellings": [
+        "parlamenttiin"
+      ],
+      "reference_lemma": "parlamentti",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "parlamentti"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "parlamentti",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]parlamentti[X]parlamentt[Sill][Ny]iin",
+            "candidate": "parlamentti",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "parlamentti"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "parlamentti"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=parlamentti][UPOS=NOUN][NUM=SG][CASE=ILL][WEIGHT=0.000000]",
+            "candidate": "parlamentti",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "iltaan",
+      "lemma": "ilta",
+      "case": "Ill",
+      "sentence_id": "u8usv-8775",
+      "token_id": 8,
+      "input_spellings": [
+        "iltaan"
+      ],
+      "reference_lemma": "ilta",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "ilta"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "ilta",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]ilta[X]ilt[Sill][Ny]aan",
+            "candidate": "ilta",
+            "exclusion": null
+          },
+          {
+            "baseform": "Ilta",
+            "class": "etunimi",
+            "parts": [],
+            "raw": "[Lee][Xp]Ilta[X]ilt[Sill][Ny]aan",
+            "candidate": "ilta",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "ilta"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "ilta"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=ilta][UPOS=NOUN][NUM=SG][CASE=ILL][WEIGHT=0.000000]",
+            "candidate": "ilta",
+            "exclusion": null
+          }
+        ]
+      }
+    }
+  ],
+  "original_misses": [
+    {
+      "word": "Liikkeessä",
+      "lemma": "liike",
+      "case": "Ine",
+      "attestation": {
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "y5v4r-16844",
+        "token_id": 7,
+        "form": "liikkeessä",
+        "lemma": "liike",
+        "upos": "NOUN",
+        "features": "Case=Ine|Number=Sing"
+      },
+      "experiment_01_target": "Liike",
+      "experiment_01_fallback": "ambiguous_lemma",
+      "input_spellings": [
+        "Liikkeessä",
+        "liikkeessä"
+      ],
+      "reference_lemma": "liike",
+      "coverage": "both",
+      "set_relation": "overlapping",
+      "voikko": {
+        "candidates": [
+          "liike"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "liike",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]liike[X]liikkee[Sine][Ny]ssä",
+            "candidate": "liike",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "liike",
+          "liikkeessä"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "liike"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=liike][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "liike",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "liikkeessä"
+            ],
+            "pos": "ADV",
+            "raw": "[WORD_ID=liikkeessä][UPOS=ADV][WEIGHT=0.000000]",
+            "candidate": "liikkeessä",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "Tulevaisuudessa",
+      "lemma": "tulevaisuus",
+      "case": "Ine",
+      "attestation": {
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "nsxou-2439",
+        "token_id": 3,
+        "form": "tulevaisuudessa",
+        "lemma": "tulevaisuus",
+        "upos": "NOUN",
+        "features": "Case=Ine|Number=Sing"
+      },
+      "experiment_01_target": "Tulevaisuus",
+      "experiment_01_fallback": "multiple_lemmas_in_reading",
+      "input_spellings": [
+        "Tulevaisuudessa",
+        "tulevaisuudessa"
+      ],
+      "reference_lemma": "tulevaisuus",
+      "coverage": "both",
+      "set_relation": "overlapping",
+      "voikko": {
+        "candidates": [
+          "tulevaisuus"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "tulevaisuus",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Lt][Xp]tulla[X]tule[Ll][Rv]v[Xj]a[X]ai[Xj]nen[X]su[Ln][Xj]us[X]ude[Sine][Ny]ssa",
+            "candidate": "tulevaisuus",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "tulevaisuudessa",
+          "tulevaisuus"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "tulla",
+              "uusi"
+            ],
+            "pos": "ADJ",
+            "raw": "[WORD_ID=tulla][UPOS=VERB][DRV=VA][DRV=INEN][DRV=S][BOUNDARY=COMPOUND][WORD_ID=uusi][UPOS=ADJ][CMP=POS][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "tulla"
+            ],
+            "pos": "VERB",
+            "raw": "[WORD_ID=tulla][UPOS=VERB][DRV=VA][DRV=INEN][DRV=UUS][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "derivation_or_style"
+          },
+          {
+            "lemmas": [
+              "tule",
+              "vaisuus"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=tule][UPOS=NOUN][BLACKLIST=FGK][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=vaisuus][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "tulevaisuus"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=tulevaisuus][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "tulevaisuus",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "tulevaisuudessa"
+            ],
+            "pos": "ADV",
+            "raw": "[WORD_ID=tulevaisuudessa][UPOS=ADV][WEIGHT=0.000000]",
+            "candidate": "tulevaisuudessa",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "Seminaarissa",
+      "lemma": "seminaari",
+      "case": "Ine",
+      "attestation": {
+        "file": "fi_ftb-ud-dev.conllu",
+        "sentence_id": "k6s4k-11524",
+        "token_id": 2,
+        "form": "seminaarissa",
+        "lemma": "seminaari",
+        "upos": "NOUN",
+        "features": "Case=Ine|Number=Sing"
+      },
+      "experiment_01_target": "Seminaari",
+      "experiment_01_fallback": "multiple_lemmas_in_reading",
+      "input_spellings": [
+        "Seminaarissa",
+        "seminaarissa"
+      ],
+      "reference_lemma": "seminaari",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "seminaari"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "seminaari",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]seminaari[X]seminaari[Sine][Ny]ssa",
+            "candidate": "seminaari",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "seminaari"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "semi",
+              "aa",
+              "rissa"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=semi][UPOS=NOUN][NUM=SG][CASE=GEN][BOUNDARY=COMPOUND][WORD_ID=aa][UPOS=NOUN][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=rissa][UPOS=NOUN][NUM=SG][CASE=NOM][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "semi",
+              "aari"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=semi][UPOS=NOUN][NUM=SG][CASE=GEN][BOUNDARY=COMPOUND][WORD_ID=aari][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "seminaari"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=seminaari][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "seminaari",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "Epävarmuudessa",
+      "lemma": "epävarmuus",
+      "case": "Ine",
+      "attestation": {
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "oljso-10717",
+        "token_id": 6,
+        "form": "epävarmuudessa",
+        "lemma": "epävarmuus",
+        "upos": "NOUN",
+        "features": "Case=Ine|Number=Sing"
+      },
+      "experiment_01_target": "Epävarmuus",
+      "experiment_01_fallback": "multiple_lemmas_in_reading",
+      "input_spellings": [
+        "Epävarmuudessa",
+        "epävarmuudessa"
+      ],
+      "reference_lemma": "epävarmuus",
+      "coverage": "omorfi_only",
+      "set_relation": "one_empty",
+      "voikko": {
+        "candidates": [],
+        "recognized_readings": [
+          {
+            "baseform": "epävarmuus",
+            "class": "nimisana",
+            "parts": [
+              "epä",
+              "varmuus"
+            ],
+            "raw": "[Lp]epä[Bh][Bc][Lnl][Xp]varma[X]varmu[Ln][Xj]us[X]ude[Sine][Ny]ssa",
+            "candidate": null,
+            "exclusion": "compound_split"
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "epävarmuus"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "epä-",
+              "varmuus"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=epä-][UPOS=NOUN][BOUNDARY=COMPOUND][WORD_ID=varmuus][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "epävarmuus"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=epävarmuus][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "epävarmuus",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "Unionissa",
+      "lemma": "unioni",
+      "case": "Ine",
+      "attestation": {
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "rvsek-10048",
+        "token_id": 6,
+        "form": "unionissa",
+        "lemma": "unioni",
+        "upos": "NOUN",
+        "features": "Case=Ine|Number=Sing"
+      },
+      "experiment_01_target": "Unioni",
+      "experiment_01_fallback": "ambiguous_lemma",
+      "input_spellings": [
+        "Unionissa",
+        "unionissa"
+      ],
+      "reference_lemma": "unioni",
+      "coverage": "both",
+      "set_relation": "overlapping",
+      "voikko": {
+        "candidates": [
+          "unioni"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "unioni",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]unioni[X]unioni[Sine][Ny]ssa",
+            "candidate": "unioni",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "union",
+          "unioni"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "Unioni"
+            ],
+            "pos": "PROPN",
+            "raw": "[WORD_ID=Unioni][UPOS=PROPN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "unioni",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "Union"
+            ],
+            "pos": "PROPN",
+            "raw": "[WORD_ID=Union][UPOS=PROPN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "union",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "unioni"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=unioni][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "unioni",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "Asemassa",
+      "lemma": "asema",
+      "case": "Ine",
+      "attestation": {
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "hgimz-3276",
+        "token_id": 2,
+        "form": "asemassa",
+        "lemma": "asema",
+        "upos": "NOUN",
+        "features": "Case=Ine|Number=Sing"
+      },
+      "experiment_01_target": "Asema",
+      "experiment_01_fallback": "multiple_lemmas_in_reading",
+      "input_spellings": [
+        "Asemassa",
+        "asemassa"
+      ],
+      "reference_lemma": "asema",
+      "coverage": "both",
+      "set_relation": "identical_nonempty",
+      "voikko": {
+        "candidates": [
+          "asema"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "asemassa",
+            "class": "nimisana",
+            "parts": [
+              "ase",
+              "massa"
+            ],
+            "raw": "[Ln][Xp]ase[X]ase[Sn][Ny][Bh][Bc][Ln][Xp]massa[X]mass[Sn][Ny]a",
+            "candidate": null,
+            "exclusion": "compound_split"
+          },
+          {
+            "baseform": "asema",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]asema[X]asema[Sine][Ny]ssa",
+            "candidate": "asema",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "asema"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "Asema"
+            ],
+            "pos": "PROPN",
+            "raw": "[WORD_ID=Asema][UPOS=PROPN][BLACKLIST=PROPN-BLOCKING][PROPER=GEO][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "asema",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "ase",
+              "massa"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=ase][UPOS=NOUN][BLACKLIST=TOOSHORTFORCOMPOUND][NUM=SG][CASE=NOM][BOUNDARY=COMPOUND][WORD_ID=massa][UPOS=NOUN][NUM=SG][CASE=NOM][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "multiple_lemmas"
+          },
+          {
+            "lemmas": [
+              "asema"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=asema][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "asema",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "Teossa",
+      "lemma": "teko",
+      "case": "Ine",
+      "attestation": {
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "prq0z-1949",
+        "token_id": 4,
+        "form": "teossa",
+        "lemma": "teko",
+        "upos": "NOUN",
+        "features": "Case=Ine|Number=Sing"
+      },
+      "experiment_01_target": "Teko",
+      "experiment_01_fallback": "ambiguous_lemma",
+      "input_spellings": [
+        "Teossa",
+        "teossa"
+      ],
+      "reference_lemma": "teko",
+      "coverage": "both",
+      "set_relation": "overlapping",
+      "voikko": {
+        "candidates": [
+          "teko"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "teko",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]teko[X]teo[Sine][Ny]ssa",
+            "candidate": "teko",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "teko",
+          "teo"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "Teo"
+            ],
+            "pos": "PROPN",
+            "raw": "[WORD_ID=Teo][UPOS=PROPN][PROPER=LAST][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "teo",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "Teo"
+            ],
+            "pos": "PROPN",
+            "raw": "[WORD_ID=Teo][UPOS=PROPN][PROPER=FIRST][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "teo",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "teko"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=teko][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "teko",
+            "exclusion": null
+          }
+        ]
+      }
+    },
+    {
+      "word": "Salissa",
+      "lemma": "sali",
+      "case": "Ine",
+      "attestation": {
+        "file": "fi_ftb-ud-train.conllu",
+        "sentence_id": "jgv65-5971",
+        "token_id": 1,
+        "form": "Salissa",
+        "lemma": "sali",
+        "upos": "NOUN",
+        "features": "Case=Ine|Number=Sing"
+      },
+      "experiment_01_target": "Sali",
+      "experiment_01_fallback": "ambiguous_lemma",
+      "input_spellings": [
+        "Salissa",
+        "salissa"
+      ],
+      "reference_lemma": "sali",
+      "coverage": "both",
+      "set_relation": "overlapping",
+      "voikko": {
+        "candidates": [
+          "sali"
+        ],
+        "recognized_readings": [
+          {
+            "baseform": "sali",
+            "class": "nimisana",
+            "parts": [],
+            "raw": "[Ln][Xp]sali[X]sali[Sine][Ny]ssa",
+            "candidate": "sali",
+            "exclusion": null
+          }
+        ]
+      },
+      "omorfi": {
+        "candidates": [
+          "sal",
+          "sali"
+        ],
+        "recognized_readings": [
+          {
+            "lemmas": [
+              "Sali"
+            ],
+            "pos": "PROPN",
+            "raw": "[WORD_ID=Sali][UPOS=PROPN][BLACKLIST=PROPN-BLOCKING][PROPER=GEO][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "sali",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "Sal"
+            ],
+            "pos": "PROPN",
+            "raw": "[WORD_ID=Sal][UPOS=PROPN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "sal",
+            "exclusion": null
+          },
+          {
+            "lemmas": [
+              "Salinen"
+            ],
+            "pos": "PROPN",
+            "raw": "[WORD_ID=Salinen][UPOS=PROPN][PROPER=GEO][NUM=SG][CASE=ESS][STYLE=ARCHAIC][WEIGHT=0.000000]",
+            "candidate": null,
+            "exclusion": "derivation_or_style"
+          },
+          {
+            "lemmas": [
+              "sali"
+            ],
+            "pos": "NOUN",
+            "raw": "[WORD_ID=sali][UPOS=NOUN][NUM=SG][CASE=INE][WEIGHT=0.000000]",
+            "candidate": "sali",
+            "exclusion": null
+          }
+        ]
+      }
+    }
+  ]
+}
