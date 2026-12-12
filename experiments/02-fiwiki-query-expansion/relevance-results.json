@@ -1,0 +1,346 @@
+{
+  "original_miss": {
+    "totals": {
+      "baseline": {
+        "relevant": 6,
+        "irrelevant": 9,
+        "unclear": 0,
+        "returned": 15,
+        "precision_at_10": 0.075,
+        "relevant_share_of_returned": 0.4
+      },
+      "expanded": {
+        "relevant": 28,
+        "irrelevant": 31,
+        "unclear": 0,
+        "returned": 59,
+        "precision_at_10": 0.35,
+        "relevant_share_of_returned": 0.4745762711864407
+      },
+      "entered": {
+        "relevant": 23,
+        "irrelevant": 23,
+        "unclear": 0,
+        "returned": 46
+      },
+      "left": {
+        "relevant": 1,
+        "irrelevant": 1,
+        "unclear": 0,
+        "returned": 2
+      }
+    },
+    "queries": [
+      {
+        "query": "Liikkeessä",
+        "baseline": {
+          "relevant": 2,
+          "irrelevant": 1,
+          "unclear": 0
+        },
+        "expanded": {
+          "relevant": 7,
+          "irrelevant": 3,
+          "unclear": 0
+        },
+        "entered": {
+          "relevant": 6,
+          "irrelevant": 2,
+          "unclear": 0
+        },
+        "left": {
+          "relevant": 1,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      },
+      {
+        "query": "Tulevaisuudessa",
+        "baseline": {
+          "relevant": 0,
+          "irrelevant": 5,
+          "unclear": 0
+        },
+        "expanded": {
+          "relevant": 3,
+          "irrelevant": 6,
+          "unclear": 0
+        },
+        "entered": {
+          "relevant": 3,
+          "irrelevant": 1,
+          "unclear": 0
+        },
+        "left": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      },
+      {
+        "query": "Seminaarissa",
+        "baseline": {
+          "relevant": 2,
+          "irrelevant": 0,
+          "unclear": 0
+        },
+        "expanded": {
+          "relevant": 4,
+          "irrelevant": 1,
+          "unclear": 0
+        },
+        "entered": {
+          "relevant": 2,
+          "irrelevant": 1,
+          "unclear": 0
+        },
+        "left": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      },
+      {
+        "query": "Epävarmuudessa",
+        "baseline": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        },
+        "expanded": {
+          "relevant": 1,
+          "irrelevant": 0,
+          "unclear": 0
+        },
+        "entered": {
+          "relevant": 1,
+          "irrelevant": 0,
+          "unclear": 0
+        },
+        "left": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      },
+      {
+        "query": "Unionissa",
+        "baseline": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        },
+        "expanded": {
+          "relevant": 3,
+          "irrelevant": 6,
+          "unclear": 0
+        },
+        "entered": {
+          "relevant": 3,
+          "irrelevant": 6,
+          "unclear": 0
+        },
+        "left": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      },
+      {
+        "query": "Asemassa",
+        "baseline": {
+          "relevant": 1,
+          "irrelevant": 3,
+          "unclear": 0
+        },
+        "expanded": {
+          "relevant": 5,
+          "irrelevant": 5,
+          "unclear": 0
+        },
+        "entered": {
+          "relevant": 4,
+          "irrelevant": 3,
+          "unclear": 0
+        },
+        "left": {
+          "relevant": 0,
+          "irrelevant": 1,
+          "unclear": 0
+        }
+      },
+      {
+        "query": "Teossa",
+        "baseline": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        },
+        "expanded": {
+          "relevant": 1,
+          "irrelevant": 9,
+          "unclear": 0
+        },
+        "entered": {
+          "relevant": 1,
+          "irrelevant": 9,
+          "unclear": 0
+        },
+        "left": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      },
+      {
+        "query": "Salissa",
+        "baseline": {
+          "relevant": 1,
+          "irrelevant": 0,
+          "unclear": 0
+        },
+        "expanded": {
+          "relevant": 4,
+          "irrelevant": 1,
+          "unclear": 0
+        },
+        "entered": {
+          "relevant": 3,
+          "irrelevant": 1,
+          "unclear": 0
+        },
+        "left": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      }
+    ]
+  },
+  "fresh_ambiguous": {
+    "totals": {
+      "baseline": {
+        "relevant": 1,
+        "irrelevant": 2,
+        "unclear": 0,
+        "returned": 3,
+        "precision_at_10": 0.025,
+        "relevant_share_of_returned": 0.3333333333333333
+      },
+      "expanded": {
+        "relevant": 15,
+        "irrelevant": 25,
+        "unclear": 0,
+        "returned": 40,
+        "precision_at_10": 0.375,
+        "relevant_share_of_returned": 0.375
+      },
+      "entered": {
+        "relevant": 14,
+        "irrelevant": 23,
+        "unclear": 0,
+        "returned": 37
+      },
+      "left": {
+        "relevant": 0,
+        "irrelevant": 0,
+        "unclear": 0,
+        "returned": 0
+      }
+    },
+    "queries": [
+      {
+        "query": "Aikaani",
+        "baseline": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        },
+        "expanded": {
+          "relevant": 2,
+          "irrelevant": 8,
+          "unclear": 0
+        },
+        "entered": {
+          "relevant": 2,
+          "irrelevant": 8,
+          "unclear": 0
+        },
+        "left": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      },
+      {
+        "query": "Syömistä",
+        "baseline": {
+          "relevant": 1,
+          "irrelevant": 1,
+          "unclear": 0
+        },
+        "expanded": {
+          "relevant": 4,
+          "irrelevant": 6,
+          "unclear": 0
+        },
+        "entered": {
+          "relevant": 3,
+          "irrelevant": 5,
+          "unclear": 0
+        },
+        "left": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      },
+      {
+        "query": "Valossa",
+        "baseline": {
+          "relevant": 0,
+          "irrelevant": 1,
+          "unclear": 0
+        },
+        "expanded": {
+          "relevant": 7,
+          "irrelevant": 3,
+          "unclear": 0
+        },
+        "entered": {
+          "relevant": 7,
+          "irrelevant": 2,
+          "unclear": 0
+        },
+        "left": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      },
+      {
+        "query": "Yölläkin",
+        "baseline": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        },
+        "expanded": {
+          "relevant": 2,
+          "irrelevant": 8,
+          "unclear": 0
+        },
+        "entered": {
+          "relevant": 2,
+          "irrelevant": 8,
+          "unclear": 0
+        },
+        "left": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      }
+    ]
+  }
+}

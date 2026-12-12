@@ -1,0 +1,102 @@
+query,page_id,label,rationale
+Liikkeessä,13485,relevant,Describes atmospheric circulation and the physical motion of particles.
+Liikkeessä,58097,irrelevant,The Earth Mother is the topic and New Age movements are mentioned in passing.
+Liikkeessä,59391,relevant,A substantial section explains coordination of physical movement.
+Liikkeessä,120897,relevant,"Describes a large retail shop, one of the target's listed senses."
+Liikkeessä,224406,relevant,Intended page.
+Liikkeessä,403413,relevant,Explains how physical movement causes motion sickness and how reducing it helps.
+Liikkeessä,440780,relevant,Explains the physical concept of motion listed by the target.
+Liikkeessä,685862,relevant,Describes the origins and beliefs of an organized religious movement.
+Liikkeessä,1482259,irrelevant,The parish is the topic and revival movements provide local background.
+Liikkeessä,1635029,relevant,Describes the merchant's Tampere shop and its role in the local community.
+Liikkeessä,1698736,irrelevant,The dance is the topic and the matched form describes one of its steps.
+Tulevaisuudessa,983,irrelevant,Future action appears as a feature of deliberative speech.
+Tulevaisuudessa,4889,relevant,Discusses how Augustinian and cultural views situate the future within time.
+Tulevaisuudessa,7494,irrelevant,Uses the future as a time frame for a prediction about communication.
+Tulevaisuudessa,26918,irrelevant,The gas methane is the topic and the future is a time frame.
+Tulevaisuudessa,61735,relevant,Intended page.
+Tulevaisuudessa,61736,relevant,Defines the past in opposition to the future and discusses their causal relation.
+Tulevaisuudessa,77543,irrelevant,The focus is the experienced present and the future serves as an introductory contrast.
+Tulevaisuudessa,249558,irrelevant,The future refers to motor racing venues or scheduled events.
+Tulevaisuudessa,308993,irrelevant,Future plans for a tramway are covered as transport development.
+Seminaarissa,46085,relevant,Intended page.
+Seminaarissa,243340,relevant,Describes teacher training seminaries listed on the target page.
+Seminaarissa,472968,relevant,Describes clergy training seminaries listed on the target page.
+Seminaarissa,769815,relevant,Describes the academic course listed on the target page.
+Seminaarissa,928091,irrelevant,A seminar is an activity mentioned in the history of an advocacy group.
+Epävarmuudessa,1873221,relevant,Intended page.
+Unionissa,17001,irrelevant,The chemical standards body shares the English word Union and falls outside the listed senses.
+Unionissa,19562,irrelevant,EU accession appears as context for a tax exemption.
+Unionissa,21259,irrelevant,EU accession appears as context for a tax exemption.
+Unionissa,148674,relevant,Intended page.
+Unionissa,303781,relevant,Explains the set-theoretic union listed by the target.
+Unionissa,330655,irrelevant,EU membership is stated briefly in an article about Spanish territories.
+Unionissa,451691,relevant,Substantial coverage explains EU competition rules and the union's role in enforcing them.
+Unionissa,1126228,irrelevant,EU border policy is brief context within a page about migration routes.
+Unionissa,1384843,irrelevant,EU restrictions on marketing health claims appear within an article about berries.
+Asemassa,5451,irrelevant,A king's political position appears within his biography.
+Asemassa,60787,irrelevant,A fictional research station serves as a setting in the game plot.
+Asemassa,76407,relevant,The architect's station design work is a major focus of the page.
+Asemassa,94191,relevant,Intended page.
+Asemassa,573830,irrelevant,Social status appears as context in one historical example of decriminalization.
+Asemassa,947429,relevant,"Describes a railway station, a listed sense."
+Asemassa,1010813,relevant,"Describes a metro station, a listed sense."
+Asemassa,1081109,relevant,"Lists and describes metro stations, a listed sense."
+Asemassa,1150984,irrelevant,One transport sentence mentions the station in an article about the town.
+Asemassa,1782817,irrelevant,A symbol of official position appears in an article about a Portuguese honor.
+Asemassa,1866996,irrelevant,Position is used to describe the importance of a cinema movement.
+Teossa,7809,irrelevant,Teko appears briefly as a Finnish competitor in a broader software discussion.
+Teossa,11517,irrelevant,The matched common noun concerns a historical deed.
+Teossa,77543,irrelevant,Uses the common noun for an act while discussing the present.
+Teossa,106020,irrelevant,Mentions the fictional character's actions.
+Teossa,124359,irrelevant,Names Teko in a list of software associated with the organization.
+Teossa,562728,relevant,Intended word processor page.
+Teossa,573830,irrelevant,The common noun refers to a prohibited act.
+Teossa,1156403,irrelevant,The topic is a local publication.
+Teossa,1366254,irrelevant,The topic is a Canadian TV series.
+Teossa,1758229,irrelevant,Uses the common noun for deeds recognized by an award.
+Salissa,153823,relevant,The target explicitly lists Sali Berisha.
+Salissa,1278339,relevant,The target explicitly lists this novel.
+Salissa,1453135,irrelevant,The musician's advocacy for concert halls appears briefly in a biography.
+Salissa,1635029,relevant,The target explicitly lists Ymär Sali.
+Salissa,1720248,relevant,Intended page.
+Aikaani,4889,relevant,Intended page.
+Aikaani,31839,irrelevant,Time expressions date or order military events.
+Aikaani,77543,relevant,"Discusses the physical and perceived present, including duration and relativity."
+Aikaani,444389,irrelevant,Time expressions provide the chronology of a musician's career.
+Aikaani,553683,irrelevant,Race times are athletic results.
+Aikaani,694901,irrelevant,Race times are athletic results.
+Aikaani,1060615,irrelevant,Time expressions situate events in the novel or its publication history.
+Aikaani,1226291,irrelevant,Speed-skating times are performance measurements.
+Aikaani,1348072,irrelevant,The matched expression describes something coming about in an explosion.
+Aikaani,1794777,irrelevant,The topic is a film and the matched expression occurs outside the physical sense of time.
+Syömistä,6400,irrelevant,A brief species diet note lists what the bird eats.
+Syömistä,8888,relevant,"Explains ways people eat food, including use of utensils and shared practices."
+Syömistä,26918,irrelevant,Animal feed is background for livestock methane emissions.
+Syömistä,57653,relevant,Intended page.
+Syömistä,145822,relevant,"Discusses how hyraxes feed, including group feeding and early solid food."
+Syömistä,347974,irrelevant,The species note lists prey without covering how the bird eats.
+Syömistä,714305,irrelevant,Avoiding solid food appears as one piece of advice for nausea.
+Syömistä,750316,relevant,Substantially discusses fossil evidence for feeding and the animal's diet.
+Syömistä,1384843,irrelevant,Discusses berries as edible products with the focus on the fruit.
+Syömistä,1571121,irrelevant,Briefly lists the bird's diet.
+Valossa,4772,relevant,Intended page.
+Valossa,5616,relevant,"Explains how sunlight, moonlight and refraction shape conditions at night."
+Valossa,9429,irrelevant,Uses light figuratively in a discussion of epistemology.
+Valossa,13485,relevant,"Explains visible light transmission, scattering and atmospheric optical effects."
+Valossa,17325,relevant,Discusses emission wavelengths and practical uses of light produced by krypton.
+Valossa,77121,relevant,Explains darkness as the absence of visible light and compares brightness conditions.
+Valossa,107743,relevant,Substantively discusses the visible flash and its optical effects.
+Valossa,1046919,irrelevant,The word appears in the title of a novel.
+Valossa,1051484,relevant,Describes light-producing organs and bacteria in deep-sea fish.
+Valossa,1086497,irrelevant,Describes how a painting represents light and color.
+Yölläkin,5616,relevant,Intended page.
+Yölläkin,11517,irrelevant,Night provides timing in a historical biography.
+Yölläkin,24524,irrelevant,An overnight stay appears in one folklore story.
+Yölläkin,45576,irrelevant,Occurs in a nightclub reference or other biographical context.
+Yölläkin,77121,relevant,"Discusses nighttime darkness, twilight and variation by latitude and season."
+Yölläkin,1044107,irrelevant,Night is the timing of mating and flight in a species-family description.
+Yölläkin,1457884,irrelevant,The term is in an album title.
+Yölläkin,1732095,irrelevant,Night appears in the chronology of an event.
+Yölläkin,1797996,irrelevant,The term is part of the comic's title.
+Yölläkin,1927877,irrelevant,The page reports day and night temperatures in an island description.

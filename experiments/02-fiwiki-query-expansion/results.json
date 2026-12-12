@@ -1,0 +1,6664 @@
+{
+  "source_results_sha256": "8609dd3f70ed925962daf93b7ec5e100fb5bf99f214e1e3babe8b085ce1ae588",
+  "bm25": {
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "corpus_pages": 576,
+  "top_k": 10,
+  "summary": {
+    "exact_title": {
+      "queries": 20,
+      "baseline": {
+        "hits_at_10": 20,
+        "mrr_at_10": 0.8375,
+        "ranked": 20
+      },
+      "expanded": {
+        "hits_at_10": 20,
+        "mrr_at_10": 0.8333333333333334,
+        "ranked": 20
+      },
+      "added_hits_at_10": 0,
+      "lost_hits_at_10": 0
+    },
+    "finnish_inflection": {
+      "queries": 12,
+      "baseline": {
+        "hits_at_10": 12,
+        "mrr_at_10": 0.9444444444444444,
+        "ranked": 12
+      },
+      "expanded": {
+        "hits_at_10": 12,
+        "mrr_at_10": 0.9444444444444444,
+        "ranked": 12
+      },
+      "added_hits_at_10": 0,
+      "lost_hits_at_10": 0
+    },
+    "matched_nonword": {
+      "queries": 20,
+      "baseline": {
+        "hits_at_10": 0,
+        "mrr_at_10": 0.0,
+        "ranked": 0
+      },
+      "expanded": {
+        "hits_at_10": 0,
+        "mrr_at_10": 0.0,
+        "ranked": 0
+      },
+      "added_hits_at_10": 0,
+      "lost_hits_at_10": 0
+    },
+    "original_miss": {
+      "queries": 8,
+      "baseline": {
+        "hits_at_10": 0,
+        "mrr_at_10": 0.0,
+        "ranked": 0
+      },
+      "expanded": {
+        "hits_at_10": 8,
+        "mrr_at_10": 0.6083333333333333,
+        "ranked": 8
+      },
+      "added_hits_at_10": 8,
+      "lost_hits_at_10": 0
+    },
+    "fresh_ambiguous": {
+      "queries": 4,
+      "baseline": {
+        "hits_at_10": 0,
+        "mrr_at_10": 0.0,
+        "ranked": 0
+      },
+      "expanded": {
+        "hits_at_10": 4,
+        "mrr_at_10": 0.875,
+        "ranked": 4
+      },
+      "added_hits_at_10": 4,
+      "lost_hits_at_10": 0
+    }
+  },
+  "cohorts": {
+    "exact_title": [
+      {
+        "word": "Hulluus",
+        "target_page_id": 172362,
+        "target_title": "Hulluus",
+        "target_revision_id": 24042451,
+        "normalization_status": "retained_surface",
+        "baseline": {
+          "query_terms": [
+            "hulluus"
+          ],
+          "matching_documents": 2,
+          "target_score": 10.109241320599251,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 172362,
+              "title": "Hulluus",
+              "revision_id": 24042451,
+              "score": 10.109241320599251,
+              "matched_terms": [
+                "hulluus"
+              ]
+            },
+            {
+              "page_id": 428217,
+              "title": "Siunattu hulluus (elokuva)",
+              "revision_id": 23829934,
+              "score": 8.490030729091728,
+              "matched_terms": [
+                "hulluus"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "hulluus"
+          ],
+          "matching_documents": 2,
+          "target_score": 10.109241320599251,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 172362,
+              "title": "Hulluus",
+              "revision_id": 24042451,
+              "score": 10.109241320599251,
+              "matched_terms": [
+                "hulluus"
+              ]
+            },
+            {
+              "page_id": 428217,
+              "title": "Siunattu hulluus (elokuva)",
+              "revision_id": 23829934,
+              "score": 8.490030729091728,
+              "matched_terms": [
+                "hulluus"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Liike",
+        "target_page_id": 224406,
+        "target_title": "Liike",
+        "target_revision_id": 22265925,
+        "normalization_status": "retained_surface",
+        "baseline": {
+          "query_terms": [
+            "liike"
+          ],
+          "matching_documents": 14,
+          "target_score": 6.154597268787544,
+          "target_rank_best": 4,
+          "target_rank_worst": 4,
+          "top_10": [
+            {
+              "page_id": 440780,
+              "title": "Liike (fysiikka)",
+              "revision_id": 23422228,
+              "score": 7.475351333600806,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 59391,
+              "title": "Pikkuaivot",
+              "revision_id": 22231018,
+              "score": 6.685356584359677,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 1482259,
+              "title": "Pudasjärven seurakunta",
+              "revision_id": 24198230,
+              "score": 6.415916658224702,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 224406,
+              "title": "Liike",
+              "revision_id": 22265925,
+              "score": 6.154597268787544,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 1635029,
+              "title": "Ymär Sali",
+              "revision_id": 24027674,
+              "score": 5.085724385536701,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 120897,
+              "title": "Hypermarketti",
+              "revision_id": 24316423,
+              "score": 4.87241336815004,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 58097,
+              "title": "Maaemo",
+              "revision_id": 23631766,
+              "score": 4.646505904974252,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 685862,
+              "title": "Sabbataari",
+              "revision_id": 23858421,
+              "score": 3.9532345123644403,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 403413,
+              "title": "Matkapahoinvointi",
+              "revision_id": 20898484,
+              "score": 3.7537572243420643,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 1180,
+              "title": "Tähtitiede",
+              "revision_id": 24223654,
+              "score": 3.152879465801646,
+              "matched_terms": [
+                "liike"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "liike"
+          ],
+          "matching_documents": 14,
+          "target_score": 6.154597268787544,
+          "target_rank_best": 4,
+          "target_rank_worst": 4,
+          "top_10": [
+            {
+              "page_id": 440780,
+              "title": "Liike (fysiikka)",
+              "revision_id": 23422228,
+              "score": 7.475351333600806,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 59391,
+              "title": "Pikkuaivot",
+              "revision_id": 22231018,
+              "score": 6.685356584359677,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 1482259,
+              "title": "Pudasjärven seurakunta",
+              "revision_id": 24198230,
+              "score": 6.415916658224702,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 224406,
+              "title": "Liike",
+              "revision_id": 22265925,
+              "score": 6.154597268787544,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 1635029,
+              "title": "Ymär Sali",
+              "revision_id": 24027674,
+              "score": 5.085724385536701,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 120897,
+              "title": "Hypermarketti",
+              "revision_id": 24316423,
+              "score": 4.87241336815004,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 58097,
+              "title": "Maaemo",
+              "revision_id": 23631766,
+              "score": 4.646505904974252,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 685862,
+              "title": "Sabbataari",
+              "revision_id": 23858421,
+              "score": 3.9532345123644403,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 403413,
+              "title": "Matkapahoinvointi",
+              "revision_id": 20898484,
+              "score": 3.7537572243420643,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 1180,
+              "title": "Tähtitiede",
+              "revision_id": 24223654,
+              "score": 3.152879465801646,
+              "matched_terms": [
+                "liike"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Räjähdys",
+        "target_page_id": 1348072,
+        "target_title": "Räjähdys",
+        "target_revision_id": 23739612,
+        "normalization_status": "retained_surface",
+        "baseline": {
+          "query_terms": [
+            "räjähdys"
+          ],
+          "matching_documents": 5,
+          "target_score": 9.47828045095364,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 1348072,
+              "title": "Räjähdys",
+              "revision_id": 23739612,
+              "score": 9.47828045095364,
+              "matched_terms": [
+                "räjähdys"
+              ]
+            },
+            {
+              "page_id": 1580873,
+              "title": "Kaasuräjähdys",
+              "revision_id": 24350031,
+              "score": 7.890326654703287,
+              "matched_terms": [
+                "räjähdys"
+              ]
+            },
+            {
+              "page_id": 107743,
+              "title": "Ydinräjähdyksen vaikutukset",
+              "revision_id": 24131540,
+              "score": 7.571152369216294,
+              "matched_terms": [
+                "räjähdys"
+              ]
+            },
+            {
+              "page_id": 34210,
+              "title": "Paineaalto",
+              "revision_id": 18548398,
+              "score": 6.3087935092687335,
+              "matched_terms": [
+                "räjähdys"
+              ]
+            },
+            {
+              "page_id": 60787,
+              "title": "Super Metroid",
+              "revision_id": 23759248,
+              "score": 3.5809851492132574,
+              "matched_terms": [
+                "räjähdys"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "räjähdys"
+          ],
+          "matching_documents": 5,
+          "target_score": 9.47828045095364,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 1348072,
+              "title": "Räjähdys",
+              "revision_id": 23739612,
+              "score": 9.47828045095364,
+              "matched_terms": [
+                "räjähdys"
+              ]
+            },
+            {
+              "page_id": 1580873,
+              "title": "Kaasuräjähdys",
+              "revision_id": 24350031,
+              "score": 7.890326654703287,
+              "matched_terms": [
+                "räjähdys"
+              ]
+            },
+            {
+              "page_id": 107743,
+              "title": "Ydinräjähdyksen vaikutukset",
+              "revision_id": 24131540,
+              "score": 7.571152369216294,
+              "matched_terms": [
+                "räjähdys"
+              ]
+            },
+            {
+              "page_id": 34210,
+              "title": "Paineaalto",
+              "revision_id": 18548398,
+              "score": 6.3087935092687335,
+              "matched_terms": [
+                "räjähdys"
+              ]
+            },
+            {
+              "page_id": 60787,
+              "title": "Super Metroid",
+              "revision_id": 23759248,
+              "score": 3.5809851492132574,
+              "matched_terms": [
+                "räjähdys"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Kysymys",
+        "target_page_id": 1834664,
+        "target_title": "Kysymys",
+        "target_revision_id": 24000766,
+        "normalization_status": "retained_surface",
+        "baseline": {
+          "query_terms": [
+            "kysymys"
+          ],
+          "matching_documents": 14,
+          "target_score": 7.33757542768076,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 1834664,
+              "title": "Kysymys",
+              "revision_id": 24000766,
+              "score": 7.33757542768076,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 1894804,
+              "title": "II tetralogia (Antifon)",
+              "revision_id": 24288436,
+              "score": 4.700710716679595,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 983,
+              "title": "Retoriikka",
+              "revision_id": 23824880,
+              "score": 4.427912591961586,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 323058,
+              "title": "Riskienhallinta",
+              "revision_id": 24386141,
+              "score": 4.095537410456923,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 102481,
+              "title": "Liite eli kliitti",
+              "revision_id": 24162144,
+              "score": 3.9053431278271553,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 1919122,
+              "title": "Jonni Säntti",
+              "revision_id": 24214249,
+              "score": 3.8663098001319454,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 11237,
+              "title": "Totuus",
+              "revision_id": 24181849,
+              "score": 3.4534931963583517,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 221055,
+              "title": "Joukko-oppi",
+              "revision_id": 24259968,
+              "score": 3.3256301718465497,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 928091,
+              "title": "Humaania Päihdepolitiikkaa",
+              "revision_id": 23058909,
+              "score": 2.76207131069496,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 732008,
+              "title": "Johan Bilmark",
+              "revision_id": 24374300,
+              "score": 2.5609319940630892,
+              "matched_terms": [
+                "kysymys"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "kysymys"
+          ],
+          "matching_documents": 14,
+          "target_score": 7.33757542768076,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 1834664,
+              "title": "Kysymys",
+              "revision_id": 24000766,
+              "score": 7.33757542768076,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 1894804,
+              "title": "II tetralogia (Antifon)",
+              "revision_id": 24288436,
+              "score": 4.700710716679595,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 983,
+              "title": "Retoriikka",
+              "revision_id": 23824880,
+              "score": 4.427912591961586,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 323058,
+              "title": "Riskienhallinta",
+              "revision_id": 24386141,
+              "score": 4.095537410456923,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 102481,
+              "title": "Liite eli kliitti",
+              "revision_id": 24162144,
+              "score": 3.9053431278271553,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 1919122,
+              "title": "Jonni Säntti",
+              "revision_id": 24214249,
+              "score": 3.8663098001319454,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 11237,
+              "title": "Totuus",
+              "revision_id": 24181849,
+              "score": 3.4534931963583517,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 221055,
+              "title": "Joukko-oppi",
+              "revision_id": 24259968,
+              "score": 3.3256301718465497,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 928091,
+              "title": "Humaania Päihdepolitiikkaa",
+              "revision_id": 23058909,
+              "score": 2.76207131069496,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 732008,
+              "title": "Johan Bilmark",
+              "revision_id": 24374300,
+              "score": 2.5609319940630892,
+              "matched_terms": [
+                "kysymys"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Viesti",
+        "target_page_id": 25798,
+        "target_title": "Viesti",
+        "target_revision_id": 23504287,
+        "normalization_status": "ambiguous_lemma",
+        "baseline": {
+          "query_terms": [
+            "viesti"
+          ],
+          "matching_documents": 6,
+          "target_score": 7.4951320476640655,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 25798,
+              "title": "Viesti",
+              "revision_id": 23504287,
+              "score": 7.4951320476640655,
+              "matched_terms": [
+                "viesti"
+              ]
+            },
+            {
+              "page_id": 421451,
+              "title": "Kornelia Ender",
+              "revision_id": 22409358,
+              "score": 6.769242994489564,
+              "matched_terms": [
+                "viesti"
+              ]
+            },
+            {
+              "page_id": 1122744,
+              "title": "Aihetunniste",
+              "revision_id": 23457753,
+              "score": 3.9790621519961866,
+              "matched_terms": [
+                "viesti"
+              ]
+            },
+            {
+              "page_id": 435349,
+              "title": "Viestiaselaji",
+              "revision_id": 23078684,
+              "score": 3.7914025470966988,
+              "matched_terms": [
+                "viesti"
+              ]
+            },
+            {
+              "page_id": 1557754,
+              "title": "Vandal Savage",
+              "revision_id": 23977477,
+              "score": 3.01494036844732,
+              "matched_terms": [
+                "viesti"
+              ]
+            },
+            {
+              "page_id": 7494,
+              "title": "Viestintä",
+              "revision_id": 23200640,
+              "score": 2.3762250980552655,
+              "matched_terms": [
+                "viesti"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "viesti",
+            "viestiä"
+          ],
+          "matching_documents": 8,
+          "target_score": 7.4951320476640655,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 25798,
+              "title": "Viesti",
+              "revision_id": 23504287,
+              "score": 7.4951320476640655,
+              "matched_terms": [
+                "viesti"
+              ]
+            },
+            {
+              "page_id": 421451,
+              "title": "Kornelia Ender",
+              "revision_id": 22409358,
+              "score": 6.769242994489564,
+              "matched_terms": [
+                "viesti"
+              ]
+            },
+            {
+              "page_id": 983,
+              "title": "Retoriikka",
+              "revision_id": 23824880,
+              "score": 4.013679164073594,
+              "matched_terms": [
+                "viestiä"
+              ]
+            },
+            {
+              "page_id": 1122744,
+              "title": "Aihetunniste",
+              "revision_id": 23457753,
+              "score": 3.9790621519961866,
+              "matched_terms": [
+                "viesti",
+                "viestiä"
+              ]
+            },
+            {
+              "page_id": 435349,
+              "title": "Viestiaselaji",
+              "revision_id": 23078684,
+              "score": 3.7914025470966988,
+              "matched_terms": [
+                "viesti"
+              ]
+            },
+            {
+              "page_id": 1557754,
+              "title": "Vandal Savage",
+              "revision_id": 23977477,
+              "score": 3.01494036844732,
+              "matched_terms": [
+                "viesti"
+              ]
+            },
+            {
+              "page_id": 7494,
+              "title": "Viestintä",
+              "revision_id": 23200640,
+              "score": 2.5710064273026547,
+              "matched_terms": [
+                "viesti",
+                "viestiä"
+              ]
+            },
+            {
+              "page_id": 9429,
+              "title": "Tietoteoria",
+              "revision_id": 24188661,
+              "score": 1.4203872788824214,
+              "matched_terms": [
+                "viestiä"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [
+          983,
+          9429
+        ],
+        "left_top_10": []
+      },
+      {
+        "word": "Syli",
+        "target_page_id": 295786,
+        "target_title": "Syli",
+        "target_revision_id": 24329662,
+        "normalization_status": "retained_surface",
+        "baseline": {
+          "query_terms": [
+            "syli"
+          ],
+          "matching_documents": 3,
+          "target_score": 10.188599442994795,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 295786,
+              "title": "Syli",
+              "revision_id": 24329662,
+              "score": 10.188599442994795,
+              "matched_terms": [
+                "syli"
+              ]
+            },
+            {
+              "page_id": 1698902,
+              "title": "Orgyia",
+              "revision_id": 23718856,
+              "score": 7.763585854366535,
+              "matched_terms": [
+                "syli"
+              ]
+            },
+            {
+              "page_id": 43115,
+              "title": "Virsta",
+              "revision_id": 23172893,
+              "score": 5.445236806750763,
+              "matched_terms": [
+                "syli"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "syli"
+          ],
+          "matching_documents": 3,
+          "target_score": 10.188599442994795,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 295786,
+              "title": "Syli",
+              "revision_id": 24329662,
+              "score": 10.188599442994795,
+              "matched_terms": [
+                "syli"
+              ]
+            },
+            {
+              "page_id": 1698902,
+              "title": "Orgyia",
+              "revision_id": 23718856,
+              "score": 7.763585854366535,
+              "matched_terms": [
+                "syli"
+              ]
+            },
+            {
+              "page_id": 43115,
+              "title": "Virsta",
+              "revision_id": 23172893,
+              "score": 5.445236806750763,
+              "matched_terms": [
+                "syli"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Ruoka",
+        "target_page_id": 8888,
+        "target_title": "Ruoka",
+        "target_revision_id": 24389903,
+        "normalization_status": "retained_surface",
+        "baseline": {
+          "query_terms": [
+            "ruoka"
+          ],
+          "matching_documents": 14,
+          "target_score": 7.226413670725649,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 8888,
+              "title": "Ruoka",
+              "revision_id": 24389903,
+              "score": 7.226413670725649,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 980694,
+              "title": "Ruoan keräily",
+              "revision_id": 22141814,
+              "score": 7.019785420004231,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 57653,
+              "title": "Syöminen",
+              "revision_id": 24178784,
+              "score": 6.820116686725498,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 24524,
+              "title": "Piru",
+              "revision_id": 23087828,
+              "score": 5.201288045349643,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 347974,
+              "title": "Nokialbatrossi",
+              "revision_id": 20914405,
+              "score": 3.7464862657076847,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 836287,
+              "title": "Kuolonkankeus",
+              "revision_id": 24404987,
+              "score": 3.4096594400797304,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 132039,
+              "title": "Mahahaava",
+              "revision_id": 23796778,
+              "score": 3.3447997075844826,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 1044107,
+              "title": "Pikkumalluaiset",
+              "revision_id": 23070149,
+              "score": 3.0494844319201566,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 714305,
+              "title": "Pahoinvointi",
+              "revision_id": 22518706,
+              "score": 2.8813979689966964,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 210074,
+              "title": "Vähittäiskauppa",
+              "revision_id": 24231935,
+              "score": 2.6716515536556065,
+              "matched_terms": [
+                "ruoka"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "ruoka"
+          ],
+          "matching_documents": 14,
+          "target_score": 7.226413670725649,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 8888,
+              "title": "Ruoka",
+              "revision_id": 24389903,
+              "score": 7.226413670725649,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 980694,
+              "title": "Ruoan keräily",
+              "revision_id": 22141814,
+              "score": 7.019785420004231,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 57653,
+              "title": "Syöminen",
+              "revision_id": 24178784,
+              "score": 6.820116686725498,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 24524,
+              "title": "Piru",
+              "revision_id": 23087828,
+              "score": 5.201288045349643,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 347974,
+              "title": "Nokialbatrossi",
+              "revision_id": 20914405,
+              "score": 3.7464862657076847,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 836287,
+              "title": "Kuolonkankeus",
+              "revision_id": 24404987,
+              "score": 3.4096594400797304,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 132039,
+              "title": "Mahahaava",
+              "revision_id": 23796778,
+              "score": 3.3447997075844826,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 1044107,
+              "title": "Pikkumalluaiset",
+              "revision_id": 23070149,
+              "score": 3.0494844319201566,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 714305,
+              "title": "Pahoinvointi",
+              "revision_id": 22518706,
+              "score": 2.8813979689966964,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 210074,
+              "title": "Vähittäiskauppa",
+              "revision_id": 24231935,
+              "score": 2.6716515536556065,
+              "matched_terms": [
+                "ruoka"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Tulevaisuus",
+        "target_page_id": 61735,
+        "target_title": "Tulevaisuus",
+        "target_revision_id": 22816838,
+        "normalization_status": "multiple_lemmas_in_reading",
+        "baseline": {
+          "query_terms": [
+            "tulevaisuus"
+          ],
+          "matching_documents": 4,
+          "target_score": 6.827694685455758,
+          "target_rank_best": 2,
+          "target_rank_worst": 2,
+          "top_10": [
+            {
+              "page_id": 61736,
+              "title": "Menneisyys",
+              "revision_id": 16466776,
+              "score": 7.234719811081845,
+              "matched_terms": [
+                "tulevaisuus"
+              ]
+            },
+            {
+              "page_id": 61735,
+              "title": "Tulevaisuus",
+              "revision_id": 22816838,
+              "score": 6.827694685455758,
+              "matched_terms": [
+                "tulevaisuus"
+              ]
+            },
+            {
+              "page_id": 77543,
+              "title": "Nykyhetki",
+              "revision_id": 17500605,
+              "score": 4.4225220544119415,
+              "matched_terms": [
+                "tulevaisuus"
+              ]
+            },
+            {
+              "page_id": 4889,
+              "title": "Aika",
+              "revision_id": 24369256,
+              "score": 1.1641129495974676,
+              "matched_terms": [
+                "tulevaisuus"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "tulevaisuus"
+          ],
+          "matching_documents": 4,
+          "target_score": 6.827694685455758,
+          "target_rank_best": 2,
+          "target_rank_worst": 2,
+          "top_10": [
+            {
+              "page_id": 61736,
+              "title": "Menneisyys",
+              "revision_id": 16466776,
+              "score": 7.234719811081845,
+              "matched_terms": [
+                "tulevaisuus"
+              ]
+            },
+            {
+              "page_id": 61735,
+              "title": "Tulevaisuus",
+              "revision_id": 22816838,
+              "score": 6.827694685455758,
+              "matched_terms": [
+                "tulevaisuus"
+              ]
+            },
+            {
+              "page_id": 77543,
+              "title": "Nykyhetki",
+              "revision_id": 17500605,
+              "score": 4.4225220544119415,
+              "matched_terms": [
+                "tulevaisuus"
+              ]
+            },
+            {
+              "page_id": 4889,
+              "title": "Aika",
+              "revision_id": 24369256,
+              "score": 1.1641129495974676,
+              "matched_terms": [
+                "tulevaisuus"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Seminaari",
+        "target_page_id": 46085,
+        "target_title": "Seminaari",
+        "target_revision_id": 22173809,
+        "normalization_status": "multiple_lemmas_in_reading",
+        "baseline": {
+          "query_terms": [
+            "seminaari"
+          ],
+          "matching_documents": 5,
+          "target_score": 7.774240659857032,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 46085,
+              "title": "Seminaari",
+              "revision_id": 22173809,
+              "score": 7.774240659857032,
+              "matched_terms": [
+                "seminaari"
+              ]
+            },
+            {
+              "page_id": 243340,
+              "title": "Opettajaseminaari",
+              "revision_id": 23405378,
+              "score": 7.6590888940192805,
+              "matched_terms": [
+                "seminaari"
+              ]
+            },
+            {
+              "page_id": 472968,
+              "title": "Pappisseminaari",
+              "revision_id": 23267046,
+              "score": 7.304720020678129,
+              "matched_terms": [
+                "seminaari"
+              ]
+            },
+            {
+              "page_id": 769815,
+              "title": "Seminaari (yliopisto)",
+              "revision_id": 13051084,
+              "score": 6.363015298354769,
+              "matched_terms": [
+                "seminaari"
+              ]
+            },
+            {
+              "page_id": 928091,
+              "title": "Humaania Päihdepolitiikkaa",
+              "revision_id": 23058909,
+              "score": 3.48893780555353,
+              "matched_terms": [
+                "seminaari"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "seminaari"
+          ],
+          "matching_documents": 5,
+          "target_score": 7.774240659857032,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 46085,
+              "title": "Seminaari",
+              "revision_id": 22173809,
+              "score": 7.774240659857032,
+              "matched_terms": [
+                "seminaari"
+              ]
+            },
+            {
+              "page_id": 243340,
+              "title": "Opettajaseminaari",
+              "revision_id": 23405378,
+              "score": 7.6590888940192805,
+              "matched_terms": [
+                "seminaari"
+              ]
+            },
+            {
+              "page_id": 472968,
+              "title": "Pappisseminaari",
+              "revision_id": 23267046,
+              "score": 7.304720020678129,
+              "matched_terms": [
+                "seminaari"
+              ]
+            },
+            {
+              "page_id": 769815,
+              "title": "Seminaari (yliopisto)",
+              "revision_id": 13051084,
+              "score": 6.363015298354769,
+              "matched_terms": [
+                "seminaari"
+              ]
+            },
+            {
+              "page_id": 928091,
+              "title": "Humaania Päihdepolitiikkaa",
+              "revision_id": 23058909,
+              "score": 3.48893780555353,
+              "matched_terms": [
+                "seminaari"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Totuus",
+        "target_page_id": 11237,
+        "target_title": "Totuus",
+        "target_revision_id": 24181849,
+        "normalization_status": "retained_surface",
+        "baseline": {
+          "query_terms": [
+            "totuus"
+          ],
+          "matching_documents": 6,
+          "target_score": 8.792847082877314,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 11237,
+              "title": "Totuus",
+              "revision_id": 24181849,
+              "score": 8.792847082877314,
+              "matched_terms": [
+                "totuus"
+              ]
+            },
+            {
+              "page_id": 983,
+              "title": "Retoriikka",
+              "revision_id": 23824880,
+              "score": 6.352974962965155,
+              "matched_terms": [
+                "totuus"
+              ]
+            },
+            {
+              "page_id": 306406,
+              "title": "Johan Strömborg",
+              "revision_id": 17030905,
+              "score": 5.372065243741155,
+              "matched_terms": [
+                "totuus"
+              ]
+            },
+            {
+              "page_id": 9428,
+              "title": "Tieto",
+              "revision_id": 24180723,
+              "score": 3.82837577833341,
+              "matched_terms": [
+                "totuus"
+              ]
+            },
+            {
+              "page_id": 9429,
+              "title": "Tietoteoria",
+              "revision_id": 24188661,
+              "score": 3.7533420629832626,
+              "matched_terms": [
+                "totuus"
+              ]
+            },
+            {
+              "page_id": 106020,
+              "title": "Michael Corleone",
+              "revision_id": 23397217,
+              "score": 1.1377632607752823,
+              "matched_terms": [
+                "totuus"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "totuus"
+          ],
+          "matching_documents": 6,
+          "target_score": 8.792847082877314,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 11237,
+              "title": "Totuus",
+              "revision_id": 24181849,
+              "score": 8.792847082877314,
+              "matched_terms": [
+                "totuus"
+              ]
+            },
+            {
+              "page_id": 983,
+              "title": "Retoriikka",
+              "revision_id": 23824880,
+              "score": 6.352974962965155,
+              "matched_terms": [
+                "totuus"
+              ]
+            },
+            {
+              "page_id": 306406,
+              "title": "Johan Strömborg",
+              "revision_id": 17030905,
+              "score": 5.372065243741155,
+              "matched_terms": [
+                "totuus"
+              ]
+            },
+            {
+              "page_id": 9428,
+              "title": "Tieto",
+              "revision_id": 24180723,
+              "score": 3.82837577833341,
+              "matched_terms": [
+                "totuus"
+              ]
+            },
+            {
+              "page_id": 9429,
+              "title": "Tietoteoria",
+              "revision_id": 24188661,
+              "score": 3.7533420629832626,
+              "matched_terms": [
+                "totuus"
+              ]
+            },
+            {
+              "page_id": 106020,
+              "title": "Michael Corleone",
+              "revision_id": 23397217,
+              "score": 1.1377632607752823,
+              "matched_terms": [
+                "totuus"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Ilma",
+        "target_page_id": 17488,
+        "target_title": "Ilma",
+        "target_revision_id": 23701103,
+        "normalization_status": "retained_surface",
+        "baseline": {
+          "query_terms": [
+            "ilma"
+          ],
+          "matching_documents": 6,
+          "target_score": 8.396401000562086,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 17488,
+              "title": "Ilma",
+              "revision_id": 23701103,
+              "score": 8.396401000562086,
+              "matched_terms": [
+                "ilma"
+              ]
+            },
+            {
+              "page_id": 13485,
+              "title": "Ilmakehä",
+              "revision_id": 23609729,
+              "score": 3.985660636517634,
+              "matched_terms": [
+                "ilma"
+              ]
+            },
+            {
+              "page_id": 107743,
+              "title": "Ydinräjähdyksen vaikutukset",
+              "revision_id": 24131540,
+              "score": 3.5753079124141705,
+              "matched_terms": [
+                "ilma"
+              ]
+            },
+            {
+              "page_id": 17325,
+              "title": "Krypton",
+              "revision_id": 23906531,
+              "score": 3.3636789369975455,
+              "matched_terms": [
+                "ilma"
+              ]
+            },
+            {
+              "page_id": 5616,
+              "title": "Yö",
+              "revision_id": 24240889,
+              "score": 2.2236825558930002,
+              "matched_terms": [
+                "ilma"
+              ]
+            },
+            {
+              "page_id": 4772,
+              "title": "Valo",
+              "revision_id": 24183657,
+              "score": 1.1516705301831602,
+              "matched_terms": [
+                "ilma"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "ilma"
+          ],
+          "matching_documents": 6,
+          "target_score": 8.396401000562086,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 17488,
+              "title": "Ilma",
+              "revision_id": 23701103,
+              "score": 8.396401000562086,
+              "matched_terms": [
+                "ilma"
+              ]
+            },
+            {
+              "page_id": 13485,
+              "title": "Ilmakehä",
+              "revision_id": 23609729,
+              "score": 3.985660636517634,
+              "matched_terms": [
+                "ilma"
+              ]
+            },
+            {
+              "page_id": 107743,
+              "title": "Ydinräjähdyksen vaikutukset",
+              "revision_id": 24131540,
+              "score": 3.5753079124141705,
+              "matched_terms": [
+                "ilma"
+              ]
+            },
+            {
+              "page_id": 17325,
+              "title": "Krypton",
+              "revision_id": 23906531,
+              "score": 3.3636789369975455,
+              "matched_terms": [
+                "ilma"
+              ]
+            },
+            {
+              "page_id": 5616,
+              "title": "Yö",
+              "revision_id": 24240889,
+              "score": 2.2236825558930002,
+              "matched_terms": [
+                "ilma"
+              ]
+            },
+            {
+              "page_id": 4772,
+              "title": "Valo",
+              "revision_id": 24183657,
+              "score": 1.1516705301831602,
+              "matched_terms": [
+                "ilma"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Epävarmuus",
+        "target_page_id": 1873221,
+        "target_title": "Epävarmuus",
+        "target_revision_id": 24057655,
+        "normalization_status": "multiple_lemmas_in_reading",
+        "baseline": {
+          "query_terms": [
+            "epävarmuus"
+          ],
+          "matching_documents": 1,
+          "target_score": 9.677146017098707,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 1873221,
+              "title": "Epävarmuus",
+              "revision_id": 24057655,
+              "score": 9.677146017098707,
+              "matched_terms": [
+                "epävarmuus"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "epävarmuus"
+          ],
+          "matching_documents": 1,
+          "target_score": 9.677146017098707,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 1873221,
+              "title": "Epävarmuus",
+              "revision_id": 24057655,
+              "score": 9.677146017098707,
+              "matched_terms": [
+                "epävarmuus"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Unioni",
+        "target_page_id": 148674,
+        "target_title": "Unioni",
+        "target_revision_id": 17353174,
+        "normalization_status": "retained_surface",
+        "baseline": {
+          "query_terms": [
+            "unioni"
+          ],
+          "matching_documents": 8,
+          "target_score": 7.046925174119101,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 148674,
+              "title": "Unioni",
+              "revision_id": 17353174,
+              "score": 7.046925174119101,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 303781,
+              "title": "Yhdiste (matematiikka)",
+              "revision_id": 24185642,
+              "score": 6.268958506049432,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 1126228,
+              "title": "Välimeren pakolaisvirta",
+              "revision_id": 20693805,
+              "score": 5.571825093064008,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 451691,
+              "title": "Kilpailupolitiikka",
+              "revision_id": 23108033,
+              "score": 5.056352897939045,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 330655,
+              "title": "Espanjan alueet Pohjois-Afrikassa",
+              "revision_id": 23858873,
+              "score": 4.611219266376156,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 19562,
+              "title": "Sanomalehti",
+              "revision_id": 23385933,
+              "score": 1.831371327426082,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 21259,
+              "title": "Aikakauslehti",
+              "revision_id": 23893363,
+              "score": 1.8298581315173355,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 1384843,
+              "title": "Marja",
+              "revision_id": 24348756,
+              "score": 1.7971891779560203,
+              "matched_terms": [
+                "unioni"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "unioni"
+          ],
+          "matching_documents": 8,
+          "target_score": 7.046925174119101,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 148674,
+              "title": "Unioni",
+              "revision_id": 17353174,
+              "score": 7.046925174119101,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 303781,
+              "title": "Yhdiste (matematiikka)",
+              "revision_id": 24185642,
+              "score": 6.268958506049432,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 1126228,
+              "title": "Välimeren pakolaisvirta",
+              "revision_id": 20693805,
+              "score": 5.571825093064008,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 451691,
+              "title": "Kilpailupolitiikka",
+              "revision_id": 23108033,
+              "score": 5.056352897939045,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 330655,
+              "title": "Espanjan alueet Pohjois-Afrikassa",
+              "revision_id": 23858873,
+              "score": 4.611219266376156,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 19562,
+              "title": "Sanomalehti",
+              "revision_id": 23385933,
+              "score": 1.831371327426082,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 21259,
+              "title": "Aikakauslehti",
+              "revision_id": 23893363,
+              "score": 1.8298581315173355,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 1384843,
+              "title": "Marja",
+              "revision_id": 24348756,
+              "score": 1.7971891779560203,
+              "matched_terms": [
+                "unioni"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Asema",
+        "target_page_id": 94191,
+        "target_title": "Asema",
+        "target_revision_id": 23879426,
+        "normalization_status": "multiple_lemmas_in_reading",
+        "baseline": {
+          "query_terms": [
+            "asema"
+          ],
+          "matching_documents": 25,
+          "target_score": 5.211398962074888,
+          "target_rank_best": 3,
+          "target_rank_worst": 3,
+          "top_10": [
+            {
+              "page_id": 1010813,
+              "title": "Lergravsparkenin metroasema",
+              "revision_id": 24101699,
+              "score": 5.9867275909655415,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 76407,
+              "title": "Bruno Granholm",
+              "revision_id": 23932046,
+              "score": 5.6722558285864135,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 94191,
+              "title": "Asema",
+              "revision_id": 23879426,
+              "score": 5.211398962074888,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 1081109,
+              "title": "Luettelo Münchenin metron asemista",
+              "revision_id": 24166171,
+              "score": 5.20808548930598,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 1782817,
+              "title": "Kahden ritarikunnan nauha",
+              "revision_id": 23681429,
+              "score": 4.423215815059346,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 5451,
+              "title": "Sverker vanhempi",
+              "revision_id": 23553059,
+              "score": 4.341145300277124,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 947429,
+              "title": "Brestin keskusrautatieasema",
+              "revision_id": 24174856,
+              "score": 4.207320133765165,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 1150984,
+              "title": "Romanshorn",
+              "revision_id": 18809678,
+              "score": 4.071352881000428,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 688750,
+              "title": "Tseziläiset kielet",
+              "revision_id": 22816671,
+              "score": 4.011519225031686,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 74585,
+              "title": "Avaruusasema",
+              "revision_id": 24363573,
+              "score": 3.833132325811377,
+              "matched_terms": [
+                "asema"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "asema"
+          ],
+          "matching_documents": 25,
+          "target_score": 5.211398962074888,
+          "target_rank_best": 3,
+          "target_rank_worst": 3,
+          "top_10": [
+            {
+              "page_id": 1010813,
+              "title": "Lergravsparkenin metroasema",
+              "revision_id": 24101699,
+              "score": 5.9867275909655415,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 76407,
+              "title": "Bruno Granholm",
+              "revision_id": 23932046,
+              "score": 5.6722558285864135,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 94191,
+              "title": "Asema",
+              "revision_id": 23879426,
+              "score": 5.211398962074888,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 1081109,
+              "title": "Luettelo Münchenin metron asemista",
+              "revision_id": 24166171,
+              "score": 5.20808548930598,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 1782817,
+              "title": "Kahden ritarikunnan nauha",
+              "revision_id": 23681429,
+              "score": 4.423215815059346,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 5451,
+              "title": "Sverker vanhempi",
+              "revision_id": 23553059,
+              "score": 4.341145300277124,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 947429,
+              "title": "Brestin keskusrautatieasema",
+              "revision_id": 24174856,
+              "score": 4.207320133765165,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 1150984,
+              "title": "Romanshorn",
+              "revision_id": 18809678,
+              "score": 4.071352881000428,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 688750,
+              "title": "Tseziläiset kielet",
+              "revision_id": 22816671,
+              "score": 4.011519225031686,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 74585,
+              "title": "Avaruusasema",
+              "revision_id": 24363573,
+              "score": 3.833132325811377,
+              "matched_terms": [
+                "asema"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Pimeys",
+        "target_page_id": 77121,
+        "target_title": "Pimeys",
+        "target_revision_id": 22803441,
+        "normalization_status": "retained_surface",
+        "baseline": {
+          "query_terms": [
+            "pimeys"
+          ],
+          "matching_documents": 3,
+          "target_score": 9.29709502480839,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 77121,
+              "title": "Pimeys",
+              "revision_id": 22803441,
+              "score": 9.29709502480839,
+              "matched_terms": [
+                "pimeys"
+              ]
+            },
+            {
+              "page_id": 5616,
+              "title": "Yö",
+              "revision_id": 24240889,
+              "score": 7.139772025630722,
+              "matched_terms": [
+                "pimeys"
+              ]
+            },
+            {
+              "page_id": 4772,
+              "title": "Valo",
+              "revision_id": 24183657,
+              "score": 2.347275397707797,
+              "matched_terms": [
+                "pimeys"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "pimeys"
+          ],
+          "matching_documents": 3,
+          "target_score": 9.29709502480839,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 77121,
+              "title": "Pimeys",
+              "revision_id": 22803441,
+              "score": 9.29709502480839,
+              "matched_terms": [
+                "pimeys"
+              ]
+            },
+            {
+              "page_id": 5616,
+              "title": "Yö",
+              "revision_id": 24240889,
+              "score": 7.139772025630722,
+              "matched_terms": [
+                "pimeys"
+              ]
+            },
+            {
+              "page_id": 4772,
+              "title": "Valo",
+              "revision_id": 24183657,
+              "score": 2.347275397707797,
+              "matched_terms": [
+                "pimeys"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Teko",
+        "target_page_id": 562728,
+        "target_title": "Teko",
+        "target_revision_id": 21734885,
+        "normalization_status": "ambiguous_lemma",
+        "baseline": {
+          "query_terms": [
+            "teko"
+          ],
+          "matching_documents": 11,
+          "target_score": 7.960362149515768,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 562728,
+              "title": "Teko",
+              "revision_id": 21734885,
+              "score": 7.960362149515768,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 573830,
+              "title": "Dekriminalisointi",
+              "revision_id": 23906606,
+              "score": 6.094856934434496,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 77543,
+              "title": "Nykyhetki",
+              "revision_id": 17500605,
+              "score": 5.045559016989943,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 1366254,
+              "title": "Kuuntelija (televisiosarja)",
+              "revision_id": 21295721,
+              "score": 4.938893839602006,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 1758229,
+              "title": "Uuden-Seelannin ritarikunta",
+              "revision_id": 24071195,
+              "score": 4.834371205645741,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 124359,
+              "title": "Valtion tietokonekeskus",
+              "revision_id": 23829808,
+              "score": 3.643485689983736,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 11517,
+              "title": "Eugen Schauman",
+              "revision_id": 24071357,
+              "score": 3.3768752807626785,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 1156403,
+              "title": "Kokemäkeläinen",
+              "revision_id": 23142064,
+              "score": 3.0133347294060364,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 7809,
+              "title": "MS-DOS",
+              "revision_id": 24246733,
+              "score": 1.5607307327747582,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 106020,
+              "title": "Michael Corleone",
+              "revision_id": 23397217,
+              "score": 0.9930599220573213,
+              "matched_terms": [
+                "teko"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "teko"
+          ],
+          "matching_documents": 11,
+          "target_score": 7.960362149515768,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 562728,
+              "title": "Teko",
+              "revision_id": 21734885,
+              "score": 7.960362149515768,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 573830,
+              "title": "Dekriminalisointi",
+              "revision_id": 23906606,
+              "score": 6.094856934434496,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 77543,
+              "title": "Nykyhetki",
+              "revision_id": 17500605,
+              "score": 5.045559016989943,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 1366254,
+              "title": "Kuuntelija (televisiosarja)",
+              "revision_id": 21295721,
+              "score": 4.938893839602006,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 1758229,
+              "title": "Uuden-Seelannin ritarikunta",
+              "revision_id": 24071195,
+              "score": 4.834371205645741,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 124359,
+              "title": "Valtion tietokonekeskus",
+              "revision_id": 23829808,
+              "score": 3.643485689983736,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 11517,
+              "title": "Eugen Schauman",
+              "revision_id": 24071357,
+              "score": 3.3768752807626785,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 1156403,
+              "title": "Kokemäkeläinen",
+              "revision_id": 23142064,
+              "score": 3.0133347294060364,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 7809,
+              "title": "MS-DOS",
+              "revision_id": 24246733,
+              "score": 1.5607307327747582,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 106020,
+              "title": "Michael Corleone",
+              "revision_id": 23397217,
+              "score": 0.9930599220573213,
+              "matched_terms": [
+                "teko"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Sali",
+        "target_page_id": 1720248,
+        "target_title": "Sali",
+        "target_revision_id": 20931871,
+        "normalization_status": "retained_surface",
+        "baseline": {
+          "query_terms": [
+            "sali"
+          ],
+          "matching_documents": 5,
+          "target_score": 7.700729359866033,
+          "target_rank_best": 3,
+          "target_rank_worst": 3,
+          "top_10": [
+            {
+              "page_id": 1635029,
+              "title": "Ymär Sali",
+              "revision_id": 24027674,
+              "score": 8.838030383543368,
+              "matched_terms": [
+                "sali"
+              ]
+            },
+            {
+              "page_id": 1278339,
+              "title": "Sali (romaani)",
+              "revision_id": 22221891,
+              "score": 7.82102970274156,
+              "matched_terms": [
+                "sali"
+              ]
+            },
+            {
+              "page_id": 1720248,
+              "title": "Sali",
+              "revision_id": 20931871,
+              "score": 7.700729359866033,
+              "matched_terms": [
+                "sali"
+              ]
+            },
+            {
+              "page_id": 153823,
+              "title": "Sali Berisha",
+              "revision_id": 23148602,
+              "score": 6.358046690632041,
+              "matched_terms": [
+                "sali"
+              ]
+            },
+            {
+              "page_id": 1453135,
+              "title": "Gustave Comte",
+              "revision_id": 21152211,
+              "score": 5.7996178708570705,
+              "matched_terms": [
+                "sali"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "sali"
+          ],
+          "matching_documents": 5,
+          "target_score": 7.700729359866033,
+          "target_rank_best": 3,
+          "target_rank_worst": 3,
+          "top_10": [
+            {
+              "page_id": 1635029,
+              "title": "Ymär Sali",
+              "revision_id": 24027674,
+              "score": 8.838030383543368,
+              "matched_terms": [
+                "sali"
+              ]
+            },
+            {
+              "page_id": 1278339,
+              "title": "Sali (romaani)",
+              "revision_id": 22221891,
+              "score": 7.82102970274156,
+              "matched_terms": [
+                "sali"
+              ]
+            },
+            {
+              "page_id": 1720248,
+              "title": "Sali",
+              "revision_id": 20931871,
+              "score": 7.700729359866033,
+              "matched_terms": [
+                "sali"
+              ]
+            },
+            {
+              "page_id": 153823,
+              "title": "Sali Berisha",
+              "revision_id": 23148602,
+              "score": 6.358046690632041,
+              "matched_terms": [
+                "sali"
+              ]
+            },
+            {
+              "page_id": 1453135,
+              "title": "Gustave Comte",
+              "revision_id": 21152211,
+              "score": 5.7996178708570705,
+              "matched_terms": [
+                "sali"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Myymälä",
+        "target_page_id": 1720873,
+        "target_title": "Myymälä",
+        "target_revision_id": 20953199,
+        "normalization_status": "retained_surface",
+        "baseline": {
+          "query_terms": [
+            "myymälä"
+          ],
+          "matching_documents": 3,
+          "target_score": 9.769087326948938,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 1720873,
+              "title": "Myymälä",
+              "revision_id": 20953199,
+              "score": 9.769087326948938,
+              "matched_terms": [
+                "myymälä"
+              ]
+            },
+            {
+              "page_id": 210074,
+              "title": "Vähittäiskauppa",
+              "revision_id": 24231935,
+              "score": 8.199703902604611,
+              "matched_terms": [
+                "myymälä"
+              ]
+            },
+            {
+              "page_id": 120897,
+              "title": "Hypermarketti",
+              "revision_id": 24316423,
+              "score": 4.827426249120901,
+              "matched_terms": [
+                "myymälä"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "myymälä"
+          ],
+          "matching_documents": 3,
+          "target_score": 9.769087326948938,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 1720873,
+              "title": "Myymälä",
+              "revision_id": 20953199,
+              "score": 9.769087326948938,
+              "matched_terms": [
+                "myymälä"
+              ]
+            },
+            {
+              "page_id": 210074,
+              "title": "Vähittäiskauppa",
+              "revision_id": 24231935,
+              "score": 8.199703902604611,
+              "matched_terms": [
+                "myymälä"
+              ]
+            },
+            {
+              "page_id": 120897,
+              "title": "Hypermarketti",
+              "revision_id": 24316423,
+              "score": 4.827426249120901,
+              "matched_terms": [
+                "myymälä"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Pahoinvointi",
+        "target_page_id": 714305,
+        "target_title": "Pahoinvointi",
+        "target_revision_id": 22518706,
+        "normalization_status": "retained_surface",
+        "baseline": {
+          "query_terms": [
+            "pahoinvointi"
+          ],
+          "matching_documents": 4,
+          "target_score": 9.982370440023729,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 714305,
+              "title": "Pahoinvointi",
+              "revision_id": 22518706,
+              "score": 9.982370440023729,
+              "matched_terms": [
+                "pahoinvointi"
+              ]
+            },
+            {
+              "page_id": 403413,
+              "title": "Matkapahoinvointi",
+              "revision_id": 20898484,
+              "score": 7.702652604581083,
+              "matched_terms": [
+                "pahoinvointi"
+              ]
+            },
+            {
+              "page_id": 132039,
+              "title": "Mahahaava",
+              "revision_id": 23796778,
+              "score": 4.407226280079455,
+              "matched_terms": [
+                "pahoinvointi"
+              ]
+            },
+            {
+              "page_id": 311824,
+              "title": "Norovirukset",
+              "revision_id": 24189307,
+              "score": 2.0416737102014326,
+              "matched_terms": [
+                "pahoinvointi"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "pahoinvointi"
+          ],
+          "matching_documents": 4,
+          "target_score": 9.982370440023729,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 714305,
+              "title": "Pahoinvointi",
+              "revision_id": 22518706,
+              "score": 9.982370440023729,
+              "matched_terms": [
+                "pahoinvointi"
+              ]
+            },
+            {
+              "page_id": 403413,
+              "title": "Matkapahoinvointi",
+              "revision_id": 20898484,
+              "score": 7.702652604581083,
+              "matched_terms": [
+                "pahoinvointi"
+              ]
+            },
+            {
+              "page_id": 132039,
+              "title": "Mahahaava",
+              "revision_id": 23796778,
+              "score": 4.407226280079455,
+              "matched_terms": [
+                "pahoinvointi"
+              ]
+            },
+            {
+              "page_id": 311824,
+              "title": "Norovirukset",
+              "revision_id": 24189307,
+              "score": 2.0416737102014326,
+              "matched_terms": [
+                "pahoinvointi"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Lehti",
+        "target_page_id": 46330,
+        "target_title": "Lehti",
+        "target_revision_id": 22197930,
+        "normalization_status": "ambiguous_lemma",
+        "baseline": {
+          "query_terms": [
+            "lehti"
+          ],
+          "matching_documents": 28,
+          "target_score": 5.0255667346349515,
+          "target_rank_best": 3,
+          "target_rank_worst": 3,
+          "top_10": [
+            {
+              "page_id": 60925,
+              "title": "Lehti (kasvitiede)",
+              "revision_id": 24365373,
+              "score": 6.188987752030313,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 19562,
+              "title": "Sanomalehti",
+              "revision_id": 23385933,
+              "score": 5.276360369857623,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 46330,
+              "title": "Lehti",
+              "revision_id": 22197930,
+              "score": 5.0255667346349515,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 1280256,
+              "title": "Jack Ujanen",
+              "revision_id": 23077620,
+              "score": 4.852627427379637,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 411486,
+              "title": "Luettelo suomalaisista elokuvajulkaisuista",
+              "revision_id": 23100640,
+              "score": 4.8407280297585045,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 1808496,
+              "title": "Varangeren",
+              "revision_id": 22468660,
+              "score": 4.682847235698502,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 136374,
+              "title": "Suomen Rauhanpuolustajat",
+              "revision_id": 24213311,
+              "score": 4.572755432497854,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 565200,
+              "title": "Viirurisakas",
+              "revision_id": 21061640,
+              "score": 4.521955597596937,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 1156403,
+              "title": "Kokemäkeläinen",
+              "revision_id": 23142064,
+              "score": 4.5180759584073344,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 922876,
+              "title": "Moska (televisiosarja)",
+              "revision_id": 23019429,
+              "score": 4.500053081371888,
+              "matched_terms": [
+                "lehti"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "lehti",
+            "lehtiä"
+          ],
+          "matching_documents": 30,
+          "target_score": 5.0255667346349515,
+          "target_rank_best": 4,
+          "target_rank_worst": 4,
+          "top_10": [
+            {
+              "page_id": 1319642,
+              "title": "Hangon Sanomat",
+              "revision_id": 15641952,
+              "score": 7.700729359866033,
+              "matched_terms": [
+                "lehtiä"
+              ]
+            },
+            {
+              "page_id": 60925,
+              "title": "Lehti (kasvitiede)",
+              "revision_id": 24365373,
+              "score": 6.188987752030313,
+              "matched_terms": [
+                "lehti",
+                "lehtiä"
+              ]
+            },
+            {
+              "page_id": 19562,
+              "title": "Sanomalehti",
+              "revision_id": 23385933,
+              "score": 5.645243896598883,
+              "matched_terms": [
+                "lehti",
+                "lehtiä"
+              ]
+            },
+            {
+              "page_id": 46330,
+              "title": "Lehti",
+              "revision_id": 22197930,
+              "score": 5.0255667346349515,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 1280256,
+              "title": "Jack Ujanen",
+              "revision_id": 23077620,
+              "score": 4.852627427379637,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 411486,
+              "title": "Luettelo suomalaisista elokuvajulkaisuista",
+              "revision_id": 23100640,
+              "score": 4.8407280297585045,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 1808496,
+              "title": "Varangeren",
+              "revision_id": 22468660,
+              "score": 4.682847235698502,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 136374,
+              "title": "Suomen Rauhanpuolustajat",
+              "revision_id": 24213311,
+              "score": 4.572755432497854,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 145822,
+              "title": "Tamaanit",
+              "revision_id": 23808092,
+              "score": 4.533094042818936,
+              "matched_terms": [
+                "lehtiä"
+              ]
+            },
+            {
+              "page_id": 565200,
+              "title": "Viirurisakas",
+              "revision_id": 21061640,
+              "score": 4.521955597596937,
+              "matched_terms": [
+                "lehti"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [
+          145822,
+          1319642
+        ],
+        "left_top_10": [
+          922876,
+          1156403
+        ]
+      }
+    ],
+    "finnish_inflection": [
+      {
+        "word": "Hulluudessa",
+        "target_page_id": 172362,
+        "target_title": "Hulluus",
+        "target_revision_id": 24042451,
+        "normalization_status": "changed_to_lemma",
+        "baseline": {
+          "query_terms": [
+            "hulluus"
+          ],
+          "matching_documents": 2,
+          "target_score": 10.109241320599251,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 172362,
+              "title": "Hulluus",
+              "revision_id": 24042451,
+              "score": 10.109241320599251,
+              "matched_terms": [
+                "hulluus"
+              ]
+            },
+            {
+              "page_id": 428217,
+              "title": "Siunattu hulluus (elokuva)",
+              "revision_id": 23829934,
+              "score": 8.490030729091728,
+              "matched_terms": [
+                "hulluus"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "hulluudessa",
+            "hulluus"
+          ],
+          "matching_documents": 2,
+          "target_score": 10.109241320599251,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 172362,
+              "title": "Hulluus",
+              "revision_id": 24042451,
+              "score": 10.109241320599251,
+              "matched_terms": [
+                "hulluus"
+              ]
+            },
+            {
+              "page_id": 428217,
+              "title": "Siunattu hulluus (elokuva)",
+              "revision_id": 23829934,
+              "score": 8.490030729091728,
+              "matched_terms": [
+                "hulluus"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Räjähdyksessä",
+        "target_page_id": 1348072,
+        "target_title": "Räjähdys",
+        "target_revision_id": 23739612,
+        "normalization_status": "changed_to_lemma",
+        "baseline": {
+          "query_terms": [
+            "räjähdys"
+          ],
+          "matching_documents": 5,
+          "target_score": 9.47828045095364,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 1348072,
+              "title": "Räjähdys",
+              "revision_id": 23739612,
+              "score": 9.47828045095364,
+              "matched_terms": [
+                "räjähdys"
+              ]
+            },
+            {
+              "page_id": 1580873,
+              "title": "Kaasuräjähdys",
+              "revision_id": 24350031,
+              "score": 7.890326654703287,
+              "matched_terms": [
+                "räjähdys"
+              ]
+            },
+            {
+              "page_id": 107743,
+              "title": "Ydinräjähdyksen vaikutukset",
+              "revision_id": 24131540,
+              "score": 7.571152369216294,
+              "matched_terms": [
+                "räjähdys"
+              ]
+            },
+            {
+              "page_id": 34210,
+              "title": "Paineaalto",
+              "revision_id": 18548398,
+              "score": 6.3087935092687335,
+              "matched_terms": [
+                "räjähdys"
+              ]
+            },
+            {
+              "page_id": 60787,
+              "title": "Super Metroid",
+              "revision_id": 23759248,
+              "score": 3.5809851492132574,
+              "matched_terms": [
+                "räjähdys"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "räjähdyksessä",
+            "räjähdys"
+          ],
+          "matching_documents": 5,
+          "target_score": 9.47828045095364,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 1348072,
+              "title": "Räjähdys",
+              "revision_id": 23739612,
+              "score": 9.47828045095364,
+              "matched_terms": [
+                "räjähdys"
+              ]
+            },
+            {
+              "page_id": 1580873,
+              "title": "Kaasuräjähdys",
+              "revision_id": 24350031,
+              "score": 7.890326654703287,
+              "matched_terms": [
+                "räjähdys"
+              ]
+            },
+            {
+              "page_id": 107743,
+              "title": "Ydinräjähdyksen vaikutukset",
+              "revision_id": 24131540,
+              "score": 7.571152369216294,
+              "matched_terms": [
+                "räjähdys"
+              ]
+            },
+            {
+              "page_id": 34210,
+              "title": "Paineaalto",
+              "revision_id": 18548398,
+              "score": 6.3087935092687335,
+              "matched_terms": [
+                "räjähdys"
+              ]
+            },
+            {
+              "page_id": 60787,
+              "title": "Super Metroid",
+              "revision_id": 23759248,
+              "score": 3.5809851492132574,
+              "matched_terms": [
+                "räjähdys"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Kysymyksessä",
+        "target_page_id": 1834664,
+        "target_title": "Kysymys",
+        "target_revision_id": 24000766,
+        "normalization_status": "changed_to_lemma",
+        "baseline": {
+          "query_terms": [
+            "kysymys"
+          ],
+          "matching_documents": 14,
+          "target_score": 7.33757542768076,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 1834664,
+              "title": "Kysymys",
+              "revision_id": 24000766,
+              "score": 7.33757542768076,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 1894804,
+              "title": "II tetralogia (Antifon)",
+              "revision_id": 24288436,
+              "score": 4.700710716679595,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 983,
+              "title": "Retoriikka",
+              "revision_id": 23824880,
+              "score": 4.427912591961586,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 323058,
+              "title": "Riskienhallinta",
+              "revision_id": 24386141,
+              "score": 4.095537410456923,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 102481,
+              "title": "Liite eli kliitti",
+              "revision_id": 24162144,
+              "score": 3.9053431278271553,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 1919122,
+              "title": "Jonni Säntti",
+              "revision_id": 24214249,
+              "score": 3.8663098001319454,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 11237,
+              "title": "Totuus",
+              "revision_id": 24181849,
+              "score": 3.4534931963583517,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 221055,
+              "title": "Joukko-oppi",
+              "revision_id": 24259968,
+              "score": 3.3256301718465497,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 928091,
+              "title": "Humaania Päihdepolitiikkaa",
+              "revision_id": 23058909,
+              "score": 2.76207131069496,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 732008,
+              "title": "Johan Bilmark",
+              "revision_id": 24374300,
+              "score": 2.5609319940630892,
+              "matched_terms": [
+                "kysymys"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "kysymyksessä",
+            "kysymys"
+          ],
+          "matching_documents": 14,
+          "target_score": 7.33757542768076,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 1834664,
+              "title": "Kysymys",
+              "revision_id": 24000766,
+              "score": 7.33757542768076,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 1894804,
+              "title": "II tetralogia (Antifon)",
+              "revision_id": 24288436,
+              "score": 4.700710716679595,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 983,
+              "title": "Retoriikka",
+              "revision_id": 23824880,
+              "score": 4.427912591961586,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 323058,
+              "title": "Riskienhallinta",
+              "revision_id": 24386141,
+              "score": 4.095537410456923,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 102481,
+              "title": "Liite eli kliitti",
+              "revision_id": 24162144,
+              "score": 3.9053431278271553,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 1919122,
+              "title": "Jonni Säntti",
+              "revision_id": 24214249,
+              "score": 3.8663098001319454,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 11237,
+              "title": "Totuus",
+              "revision_id": 24181849,
+              "score": 3.4534931963583517,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 221055,
+              "title": "Joukko-oppi",
+              "revision_id": 24259968,
+              "score": 3.3256301718465497,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 928091,
+              "title": "Humaania Päihdepolitiikkaa",
+              "revision_id": 23058909,
+              "score": 2.76207131069496,
+              "matched_terms": [
+                "kysymys"
+              ]
+            },
+            {
+              "page_id": 732008,
+              "title": "Johan Bilmark",
+              "revision_id": 24374300,
+              "score": 2.5609319940630892,
+              "matched_terms": [
+                "kysymys"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Viestissä",
+        "target_page_id": 25798,
+        "target_title": "Viesti",
+        "target_revision_id": 23504287,
+        "normalization_status": "changed_to_lemma",
+        "baseline": {
+          "query_terms": [
+            "viesti"
+          ],
+          "matching_documents": 6,
+          "target_score": 7.4951320476640655,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 25798,
+              "title": "Viesti",
+              "revision_id": 23504287,
+              "score": 7.4951320476640655,
+              "matched_terms": [
+                "viesti"
+              ]
+            },
+            {
+              "page_id": 421451,
+              "title": "Kornelia Ender",
+              "revision_id": 22409358,
+              "score": 6.769242994489564,
+              "matched_terms": [
+                "viesti"
+              ]
+            },
+            {
+              "page_id": 1122744,
+              "title": "Aihetunniste",
+              "revision_id": 23457753,
+              "score": 3.9790621519961866,
+              "matched_terms": [
+                "viesti"
+              ]
+            },
+            {
+              "page_id": 435349,
+              "title": "Viestiaselaji",
+              "revision_id": 23078684,
+              "score": 3.7914025470966988,
+              "matched_terms": [
+                "viesti"
+              ]
+            },
+            {
+              "page_id": 1557754,
+              "title": "Vandal Savage",
+              "revision_id": 23977477,
+              "score": 3.01494036844732,
+              "matched_terms": [
+                "viesti"
+              ]
+            },
+            {
+              "page_id": 7494,
+              "title": "Viestintä",
+              "revision_id": 23200640,
+              "score": 2.3762250980552655,
+              "matched_terms": [
+                "viesti"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "viestissä",
+            "viesti"
+          ],
+          "matching_documents": 6,
+          "target_score": 7.4951320476640655,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 25798,
+              "title": "Viesti",
+              "revision_id": 23504287,
+              "score": 7.4951320476640655,
+              "matched_terms": [
+                "viesti"
+              ]
+            },
+            {
+              "page_id": 421451,
+              "title": "Kornelia Ender",
+              "revision_id": 22409358,
+              "score": 6.769242994489564,
+              "matched_terms": [
+                "viesti"
+              ]
+            },
+            {
+              "page_id": 1122744,
+              "title": "Aihetunniste",
+              "revision_id": 23457753,
+              "score": 3.9790621519961866,
+              "matched_terms": [
+                "viesti"
+              ]
+            },
+            {
+              "page_id": 435349,
+              "title": "Viestiaselaji",
+              "revision_id": 23078684,
+              "score": 3.7914025470966988,
+              "matched_terms": [
+                "viesti"
+              ]
+            },
+            {
+              "page_id": 1557754,
+              "title": "Vandal Savage",
+              "revision_id": 23977477,
+              "score": 3.01494036844732,
+              "matched_terms": [
+                "viesti"
+              ]
+            },
+            {
+              "page_id": 7494,
+              "title": "Viestintä",
+              "revision_id": 23200640,
+              "score": 2.3762250980552655,
+              "matched_terms": [
+                "viesti"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Sylissä",
+        "target_page_id": 295786,
+        "target_title": "Syli",
+        "target_revision_id": 24329662,
+        "normalization_status": "changed_to_lemma",
+        "baseline": {
+          "query_terms": [
+            "syli"
+          ],
+          "matching_documents": 3,
+          "target_score": 10.188599442994795,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 295786,
+              "title": "Syli",
+              "revision_id": 24329662,
+              "score": 10.188599442994795,
+              "matched_terms": [
+                "syli"
+              ]
+            },
+            {
+              "page_id": 1698902,
+              "title": "Orgyia",
+              "revision_id": 23718856,
+              "score": 7.763585854366535,
+              "matched_terms": [
+                "syli"
+              ]
+            },
+            {
+              "page_id": 43115,
+              "title": "Virsta",
+              "revision_id": 23172893,
+              "score": 5.445236806750763,
+              "matched_terms": [
+                "syli"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "sylissä",
+            "syli"
+          ],
+          "matching_documents": 3,
+          "target_score": 10.188599442994795,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 295786,
+              "title": "Syli",
+              "revision_id": 24329662,
+              "score": 10.188599442994795,
+              "matched_terms": [
+                "syli"
+              ]
+            },
+            {
+              "page_id": 1698902,
+              "title": "Orgyia",
+              "revision_id": 23718856,
+              "score": 7.763585854366535,
+              "matched_terms": [
+                "syli"
+              ]
+            },
+            {
+              "page_id": 43115,
+              "title": "Virsta",
+              "revision_id": 23172893,
+              "score": 5.445236806750763,
+              "matched_terms": [
+                "syli"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Ruuassa",
+        "target_page_id": 8888,
+        "target_title": "Ruoka",
+        "target_revision_id": 24389903,
+        "normalization_status": "changed_to_lemma",
+        "baseline": {
+          "query_terms": [
+            "ruoka"
+          ],
+          "matching_documents": 14,
+          "target_score": 7.226413670725649,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 8888,
+              "title": "Ruoka",
+              "revision_id": 24389903,
+              "score": 7.226413670725649,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 980694,
+              "title": "Ruoan keräily",
+              "revision_id": 22141814,
+              "score": 7.019785420004231,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 57653,
+              "title": "Syöminen",
+              "revision_id": 24178784,
+              "score": 6.820116686725498,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 24524,
+              "title": "Piru",
+              "revision_id": 23087828,
+              "score": 5.201288045349643,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 347974,
+              "title": "Nokialbatrossi",
+              "revision_id": 20914405,
+              "score": 3.7464862657076847,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 836287,
+              "title": "Kuolonkankeus",
+              "revision_id": 24404987,
+              "score": 3.4096594400797304,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 132039,
+              "title": "Mahahaava",
+              "revision_id": 23796778,
+              "score": 3.3447997075844826,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 1044107,
+              "title": "Pikkumalluaiset",
+              "revision_id": 23070149,
+              "score": 3.0494844319201566,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 714305,
+              "title": "Pahoinvointi",
+              "revision_id": 22518706,
+              "score": 2.8813979689966964,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 210074,
+              "title": "Vähittäiskauppa",
+              "revision_id": 24231935,
+              "score": 2.6716515536556065,
+              "matched_terms": [
+                "ruoka"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "ruuassa",
+            "ruoka"
+          ],
+          "matching_documents": 14,
+          "target_score": 7.226413670725649,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 8888,
+              "title": "Ruoka",
+              "revision_id": 24389903,
+              "score": 7.226413670725649,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 980694,
+              "title": "Ruoan keräily",
+              "revision_id": 22141814,
+              "score": 7.019785420004231,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 57653,
+              "title": "Syöminen",
+              "revision_id": 24178784,
+              "score": 6.820116686725498,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 24524,
+              "title": "Piru",
+              "revision_id": 23087828,
+              "score": 5.201288045349643,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 347974,
+              "title": "Nokialbatrossi",
+              "revision_id": 20914405,
+              "score": 3.7464862657076847,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 836287,
+              "title": "Kuolonkankeus",
+              "revision_id": 24404987,
+              "score": 3.4096594400797304,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 132039,
+              "title": "Mahahaava",
+              "revision_id": 23796778,
+              "score": 3.3447997075844826,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 1044107,
+              "title": "Pikkumalluaiset",
+              "revision_id": 23070149,
+              "score": 3.0494844319201566,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 714305,
+              "title": "Pahoinvointi",
+              "revision_id": 22518706,
+              "score": 2.8813979689966964,
+              "matched_terms": [
+                "ruoka"
+              ]
+            },
+            {
+              "page_id": 210074,
+              "title": "Vähittäiskauppa",
+              "revision_id": 24231935,
+              "score": 2.6716515536556065,
+              "matched_terms": [
+                "ruoka"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Totuudessa",
+        "target_page_id": 11237,
+        "target_title": "Totuus",
+        "target_revision_id": 24181849,
+        "normalization_status": "changed_to_lemma",
+        "baseline": {
+          "query_terms": [
+            "totuus"
+          ],
+          "matching_documents": 6,
+          "target_score": 8.792847082877314,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 11237,
+              "title": "Totuus",
+              "revision_id": 24181849,
+              "score": 8.792847082877314,
+              "matched_terms": [
+                "totuus"
+              ]
+            },
+            {
+              "page_id": 983,
+              "title": "Retoriikka",
+              "revision_id": 23824880,
+              "score": 6.352974962965155,
+              "matched_terms": [
+                "totuus"
+              ]
+            },
+            {
+              "page_id": 306406,
+              "title": "Johan Strömborg",
+              "revision_id": 17030905,
+              "score": 5.372065243741155,
+              "matched_terms": [
+                "totuus"
+              ]
+            },
+            {
+              "page_id": 9428,
+              "title": "Tieto",
+              "revision_id": 24180723,
+              "score": 3.82837577833341,
+              "matched_terms": [
+                "totuus"
+              ]
+            },
+            {
+              "page_id": 9429,
+              "title": "Tietoteoria",
+              "revision_id": 24188661,
+              "score": 3.7533420629832626,
+              "matched_terms": [
+                "totuus"
+              ]
+            },
+            {
+              "page_id": 106020,
+              "title": "Michael Corleone",
+              "revision_id": 23397217,
+              "score": 1.1377632607752823,
+              "matched_terms": [
+                "totuus"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "totuudessa",
+            "totuus"
+          ],
+          "matching_documents": 6,
+          "target_score": 8.792847082877314,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 11237,
+              "title": "Totuus",
+              "revision_id": 24181849,
+              "score": 8.792847082877314,
+              "matched_terms": [
+                "totuus"
+              ]
+            },
+            {
+              "page_id": 983,
+              "title": "Retoriikka",
+              "revision_id": 23824880,
+              "score": 6.352974962965155,
+              "matched_terms": [
+                "totuus"
+              ]
+            },
+            {
+              "page_id": 306406,
+              "title": "Johan Strömborg",
+              "revision_id": 17030905,
+              "score": 5.372065243741155,
+              "matched_terms": [
+                "totuus"
+              ]
+            },
+            {
+              "page_id": 9428,
+              "title": "Tieto",
+              "revision_id": 24180723,
+              "score": 3.82837577833341,
+              "matched_terms": [
+                "totuus"
+              ]
+            },
+            {
+              "page_id": 9429,
+              "title": "Tietoteoria",
+              "revision_id": 24188661,
+              "score": 3.7533420629832626,
+              "matched_terms": [
+                "totuus"
+              ]
+            },
+            {
+              "page_id": 106020,
+              "title": "Michael Corleone",
+              "revision_id": 23397217,
+              "score": 1.1377632607752823,
+              "matched_terms": [
+                "totuus"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Ilmassa",
+        "target_page_id": 17488,
+        "target_title": "Ilma",
+        "target_revision_id": 23701103,
+        "normalization_status": "changed_to_lemma",
+        "baseline": {
+          "query_terms": [
+            "ilma"
+          ],
+          "matching_documents": 6,
+          "target_score": 8.396401000562086,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 17488,
+              "title": "Ilma",
+              "revision_id": 23701103,
+              "score": 8.396401000562086,
+              "matched_terms": [
+                "ilma"
+              ]
+            },
+            {
+              "page_id": 13485,
+              "title": "Ilmakehä",
+              "revision_id": 23609729,
+              "score": 3.985660636517634,
+              "matched_terms": [
+                "ilma"
+              ]
+            },
+            {
+              "page_id": 107743,
+              "title": "Ydinräjähdyksen vaikutukset",
+              "revision_id": 24131540,
+              "score": 3.5753079124141705,
+              "matched_terms": [
+                "ilma"
+              ]
+            },
+            {
+              "page_id": 17325,
+              "title": "Krypton",
+              "revision_id": 23906531,
+              "score": 3.3636789369975455,
+              "matched_terms": [
+                "ilma"
+              ]
+            },
+            {
+              "page_id": 5616,
+              "title": "Yö",
+              "revision_id": 24240889,
+              "score": 2.2236825558930002,
+              "matched_terms": [
+                "ilma"
+              ]
+            },
+            {
+              "page_id": 4772,
+              "title": "Valo",
+              "revision_id": 24183657,
+              "score": 1.1516705301831602,
+              "matched_terms": [
+                "ilma"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "ilmassa",
+            "ilma"
+          ],
+          "matching_documents": 6,
+          "target_score": 8.396401000562086,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 17488,
+              "title": "Ilma",
+              "revision_id": 23701103,
+              "score": 8.396401000562086,
+              "matched_terms": [
+                "ilma"
+              ]
+            },
+            {
+              "page_id": 13485,
+              "title": "Ilmakehä",
+              "revision_id": 23609729,
+              "score": 3.985660636517634,
+              "matched_terms": [
+                "ilma"
+              ]
+            },
+            {
+              "page_id": 107743,
+              "title": "Ydinräjähdyksen vaikutukset",
+              "revision_id": 24131540,
+              "score": 3.5753079124141705,
+              "matched_terms": [
+                "ilma"
+              ]
+            },
+            {
+              "page_id": 17325,
+              "title": "Krypton",
+              "revision_id": 23906531,
+              "score": 3.3636789369975455,
+              "matched_terms": [
+                "ilma"
+              ]
+            },
+            {
+              "page_id": 5616,
+              "title": "Yö",
+              "revision_id": 24240889,
+              "score": 2.2236825558930002,
+              "matched_terms": [
+                "ilma"
+              ]
+            },
+            {
+              "page_id": 4772,
+              "title": "Valo",
+              "revision_id": 24183657,
+              "score": 1.1516705301831602,
+              "matched_terms": [
+                "ilma"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Pimeydessä",
+        "target_page_id": 77121,
+        "target_title": "Pimeys",
+        "target_revision_id": 22803441,
+        "normalization_status": "changed_to_lemma",
+        "baseline": {
+          "query_terms": [
+            "pimeys"
+          ],
+          "matching_documents": 3,
+          "target_score": 9.29709502480839,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 77121,
+              "title": "Pimeys",
+              "revision_id": 22803441,
+              "score": 9.29709502480839,
+              "matched_terms": [
+                "pimeys"
+              ]
+            },
+            {
+              "page_id": 5616,
+              "title": "Yö",
+              "revision_id": 24240889,
+              "score": 7.139772025630722,
+              "matched_terms": [
+                "pimeys"
+              ]
+            },
+            {
+              "page_id": 4772,
+              "title": "Valo",
+              "revision_id": 24183657,
+              "score": 2.347275397707797,
+              "matched_terms": [
+                "pimeys"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "pimeydessä",
+            "pimeys"
+          ],
+          "matching_documents": 3,
+          "target_score": 9.29709502480839,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 77121,
+              "title": "Pimeys",
+              "revision_id": 22803441,
+              "score": 9.29709502480839,
+              "matched_terms": [
+                "pimeys"
+              ]
+            },
+            {
+              "page_id": 5616,
+              "title": "Yö",
+              "revision_id": 24240889,
+              "score": 7.139772025630722,
+              "matched_terms": [
+                "pimeys"
+              ]
+            },
+            {
+              "page_id": 4772,
+              "title": "Valo",
+              "revision_id": 24183657,
+              "score": 2.347275397707797,
+              "matched_terms": [
+                "pimeys"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Myymälässä",
+        "target_page_id": 1720873,
+        "target_title": "Myymälä",
+        "target_revision_id": 20953199,
+        "normalization_status": "changed_to_lemma",
+        "baseline": {
+          "query_terms": [
+            "myymälä"
+          ],
+          "matching_documents": 3,
+          "target_score": 9.769087326948938,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 1720873,
+              "title": "Myymälä",
+              "revision_id": 20953199,
+              "score": 9.769087326948938,
+              "matched_terms": [
+                "myymälä"
+              ]
+            },
+            {
+              "page_id": 210074,
+              "title": "Vähittäiskauppa",
+              "revision_id": 24231935,
+              "score": 8.199703902604611,
+              "matched_terms": [
+                "myymälä"
+              ]
+            },
+            {
+              "page_id": 120897,
+              "title": "Hypermarketti",
+              "revision_id": 24316423,
+              "score": 4.827426249120901,
+              "matched_terms": [
+                "myymälä"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "myymälässä",
+            "myymälä"
+          ],
+          "matching_documents": 3,
+          "target_score": 9.769087326948938,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 1720873,
+              "title": "Myymälä",
+              "revision_id": 20953199,
+              "score": 9.769087326948938,
+              "matched_terms": [
+                "myymälä"
+              ]
+            },
+            {
+              "page_id": 210074,
+              "title": "Vähittäiskauppa",
+              "revision_id": 24231935,
+              "score": 8.199703902604611,
+              "matched_terms": [
+                "myymälä"
+              ]
+            },
+            {
+              "page_id": 120897,
+              "title": "Hypermarketti",
+              "revision_id": 24316423,
+              "score": 4.827426249120901,
+              "matched_terms": [
+                "myymälä"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Pahoinvoinnissa",
+        "target_page_id": 714305,
+        "target_title": "Pahoinvointi",
+        "target_revision_id": 22518706,
+        "normalization_status": "changed_to_lemma",
+        "baseline": {
+          "query_terms": [
+            "pahoinvointi"
+          ],
+          "matching_documents": 4,
+          "target_score": 9.982370440023729,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 714305,
+              "title": "Pahoinvointi",
+              "revision_id": 22518706,
+              "score": 9.982370440023729,
+              "matched_terms": [
+                "pahoinvointi"
+              ]
+            },
+            {
+              "page_id": 403413,
+              "title": "Matkapahoinvointi",
+              "revision_id": 20898484,
+              "score": 7.702652604581083,
+              "matched_terms": [
+                "pahoinvointi"
+              ]
+            },
+            {
+              "page_id": 132039,
+              "title": "Mahahaava",
+              "revision_id": 23796778,
+              "score": 4.407226280079455,
+              "matched_terms": [
+                "pahoinvointi"
+              ]
+            },
+            {
+              "page_id": 311824,
+              "title": "Norovirukset",
+              "revision_id": 24189307,
+              "score": 2.0416737102014326,
+              "matched_terms": [
+                "pahoinvointi"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "pahoinvoinnissa",
+            "pahoinvointi"
+          ],
+          "matching_documents": 4,
+          "target_score": 9.982370440023729,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 714305,
+              "title": "Pahoinvointi",
+              "revision_id": 22518706,
+              "score": 9.982370440023729,
+              "matched_terms": [
+                "pahoinvointi"
+              ]
+            },
+            {
+              "page_id": 403413,
+              "title": "Matkapahoinvointi",
+              "revision_id": 20898484,
+              "score": 7.702652604581083,
+              "matched_terms": [
+                "pahoinvointi"
+              ]
+            },
+            {
+              "page_id": 132039,
+              "title": "Mahahaava",
+              "revision_id": 23796778,
+              "score": 4.407226280079455,
+              "matched_terms": [
+                "pahoinvointi"
+              ]
+            },
+            {
+              "page_id": 311824,
+              "title": "Norovirukset",
+              "revision_id": 24189307,
+              "score": 2.0416737102014326,
+              "matched_terms": [
+                "pahoinvointi"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Lehdessä",
+        "target_page_id": 46330,
+        "target_title": "Lehti",
+        "target_revision_id": 22197930,
+        "normalization_status": "changed_to_lemma",
+        "baseline": {
+          "query_terms": [
+            "lehti"
+          ],
+          "matching_documents": 28,
+          "target_score": 5.0255667346349515,
+          "target_rank_best": 3,
+          "target_rank_worst": 3,
+          "top_10": [
+            {
+              "page_id": 60925,
+              "title": "Lehti (kasvitiede)",
+              "revision_id": 24365373,
+              "score": 6.188987752030313,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 19562,
+              "title": "Sanomalehti",
+              "revision_id": 23385933,
+              "score": 5.276360369857623,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 46330,
+              "title": "Lehti",
+              "revision_id": 22197930,
+              "score": 5.0255667346349515,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 1280256,
+              "title": "Jack Ujanen",
+              "revision_id": 23077620,
+              "score": 4.852627427379637,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 411486,
+              "title": "Luettelo suomalaisista elokuvajulkaisuista",
+              "revision_id": 23100640,
+              "score": 4.8407280297585045,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 1808496,
+              "title": "Varangeren",
+              "revision_id": 22468660,
+              "score": 4.682847235698502,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 136374,
+              "title": "Suomen Rauhanpuolustajat",
+              "revision_id": 24213311,
+              "score": 4.572755432497854,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 565200,
+              "title": "Viirurisakas",
+              "revision_id": 21061640,
+              "score": 4.521955597596937,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 1156403,
+              "title": "Kokemäkeläinen",
+              "revision_id": 23142064,
+              "score": 4.5180759584073344,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 922876,
+              "title": "Moska (televisiosarja)",
+              "revision_id": 23019429,
+              "score": 4.500053081371888,
+              "matched_terms": [
+                "lehti"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "lehdessä",
+            "lehti"
+          ],
+          "matching_documents": 28,
+          "target_score": 5.0255667346349515,
+          "target_rank_best": 3,
+          "target_rank_worst": 3,
+          "top_10": [
+            {
+              "page_id": 60925,
+              "title": "Lehti (kasvitiede)",
+              "revision_id": 24365373,
+              "score": 6.188987752030313,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 19562,
+              "title": "Sanomalehti",
+              "revision_id": 23385933,
+              "score": 5.276360369857623,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 46330,
+              "title": "Lehti",
+              "revision_id": 22197930,
+              "score": 5.0255667346349515,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 1280256,
+              "title": "Jack Ujanen",
+              "revision_id": 23077620,
+              "score": 4.852627427379637,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 411486,
+              "title": "Luettelo suomalaisista elokuvajulkaisuista",
+              "revision_id": 23100640,
+              "score": 4.8407280297585045,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 1808496,
+              "title": "Varangeren",
+              "revision_id": 22468660,
+              "score": 4.682847235698502,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 136374,
+              "title": "Suomen Rauhanpuolustajat",
+              "revision_id": 24213311,
+              "score": 4.572755432497854,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 565200,
+              "title": "Viirurisakas",
+              "revision_id": 21061640,
+              "score": 4.521955597596937,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 1156403,
+              "title": "Kokemäkeläinen",
+              "revision_id": 23142064,
+              "score": 4.5180759584073344,
+              "matched_terms": [
+                "lehti"
+              ]
+            },
+            {
+              "page_id": 922876,
+              "title": "Moska (televisiosarja)",
+              "revision_id": 23019429,
+              "score": 4.500053081371888,
+              "matched_terms": [
+                "lehti"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      }
+    ],
+    "matched_nonword": [
+      {
+        "word": "Hulluumijse",
+        "target_page_id": 172362,
+        "target_title": "Hulluus",
+        "target_revision_id": 24042451,
+        "normalization_status": "no_accepted_analysis",
+        "baseline": {
+          "query_terms": [
+            "hulluumijse"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "hulluumijse"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Liidköejpo",
+        "target_page_id": 224406,
+        "target_title": "Liike",
+        "target_revision_id": 22265925,
+        "normalization_status": "no_accepted_analysis",
+        "baseline": {
+          "query_terms": [
+            "liidköejpo"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "liidköejpo"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Räjähdyfridsy",
+        "target_page_id": 1348072,
+        "target_title": "Räjähdys",
+        "target_revision_id": 23739612,
+        "normalization_status": "no_accepted_analysis",
+        "baseline": {
+          "query_terms": [
+            "räjähdyfridsy"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "räjähdyfridsy"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Kysymygfulsa",
+        "target_page_id": 1834664,
+        "target_title": "Kysymys",
+        "target_revision_id": 24000766,
+        "normalization_status": "no_accepted_analysis",
+        "baseline": {
+          "query_terms": [
+            "kysymygfulsa"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "kysymygfulsa"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Viestibwa",
+        "target_page_id": 25798,
+        "target_title": "Viesti",
+        "target_revision_id": 23504287,
+        "normalization_status": "no_accepted_analysis",
+        "baseline": {
+          "query_terms": [
+            "viestibwa"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "viestibwa"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Sylidra",
+        "target_page_id": 295786,
+        "target_title": "Syli",
+        "target_revision_id": 24329662,
+        "normalization_status": "no_accepted_analysis",
+        "baseline": {
+          "query_terms": [
+            "sylidra"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "sylidra"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Reuehpa",
+        "target_page_id": 8888,
+        "target_title": "Ruoka",
+        "target_revision_id": 24389903,
+        "normalization_status": "no_accepted_analysis",
+        "baseline": {
+          "query_terms": [
+            "reuehpa"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "reuehpa"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Tulevaisuutäkse",
+        "target_page_id": 61735,
+        "target_title": "Tulevaisuus",
+        "target_revision_id": 22816838,
+        "normalization_status": "no_accepted_analysis",
+        "baseline": {
+          "query_terms": [
+            "tulevaisuutäkse"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "tulevaisuutäkse"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Seminaarirgo",
+        "target_page_id": 46085,
+        "target_title": "Seminaari",
+        "target_revision_id": 22173809,
+        "normalization_status": "no_accepted_analysis",
+        "baseline": {
+          "query_terms": [
+            "seminaarirgo"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "seminaarirgo"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Totuuhytsö",
+        "target_page_id": 11237,
+        "target_title": "Totuus",
+        "target_revision_id": 24181849,
+        "normalization_status": "no_accepted_analysis",
+        "baseline": {
+          "query_terms": [
+            "totuuhytsö"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "totuuhytsö"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Ilmowha",
+        "target_page_id": 17488,
+        "target_title": "Ilma",
+        "target_revision_id": 23701103,
+        "normalization_status": "no_accepted_analysis",
+        "baseline": {
+          "query_terms": [
+            "ilmowha"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "ilmowha"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Epävarmuuzymsi",
+        "target_page_id": 1873221,
+        "target_title": "Epävarmuus",
+        "target_revision_id": 24057655,
+        "normalization_status": "no_accepted_analysis",
+        "baseline": {
+          "query_terms": [
+            "epävarmuuzymsi"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "epävarmuuzymsi"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Unionizhe",
+        "target_page_id": 148674,
+        "target_title": "Unioni",
+        "target_revision_id": 17353174,
+        "normalization_status": "no_accepted_analysis",
+        "baseline": {
+          "query_terms": [
+            "unionizhe"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "unionizhe"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Asemäbda",
+        "target_page_id": 94191,
+        "target_title": "Asema",
+        "target_revision_id": 23879426,
+        "normalization_status": "no_accepted_analysis",
+        "baseline": {
+          "query_terms": [
+            "asemäbda"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "asemäbda"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Pimeybupsy",
+        "target_page_id": 77121,
+        "target_title": "Pimeys",
+        "target_revision_id": 22803441,
+        "normalization_status": "no_accepted_analysis",
+        "baseline": {
+          "query_terms": [
+            "pimeybupsy"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "pimeybupsy"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Teuzpe",
+        "target_page_id": 562728,
+        "target_title": "Teko",
+        "target_revision_id": 21734885,
+        "normalization_status": "no_accepted_analysis",
+        "baseline": {
+          "query_terms": [
+            "teuzpe"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "teuzpe"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Saligpu",
+        "target_page_id": 1720248,
+        "target_title": "Sali",
+        "target_revision_id": 20931871,
+        "normalization_status": "no_accepted_analysis",
+        "baseline": {
+          "query_terms": [
+            "saligpu"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "saligpu"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Myymälamvä",
+        "target_page_id": 1720873,
+        "target_title": "Myymälä",
+        "target_revision_id": 20953199,
+        "normalization_status": "no_accepted_analysis",
+        "baseline": {
+          "query_terms": [
+            "myymälamvä"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "myymälamvä"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Pahoinvoincijre",
+        "target_page_id": 714305,
+        "target_title": "Pahoinvointi",
+        "target_revision_id": 22518706,
+        "normalization_status": "no_accepted_analysis",
+        "baseline": {
+          "query_terms": [
+            "pahoinvoincijre"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "pahoinvoincijre"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      },
+      {
+        "word": "Lehmordy",
+        "target_page_id": 46330,
+        "target_title": "Lehti",
+        "target_revision_id": 22197930,
+        "normalization_status": "no_accepted_analysis",
+        "baseline": {
+          "query_terms": [
+            "lehmordy"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "lehmordy"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "entered_top_10": [],
+        "left_top_10": []
+      }
+    ],
+    "original_miss": [
+      {
+        "word": "Liikkeessä",
+        "target_page_id": 224406,
+        "target_title": "Liike",
+        "target_revision_id": 22265925,
+        "normalization_status": "ambiguous_lemma",
+        "baseline": {
+          "query_terms": [
+            "liikkeessä"
+          ],
+          "matching_documents": 3,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": [
+            {
+              "page_id": 440780,
+              "title": "Liike (fysiikka)",
+              "revision_id": 23422228,
+              "score": 9.173536652980793,
+              "matched_terms": [
+                "liikkeessä"
+              ]
+            },
+            {
+              "page_id": 1698736,
+              "title": "Volta (tanssi)",
+              "revision_id": 22990554,
+              "score": 6.4394012014416395,
+              "matched_terms": [
+                "liikkeessä"
+              ]
+            },
+            {
+              "page_id": 13485,
+              "title": "Ilmakehä",
+              "revision_id": 23609729,
+              "score": 1.340076638607377,
+              "matched_terms": [
+                "liikkeessä"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "liikkeessä",
+            "liike"
+          ],
+          "matching_documents": 16,
+          "target_score": 6.154597268787544,
+          "target_rank_best": 5,
+          "target_rank_worst": 5,
+          "top_10": [
+            {
+              "page_id": 440780,
+              "title": "Liike (fysiikka)",
+              "revision_id": 23422228,
+              "score": 9.173536652980793,
+              "matched_terms": [
+                "liikkeessä",
+                "liike"
+              ]
+            },
+            {
+              "page_id": 59391,
+              "title": "Pikkuaivot",
+              "revision_id": 22231018,
+              "score": 6.685356584359677,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 1698736,
+              "title": "Volta (tanssi)",
+              "revision_id": 22990554,
+              "score": 6.4394012014416395,
+              "matched_terms": [
+                "liikkeessä"
+              ]
+            },
+            {
+              "page_id": 1482259,
+              "title": "Pudasjärven seurakunta",
+              "revision_id": 24198230,
+              "score": 6.415916658224702,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 224406,
+              "title": "Liike",
+              "revision_id": 22265925,
+              "score": 6.154597268787544,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 1635029,
+              "title": "Ymär Sali",
+              "revision_id": 24027674,
+              "score": 5.085724385536701,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 120897,
+              "title": "Hypermarketti",
+              "revision_id": 24316423,
+              "score": 4.87241336815004,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 58097,
+              "title": "Maaemo",
+              "revision_id": 23631766,
+              "score": 4.646505904974252,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 685862,
+              "title": "Sabbataari",
+              "revision_id": 23858421,
+              "score": 3.9532345123644403,
+              "matched_terms": [
+                "liike"
+              ]
+            },
+            {
+              "page_id": 403413,
+              "title": "Matkapahoinvointi",
+              "revision_id": 20898484,
+              "score": 3.7537572243420643,
+              "matched_terms": [
+                "liike"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [
+          58097,
+          59391,
+          120897,
+          224406,
+          403413,
+          685862,
+          1482259,
+          1635029
+        ],
+        "left_top_10": [
+          13485
+        ]
+      },
+      {
+        "word": "Tulevaisuudessa",
+        "target_page_id": 61735,
+        "target_title": "Tulevaisuus",
+        "target_revision_id": 22816838,
+        "normalization_status": "multiple_lemmas_in_reading",
+        "baseline": {
+          "query_terms": [
+            "tulevaisuudessa"
+          ],
+          "matching_documents": 5,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": [
+            {
+              "page_id": 249558,
+              "title": "Luettelo Formula 1 -radoista",
+              "revision_id": 24394717,
+              "score": 6.688771424842474,
+              "matched_terms": [
+                "tulevaisuudessa"
+              ]
+            },
+            {
+              "page_id": 26918,
+              "title": "Metaani",
+              "revision_id": 24352053,
+              "score": 3.4544069157616444,
+              "matched_terms": [
+                "tulevaisuudessa"
+              ]
+            },
+            {
+              "page_id": 7494,
+              "title": "Viestintä",
+              "revision_id": 23200640,
+              "score": 2.4647125169771247,
+              "matched_terms": [
+                "tulevaisuudessa"
+              ]
+            },
+            {
+              "page_id": 983,
+              "title": "Retoriikka",
+              "revision_id": 23824880,
+              "score": 2.3691131381563877,
+              "matched_terms": [
+                "tulevaisuudessa"
+              ]
+            },
+            {
+              "page_id": 308993,
+              "title": "Turun uusi raitioliikenne",
+              "revision_id": 24117604,
+              "score": 1.6394299285879952,
+              "matched_terms": [
+                "tulevaisuudessa"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "tulevaisuudessa",
+            "tulevaisuus"
+          ],
+          "matching_documents": 9,
+          "target_score": 6.827694685455758,
+          "target_rank_best": 2,
+          "target_rank_worst": 2,
+          "top_10": [
+            {
+              "page_id": 61736,
+              "title": "Menneisyys",
+              "revision_id": 16466776,
+              "score": 7.234719811081845,
+              "matched_terms": [
+                "tulevaisuus"
+              ]
+            },
+            {
+              "page_id": 61735,
+              "title": "Tulevaisuus",
+              "revision_id": 22816838,
+              "score": 6.827694685455758,
+              "matched_terms": [
+                "tulevaisuus"
+              ]
+            },
+            {
+              "page_id": 249558,
+              "title": "Luettelo Formula 1 -radoista",
+              "revision_id": 24394717,
+              "score": 6.688771424842474,
+              "matched_terms": [
+                "tulevaisuudessa"
+              ]
+            },
+            {
+              "page_id": 77543,
+              "title": "Nykyhetki",
+              "revision_id": 17500605,
+              "score": 4.4225220544119415,
+              "matched_terms": [
+                "tulevaisuus"
+              ]
+            },
+            {
+              "page_id": 26918,
+              "title": "Metaani",
+              "revision_id": 24352053,
+              "score": 3.4544069157616444,
+              "matched_terms": [
+                "tulevaisuudessa"
+              ]
+            },
+            {
+              "page_id": 7494,
+              "title": "Viestintä",
+              "revision_id": 23200640,
+              "score": 2.4647125169771247,
+              "matched_terms": [
+                "tulevaisuudessa"
+              ]
+            },
+            {
+              "page_id": 983,
+              "title": "Retoriikka",
+              "revision_id": 23824880,
+              "score": 2.3691131381563877,
+              "matched_terms": [
+                "tulevaisuudessa"
+              ]
+            },
+            {
+              "page_id": 308993,
+              "title": "Turun uusi raitioliikenne",
+              "revision_id": 24117604,
+              "score": 1.6394299285879952,
+              "matched_terms": [
+                "tulevaisuudessa"
+              ]
+            },
+            {
+              "page_id": 4889,
+              "title": "Aika",
+              "revision_id": 24369256,
+              "score": 1.1641129495974676,
+              "matched_terms": [
+                "tulevaisuus"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [
+          4889,
+          61735,
+          61736,
+          77543
+        ],
+        "left_top_10": []
+      },
+      {
+        "word": "Seminaarissa",
+        "target_page_id": 46085,
+        "target_title": "Seminaari",
+        "target_revision_id": 22173809,
+        "normalization_status": "multiple_lemmas_in_reading",
+        "baseline": {
+          "query_terms": [
+            "seminaarissa"
+          ],
+          "matching_documents": 2,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": [
+            {
+              "page_id": 472968,
+              "title": "Pappisseminaari",
+              "revision_id": 23267046,
+              "score": 6.640483298489296,
+              "matched_terms": [
+                "seminaarissa"
+              ]
+            },
+            {
+              "page_id": 243340,
+              "title": "Opettajaseminaari",
+              "revision_id": 23405378,
+              "score": 3.242129115271344,
+              "matched_terms": [
+                "seminaarissa"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "seminaarissa",
+            "seminaari"
+          ],
+          "matching_documents": 5,
+          "target_score": 7.774240659857032,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 46085,
+              "title": "Seminaari",
+              "revision_id": 22173809,
+              "score": 7.774240659857032,
+              "matched_terms": [
+                "seminaari"
+              ]
+            },
+            {
+              "page_id": 243340,
+              "title": "Opettajaseminaari",
+              "revision_id": 23405378,
+              "score": 7.6590888940192805,
+              "matched_terms": [
+                "seminaarissa",
+                "seminaari"
+              ]
+            },
+            {
+              "page_id": 472968,
+              "title": "Pappisseminaari",
+              "revision_id": 23267046,
+              "score": 7.304720020678129,
+              "matched_terms": [
+                "seminaarissa",
+                "seminaari"
+              ]
+            },
+            {
+              "page_id": 769815,
+              "title": "Seminaari (yliopisto)",
+              "revision_id": 13051084,
+              "score": 6.363015298354769,
+              "matched_terms": [
+                "seminaari"
+              ]
+            },
+            {
+              "page_id": 928091,
+              "title": "Humaania Päihdepolitiikkaa",
+              "revision_id": 23058909,
+              "score": 3.48893780555353,
+              "matched_terms": [
+                "seminaari"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [
+          46085,
+          769815,
+          928091
+        ],
+        "left_top_10": []
+      },
+      {
+        "word": "Epävarmuudessa",
+        "target_page_id": 1873221,
+        "target_title": "Epävarmuus",
+        "target_revision_id": 24057655,
+        "normalization_status": "multiple_lemmas_in_reading",
+        "baseline": {
+          "query_terms": [
+            "epävarmuudessa"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "epävarmuudessa",
+            "epävarmuus"
+          ],
+          "matching_documents": 1,
+          "target_score": 9.677146017098707,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 1873221,
+              "title": "Epävarmuus",
+              "revision_id": 24057655,
+              "score": 9.677146017098707,
+              "matched_terms": [
+                "epävarmuus"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [
+          1873221
+        ],
+        "left_top_10": []
+      },
+      {
+        "word": "Unionissa",
+        "target_page_id": 148674,
+        "target_title": "Unioni",
+        "target_revision_id": 17353174,
+        "normalization_status": "ambiguous_lemma",
+        "baseline": {
+          "query_terms": [
+            "unionissa"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "unionissa",
+            "union",
+            "unioni"
+          ],
+          "matching_documents": 9,
+          "target_score": 7.046925174119101,
+          "target_rank_best": 2,
+          "target_rank_worst": 2,
+          "top_10": [
+            {
+              "page_id": 17001,
+              "title": "International Union of Pure and Applied Chemistry",
+              "revision_id": 24272593,
+              "score": 8.070397240031575,
+              "matched_terms": [
+                "union"
+              ]
+            },
+            {
+              "page_id": 148674,
+              "title": "Unioni",
+              "revision_id": 17353174,
+              "score": 7.046925174119101,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 303781,
+              "title": "Yhdiste (matematiikka)",
+              "revision_id": 24185642,
+              "score": 6.268958506049432,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 1126228,
+              "title": "Välimeren pakolaisvirta",
+              "revision_id": 20693805,
+              "score": 5.571825093064008,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 451691,
+              "title": "Kilpailupolitiikka",
+              "revision_id": 23108033,
+              "score": 5.056352897939045,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 330655,
+              "title": "Espanjan alueet Pohjois-Afrikassa",
+              "revision_id": 23858873,
+              "score": 4.611219266376156,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 19562,
+              "title": "Sanomalehti",
+              "revision_id": 23385933,
+              "score": 1.831371327426082,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 21259,
+              "title": "Aikakauslehti",
+              "revision_id": 23893363,
+              "score": 1.8298581315173355,
+              "matched_terms": [
+                "unioni"
+              ]
+            },
+            {
+              "page_id": 1384843,
+              "title": "Marja",
+              "revision_id": 24348756,
+              "score": 1.7971891779560203,
+              "matched_terms": [
+                "unioni"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [
+          17001,
+          19562,
+          21259,
+          148674,
+          303781,
+          330655,
+          451691,
+          1126228,
+          1384843
+        ],
+        "left_top_10": []
+      },
+      {
+        "word": "Asemassa",
+        "target_page_id": 94191,
+        "target_title": "Asema",
+        "target_revision_id": 23879426,
+        "normalization_status": "multiple_lemmas_in_reading",
+        "baseline": {
+          "query_terms": [
+            "asemassa"
+          ],
+          "matching_documents": 4,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": [
+            {
+              "page_id": 1866996,
+              "title": "Hollywoodin uusi aalto",
+              "revision_id": 24199265,
+              "score": 4.407226280079455,
+              "matched_terms": [
+                "asemassa"
+              ]
+            },
+            {
+              "page_id": 573830,
+              "title": "Dekriminalisointi",
+              "revision_id": 23906606,
+              "score": 4.024453482794573,
+              "matched_terms": [
+                "asemassa"
+              ]
+            },
+            {
+              "page_id": 60787,
+              "title": "Super Metroid",
+              "revision_id": 23759248,
+              "score": 3.735419758404258,
+              "matched_terms": [
+                "asemassa"
+              ]
+            },
+            {
+              "page_id": 76407,
+              "title": "Bruno Granholm",
+              "revision_id": 23932046,
+              "score": 3.6974839049140367,
+              "matched_terms": [
+                "asemassa"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "asemassa",
+            "asema"
+          ],
+          "matching_documents": 28,
+          "target_score": 5.211398962074888,
+          "target_rank_best": 3,
+          "target_rank_worst": 3,
+          "top_10": [
+            {
+              "page_id": 1010813,
+              "title": "Lergravsparkenin metroasema",
+              "revision_id": 24101699,
+              "score": 5.9867275909655415,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 76407,
+              "title": "Bruno Granholm",
+              "revision_id": 23932046,
+              "score": 5.6722558285864135,
+              "matched_terms": [
+                "asemassa",
+                "asema"
+              ]
+            },
+            {
+              "page_id": 94191,
+              "title": "Asema",
+              "revision_id": 23879426,
+              "score": 5.211398962074888,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 1081109,
+              "title": "Luettelo Münchenin metron asemista",
+              "revision_id": 24166171,
+              "score": 5.20808548930598,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 1782817,
+              "title": "Kahden ritarikunnan nauha",
+              "revision_id": 23681429,
+              "score": 4.423215815059346,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 1866996,
+              "title": "Hollywoodin uusi aalto",
+              "revision_id": 24199265,
+              "score": 4.407226280079455,
+              "matched_terms": [
+                "asemassa"
+              ]
+            },
+            {
+              "page_id": 5451,
+              "title": "Sverker vanhempi",
+              "revision_id": 23553059,
+              "score": 4.341145300277124,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 947429,
+              "title": "Brestin keskusrautatieasema",
+              "revision_id": 24174856,
+              "score": 4.207320133765165,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 1150984,
+              "title": "Romanshorn",
+              "revision_id": 18809678,
+              "score": 4.071352881000428,
+              "matched_terms": [
+                "asema"
+              ]
+            },
+            {
+              "page_id": 573830,
+              "title": "Dekriminalisointi",
+              "revision_id": 23906606,
+              "score": 4.024453482794573,
+              "matched_terms": [
+                "asemassa"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [
+          5451,
+          94191,
+          947429,
+          1010813,
+          1081109,
+          1150984,
+          1782817
+        ],
+        "left_top_10": [
+          60787
+        ]
+      },
+      {
+        "word": "Teossa",
+        "target_page_id": 562728,
+        "target_title": "Teko",
+        "target_revision_id": 21734885,
+        "normalization_status": "ambiguous_lemma",
+        "baseline": {
+          "query_terms": [
+            "teossa"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "teossa",
+            "teko",
+            "teo"
+          ],
+          "matching_documents": 11,
+          "target_score": 7.960362149515768,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 562728,
+              "title": "Teko",
+              "revision_id": 21734885,
+              "score": 7.960362149515768,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 573830,
+              "title": "Dekriminalisointi",
+              "revision_id": 23906606,
+              "score": 6.094856934434496,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 77543,
+              "title": "Nykyhetki",
+              "revision_id": 17500605,
+              "score": 5.045559016989943,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 1366254,
+              "title": "Kuuntelija (televisiosarja)",
+              "revision_id": 21295721,
+              "score": 4.938893839602006,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 1758229,
+              "title": "Uuden-Seelannin ritarikunta",
+              "revision_id": 24071195,
+              "score": 4.834371205645741,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 124359,
+              "title": "Valtion tietokonekeskus",
+              "revision_id": 23829808,
+              "score": 3.643485689983736,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 11517,
+              "title": "Eugen Schauman",
+              "revision_id": 24071357,
+              "score": 3.3768752807626785,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 1156403,
+              "title": "Kokemäkeläinen",
+              "revision_id": 23142064,
+              "score": 3.0133347294060364,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 7809,
+              "title": "MS-DOS",
+              "revision_id": 24246733,
+              "score": 1.5607307327747582,
+              "matched_terms": [
+                "teko"
+              ]
+            },
+            {
+              "page_id": 106020,
+              "title": "Michael Corleone",
+              "revision_id": 23397217,
+              "score": 0.9930599220573213,
+              "matched_terms": [
+                "teko"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [
+          7809,
+          11517,
+          77543,
+          106020,
+          124359,
+          562728,
+          573830,
+          1156403,
+          1366254,
+          1758229
+        ],
+        "left_top_10": []
+      },
+      {
+        "word": "Salissa",
+        "target_page_id": 1720248,
+        "target_title": "Sali",
+        "target_revision_id": 20931871,
+        "normalization_status": "ambiguous_lemma",
+        "baseline": {
+          "query_terms": [
+            "salissa"
+          ],
+          "matching_documents": 1,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": [
+            {
+              "page_id": 1278339,
+              "title": "Sali (romaani)",
+              "revision_id": 22221891,
+              "score": 5.146663691187183,
+              "matched_terms": [
+                "salissa"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "salissa",
+            "sal",
+            "sali"
+          ],
+          "matching_documents": 5,
+          "target_score": 7.700729359866033,
+          "target_rank_best": 3,
+          "target_rank_worst": 3,
+          "top_10": [
+            {
+              "page_id": 1635029,
+              "title": "Ymär Sali",
+              "revision_id": 24027674,
+              "score": 8.838030383543368,
+              "matched_terms": [
+                "sali"
+              ]
+            },
+            {
+              "page_id": 1278339,
+              "title": "Sali (romaani)",
+              "revision_id": 22221891,
+              "score": 7.82102970274156,
+              "matched_terms": [
+                "salissa",
+                "sali"
+              ]
+            },
+            {
+              "page_id": 1720248,
+              "title": "Sali",
+              "revision_id": 20931871,
+              "score": 7.700729359866033,
+              "matched_terms": [
+                "sali"
+              ]
+            },
+            {
+              "page_id": 153823,
+              "title": "Sali Berisha",
+              "revision_id": 23148602,
+              "score": 6.358046690632041,
+              "matched_terms": [
+                "sali"
+              ]
+            },
+            {
+              "page_id": 1453135,
+              "title": "Gustave Comte",
+              "revision_id": 21152211,
+              "score": 5.7996178708570705,
+              "matched_terms": [
+                "sali"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [
+          153823,
+          1453135,
+          1635029,
+          1720248
+        ],
+        "left_top_10": []
+      }
+    ],
+    "fresh_ambiguous": [
+      {
+        "word": "Aikaani",
+        "target_page_id": 4889,
+        "target_title": "Aika",
+        "target_revision_id": 24369256,
+        "normalization_status": "ambiguous_lemma",
+        "baseline": {
+          "query_terms": [
+            "aikaani"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "aikaani",
+            "aika",
+            "aikaan"
+          ],
+          "matching_documents": 49,
+          "target_score": 5.398384506280071,
+          "target_rank_best": 2,
+          "target_rank_worst": 2,
+          "top_10": [
+            {
+              "page_id": 694901,
+              "title": "Bodo Tümmler",
+              "revision_id": 22817382,
+              "score": 5.9105082133933085,
+              "matched_terms": [
+                "aika"
+              ]
+            },
+            {
+              "page_id": 4889,
+              "title": "Aika",
+              "revision_id": 24369256,
+              "score": 5.398384506280071,
+              "matched_terms": [
+                "aika",
+                "aikaan"
+              ]
+            },
+            {
+              "page_id": 553683,
+              "title": "Ernst Fast",
+              "revision_id": 23585472,
+              "score": 4.602004386045218,
+              "matched_terms": [
+                "aika"
+              ]
+            },
+            {
+              "page_id": 77543,
+              "title": "Nykyhetki",
+              "revision_id": 17500605,
+              "score": 4.550464408009424,
+              "matched_terms": [
+                "aika"
+              ]
+            },
+            {
+              "page_id": 1348072,
+              "title": "Räjähdys",
+              "revision_id": 23739612,
+              "score": 4.47075405944652,
+              "matched_terms": [
+                "aikaan"
+              ]
+            },
+            {
+              "page_id": 1226291,
+              "title": "Laurent Dubreuil",
+              "revision_id": 24389985,
+              "score": 4.336441364654279,
+              "matched_terms": [
+                "aika"
+              ]
+            },
+            {
+              "page_id": 1794777,
+              "title": "Laululintu (elokuva)",
+              "revision_id": 22561618,
+              "score": 4.110084745727931,
+              "matched_terms": [
+                "aikaan"
+              ]
+            },
+            {
+              "page_id": 1060615,
+              "title": "Jää (kirja)",
+              "revision_id": 21954189,
+              "score": 4.105470899538366,
+              "matched_terms": [
+                "aika"
+              ]
+            },
+            {
+              "page_id": 444389,
+              "title": "Mickey Baker",
+              "revision_id": 23247810,
+              "score": 3.962943569955156,
+              "matched_terms": [
+                "aika"
+              ]
+            },
+            {
+              "page_id": 31839,
+              "title": "Ensimmäinen makedonialaissota",
+              "revision_id": 23103998,
+              "score": 3.9389031808773547,
+              "matched_terms": [
+                "aikaan"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [
+          4889,
+          31839,
+          77543,
+          444389,
+          553683,
+          694901,
+          1060615,
+          1226291,
+          1348072,
+          1794777
+        ],
+        "left_top_10": []
+      },
+      {
+        "word": "Syömistä",
+        "target_page_id": 57653,
+        "target_title": "Syöminen",
+        "target_revision_id": 24178784,
+        "normalization_status": "ambiguous_lemma",
+        "baseline": {
+          "query_terms": [
+            "syömistä"
+          ],
+          "matching_documents": 2,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": [
+            {
+              "page_id": 714305,
+              "title": "Pahoinvointi",
+              "revision_id": 22518706,
+              "score": 4.256400550626441,
+              "matched_terms": [
+                "syömistä"
+              ]
+            },
+            {
+              "page_id": 8888,
+              "title": "Ruoka",
+              "revision_id": 24389903,
+              "score": 2.3337895669976523,
+              "matched_terms": [
+                "syömistä"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "syömistä",
+            "syödä",
+            "syöminen"
+          ],
+          "matching_documents": 11,
+          "target_score": 9.513177297832216,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 57653,
+              "title": "Syöminen",
+              "revision_id": 24178784,
+              "score": 9.513177297832216,
+              "matched_terms": [
+                "syödä",
+                "syöminen"
+              ]
+            },
+            {
+              "page_id": 347974,
+              "title": "Nokialbatrossi",
+              "revision_id": 20914405,
+              "score": 5.573109870062975,
+              "matched_terms": [
+                "syödä"
+              ]
+            },
+            {
+              "page_id": 1571121,
+              "title": "Punapääseppä",
+              "revision_id": 23368370,
+              "score": 4.981835758568096,
+              "matched_terms": [
+                "syödä"
+              ]
+            },
+            {
+              "page_id": 714305,
+              "title": "Pahoinvointi",
+              "revision_id": 22518706,
+              "score": 4.256400550626441,
+              "matched_terms": [
+                "syömistä"
+              ]
+            },
+            {
+              "page_id": 8888,
+              "title": "Ruoka",
+              "revision_id": 24389903,
+              "score": 3.7088577296934684,
+              "matched_terms": [
+                "syömistä",
+                "syödä"
+              ]
+            },
+            {
+              "page_id": 26918,
+              "title": "Metaani",
+              "revision_id": 24352053,
+              "score": 2.9743578845625196,
+              "matched_terms": [
+                "syödä"
+              ]
+            },
+            {
+              "page_id": 6400,
+              "title": "Järripeippo",
+              "revision_id": 24301683,
+              "score": 2.908559617691389,
+              "matched_terms": [
+                "syödä"
+              ]
+            },
+            {
+              "page_id": 1384843,
+              "title": "Marja",
+              "revision_id": 24348756,
+              "score": 2.8603123765604668,
+              "matched_terms": [
+                "syödä"
+              ]
+            },
+            {
+              "page_id": 145822,
+              "title": "Tamaanit",
+              "revision_id": 23808092,
+              "score": 2.5065506646045588,
+              "matched_terms": [
+                "syödä"
+              ]
+            },
+            {
+              "page_id": 750316,
+              "title": "Thylacoleo carnifex",
+              "revision_id": 24180393,
+              "score": 2.389803634884277,
+              "matched_terms": [
+                "syödä"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [
+          6400,
+          26918,
+          57653,
+          145822,
+          347974,
+          750316,
+          1384843,
+          1571121
+        ],
+        "left_top_10": []
+      },
+      {
+        "word": "Valossa",
+        "target_page_id": 4772,
+        "target_title": "Valo",
+        "target_revision_id": 24183657,
+        "normalization_status": "ambiguous_lemma",
+        "baseline": {
+          "query_terms": [
+            "valossa"
+          ],
+          "matching_documents": 1,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": [
+            {
+              "page_id": 9429,
+              "title": "Tietoteoria",
+              "revision_id": 24188661,
+              "score": 3.074767352218537,
+              "matched_terms": [
+                "valossa"
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "query_terms": [
+            "valossa",
+            "valo"
+          ],
+          "matching_documents": 14,
+          "target_score": 7.48517981643341,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 4772,
+              "title": "Valo",
+              "revision_id": 24183657,
+              "score": 7.48517981643341,
+              "matched_terms": [
+                "valo"
+              ]
+            },
+            {
+              "page_id": 77121,
+              "title": "Pimeys",
+              "revision_id": 22803441,
+              "score": 5.834025192057507,
+              "matched_terms": [
+                "valo"
+              ]
+            },
+            {
+              "page_id": 1051484,
+              "title": "Pensaskrotit",
+              "revision_id": 22802576,
+              "score": 5.650127411403629,
+              "matched_terms": [
+                "valo"
+              ]
+            },
+            {
+              "page_id": 1086497,
+              "title": "Vene vesille",
+              "revision_id": 23118295,
+              "score": 5.039289764148904,
+              "matched_terms": [
+                "valo"
+              ]
+            },
+            {
+              "page_id": 17325,
+              "title": "Krypton",
+              "revision_id": 23906531,
+              "score": 5.023029477209577,
+              "matched_terms": [
+                "valo"
+              ]
+            },
+            {
+              "page_id": 107743,
+              "title": "Ydinräjähdyksen vaikutukset",
+              "revision_id": 24131540,
+              "score": 4.847743880643478,
+              "matched_terms": [
+                "valo"
+              ]
+            },
+            {
+              "page_id": 5616,
+              "title": "Yö",
+              "revision_id": 24240889,
+              "score": 4.442615479261637,
+              "matched_terms": [
+                "valo"
+              ]
+            },
+            {
+              "page_id": 9429,
+              "title": "Tietoteoria",
+              "revision_id": 24188661,
+              "score": 3.074767352218537,
+              "matched_terms": [
+                "valossa"
+              ]
+            },
+            {
+              "page_id": 1046919,
+              "title": "Katriina Ranne",
+              "revision_id": 24320232,
+              "score": 2.5630999440621176,
+              "matched_terms": [
+                "valo"
+              ]
+            },
+            {
+              "page_id": 13485,
+              "title": "Ilmakehä",
+              "revision_id": 23609729,
+              "score": 2.387440615053712,
+              "matched_terms": [
+                "valo"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [
+          4772,
+          5616,
+          13485,
+          17325,
+          77121,
+          107743,
+          1046919,
+          1051484,
+          1086497
+        ],
+        "left_top_10": []
+      },
+      {
+        "word": "Yölläkin",
+        "target_page_id": 5616,
+        "target_title": "Yö",
+        "target_revision_id": 24240889,
+        "normalization_status": "ambiguous_lemma",
+        "baseline": {
+          "query_terms": [
+            "yölläkin"
+          ],
+          "matching_documents": 0,
+          "target_score": 0.0,
+          "target_rank_best": null,
+          "target_rank_worst": null,
+          "top_10": []
+        },
+        "expanded": {
+          "query_terms": [
+            "yölläkin",
+            "yö",
+            "yöllä"
+          ],
+          "matching_documents": 11,
+          "target_score": 8.509536829097852,
+          "target_rank_best": 1,
+          "target_rank_worst": 1,
+          "top_10": [
+            {
+              "page_id": 5616,
+              "title": "Yö",
+              "revision_id": 24240889,
+              "score": 8.509536829097852,
+              "matched_terms": [
+                "yö",
+                "yöllä"
+              ]
+            },
+            {
+              "page_id": 1457884,
+              "title": "Hyvää yötä Bangkok",
+              "revision_id": 22693913,
+              "score": 7.2422186515331735,
+              "matched_terms": [
+                "yö"
+              ]
+            },
+            {
+              "page_id": 1797996,
+              "title": "Batman: Yön ritari III: Herrakansa",
+              "revision_id": 22418004,
+              "score": 7.196507254823918,
+              "matched_terms": [
+                "yö"
+              ]
+            },
+            {
+              "page_id": 77121,
+              "title": "Pimeys",
+              "revision_id": 22803441,
+              "score": 6.747213707455476,
+              "matched_terms": [
+                "yö"
+              ]
+            },
+            {
+              "page_id": 1044107,
+              "title": "Pikkumalluaiset",
+              "revision_id": 23070149,
+              "score": 5.597646510535275,
+              "matched_terms": [
+                "yöllä"
+              ]
+            },
+            {
+              "page_id": 1927877,
+              "title": "Astola (saari)",
+              "revision_id": 24371380,
+              "score": 3.89497286160829,
+              "matched_terms": [
+                "yöllä"
+              ]
+            },
+            {
+              "page_id": 24524,
+              "title": "Piru",
+              "revision_id": 23087828,
+              "score": 3.572698758652126,
+              "matched_terms": [
+                "yö"
+              ]
+            },
+            {
+              "page_id": 1732095,
+              "title": "Christoph Probst",
+              "revision_id": 24006719,
+              "score": 3.5705185206343026,
+              "matched_terms": [
+                "yöllä"
+              ]
+            },
+            {
+              "page_id": 45576,
+              "title": "Johnny Depp",
+              "revision_id": 24307773,
+              "score": 1.5425738787889276,
+              "matched_terms": [
+                "yö"
+              ]
+            },
+            {
+              "page_id": 11517,
+              "title": "Eugen Schauman",
+              "revision_id": 24071357,
+              "score": 1.3263420378847515,
+              "matched_terms": [
+                "yö"
+              ]
+            }
+          ]
+        },
+        "entered_top_10": [
+          5616,
+          11517,
+          24524,
+          45576,
+          77121,
+          1044107,
+          1457884,
+          1732095,
+          1797996,
+          1927877
+        ],
+        "left_top_10": []
+      }
+    ]
+  },
+  "fresh_queries_sha256": "5a7d2840e417a760d0ab8d85a1a1c5a19480b3ff37d9a57b5dc2a41f49a5b9ef"
+}
