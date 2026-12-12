@@ -80,4 +80,9 @@ To recreate the review packet, use the directory printed above. Run `review.py` 
 
 - **Check which results expansion displaces.** Add ambiguous searches whose intended articles already rank in the top ten. Compare the pages that enter and leave to see whether expansion pushes useful results down.
 - **Test whether a short phrase helps.** On the same index, compare *aastasse* with a search that specifies the year as a unit of time. Check whether pages that explain the unit rank above pages that use *aasta* in dates.
-- **Compare short and long word forms in experiment #7.** Use pairs such as *perre* and *peresse* (“into the family”) with the same intended article. Check which dictionary forms Vabamorf gives and whether the two searches rank the article differently. [Estonian follow-ups](../05-etwiki-retrieval/README.md#estonian-follow-ups)
+
+### Experiment #7 · Short and long word forms
+
+In this experiment, the baseline kept *lörtsis* because Vabamorf returned two dictionary forms. That choice raises a question about consistency. **Does search give the intended article the same rank when a reader uses either of two grammatical forms with the same meaning?**
+
+In #7, I’ll compare pairs such as *perre* and *peresse* (“into the family”) on the same index, with one intended article per pair. I’ll record the analyzer’s readings, the terms each search uses, and the article’s rank for each form. This lets me trace any difference in rank back to the query terms. [Estonian follow-ups](../05-etwiki-retrieval/README.md#estonian-follow-ups)
