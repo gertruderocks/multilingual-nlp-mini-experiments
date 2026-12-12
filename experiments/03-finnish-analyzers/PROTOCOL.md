@@ -26,3 +26,12 @@ Use the experiment #2 whole-word policy. In PyOmorfi, take the single lemma from
 3. **Earlier misses.** Show the candidate sets for all eight diagnostic words. Use the lemma attested in Finnish-FTB, including the common-noun reading of `Teossa`, where the designated Wikipedia page was a software product.
 
 A returned candidate may represent another valid use of the isolated word. Coverage here measures whether the attested lemma is among the choices. Agreement and coverage are separate outcomes.
+
+## How the saved run applied the rules
+
+These implementation notes were added after the run. The counts in `results.json` reflect the forms that passed the rules for each library.
+
+- **PyOmorfi.** The [shared recognition helper](../01-fiwiki-retrieval/work/make_query_triplets.py#L24-L31) first excluded readings with a nonfinite weight or a guess tag. The comparison kept a reading’s single lemma if it was alphabetic after normalization and the reading had no derivation or style tag.
+- **PyVoikko.** The comparison skipped an entire entry when `COMPOUND_PARTS` was nonempty, including its separate full-word `BASEFORM`. For entries without parts, it took the alphabetic `BASEFORM` after normalization. [Both rules in the comparison code](compare.py#L53-L85)
+
+The [post-run compound audit](README.md#what-the-compound-audit-found) checks how PyVoikko’s coverage changes if its alphabetic `BASEFORM` is also allowed from entries with parts. The individual parts stay out of the candidate set, and PyOmorfi’s rules stay the same.
