@@ -1,22 +1,40 @@
 # Multilingual NLP mini-experiments
 
-I run small, reproducible experiments on how language affects search and other NLP tasks. The first studies follow a Finnish search problem from matching words to deciding which dictionary forms the search should use.
+I build small, reproducible evaluations of multilingual search and other NLP tasks. I publish the test inputs, scoring code, individual results, and replay instructions so readers can see where a method helped and where it failed. The first four studies are in Finnish. Estonian is next.
 
-## How the studies connect
+[Finnish results](#finnish-studies) · [Next study in Estonian](#estonian-study) · [Finnish follow-up ideas](#finnish-follow-up-ideas)
 
-The first study asked whether search can match different forms of the same Finnish word. My rule kept the typed word when the analyzer had several ways to interpret it. The search still missed eight of the pages I wanted. Those misses led to the second study, where I let the search try several candidate forms. The third study looked at which suggestions from two Finnish word analyzers would make it into the search. The fourth compared how tokenizers split the search words and how a dense retriever ranked the same articles.
+## Finnish studies
+
+### How the studies connect
+
+A search for *ruuassa* (“in the food”) can miss an article that uses *ruoka* (“food”). I tested whether matching dictionary forms or trying several forms of the search word helps. I also tested E5, a model that represents the query and article passages as lists of numbers and lets the search score their similarity. These three experiments used the same collection of 576 Finnish Wikipedia articles. The analyzer study used a separate set of annotated Finnish words to trace which dictionary forms my code kept before search.
 
 | Published experiment | What I tested | What I found |
 | --- | --- | --- |
-| [01 · Exact-word and dictionary-form search in Finnish](experiments/01-fiwiki-retrieval/README.md) | Compare exact-word search with converting both article text and search words to dictionary forms. | Exact-word search missed all 20 intended pages in the main comparison. With dictionary forms, the intended page appeared among the first ten results in 12 of those searches. |
-| [02 · Query expansion for ambiguous Finnish words](experiments/02-fiwiki-query-expansion/README.md) | Keep the article index fixed and let one search use the word you type plus possible dictionary forms. | All eight previously missed pages appeared among the first ten results for their searches. The first-pass review also flagged off-topic additions. |
-| [03 · Comparing two Finnish word analyzers](experiments/03-finnish-analyzers/README.md) | Give Voikko and Omorfi the same 60 Finnish words and check which dictionary forms pass the search rule. | For 13 words, the rule kept the expected form only from PyOmorfi. PyVoikko had returned it alongside a compound breakdown that the rule skipped. |
-| [04 · Finnish tokenization and retrieval](experiments/04-fiwiki-tokenization-dense/README.md) | Compare FinBERT and E5 tokenization, then compare dense E5 retrieval with the original BM25 runs on the same articles and queries. | E5 put the intended page among the first ten results for 19 of 20 inflected searches. Dictionary-form BM25 did so for 12. |
+| [01 · Exact-word and dictionary-form search](experiments/01-fiwiki-retrieval/README.md) | I compared exact-word matching with using dictionary forms in both the query and the article index. | In the 20 inflected searches, the query word was absent from the assigned article by design. Exact-word matching missed all 20 targets. Dictionary-form matching put the target in the first ten results in **12 of 20 searches**. |
+| [02 · Query expansion for ambiguous words](experiments/02-fiwiki-query-expansion/README.md) | I kept the article index fixed and tried the original search word plus its possible whole-word dictionary forms. | All **eight** previously missed targets reached the first ten, as did all four targets from fresh searches. A first-pass review labeled **23 of 46** additions off-topic across the eight original misses. |
+| [03 · Comparing two Finnish word analyzers](experiments/03-finnish-analyzers/README.md) | I checked which dictionary forms my code accepted from PyVoikko and PyOmorfi for 60 words. | The filter skipped PyVoikko entries that also listed the parts of a compound. In a check of the saved output, keeping the whole form would raise the count of expected forms retained from **40 to 57 of 60**. |
+| [04 · Finnish tokenization and retrieval](experiments/04-fiwiki-tokenization-dense/README.md) | I compared how FinBERT and E5 split Finnish words, then tested E5 retrieval against the original BM25 keyword runs. | E5 placed the target in the first ten for **19 of 20** inflected searches. The original dictionary-form BM25 run did so for **12 of 20**. |
 
-Each write-up includes a worked example and links to the code, saved results, and replay instructions.
+### What the results show together
+
+The post-run comparison in #4 uses the same 20 inflected searches. Expanded BM25 from #2 put the target among the first ten results in **20 of 20 searches**. E5 did so in **19 of 20** and scored higher on **MRR@10** (0.842 versus 0.810), a measure that gives more credit to targets near the top. For *liikkeessä* (“in motion”), the original dictionary-form search left *Liike* unranked. Expansion moved it to fifth, and E5 put it 25th. [Post-run comparison](experiments/04-fiwiki-tokenization-dense/README.md#context-from-experiment-2)
+
+These ranks track pages chosen in advance. Some target pages cover a different meaning from the source sentence, as with the word processor page *Teko*. Experiment #2 assessed the relevance of other returned pages with first-pass model labels. Comparing expanded keyword search and E5 on the relevance of their first results is still an open question. [What the ranks measure](experiments/04-fiwiki-tokenization-dense/README.md#what-the-ranks-measure) · [Relevance review](experiments/02-fiwiki-query-expansion/README.md#relevance-of-the-top-ten)
 
 ## Next studies
 
-5. **Apply the evaluation to Estonian.** Build the test cases from Estonian sources and see which patterns recur.
+### Estonian study
 
-[Details on the Estonian follow-up](experiments/02-fiwiki-query-expansion/README.md#next-experiments)
+**#5 · Apply the evaluation to Estonian.** I’ll build a new set of test cases from Estonian sources. Each article will have three searches modeled on #1. One will use the exact title, one an attested grammatical form, and one a made-up word with the same number of character edits as the real form. Before scoring, I’ll check that each article covers the meaning used in the source sentence.
+
+I’ll start by comparing exact-word and dictionary-form search on the same Estonian articles. I’ll reuse the rank measures and look at whether ambiguous forms and compounds cause similar misses. One source for finding attested forms is the Estonian Dependency Treebank. [Estonian Dependency Treebank](https://universaldependencies.org/treebanks/et_edt/index.html)
+
+### Finnish follow-up ideas
+
+I can return to any of these as a separate mini-experiment.
+
+- **Keep full compound forms.** On fresh compound searches, compare the original filter with one that keeps PyVoikko’s full dictionary form and leaves out the parts. Hold the analyzer, index, and ranking method fixed. Check which targets move up and what else appears. [Compound audit in #3](experiments/03-finnish-analyzers/README.md#what-the-compound-audit-found)
+- **Reduce off-topic expansion.** Test whether giving less weight to added name readings helps when the reader means a common noun, as in the *Unionissa* example. Include searches where a name is the intended match to see what the change costs. [Worked example in #2](experiments/02-fiwiki-query-expansion/README.md#one-search-two-rules)
+- **Compare search on Finnish help questions.** Pick a small set of questions with known source passages. Run expanded BM25 and E5 on the same passages and judge whether the first few results contain the information needed to answer each question. [Ranking comparison in #4](experiments/04-fiwiki-tokenization-dense/README.md#results)
