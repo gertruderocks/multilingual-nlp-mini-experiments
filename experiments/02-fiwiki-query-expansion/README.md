@@ -1,10 +1,10 @@
 # Mini Experiment #2 · What happens when Finnish search tries several dictionary forms?
 
-**Experiment 01 looked for one word per search. In experiment 02, I kept the typed word, added usable dictionary forms, and checked what else came back.**
+**Experiment 01 looked for one word per search. In experiment 02, I kept the typed word, added possible dictionary forms, and checked what else came back.**
 
 In experiment 01, I compared exact-word search with a version that converted both the article text and the search word to dictionary forms. For example, if you typed `ruuassa` (“in the food”), the second version would look only for `ruoka` (“food”). When the analyzer offered competing dictionary forms, the rule kept the word you typed. [Experiment 01](../01-fiwiki-retrieval/README.md)
 
-In experiment 02, I reused the article index from that dictionary-form version. This time the search kept the word you typed and also looked for each usable dictionary form the analyzer suggested. I checked whether that brought back the page I wanted and what other pages entered the top ten.
+In experiment 02, I reused the article index from that dictionary-form version. This time the search kept the word you typed and added dictionary forms the analyzer suggested for the whole word. I checked whether that brought back the page I wanted and what other pages entered the top ten.
 
 ## One search, two rules
 
@@ -35,7 +35,9 @@ The Python runner checks that the dictionary-form results from experiment 01 rep
 
 Both runs searched the same 576 articles from the December 1, 2026 Finnish Wikipedia snapshot. The searchable copy of the article text already used dictionary forms wherever the rule from experiment 01 allowed it. Both runs used this same index, PyOmorfi 1.0.1, and the same BM25 settings for ordering the results.
 
-PyOmorfi supplied possible dictionary forms, called lemmas. The expanded rule kept the original word and added each distinct alphabetic lemma that appeared on its own in an eligible reading. For `Asemassa`, one reading splits the word into `ase` and `massa`. Expansion used `asema` from a separate reading. A page matched when its indexed text contained any of the words the search looked for. BM25 scored each word separately, and the page received its highest score across those words. I recorded the last tied position for target ranks and used page ID to break ties in the displayed lists. [Protocol](PROTOCOL.md)
+For `asemassa`, PyOmorfi suggested `asema` as a dictionary form for the whole word. It also offered a way to split the word into `ase` and `massa`. The search looked for `asemassa` and `asema`. It left out the pieces from the split. [Exact rules for choosing forms](PROTOCOL.md#comparison)
+
+A page matched if its indexed text contained any of the search terms. BM25 scored each term separately, and each page kept its highest score. For ties, I used the last tied position for target ranks and page ID to order the displayed results.
 
 ## Target ranks
 
