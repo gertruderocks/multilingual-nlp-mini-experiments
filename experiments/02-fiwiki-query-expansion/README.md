@@ -1,30 +1,39 @@
-# Mini Experiment #2 · When Finnish search has more than one dictionary form
+# Mini Experiment #2 · Can dictionary forms recover missed Finnish search results?
 
-The Finnish query `Unionissa` returned zero pages under the rule from experiment 01. When I let the search also match `union` and `unioni`, the intended *Unioni* page appeared at rank 2. Rank 1 went to the International Union of Pure and Applied Chemistry, which matched the added English-looking form `union` and was outside the senses listed on the intended page. [Saved rankings](results.json)
+In my first experiment, I searched for 20 Finnish Wikipedia articles using inflected forms of their titles. I used a dictionary form when the analyzer’s eligible readings agreed and kept the original word when they didn’t. Twelve intended pages reached the top ten. Eight stayed unranked. [Experiment 01](../01-fiwiki-retrieval/README.md)
 
-**Query expansion recovered all eight original misses in the top ten, and it also recovered all four targets from a fresh query set.** In the first-pass review, about half of the newly surfaced results for the original misses were irrelevant to the intended topic. On the fresh set, 23 of 37 newly surfaced results were labeled irrelevant. The broader search delivered more relevant pages and more off-topic pages. [Relevance labels](relevance-labels.csv)
+For this follow-up, I kept the article index, analyzer, and BM25 settings fixed. I changed what the query could match. The search for `unionissa` (“in the union”) could now match `unionissa`, `unioni`, or `union`. The intended page moved from unranked to second. The International Union of Pure and Applied Chemistry came first because its English name matched `union`.
 
-## What changed
+## Results at a glance
 
-In [experiment 01](../01-fiwiki-retrieval/README.md), PyOmorfi supplied candidate lemmas, the forms you would look up in a dictionary. The search replaced a word only when eligible readings agreed on a single usable lemma. For the eight missed queries, it kept the original word and found no match in the intended article.
+- **Target recovery.** Expansion put all eight previously missed pages into the top ten. The designated page *Teko* is about a Finnish word processor, while the attested noun *teko* means “deed.” With that case excluded, the other seven pages still reached the top ten. All four targets from the fresh queries reached the top ten on the same index. [Per-query rankings](results.json) · [Teko article revision](https://fi.wikipedia.org/w/index.php?oldid=21734885)
+- **Relevance of the returned pages.** In ChatGPT’s first-pass review, the number of relevant results for the eight original misses rose from 6 to 28. The expanded lists also gained 23 off-topic pages among 46 newly surfaced results. Nine of those came from the *Teko* query. Without that query, 14 of 36 newly surfaced results were judged off-topic. The labels are provisional and await independent human review. [Labels and rationales](relevance-labels.csv)
 
-Here both searches used the same 576 Finnish Wikipedia article bodies from the December 1, 2026 snapshot, the same lemmatized article index, PyOmorfi 1.0.1, and the same BM25 settings. Only the query rule changed. The expanded query retained the original token and added distinct alphabetic lemmas from eligible single-lemma readings. A multi-lemma reading contributed no components. For example, `Asemassa` contains an analyzer reading split into `ase` and `massa`. Expansion used `asema` from a separate reading. [Protocol](PROTOCOL.md)
+## What I built
 
-Each alternative was scored as a one-term query. A page received its highest score across those terms. This gives a page one score even if it matches more than one variant. For the target ranks, a tie takes the last position in the tied group. For the displayed lists, page ID breaks ties. [Scoring code](compare.py)
+I set up a comparison that changes only the query. The Python runner verifies the original 60 searches against their saved baseline, checking the query terms, match counts, target scores, and target ranks. It records both query variants, the intended page’s rank, and the terms each top-ten result matched. The fresh query set was saved before either rule was scored on it, and the ranking results replay byte for byte. [Python comparison](compare.py) · [Saved rankings and matching terms](results.json) · [Replay instructions](#replay)
 
-## Did the intended pages come back?
+## How the comparison worked
 
-| Query group | Queries | Top-ten targets, baseline → expansion | MRR@10, baseline → expansion |
+Both runs used the same lemmatized index of 576 article bodies from the December 1, 2026 Finnish Wikipedia snapshot. I also kept PyOmorfi 1.0.1 and the BM25 settings fixed.
+
+PyOmorfi supplied possible dictionary forms, called lemmas. The expanded rule kept the original word and added each distinct alphabetic lemma that appeared on its own in an eligible reading. For `Asemassa`, one reading splits the word into `ase` and `massa`. Expansion used `asema` from a separate reading. Each alternative was scored as a one-term query, and a page received the highest score it earned across those terms. I recorded the last tied position for target ranks and used page ID to break ties in the displayed lists. [Protocol](PROTOCOL.md)
+
+## Target ranks
+
+| Query group | Queries | Targets in the top ten, baseline → expansion | MRR@10, baseline → expansion |
 | --- | ---: | ---: | ---: |
-| The original misses | 8 | 0 → 8 | 0.000 → 0.608 |
+| Original misses | 8 | 0 → 8 | 0.000 → 0.608 |
 | Fresh ambiguous queries | 4 | 0 → 4 | 0.000 → 0.875 |
 | Other original inflections | 12 | 12 → 12 | 0.944 → 0.944 |
 | Original exact titles | 20 | 20 → 20 | 0.838 → 0.833 |
 | Original made-up words | 20 | 0 → 0 | 0.000 → 0.000 |
 
-The eight recovered targets landed at ranks 1 to 5. *Lehti* was the only exact-title target whose rank moved, from third to fourth. None of the made-up words returned a page under either rule. MRR@10 averages the reciprocal of each target rank, assigning zero to targets outside the top ten. [Saved rankings](results.json)
+The recovered original targets landed at ranks 1 to 5. MRR@10 averages the reciprocal of each target rank, assigning zero to targets outside the top ten. [Saved rankings](results.json)
 
-The fresh set used articles already in the index that were outside the original 20 targets. Its forms were independently attested in Finnish-FTB and selected before comparing ranks. Eleven eligible title–form pairs covered four distinct titles. The frozen selection took one query per title in a fixed hash order. It includes more than one grammatical case. [Frozen fresh queries](fresh-queries.json)
+The 20 exact-title searches checked whether expansion pushed already findable pages out of the top ten. All 20 stayed in. *Lehti* moved from third to fourth after `lehtiä` brought *Hangon Sanomat* into the list at rank 1. The 20 made-up searches checked whether a spelling change of the same size as each paired Finnish inflection could also produce a match. PyOmorfi supplied no eligible additions for those strings, and both rules returned zero results. [Comparison queries and rankings](results.json)
+
+The fresh set used four articles already in the index and outside the original 20 targets. The search forms were attested in Finnish-FTB, a separate annotated Finnish corpus. Eleven eligible title–form pairs covered four titles. I used a fixed hash order to select one query per title and saved the set before scoring. All four queries had competing dictionary forms. [Saved fresh queries](fresh-queries.json)
 
 | Fresh search | Intended page | Added forms | Target rank, baseline → expansion |
 | --- | --- | --- | ---: |
@@ -33,26 +42,24 @@ The fresh set used articles already in the index that were outside the original 
 | `Valossa` | *Valo* (light) | `valo` | Unranked → 1 |
 | `Yölläkin` | *Yö* (night) | `yö`, `yöllä` | Unranked → 1 |
 
-## What else reached the top ten?
+## Relevance of the top ten
 
-ChatGPT provided a first-pass relevance review of 101 query–page pairs across both lists for the 12 ambiguity cases. It assessed pages against the intended page's topic, using the dated Wikipedia revisions. For disambiguation targets, relevance could include a sense listed by that page. These judgments are provisional and have yet to receive independent human review. [Review rubric](PROTOCOL.md#relevance-review) · [Labels and rationales](relevance-labels.csv)
+ChatGPT assessed 101 query–page pairs from the two sets of rankings, using the article revisions from the snapshot. It judged each page against the intended topic, including senses listed on disambiguation pages. For `Teossa`, the rubric used the designated page’s software topic. Its first-place result therefore measures recovery of the designated page, while the reference corpus supplies evidence for the common-noun sense. [Review rubric](PROTOCOL.md#relevance-review) · [Original query fixture](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json)
 
-| Query group | Relevant / returned, baseline | Relevant / returned, expansion | Entered top ten, relevant / irrelevant | Left top ten, relevant / irrelevant |
+| Query group | Baseline relevant / returned | Expansion relevant / returned | Newly surfaced pages | Newly surfaced pages judged off-topic |
 | --- | ---: | ---: | ---: | ---: |
-| The original misses | 6 / 15 | 28 / 59 | 23 / 23 | 1 / 1 |
-| Fresh ambiguous queries | 1 / 3 | 15 / 40 | 14 / 23 | 0 / 0 |
+| Original misses | 6 / 15 | 28 / 59 | 46 | 23 |
+| Fresh queries | 1 / 3 | 15 / 40 | 37 | 23 |
 
-Counts pool the first ten slots per query. The baseline often returned fewer than ten pages. A page counts again if it appears for a different query. No pair was labeled unclear. [Per-query relevance totals](relevance-results.json)
+The counts pool up to ten results per query. A page counts again if it appears for a different query. Two pages left the top ten across the original eight searches, one relevant and one off-topic. No pairs were labeled unclear. [Per-query relevance totals](relevance-results.json)
 
-The *Yö* result shows what the target metric leaves out. Its rank rose from unranked to first for `Yölläkin`, but only two of the ten returned pages were relevant to night as a time of day. An album and a Batman comic surfaced because their titles contained forms of `yö`. For `Aikaani`, a middle-distance runner's biography ranked above *Aika*. The page used `aika` for race times. [Saved rankings](results.json) · [Labels and rationales](relevance-labels.csv)
+For `Yölläkin`, *Yö* (“night”) rose to rank 1. Only two of the ten returned pages were judged relevant to night as a time of day. An album and a Batman comic appeared because their titles contained forms of `yö`. For `Aikaani`, a middle-distance runner’s biography ranked above *Aika*. The page used `aika` for race times. [Saved rankings](results.json) · [Labels and rationales](relevance-labels.csv)
 
-There is also a mismatch in one test label. Finnish-FTB attests `Teossa` as a form of common-noun `teko` (deed), while the designated Wikipedia article *Teko* is about a Finnish word processor. Expansion retrieved that page at rank 1. This counts for the original title-to-article task, where page identity defines success. For the relevance review, this query used the software topic of the designated page. The example shows how title overlap can produce a target hit even when the attested word and the intended page have different senses. [Original query fixture](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json) · [Teko revision](https://fi.wikipedia.org/w/index.php?oldid=21734885)
-
-The findings describe a small corpus and queries chosen for analyzer ambiguity. Five of the eight original targets are disambiguation pages. The four fresh targets give a second check within the same index. The first-pass labels model relevance relative to a known page, whereas a live one-word search can have several plausible user intents.
+These results describe a small index and a set of queries chosen for analyzer ambiguity. Five of the eight original targets are disambiguation pages. In a live search, a reader might have any of several meanings in mind. For a system that passes retrieved pages to an AI assistant as sources, I’d check both whether the intended page comes back and which other pages take up the remaining slots.
 
 ## Replay
 
-Set up the pinned environment and obtain the pinned Wikimedia files by following [experiment 01's reproduction instructions](../01-fiwiki-retrieval/REPRODUCE.md). Run its replay once to verify the baseline and build the background corpus. Then run the following from the repository root.
+Set up the pinned Python environment and get the files for the December 1, 2026 Finnish Wikipedia snapshot. Run experiment 01’s replay once to verify the baseline and build the background corpus. Then run the commands below from the repository root. [Experiment 01 replay instructions](../01-fiwiki-retrieval/REPRODUCE.md)
 
 ```sh
 base=experiments/01-fiwiki-retrieval
@@ -71,3 +78,9 @@ cmp "$study/relevance-results.json" "$run_dir/relevance-results.json"
 To regenerate the fresh query fixture, put the three pinned CoNLL-U files from Finnish-FTB under `experiments/01-fiwiki-retrieval/downloads/reference-ftb/`. With the same environment and `PYTHONPATH`, run `compare.py --freeze "$run_dir/fresh-queries.json"` and compare it with the saved fixture. The script verifies each reference checksum before reading it. [Finnish-FTB at the pinned revision](https://github.com/UniversalDependencies/UD_Finnish-FTB/tree/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746)
 
 To inspect the relevance pool without ranks or system labels, run `review.py "$run_dir/results.json" "$run_dir/review-packet.json"` with the same Python environment. It writes the pinned article prose for the first-ten results pooled across the two methods.
+
+## Next experiments
+
+3. **Compare Finnish analyzers.** This experiment kept Omorfi fixed. In mini-experiment #3, I’ll compare Voikko and Omorfi, starting with the eight queries that experiment #1 missed and query expansion recovered here. On a fresh set of independently attested Finnish word forms, I’ll check whether each analyzer returns the attested dictionary form. I’ll also record where their candidates agree or differ, where they offer multiple forms, and where either returns no usable reading.
+4. **Examine tokenization and compare retrieval methods.** I’ll look at how selected tokenizers split the Finnish article titles and their inflected forms. Then I’ll compare a multilingual dense retriever with BM25 using the same article collection, intended pages, and rank metric, and report which queries change rank.
+5. **Apply the evaluation to Estonian.** I’ll reuse the evaluation code and reporting format, build the test cases and controls from Estonian sources, and see which failure patterns recur.
