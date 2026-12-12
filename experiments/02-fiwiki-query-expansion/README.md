@@ -98,9 +98,11 @@ To regenerate the fresh query fixture, put the three pinned CoNLL-U files from F
 
 To inspect the relevance pool without ranks or system labels, run `review.py "$run_dir/results.json" "$run_dir/review-packet.json"` with the same Python environment. It writes the pinned article prose for the first-ten results pooled across the two methods.
 
-## Next experiments
+## Follow-up study
 
-[Mini-experiment #3](../03-finnish-analyzers/README.md) compared how the search rule handled outputs from Voikko and Omorfi on 60 annotated Finnish words. I also revisited the eight searches experiment #1 missed.
+[Mini-experiment #3](../03-finnish-analyzers/README.md) compared how the search rule handled outputs from Voikko and Omorfi on 60 annotated Finnish words. It also used the search words from experiment #1’s eight misses as diagnostic examples.
+
+## Next experiments
 
 4. **Examine tokenization and compare retrieval methods.** I’ll look at how selected tokenizers split the Finnish article titles and their inflected forms. Then I’ll compare a multilingual dense retriever with BM25 using the same article collection, intended pages, and rank metric, and report which queries change rank.
 5. **Apply the evaluation to Estonian.** I’ll reuse the evaluation code and reporting format, build the test cases and controls from Estonian sources, and see which failure patterns recur.

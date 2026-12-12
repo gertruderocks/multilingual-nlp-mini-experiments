@@ -56,9 +56,9 @@ After the run, I checked the skipped PyVoikko readings. They contained the expec
 
 For *Unionissa* (“in the union”), both tools offered *unioni*. PyOmorfi also offered *Union* as a name. In experiment #2, the search used that extra form as lowercase *union*. It matched the English name of the International Union of Pure and Applied Chemistry, whose page ranked first. The intended article, *Unioni*, came second. [Saved ranking from experiment #2](../02-fiwiki-query-expansion/README.md#one-search-two-rules) · [Analyzer outputs for Unionissa](results.json#L3623-L3694)
 
-## What I’d test next
+## Open question about compounds
 
-I’d compare the current rule with one that keeps the full dictionary form PyVoikko supplies alongside a compound breakdown. With the analyzer, article index, and ranker fixed, I’d check whether intended pages move up for new Finnish compound searches and review any added results for relevance. I’d also check whether searches that already work still find the right pages.
+Would keeping the full dictionary form PyVoikko returns alongside a compound breakdown improve search results? A possible follow-up would compare the two rules with the analyzer, article index, and ranker fixed. On new Finnish compound searches, I’d check whether intended pages move up and review any added results for relevance. I’d also check whether searches that already work still find the right pages.
 
 ## Reproduce the comparison
 
@@ -79,3 +79,7 @@ To regenerate the test words, place the pinned `fi_ftb-ud-test.conllu` at `$base
 python3.12 "$study/select_queries.py" --output "$run_dir/fresh-queries.json"
 cmp "$study/fresh-queries.json" "$run_dir/fresh-queries.json"
 ```
+
+## Next experiments
+
+The series continues with **#4 · Examine tokenization and compare retrieval methods**, followed by **#5 · Apply the evaluation to Estonian**. [Series roadmap](../../README.md#next-studies) · [Study plans](../02-fiwiki-query-expansion/README.md#next-experiments)
