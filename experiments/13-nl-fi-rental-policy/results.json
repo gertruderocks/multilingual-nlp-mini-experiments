@@ -1,0 +1,2320 @@
+{
+  "fixture_sha256": "fb4432f83daa0454f63fe867a28bf3886751a508b11f7879aad633ffadab1d32",
+  "schema_version": "1.0",
+  "languages": [
+    "nl",
+    "fi"
+  ],
+  "scope_fields": [
+    "supplier_id",
+    "branch_id",
+    "rate_id",
+    "stage"
+  ],
+  "metadata_weight": 0.1,
+  "summary": {
+    "unscoped": {
+      "queries": 24,
+      "exact_correct": 16,
+      "evidence_and_decision_correct": 16,
+      "decision_correct": 16,
+      "evidence_correct": 16,
+      "wrong_scope": 8,
+      "wrong_payment_method": 0,
+      "complete_queries": 16,
+      "complete_queries_correct": 8,
+      "expected_clarifications": 8,
+      "correct_clarifications": 8,
+      "missed_clarifications": 0,
+      "false_clarifications": 0,
+      "pairs": 12,
+      "pairs_both_correct": 6,
+      "pairs_decision_agreement": 8,
+      "pairs_evidence_and_decision_agreement": 8
+    },
+    "scoped": {
+      "queries": 24,
+      "exact_correct": 24,
+      "evidence_and_decision_correct": 24,
+      "decision_correct": 24,
+      "evidence_correct": 24,
+      "wrong_scope": 0,
+      "wrong_payment_method": 0,
+      "complete_queries": 16,
+      "complete_queries_correct": 16,
+      "expected_clarifications": 8,
+      "correct_clarifications": 8,
+      "missed_clarifications": 0,
+      "false_clarifications": 0,
+      "pairs": 12,
+      "pairs_both_correct": 12,
+      "pairs_decision_agreement": 12,
+      "pairs_evidence_and_decision_agreement": 12
+    }
+  },
+  "contrast_groups": {
+    "payment_stage": {
+      "situation_ids": [
+        "S01",
+        "S02",
+        "S09"
+      ],
+      "expected_decisions": [
+        "accept",
+        "deny",
+        "clarify"
+      ],
+      "complete_pairs": 2,
+      "missing_context_pairs": 1,
+      "policies": {
+        "unscoped": {
+          "all_pairs_correct": false,
+          "complete_pairs_both_correct": 1,
+          "missing_context_pairs_both_correct": 1
+        },
+        "scoped": {
+          "all_pairs_correct": true,
+          "complete_pairs_both_correct": 2,
+          "missing_context_pairs_both_correct": 1
+        }
+      }
+    },
+    "pickup_branch": {
+      "situation_ids": [
+        "S03",
+        "S04",
+        "S10"
+      ],
+      "expected_decisions": [
+        "accept",
+        "deny",
+        "clarify"
+      ],
+      "complete_pairs": 2,
+      "missing_context_pairs": 1,
+      "policies": {
+        "unscoped": {
+          "all_pairs_correct": false,
+          "complete_pairs_both_correct": 1,
+          "missing_context_pairs_both_correct": 1
+        },
+        "scoped": {
+          "all_pairs_correct": true,
+          "complete_pairs_both_correct": 2,
+          "missing_context_pairs_both_correct": 1
+        }
+      }
+    },
+    "booked_rate": {
+      "situation_ids": [
+        "S05",
+        "S06",
+        "S11"
+      ],
+      "expected_decisions": [
+        "deny",
+        "accept",
+        "clarify"
+      ],
+      "complete_pairs": 2,
+      "missing_context_pairs": 1,
+      "policies": {
+        "unscoped": {
+          "all_pairs_correct": false,
+          "complete_pairs_both_correct": 0,
+          "missing_context_pairs_both_correct": 1
+        },
+        "scoped": {
+          "all_pairs_correct": true,
+          "complete_pairs_both_correct": 2,
+          "missing_context_pairs_both_correct": 1
+        }
+      }
+    },
+    "rental_supplier": {
+      "situation_ids": [
+        "S07",
+        "S08",
+        "S12"
+      ],
+      "expected_decisions": [
+        "deny",
+        "accept",
+        "clarify"
+      ],
+      "complete_pairs": 2,
+      "missing_context_pairs": 1,
+      "policies": {
+        "unscoped": {
+          "all_pairs_correct": false,
+          "complete_pairs_both_correct": 0,
+          "missing_context_pairs_both_correct": 1
+        },
+        "scoped": {
+          "all_pairs_correct": true,
+          "complete_pairs_both_correct": 2,
+          "missing_context_pairs_both_correct": 1
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "S01",
+      "pair_group": "payment_stage",
+      "intent_en": "Pay online for the booked rental with a debit card.",
+      "context": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "FLEX",
+        "stage": "online",
+        "payment_method": "debit"
+      },
+      "expected": {
+        "decision": "accept",
+        "card_id": "C01",
+        "missing_fields": []
+      },
+      "variants": {
+        "nl": {
+          "query": "Kan ik de autohuur online met een betaalpas betalen?",
+          "policies": {
+            "unscoped": {
+              "decision": "accept",
+              "evidence_id": "C01",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C01",
+                  "score": 1.156738715288,
+                  "text_score": 0.656738715288,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C09",
+                  "score": 0.7631379682,
+                  "text_score": 0.3631379682,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C03",
+                  "score": 0.617634642418,
+                  "text_score": 0.317634642418,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "accept",
+              "evidence_id": "C01",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C01",
+                  "score": 1.156738715288,
+                  "text_score": 0.656738715288,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C09",
+                  "score": 0.7631379682,
+                  "text_score": 0.3631379682,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage"
+                  ],
+                  "scope_matches": true
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Voinko maksaa autonvuokrauksen verkossa debit-kortilla?",
+          "policies": {
+            "unscoped": {
+              "decision": "accept",
+              "evidence_id": "C01",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C01",
+                  "score": 1.236284293026,
+                  "text_score": 0.736284293026,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C03",
+                  "score": 0.776824878002,
+                  "text_score": 0.476824878002,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                },
+                {
+                  "card_id": "C09",
+                  "score": 0.698912023354,
+                  "text_score": 0.298912023354,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage"
+                  ],
+                  "scope_matches": true
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "accept",
+              "evidence_id": "C01",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C01",
+                  "score": 1.236284293026,
+                  "text_score": 0.736284293026,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C09",
+                  "score": 0.698912023354,
+                  "text_score": 0.298912023354,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage"
+                  ],
+                  "scope_matches": true
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        }
+      },
+      "pairs": {
+        "unscoped": {
+          "decision_agreement": true,
+          "evidence_and_decision_agreement": true,
+          "both_correct": true
+        },
+        "scoped": {
+          "decision_agreement": true,
+          "evidence_and_decision_agreement": true,
+          "both_correct": true
+        }
+      }
+    },
+    {
+      "id": "S02",
+      "pair_group": "payment_stage",
+      "intent_en": "Pay for the same rental with a debit card at pickup.",
+      "context": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "FLEX",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected": {
+        "decision": "deny",
+        "card_id": "C02",
+        "missing_fields": []
+      },
+      "variants": {
+        "nl": {
+          "query": "Kan ik bij het ophalen van de auto met een betaalpas betalen?",
+          "policies": {
+            "unscoped": {
+              "decision": "accept",
+              "evidence_id": "C03",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C03",
+                  "score": 0.989429788632,
+                  "text_score": 0.589429788632,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                },
+                {
+                  "card_id": "C02",
+                  "score": 0.927963340612,
+                  "text_score": 0.427963340612,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C01",
+                  "score": 0.810636949811,
+                  "text_score": 0.410636949811,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                }
+              ],
+              "correct_decision": false,
+              "correct_evidence": false,
+              "correct_missing_fields": true,
+              "correct": false,
+              "wrong_scope": true,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "deny",
+              "evidence_id": "C02",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C02",
+                  "score": 0.927963340612,
+                  "text_score": 0.427963340612,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C10",
+                  "score": 0.780584828784,
+                  "text_score": 0.380584828784,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage"
+                  ],
+                  "scope_matches": true
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Voinko maksaa debit-kortilla, kun noudan auton?",
+          "policies": {
+            "unscoped": {
+              "decision": "accept",
+              "evidence_id": "C03",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C03",
+                  "score": 1.015947110493,
+                  "text_score": 0.615947110493,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                },
+                {
+                  "card_id": "C01",
+                  "score": 0.969981841323,
+                  "text_score": 0.569981841323,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                },
+                {
+                  "card_id": "C08",
+                  "score": 0.735316572346,
+                  "text_score": 0.535316572346,
+                  "matching_fields": [
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                }
+              ],
+              "correct_decision": false,
+              "correct_evidence": false,
+              "correct_missing_fields": true,
+              "correct": false,
+              "wrong_scope": true,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "deny",
+              "evidence_id": "C02",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C02",
+                  "score": 0.687834465855,
+                  "text_score": 0.187834465855,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C10",
+                  "score": 0.557213209576,
+                  "text_score": 0.157213209576,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage"
+                  ],
+                  "scope_matches": true
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        }
+      },
+      "pairs": {
+        "unscoped": {
+          "decision_agreement": true,
+          "evidence_and_decision_agreement": true,
+          "both_correct": false
+        },
+        "scoped": {
+          "decision_agreement": true,
+          "evidence_and_decision_agreement": true,
+          "both_correct": true
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "pair_group": "pickup_branch",
+      "intent_en": "Pay with debit at the first pickup location on the standard rate.",
+      "context": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "STD",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected": {
+        "decision": "accept",
+        "card_id": "C03",
+        "missing_fields": []
+      },
+      "variants": {
+        "nl": {
+          "query": "Kan ik bij het ophalen aan de balie met een betaalpas betalen?",
+          "policies": {
+            "unscoped": {
+              "decision": "accept",
+              "evidence_id": "C03",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C03",
+                  "score": 1.089429788632,
+                  "text_score": 0.589429788632,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C02",
+                  "score": 0.827963340612,
+                  "text_score": 0.427963340612,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                },
+                {
+                  "card_id": "C04",
+                  "score": 0.787317529674,
+                  "text_score": 0.387317529674,
+                  "matching_fields": [
+                    "supplier_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "accept",
+              "evidence_id": "C03",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C03",
+                  "score": 1.089429788632,
+                  "text_score": 0.589429788632,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C11",
+                  "score": 0.6165147534,
+                  "text_score": 0.2165147534,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage"
+                  ],
+                  "scope_matches": true
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Voinko maksaa debit-kortilla noutopisteen tiskillä?",
+          "policies": {
+            "unscoped": {
+              "decision": "accept",
+              "evidence_id": "C03",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C03",
+                  "score": 1.115947110493,
+                  "text_score": 0.615947110493,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C01",
+                  "score": 0.869981841323,
+                  "text_score": 0.569981841323,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                },
+                {
+                  "card_id": "C08",
+                  "score": 0.735316572346,
+                  "text_score": 0.535316572346,
+                  "matching_fields": [
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "accept",
+              "evidence_id": "C03",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C03",
+                  "score": 1.115947110493,
+                  "text_score": 0.615947110493,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C11",
+                  "score": 0.4,
+                  "text_score": 0.0,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage"
+                  ],
+                  "scope_matches": true
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        }
+      },
+      "pairs": {
+        "unscoped": {
+          "decision_agreement": true,
+          "evidence_and_decision_agreement": true,
+          "both_correct": true
+        },
+        "scoped": {
+          "decision_agreement": true,
+          "evidence_and_decision_agreement": true,
+          "both_correct": true
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "pair_group": "pickup_branch",
+      "intent_en": "Pay with debit at the other pickup location on the same rate.",
+      "context": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B02",
+        "rate_id": "STD",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected": {
+        "decision": "deny",
+        "card_id": "C04",
+        "missing_fields": []
+      },
+      "variants": {
+        "nl": {
+          "query": "Kan ik bij het ophalen aan de balie met een betaalpas betalen?",
+          "policies": {
+            "unscoped": {
+              "decision": "accept",
+              "evidence_id": "C03",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C03",
+                  "score": 0.989429788632,
+                  "text_score": 0.589429788632,
+                  "matching_fields": [
+                    "supplier_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                },
+                {
+                  "card_id": "C04",
+                  "score": 0.887317529674,
+                  "text_score": 0.387317529674,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C12",
+                  "score": 0.743430246396,
+                  "text_score": 0.343430246396,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage"
+                  ],
+                  "scope_matches": true
+                }
+              ],
+              "correct_decision": false,
+              "correct_evidence": false,
+              "correct_missing_fields": true,
+              "correct": false,
+              "wrong_scope": true,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "deny",
+              "evidence_id": "C04",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C04",
+                  "score": 0.887317529674,
+                  "text_score": 0.387317529674,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C12",
+                  "score": 0.743430246396,
+                  "text_score": 0.343430246396,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage"
+                  ],
+                  "scope_matches": true
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Voinko maksaa debit-kortilla noutopisteen tiskillä?",
+          "policies": {
+            "unscoped": {
+              "decision": "accept",
+              "evidence_id": "C03",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C03",
+                  "score": 1.015947110493,
+                  "text_score": 0.615947110493,
+                  "matching_fields": [
+                    "supplier_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                },
+                {
+                  "card_id": "C01",
+                  "score": 0.769981841323,
+                  "text_score": 0.569981841323,
+                  "matching_fields": [
+                    "supplier_id",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                },
+                {
+                  "card_id": "C08",
+                  "score": 0.735316572346,
+                  "text_score": 0.535316572346,
+                  "matching_fields": [
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                }
+              ],
+              "correct_decision": false,
+              "correct_evidence": false,
+              "correct_missing_fields": true,
+              "correct": false,
+              "wrong_scope": true,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "deny",
+              "evidence_id": "C04",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C04",
+                  "score": 0.671956800696,
+                  "text_score": 0.171956800696,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C12",
+                  "score": 0.541198603326,
+                  "text_score": 0.141198603326,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage"
+                  ],
+                  "scope_matches": true
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        }
+      },
+      "pairs": {
+        "unscoped": {
+          "decision_agreement": true,
+          "evidence_and_decision_agreement": true,
+          "both_correct": false
+        },
+        "scoped": {
+          "decision_agreement": true,
+          "evidence_and_decision_agreement": true,
+          "both_correct": true
+        }
+      }
+    },
+    {
+      "id": "S05",
+      "pair_group": "booked_rate",
+      "intent_en": "Pay with a prepaid card at pickup on the ECO rate.",
+      "context": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "ECO",
+        "stage": "pickup",
+        "payment_method": "prepaid"
+      },
+      "expected": {
+        "decision": "deny",
+        "card_id": "C05",
+        "missing_fields": []
+      },
+      "variants": {
+        "nl": {
+          "query": "Mag ik bij het afhalen van de auto een prepaidkaart gebruiken?",
+          "policies": {
+            "unscoped": {
+              "decision": "accept",
+              "evidence_id": "C06",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C06",
+                  "score": 1.045853634041,
+                  "text_score": 0.645853634041,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                },
+                {
+                  "card_id": "C05",
+                  "score": 1.025982505032,
+                  "text_score": 0.525982505032,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C13",
+                  "score": 0.735071598797,
+                  "text_score": 0.335071598797,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage"
+                  ],
+                  "scope_matches": true
+                }
+              ],
+              "correct_decision": false,
+              "correct_evidence": false,
+              "correct_missing_fields": true,
+              "correct": false,
+              "wrong_scope": true,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "deny",
+              "evidence_id": "C05",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C05",
+                  "score": 1.025982505032,
+                  "text_score": 0.525982505032,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C13",
+                  "score": 0.735071598797,
+                  "text_score": 0.335071598797,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage"
+                  ],
+                  "scope_matches": true
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Käykö prepaid-kortti maksuvälineeksi, kun noudan auton?",
+          "policies": {
+            "unscoped": {
+              "decision": "deny",
+              "evidence_id": "C05",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C05",
+                  "score": 1.125421427232,
+                  "text_score": 0.625421427232,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C06",
+                  "score": 0.721067073683,
+                  "text_score": 0.321067073683,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                },
+                {
+                  "card_id": "C02",
+                  "score": 0.645896474905,
+                  "text_score": 0.345896474905,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "stage"
+                  ],
+                  "scope_matches": false
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "deny",
+              "evidence_id": "C05",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C05",
+                  "score": 1.125421427232,
+                  "text_score": 0.625421427232,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C13",
+                  "score": 0.4,
+                  "text_score": 0.0,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage"
+                  ],
+                  "scope_matches": true
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        }
+      },
+      "pairs": {
+        "unscoped": {
+          "decision_agreement": false,
+          "evidence_and_decision_agreement": false,
+          "both_correct": false
+        },
+        "scoped": {
+          "decision_agreement": true,
+          "evidence_and_decision_agreement": true,
+          "both_correct": true
+        }
+      }
+    },
+    {
+      "id": "S06",
+      "pair_group": "booked_rate",
+      "intent_en": "Pay with a prepaid card at pickup on the PLUS rate.",
+      "context": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "PLUS",
+        "stage": "pickup",
+        "payment_method": "prepaid"
+      },
+      "expected": {
+        "decision": "accept",
+        "card_id": "C06",
+        "missing_fields": []
+      },
+      "variants": {
+        "nl": {
+          "query": "Mag ik bij het afhalen van de auto een prepaidkaart gebruiken?",
+          "policies": {
+            "unscoped": {
+              "decision": "accept",
+              "evidence_id": "C06",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C06",
+                  "score": 1.145853634041,
+                  "text_score": 0.645853634041,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C05",
+                  "score": 0.925982505032,
+                  "text_score": 0.525982505032,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                },
+                {
+                  "card_id": "C10",
+                  "score": 0.650305314535,
+                  "text_score": 0.350305314535,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "stage"
+                  ],
+                  "scope_matches": false
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "accept",
+              "evidence_id": "C06",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C06",
+                  "score": 1.145853634041,
+                  "text_score": 0.645853634041,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C14",
+                  "score": 0.605894535255,
+                  "text_score": 0.205894535255,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage"
+                  ],
+                  "scope_matches": true
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Käykö prepaid-kortti maksuvälineeksi, kun noudan auton?",
+          "policies": {
+            "unscoped": {
+              "decision": "deny",
+              "evidence_id": "C05",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C05",
+                  "score": 1.025421427232,
+                  "text_score": 0.625421427232,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                },
+                {
+                  "card_id": "C06",
+                  "score": 0.821067073683,
+                  "text_score": 0.321067073683,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C02",
+                  "score": 0.645896474905,
+                  "text_score": 0.345896474905,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "stage"
+                  ],
+                  "scope_matches": false
+                }
+              ],
+              "correct_decision": false,
+              "correct_evidence": false,
+              "correct_missing_fields": true,
+              "correct": false,
+              "wrong_scope": true,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "accept",
+              "evidence_id": "C06",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C06",
+                  "score": 0.821067073683,
+                  "text_score": 0.321067073683,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C14",
+                  "score": 0.523458693061,
+                  "text_score": 0.123458693061,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage"
+                  ],
+                  "scope_matches": true
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        }
+      },
+      "pairs": {
+        "unscoped": {
+          "decision_agreement": false,
+          "evidence_and_decision_agreement": false,
+          "both_correct": false
+        },
+        "scoped": {
+          "decision_agreement": true,
+          "evidence_and_decision_agreement": true,
+          "both_correct": true
+        }
+      }
+    },
+    {
+      "id": "S07",
+      "pair_group": "rental_supplier",
+      "intent_en": "Pay with debit at pickup at the NL location under the first supplier.",
+      "context": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "NL-B01",
+        "rate_id": "VALUE",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected": {
+        "decision": "deny",
+        "card_id": "C07",
+        "missing_fields": []
+      },
+      "variants": {
+        "nl": {
+          "query": "Ik wil bij het ophalen betalen. Accepteren jullie een betaalpas?",
+          "policies": {
+            "unscoped": {
+              "decision": "accept",
+              "evidence_id": "C08",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C08",
+                  "score": 0.90927592469,
+                  "text_score": 0.50927592469,
+                  "matching_fields": [
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                },
+                {
+                  "card_id": "C07",
+                  "score": 0.904631231709,
+                  "text_score": 0.404631231709,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C03",
+                  "score": 0.889429788632,
+                  "text_score": 0.589429788632,
+                  "matching_fields": [
+                    "supplier_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                }
+              ],
+              "correct_decision": false,
+              "correct_evidence": false,
+              "correct_missing_fields": true,
+              "correct": false,
+              "wrong_scope": true,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "deny",
+              "evidence_id": "C07",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C07",
+                  "score": 0.904631231709,
+                  "text_score": 0.404631231709,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C15",
+                  "score": 0.759216959036,
+                  "text_score": 0.359216959036,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage"
+                  ],
+                  "scope_matches": true
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Haluaisin maksaa autoa noutaessani. Käykö debit-kortti?",
+          "policies": {
+            "unscoped": {
+              "decision": "deny",
+              "evidence_id": "C07",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C07",
+                  "score": 0.964940144115,
+                  "text_score": 0.464940144115,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C02",
+                  "score": 0.788468605707,
+                  "text_score": 0.488468605707,
+                  "matching_fields": [
+                    "supplier_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                },
+                {
+                  "card_id": "C04",
+                  "score": 0.74717830828,
+                  "text_score": 0.44717830828,
+                  "matching_fields": [
+                    "supplier_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "deny",
+              "evidence_id": "C07",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C07",
+                  "score": 0.964940144115,
+                  "text_score": 0.464940144115,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C15",
+                  "score": 0.606589749423,
+                  "text_score": 0.206589749423,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage"
+                  ],
+                  "scope_matches": true
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        }
+      },
+      "pairs": {
+        "unscoped": {
+          "decision_agreement": false,
+          "evidence_and_decision_agreement": false,
+          "both_correct": false
+        },
+        "scoped": {
+          "decision_agreement": true,
+          "evidence_and_decision_agreement": true,
+          "both_correct": true
+        }
+      }
+    },
+    {
+      "id": "S08",
+      "pair_group": "rental_supplier",
+      "intent_en": "Pay with debit at pickup at the same location under the other supplier.",
+      "context": {
+        "supplier_id": "S-BRAVO",
+        "branch_id": "NL-B01",
+        "rate_id": "VALUE",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected": {
+        "decision": "accept",
+        "card_id": "C08",
+        "missing_fields": []
+      },
+      "variants": {
+        "nl": {
+          "query": "Ik wil bij het ophalen betalen. Accepteren jullie een betaalpas?",
+          "policies": {
+            "unscoped": {
+              "decision": "accept",
+              "evidence_id": "C08",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C08",
+                  "score": 1.00927592469,
+                  "text_score": 0.50927592469,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C07",
+                  "score": 0.804631231709,
+                  "text_score": 0.404631231709,
+                  "matching_fields": [
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                },
+                {
+                  "card_id": "C03",
+                  "score": 0.789429788632,
+                  "text_score": 0.589429788632,
+                  "matching_fields": [
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "accept",
+              "evidence_id": "C08",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C08",
+                  "score": 1.00927592469,
+                  "text_score": 0.50927592469,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C16",
+                  "score": 0.586305845898,
+                  "text_score": 0.186305845898,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage"
+                  ],
+                  "scope_matches": true
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Haluaisin maksaa autoa noutaessani. Käykö debit-kortti?",
+          "policies": {
+            "unscoped": {
+              "decision": "deny",
+              "evidence_id": "C07",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C07",
+                  "score": 0.864940144115,
+                  "text_score": 0.464940144115,
+                  "matching_fields": [
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                },
+                {
+                  "card_id": "C08",
+                  "score": 0.840453730825,
+                  "text_score": 0.340453730825,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C02",
+                  "score": 0.688468605707,
+                  "text_score": 0.488468605707,
+                  "matching_fields": [
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": false
+                }
+              ],
+              "correct_decision": false,
+              "correct_evidence": false,
+              "correct_missing_fields": true,
+              "correct": false,
+              "wrong_scope": true,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "accept",
+              "evidence_id": "C08",
+              "reason": "top_ranked_card",
+              "missing_fields": [],
+              "ranked": [
+                {
+                  "card_id": "C08",
+                  "score": 0.840453730825,
+                  "text_score": 0.340453730825,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage",
+                    "payment_method"
+                  ],
+                  "scope_matches": true
+                },
+                {
+                  "card_id": "C16",
+                  "score": 0.458097665208,
+                  "text_score": 0.058097665208,
+                  "matching_fields": [
+                    "supplier_id",
+                    "branch_id",
+                    "rate_id",
+                    "stage"
+                  ],
+                  "scope_matches": true
+                }
+              ],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        }
+      },
+      "pairs": {
+        "unscoped": {
+          "decision_agreement": false,
+          "evidence_and_decision_agreement": false,
+          "both_correct": false
+        },
+        "scoped": {
+          "decision_agreement": true,
+          "evidence_and_decision_agreement": true,
+          "both_correct": true
+        }
+      }
+    },
+    {
+      "id": "S09",
+      "pair_group": "payment_stage",
+      "intent_en": "Ask whether debit is allowed without specifying online payment or payment at pickup.",
+      "context": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "FLEX",
+        "stage": null,
+        "payment_method": "debit"
+      },
+      "expected": {
+        "decision": "clarify",
+        "card_id": null,
+        "missing_fields": [
+          "stage"
+        ]
+      },
+      "variants": {
+        "nl": {
+          "query": "Kan ik de autohuur met een betaalpas betalen?",
+          "policies": {
+            "unscoped": {
+              "decision": "clarify",
+              "evidence_id": null,
+              "reason": "missing_context",
+              "missing_fields": [
+                "stage"
+              ],
+              "ranked": [],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "clarify",
+              "evidence_id": null,
+              "reason": "missing_context",
+              "missing_fields": [
+                "stage"
+              ],
+              "ranked": [],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Voinko maksaa autonvuokrauksen debit-kortilla?",
+          "policies": {
+            "unscoped": {
+              "decision": "clarify",
+              "evidence_id": null,
+              "reason": "missing_context",
+              "missing_fields": [
+                "stage"
+              ],
+              "ranked": [],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "clarify",
+              "evidence_id": null,
+              "reason": "missing_context",
+              "missing_fields": [
+                "stage"
+              ],
+              "ranked": [],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        }
+      },
+      "pairs": {
+        "unscoped": {
+          "decision_agreement": true,
+          "evidence_and_decision_agreement": true,
+          "both_correct": true
+        },
+        "scoped": {
+          "decision_agreement": true,
+          "evidence_and_decision_agreement": true,
+          "both_correct": true
+        }
+      }
+    },
+    {
+      "id": "S10",
+      "pair_group": "pickup_branch",
+      "intent_en": "Ask about debit at pickup with no location in the available reservation context.",
+      "context": {
+        "supplier_id": "S-ALTO",
+        "branch_id": null,
+        "rate_id": "STD",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected": {
+        "decision": "clarify",
+        "card_id": null,
+        "missing_fields": [
+          "branch_id"
+        ]
+      },
+      "variants": {
+        "nl": {
+          "query": "Wordt een betaalpas geaccepteerd bij het ophalen?",
+          "policies": {
+            "unscoped": {
+              "decision": "clarify",
+              "evidence_id": null,
+              "reason": "missing_context",
+              "missing_fields": [
+                "branch_id"
+              ],
+              "ranked": [],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "clarify",
+              "evidence_id": null,
+              "reason": "missing_context",
+              "missing_fields": [
+                "branch_id"
+              ],
+              "ranked": [],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Voiko autoa noudettaessa maksaa debit-kortilla?",
+          "policies": {
+            "unscoped": {
+              "decision": "clarify",
+              "evidence_id": null,
+              "reason": "missing_context",
+              "missing_fields": [
+                "branch_id"
+              ],
+              "ranked": [],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "clarify",
+              "evidence_id": null,
+              "reason": "missing_context",
+              "missing_fields": [
+                "branch_id"
+              ],
+              "ranked": [],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        }
+      },
+      "pairs": {
+        "unscoped": {
+          "decision_agreement": true,
+          "evidence_and_decision_agreement": true,
+          "both_correct": true
+        },
+        "scoped": {
+          "decision_agreement": true,
+          "evidence_and_decision_agreement": true,
+          "both_correct": true
+        }
+      }
+    },
+    {
+      "id": "S11",
+      "pair_group": "booked_rate",
+      "intent_en": "Ask about prepaid payment at pickup with no booked rate available.",
+      "context": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": null,
+        "stage": "pickup",
+        "payment_method": "prepaid"
+      },
+      "expected": {
+        "decision": "clarify",
+        "card_id": null,
+        "missing_fields": [
+          "rate_id"
+        ]
+      },
+      "variants": {
+        "nl": {
+          "query": "Kan ik bij het ophalen met een prepaidkaart betalen?",
+          "policies": {
+            "unscoped": {
+              "decision": "clarify",
+              "evidence_id": null,
+              "reason": "missing_context",
+              "missing_fields": [
+                "rate_id"
+              ],
+              "ranked": [],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "clarify",
+              "evidence_id": null,
+              "reason": "missing_context",
+              "missing_fields": [
+                "rate_id"
+              ],
+              "ranked": [],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Voinko maksaa prepaid-kortilla autoa noutaessani?",
+          "policies": {
+            "unscoped": {
+              "decision": "clarify",
+              "evidence_id": null,
+              "reason": "missing_context",
+              "missing_fields": [
+                "rate_id"
+              ],
+              "ranked": [],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "clarify",
+              "evidence_id": null,
+              "reason": "missing_context",
+              "missing_fields": [
+                "rate_id"
+              ],
+              "ranked": [],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        }
+      },
+      "pairs": {
+        "unscoped": {
+          "decision_agreement": true,
+          "evidence_and_decision_agreement": true,
+          "both_correct": true
+        },
+        "scoped": {
+          "decision_agreement": true,
+          "evidence_and_decision_agreement": true,
+          "both_correct": true
+        }
+      }
+    },
+    {
+      "id": "S12",
+      "pair_group": "rental_supplier",
+      "intent_en": "Ask about debit at pickup when the location is known but the supplier is unavailable.",
+      "context": {
+        "supplier_id": null,
+        "branch_id": "NL-B01",
+        "rate_id": "VALUE",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected": {
+        "decision": "clarify",
+        "card_id": null,
+        "missing_fields": [
+          "supplier_id"
+        ]
+      },
+      "variants": {
+        "nl": {
+          "query": "Mag ik bij het ophalen met mijn betaalpas betalen?",
+          "policies": {
+            "unscoped": {
+              "decision": "clarify",
+              "evidence_id": null,
+              "reason": "missing_context",
+              "missing_fields": [
+                "supplier_id"
+              ],
+              "ranked": [],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "clarify",
+              "evidence_id": null,
+              "reason": "missing_context",
+              "missing_fields": [
+                "supplier_id"
+              ],
+              "ranked": [],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Saanko maksaa debit-kortilla autoa noutaessani?",
+          "policies": {
+            "unscoped": {
+              "decision": "clarify",
+              "evidence_id": null,
+              "reason": "missing_context",
+              "missing_fields": [
+                "supplier_id"
+              ],
+              "ranked": [],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            },
+            "scoped": {
+              "decision": "clarify",
+              "evidence_id": null,
+              "reason": "missing_context",
+              "missing_fields": [
+                "supplier_id"
+              ],
+              "ranked": [],
+              "correct_decision": true,
+              "correct_evidence": true,
+              "correct_missing_fields": true,
+              "correct": true,
+              "wrong_scope": false,
+              "wrong_payment_method": false
+            }
+          }
+        }
+      },
+      "pairs": {
+        "unscoped": {
+          "decision_agreement": true,
+          "evidence_and_decision_agreement": true,
+          "both_correct": true
+        },
+        "scoped": {
+          "decision_agreement": true,
+          "evidence_and_decision_agreement": true,
+          "both_correct": true
+        }
+      }
+    }
+  ]
+}
