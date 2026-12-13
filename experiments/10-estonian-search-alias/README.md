@@ -1,10 +1,38 @@
 # Mini-experiment 10 · Release review of an Estonian search alias
 
-In an Estonian training portal, employees might type *vebinar* (“webinar”) while help pages use *veebiseminar*. I tested a **one-way query-time alias**, a rule that adds *veebiseminar* as an alternative when the query contains *vebinar*. Two intended guides moved from third to first in the mock portal. A spelling lookup gained an irrelevant registration guide, even though its glossary stayed first. The candidate failed a prespecified offline release check, so I’d hold the blanket rule. [Estonian Language Institute examples](https://eki.ee/teatmik/sulandsonad/) · [Saved results](results.json)
+I’d hold a blanket search alias that improved two training searches but introduced an off-intent result in a spelling lookup. The glossary still ranked first, so the target ranks showed an improvement while a prespecified release check failed. This example shows why a search team needs to inspect which pages enter the results alongside where the intended page ranks. [Saved release checks](results.json#L10-L15) · [Spelling lookup ranks](results.json#L431-L491)
+
+The candidate adds *veebiseminar* as a search term when employees type *vebinar* (“webinar”). The Estonian Language Institute documents *vebinar* as an adaptation of the English word. In this mock portal, *veebiseminar* is the preferred term in help pages. [Estonian Language Institute examples](https://eki.ee/teatmik/sulandsonad/) · [Mock portal glossary](fixture.json#L39-L43)
+
+## Test design
+
+I built a mock Estonian training portal with 13 help pages and froze 10 queries for seven intents before scoring. I wrote the documents, chose a primary target for each intent, and labeled all pages that would help with the task. This gives the release check explicit expected behavior for each query. [Frozen fixture and labels](fixture.json) · [Protocol](PROTOCOL.md)
+
+- **Task pairs.** Registration, recording playback, and presenter audio each have a query using *vebinar* and a counterpart using *veebiseminar*.
+- **Literal lookups.** The spelling glossary and named-event archive both trigger the alias, so they test what the rule adds when someone wants a specific word or title.
+- **Scope controls.** The inflected form *vebinaril* (“at a webinar”) and an unrelated certificate query check where the exact-token rule applies.
+
+Both configurations used BM25, a lexical ranking method, over the same index of page titles and bodies. Tokens were normalized to Unicode NFC and case-folded. The **one-way query-time alias** fires only when the normalized query contains the complete token *vebinar* and lacks *veebiseminar*. It keeps the typed term eligible and adds *veebiseminar*. For each page, the scorer takes the larger of the two terms’ BM25 contributions and adds the scores of the remaining query terms. Elasticsearch’s explicit synonym rules support directional mappings. The local scoring rule specifies how this experiment retains and scores both terms. [Scoring code](run.py) · [Elasticsearch explicit synonym rules](https://github.com/elastic/elasticsearch/blob/main/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter.md?plain=1#L44-L49)
+
+I also replayed the motivating miss on the separate index of 125 Estonian Wikipedia article openings. The single-word *vebinar* query returned zero results at baseline. With the alias, the intended *Veebiseminar* article was the only match. That replay checks whether the rule can recover the known miss on its original index. [Original vocabulary test](../09-etwiki-wording/README.md#extension-results) · [Wikipedia replay](known-miss.json)
+
+## Mock portal results
+
+All three task targets for *vebinar* were already in the first three at baseline. The candidate’s gains were in ordering.
+
+| Estonian query | Intended page rank, before → after | English gloss |
+| --- | --- | --- |
+| *vebinar registreerimine* | 3 → 1 | Register for a webinar |
+| *vebinar salvestis* | 3 → 1 | Watch a webinar recording |
+| *vebinar heli ei tööta* | 1 → 1 | Fix missing webinar audio |
+
+For *vebinar salvestis*, exact-token search led with instructions for organizers to publish or delete a recording. The guide an attendee needed was third. Both guides matched *salvestis* (“recording”). After expansion, the attendee guide also matched *veebiseminar* and moved to first. The organizer guide moved to second. [Playback rankings and matched terms](results.json#L154-L218) · [Playback relevance labels](fixture.json#L83-L93)
+
+Across all ten queries, **mean reciprocal rank (MRR)** rose from 0.867 to 1.000. MRR gives a first-place target 1, a third-place target ⅓, and averages the credit across queries. I calculated it after the run as a descriptive summary. The release gate also examined which pages entered the first three results. [Full mock rankings and matched terms](results.json)
 
 ## The result that blocked release
 
-For *vebinar kirjapilt* (“spelling of *vebinar*”), the reader is looking for a glossary entry. I marked the glossary as the only page that answers that question. A result is off-intent if it falls outside the set of pages labeled relevant for that query. [Judgments for the spelling query](fixture.json)
+For *vebinar kirjapilt* (“spelling of *vebinar*”), I labeled the glossary as the only page that answers the question. A page outside that query’s labeled set is **off-intent** for the release check. [Judgments for the spelling query](fixture.json#L107-L116)
 
 | Rank | Exact-word search | Search with the alias |
 | --- | --- | --- |
@@ -12,25 +40,9 @@ For *vebinar kirjapilt* (“spelling of *vebinar*”), the reader is looking for
 | 2 | Archive for the series named “Vebinar 2024” (off-intent) | Archive for the series named “Vebinar 2024” (off-intent) |
 | 3 | Empty | Webinar registration guide (new, off-intent) |
 
-The alias increased the number of matching pages from two to eight. The registration guide matched only *veebiseminar*, the term the rule added. It filled an empty slot, so the relevant page kept its rank and no result was displaced. The release check detected the change by comparing which pages appeared in the first three results. [Saved result lists and matched terms](results.json)
+The alias increased the number of matching pages from two to eight. The registration guide matched only *veebiseminar*, the term the rule added. It filled an empty slot, with no displacement and no loss in target rank. The gate flagged the new off-intent page at rank three. [Saved spelling ranks and matched terms](results.json#L431-L491)
 
-## Test design
-
-I used 13 mock Estonian help pages and froze 10 queries covering seven intents before scoring. For each intent, the fixture’s author designated a primary target for target-rank metrics and labeled all pages that would help with the task. These relevance labels identify which returned pages are on intent. The task queries cover registration, playback, and audio troubleshooting. The spelling lookup and a named-event archive both exercise the alias on a query that calls for a literal match. Queries with *veebiseminar*, the inflected form *vebinaril* (“at a webinar”), and an unrelated certificate query check where the alias applies. [Frozen fixture and labels](fixture.json) · [Protocol](PROTOCOL.md)
-
-Both configurations used BM25, a lexical ranking method, over the same index of page titles and bodies. Tokens were normalized to Unicode NFC and case-folded. The alias activates when the normalized query contains the complete token *vebinar* and lacks *veebiseminar*. It keeps the typed term eligible and adds *veebiseminar*. For each page, the scorer takes the larger of the two terms’ BM25 contributions and adds the scores of the remaining query terms. Elasticsearch documents a comparable directional mapping in its explicit synonym rules. [Scoring code](run.py) · [Elasticsearch explicit synonym rules](https://github.com/elastic/elasticsearch/blob/main/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter.md?plain=1#L44-L49)
-
-I also replayed the known *vebinar* miss on a separate set of 125 Estonian Wikipedia openings. The exact-word query returned zero results. With the alias, the intended *Veebiseminar* article was the sole match. This checked whether the rule could recover the motivating case on its original index. [Original vocabulary test](../09-etwiki-wording/README.md#extension-results) · [Wikipedia replay](known-miss.json)
-
-## Mock portal results
-
-| Estonian query | English meaning | Intended page rank, before → after |
-| --- | --- | --- |
-| *vebinar registreerimine* | Register for a webinar | 3 → 1 |
-| *vebinar salvestis* | Watch a webinar recording | 3 → 1 |
-| *vebinar heli ei tööta* | Fix missing webinar audio | 1 → 1 |
-
-Every mock target was already in the first three and stayed there. As a descriptive check after the run, I calculated **mean reciprocal rank (MRR)** across the ten queries. It gives a first-place target 1 and a third-place target ⅓. The mean rose from 0.867 to 1.000. The release check also considered the relevance of other pages in each top-three list. [Full mock rankings and matched terms](results.json)
+The other literal lookup, *Vebinar 2024 arhiiv* (“Vebinar 2024 archive”), also triggered the alias. It increased the number of matching pages from three to eight, and the first three pages stayed in the same order. The gate measures changes to the visible result list, so the larger match set alone did not cause a failure. [Saved archive ranks](results.json#L494-L565)
 
 | Prespecified release check | Observed on the mock portal | Outcome |
 | --- | --- | --- |
@@ -39,11 +51,13 @@ Every mock target was already in the first three and stayed there. As a descript
 | Leave canonical and out-of-scope results identical | 5 of 5 queries unchanged | Pass |
 | Add zero off-intent pages to the first three for literal lookups | 1 of 2 literal queries gained an off-intent page | **Fail** |
 
+[Saved gate results](results.json#L10-L15)
+
 ## Release decision
 
-I’d keep the two terms as candidates for an alias that fires in a training-task context, such as registration or playback. To evaluate it, I’d compare exact-token search, the blanket alias, and the narrower rule on fresh queries with independently assigned relevance labels. I’d include a named event that also uses a task word such as “registration” to see whether context can distinguish a title lookup from an ordinary request to sign up.
+I’d keep the two terms as candidates for a narrower alias that fires in a training-task context, such as registration or playback. I’d compare exact-token search, the blanket alias, and the narrower rule on fresh queries with independent relevance labels. One planned control would use a named event alongside “registration.” That case would test whether the narrower rule can preserve a title lookup when it includes an apparent task cue.
 
-The current result establishes the failure on this authored fixture. A production release decision would also depend on representative queries and the ranking behavior of the deployed search engine.
+OpenSearch Dashboards Search Relevance lets teams compare search configurations, examine changes for individual queries, and evaluate results against relevance judgments. Study 10 applies that before-and-after view to one concrete deployment question. It adds an explicit release criterion for new off-intent pages on literal lookups. The result supports holding this rule on the authored fixture. A production decision would use representative queries, independent judgments, and rankings from the deployed engine. [OpenSearch Search Relevance Tools](https://github.com/opensearch-project/dashboards-search-relevance)
 
 ## Reproduce the comparison
 

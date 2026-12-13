@@ -2,17 +2,17 @@
 
 # Mini-experiment 09 · When one word changes an Estonian search result
 
-A lexical search for *vangla* (“prison”) put the intended Estonian Wikipedia article first. I replaced it with *türm*, an Estonian word borrowed from Russian *тюрьма* (“prison”), and the search returned zero results. The ranker matched exact tokens after normalization. The index contained *vangla*, and *türm* was absent from all 125 article openings. [Estonian dictionary entry for *türm*](https://sonaveeb.ee/search/unif/est/eki/t%C3%BCrm/1/est) · [Saved results and term matches](results.json)
+All three Estonian queries about booking a hotel room on Booking.com ranked the intended article first. Two of the booking verbs matched zero article openings. A check based on target rank would have passed those variants without showing the vocabulary gap. [Saved Booking.com ranks and term matches](results.json#L126-L233)
 
-The lighthouse search behaved differently. Both *tuletorn* and *majakas* ranked the intended article first because its opening uses both terms. Estonian *majakas* comes from Russian *маяк* (“lighthouse” or “beacon”). I used pairs like these to check when a wording change affected whether search could find the same page. [Estonian etymology entry for *majakas*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=majakas) · [More tested words borrowed from Russian](#queries-with-words-borrowed-from-russian)
+I built a regression fixture that changes one query token at a time and records what each token actually matches. In ten fresh query pairs, seven alternatives kept the intended article first and three returned no results. The term counts show when the new wording found the article, when unchanged words carried the query, and when the search missed entirely. [Saved results](results.json)
 
 ## How I tested wording changes
 
-All queries and articles were in Estonian. The source-language labels identify the documented borrowing step for each alternative. For each intent, I fixed the target article, surrounding query words, and search settings. I ran a reference query and changed one word at a time to an alternative that fit the same intent. The tables show the source forms identified by the cited references. A reference term can also have a borrowing history. [Case selection, glosses, and evidence](selection.json)
+All queries and articles were in Estonian. I used documented borrowing from English and Russian to find alternative wording for each topic. The source-language labels describe the borrowing step in the cited references and serve as fixture metadata. For each intent, I fixed the target article, surrounding query words, and search settings. I ran a reference query and swapped one token at a time for an alternative that fit the same intent. Reference terms can have their own borrowing histories. [Case selection, glosses, and evidence](selection.json)
 
-I ran three intents in the pilot and added ten distinct intents in the extension. A new intent tests another target and vocabulary gap. More phrasings of a pilot intent would still share the same target. The extension uses pairs so each new intent needs just one documented alternative that fits the context. I froze the paired queries and intended page revisions before scoring. [Protocol](PROTOCOL.md) · [Frozen fixture](fixture.json)
+I tested three phrasings for each of three pilot intents, then two phrasings for each of ten fresh intents. Each fresh intent supplied a new target and vocabulary check. I froze the queries and intended article revisions before scoring. [Protocol](PROTOCOL.md) · [Frozen fixture](fixture.json)
 
-Both runs used BM25, a lexical ranking method. I normalized the text to Unicode NFC and applied case folding to the tokens. A lead could rank on a partial match because the scorer summed the BM25 contributions of each distinct query term it matched. I started each run with the same 99 article openings from the December 1, 2026 snapshot. I added three target leads for the pilot. For the extension, I added ten new targets and 16 linked leads that could provide competing matches. I recorded the target rank, each query term’s document frequency (the number of indexed leads that contain it), and its count in the target lead. [Scoring code](run.py) · [Pyserini lexical retrieval documentation](https://github.com/castorini/pyserini/blob/master/docs/usage-search.md#traditional-lexical-models)
+Both runs used surface-form BM25, a lexical ranking method. I normalized the text to Unicode NFC and applied case folding to the tokens. The scorer sums contributions from distinct matching query terms, so a partial match can rank. Both collections use the same 99 background article openings from the December 1, 2026 snapshot. The pilot adds three target leads for 102 leads. The extension instead adds ten new targets and 16 linked leads for 125 leads. For every query, I recorded target rank, total matching leads, each token’s document frequency (how many leads contain it), and its occurrences in the target lead. [Scoring code](run.py) · [Pyserini lexical retrieval documentation](https://github.com/castorini/pyserini/blob/master/docs/usage-search.md#traditional-lexical-models)
 
 ## Pilot results
 
@@ -21,10 +21,11 @@ The results below give target ranks in reference, English-derived, and Russian-d
 | Estonian words tested | Target ranks | English meaning in context | Documented source words |
 | --- | --- | --- | --- |
 | *jumestus* / *meik* / *grimm* | 1 / unranked / 1 | Actor’s makeup. *Grimm* means stage makeup. | English [*make-up*](https://arhiiv.eki.ee/dict/vsl/index.cgi?Q=meik) · Russian [*грим*](https://sonaveeb.ee/search/unif/est/eki/grimm/1/est), “stage makeup” |
-| *jõuk* / *gäng* / *kamp* | 1 / unranked / 1 | Criminal gang. *Gäng* is informal. | English [*gang*](https://arhiiv.eki.ee/dict/vsl/index.cgi?Q=l%C3%A4ng) · Russian [*компания*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=kamp), “company or group” |
+| *jõuk* / *gäng* / *kamp* | 1 / unranked / 1 | Criminal gang. *Gäng* is informal. | English [*gang*](https://arhiiv.eki.ee/dict/vsl/index.cgi?Q=g%C3%A4ng) · Russian [*компания*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=kamp), “company or group” |
 | *reserveerida* / *bukkida* / *broneerida* | 1 / 1 / 1 | To book a hotel room on Booking.com. *Bukkida* is colloquial. | English *book up* · Russian *бронировать*, “to book or reserve.” [Estonian Language Institute note](https://keeleabi.eki.ee/pdf/ks5_171.pdf) |
 
-The index lacked *meik* and *gäng*. For the makeup query, *näitleja* (“actor”) matched one other lead. For the gang query, the shared word *kuritegelik* (“criminal”) was also absent, so the search returned zero leads. All three Booking.com queries matched the term *booking* in the intended lead. The lead matched *broneerida*, while the other two booking verbs were absent. Rank alone would have hidden that difference. [Query terms and target matches](results.json)
+- **An unchanged term returned a different page.** *Näitleja meik* (“actor’s makeup”) matched one lead on *näitleja* (“actor”). A separate inspection of the frozen index identified that lead as a biography of actor Kārlis Arnolds Avots. *Meik* was absent from the index and the intended *Grimm* article was unranked. A check for empty results alone would have missed this failure. [Makeup query and term matches](results.json#L26-L45) · [Pinned biography](https://et.wikipedia.org/w/index.php?oldid=7281076)
+- **Shared terms kept the target first.** In the booking queries, the intended lead matched *booking* and *saab* (“can”). It also matched *broneerida*, the Russian-derived alternative. The identical target ranks conceal a difference in which words supported them. [Booking.com query terms and matches](results.json#L126-L233)
 
 ## Extension results
 
@@ -39,7 +40,7 @@ Fifteen of the 20 extension queries matched just one article opening. Two matche
 | *vangla* → *türm* | 1 → no results | prison | Russian [*тюрьма*](https://sonaveeb.ee/search/unif/est/eki/t%C3%BCrm/1/est), “prison” |
 | *tuletorn* → *majakas* | 1 → 1 | lighthouse | Russian [*маяк*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=majakas), “lighthouse or beacon” |
 | *sõjaväe vormiriietus* → *sõjaväe munder* | 1 → 1 | military uniform | Russian [*мундир*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=munder), “uniform” |
-| *jäik koolikott* → *jäik ranits* | 1 → 1 | rigid school backpack | Russian [*ранец*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=koolivorm), “satchel or knapsack” |
+| *jäik koolikott* → *jäik ranits* | 1 → 1 | rigid school backpack | Russian [*ранец*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=ranits), “satchel or knapsack” |
 | *põõnaga vormimantel* → *põõnaga sinel* | 1 → 1 | uniform greatcoat with a back strap | Russian [*шинель*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=sinel), “greatcoat” |
 
 ### Queries with words borrowed from English
@@ -52,15 +53,19 @@ Fifteen of the 20 extension queries matched just one article opening. Two matche
 | *pildipunkt* → *piksel* | 1 → 1 | pixel | English [*pixel*](https://eki.ee/teatmik/sulandsonad/) |
 | *veebiseminar* → *vebinar* | 1 → no results | webinar | English [*webinar*](https://eki.ee/teatmik/sulandsonad/) |
 
-The *Ajaveeb* lead contained both *ajaveeb* and *blogi*, so either query found it. The webinar lead contains the Estonian reference term *veebiseminar* and the English spelling *webinar*. The adapted Estonian spelling *vebinar* was absent from all 125 indexed leads. The English-derived examples in the extension cover digital terms. The Russian-derived examples cover topics such as navigation and uniforms. Borrowing source describes how a word entered Estonian. A comparison of retrieval by source would need shared intents and enough independently selected cases. [Pinned webinar article](https://et.wikipedia.org/w/index.php?oldid=6388153)
+The Russian-source alternatives illustrate both coverage outcomes. *Vangla* (“prison”) ranked its target first, while *türm*, from Russian *тюрьма*, matched zero leads. The lighthouse lead contains both *tuletorn* and *majakas*, the form borrowed from Russian *маяк*, so either wording found it. Both military greatcoat queries ranked *Sinel* first, and *põõnaga sinel* matched two leads where *põõnaga vormimantel* matched one. The new term changed which pages appeared even though the target rank held. [Prison and lighthouse term matches](results.json#L408-L471) · [Greatcoat term matches](results.json#L552-L591)
+
+The English-source *vebinar* had the same missing-token pattern as *türm*. Its target lead uses *veebiseminar* and the English spelling *webinar*. The adapted Estonian spelling *vebinar* matched zero indexed leads. [Webinar term matches](results.json#L376-L407) · [Pinned webinar article](https://et.wikipedia.org/w/index.php?oldid=6388153)
 
 ## Use the findings in a release review
 
-In an employee training portal, someone might search for *vebinar* to find a guide indexed under *veebiseminar*. I’d turn that miss into a regression check for a query-time alias between the two terms. I’d check whether the guide reaches the top ten and whether queries for *veebiseminar* still find it. Before shipping, I’d run fresh queries with plausible competing pages and judge the relevance of newly returned results. The Booking.com case shows why I’d log term matches alongside rank.
+For a help center or catalog, I’d use this fixture to decide which issue to investigate. A missing token such as *vebinar* is a candidate for a documented alias if the wording fits the intended task. A query like *näitleja meik* needs a target check even though it returned a page. A rank-one result carried by unchanged terms needs a term-coverage check before I count the new wording as supported. [Per-query term and rank evidence](results.json)
 
 I tested that alias in a mock training portal in 10. The follow-up checked the first three results and recorded which pages the alias added. [Release review of an Estonian search alias](../10-estonian-search-alias/README.md)
 
-These cases come from two small collections of Wikipedia openings and constructed search queries. They isolate whether the index contains a query term and show what happens to a designated target after a wording change. To estimate how often users encounter these problems, I’d sample queries from the actual product and judge all displayed results against the users’ intents.
+The Query Variation Generators project tests retrieval pipelines across several kinds of validated query variation. This fixture holds one lexical ranker fixed and logs the individual term matches behind each rank. It gives a team a way to trace one reproducible vocabulary failure before investing in a broader relevance evaluation. [Query Variation Generators on GitHub](https://github.com/Guzpenha/query_variation_generators)
+
+These constructed queries test vocabulary coverage in two fixed Wikipedia collections. The English-source extension cases cover digital vocabulary, and the Russian-source cases include topics such as navigation and uniforms. Estimating any effect of borrowing source would require comparable topics and a broader sample. For a release decision, I’d collect representative product queries and judge the relevance of the returned results, including competing matches.
 
 ## Reproduce the comparison
 
