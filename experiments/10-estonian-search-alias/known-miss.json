@@ -1,0 +1,32 @@
+{
+  "method": {
+    "token": "vebinar",
+    "alias": "veebiseminar",
+    "k1": 1.2,
+    "b": 0.75,
+    "top_k": 3
+  },
+  "indexed_pages": 125,
+  "query": "vebinar",
+  "target": 552841,
+  "baseline": {
+    "alias_applied": false,
+    "target_rank": null,
+    "matching_pages": 0,
+    "top_results": []
+  },
+  "candidate": {
+    "alias_applied": true,
+    "target_rank": 1,
+    "matching_pages": 1,
+    "top_results": [
+      {
+        "page_id": 552841,
+        "title": "Veebiseminar",
+        "matched_terms": [
+          "veebiseminar"
+        ]
+      }
+    ]
+  }
+}

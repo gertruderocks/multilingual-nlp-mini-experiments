@@ -1,0 +1,643 @@
+{
+  "method": {
+    "token": "vebinar",
+    "alias": "veebiseminar",
+    "k1": 1.2,
+    "b": 0.75,
+    "top_k": 3
+  },
+  "indexed_pages": 13,
+  "checks": {
+    "adapted_targets_in_top_three": true,
+    "previous_target_hits_preserved": true,
+    "scope_checks_unchanged": true,
+    "literal_controls_have_no_new_off_intent_results": false
+  },
+  "rows": [
+    {
+      "case": "registration",
+      "group": "task",
+      "label": "adapted",
+      "query": "vebinar registreerimine",
+      "target": 1,
+      "baseline": {
+        "alias_applied": false,
+        "target_rank": 3,
+        "matching_pages": 5,
+        "top_results": [
+          {
+            "page_id": 9,
+            "title": "„Vebinar 2024“: programmi arhiiv",
+            "matched_terms": [
+              "vebinar"
+            ]
+          },
+          {
+            "page_id": 8,
+            "title": "Sõnastik: veebiseminar, webinar ja vebinar",
+            "matched_terms": [
+              "vebinar"
+            ]
+          },
+          {
+            "page_id": 1,
+            "title": "Veebiseminar: registreerimine",
+            "matched_terms": [
+              "registreerimine"
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "alias_applied": true,
+        "target_rank": 1,
+        "matching_pages": 9,
+        "top_results": [
+          {
+            "page_id": 1,
+            "title": "Veebiseminar: registreerimine",
+            "matched_terms": [
+              "registreerimine",
+              "veebiseminar"
+            ]
+          },
+          {
+            "page_id": 9,
+            "title": "„Vebinar 2024“: programmi arhiiv",
+            "matched_terms": [
+              "vebinar"
+            ]
+          },
+          {
+            "page_id": 8,
+            "title": "Sõnastik: veebiseminar, webinar ja vebinar",
+            "matched_terms": [
+              "vebinar",
+              "veebiseminar"
+            ]
+          }
+        ]
+      },
+      "new_off_intent": [],
+      "displaced_relevant": []
+    },
+    {
+      "case": "registration",
+      "group": "task",
+      "label": "canonical",
+      "query": "veebiseminar registreerimine",
+      "target": 1,
+      "baseline": {
+        "alias_applied": false,
+        "target_rank": 1,
+        "matching_pages": 8,
+        "top_results": [
+          {
+            "page_id": 1,
+            "title": "Veebiseminar: registreerimine",
+            "matched_terms": [
+              "registreerimine",
+              "veebiseminar"
+            ]
+          },
+          {
+            "page_id": 4,
+            "title": "Registreerimine lõppes enne koolitust",
+            "matched_terms": [
+              "registreerimine"
+            ]
+          },
+          {
+            "page_id": 11,
+            "title": "Veebiseminar: osalemislink ei avane",
+            "matched_terms": [
+              "registreerimine",
+              "veebiseminar"
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "alias_applied": false,
+        "target_rank": 1,
+        "matching_pages": 8,
+        "top_results": [
+          {
+            "page_id": 1,
+            "title": "Veebiseminar: registreerimine",
+            "matched_terms": [
+              "registreerimine",
+              "veebiseminar"
+            ]
+          },
+          {
+            "page_id": 4,
+            "title": "Registreerimine lõppes enne koolitust",
+            "matched_terms": [
+              "registreerimine"
+            ]
+          },
+          {
+            "page_id": 11,
+            "title": "Veebiseminar: osalemislink ei avane",
+            "matched_terms": [
+              "registreerimine",
+              "veebiseminar"
+            ]
+          }
+        ]
+      },
+      "new_off_intent": [],
+      "displaced_relevant": []
+    },
+    {
+      "case": "recording",
+      "group": "task",
+      "label": "adapted",
+      "query": "vebinar salvestis",
+      "target": 2,
+      "baseline": {
+        "alias_applied": false,
+        "target_rank": 3,
+        "matching_pages": 4,
+        "top_results": [
+          {
+            "page_id": 13,
+            "title": "Koolitusvideo salvestis: avaldamine ja kustutamine",
+            "matched_terms": [
+              "salvestis"
+            ]
+          },
+          {
+            "page_id": 9,
+            "title": "„Vebinar 2024“: programmi arhiiv",
+            "matched_terms": [
+              "vebinar"
+            ]
+          },
+          {
+            "page_id": 2,
+            "title": "Veebiseminar: salvestis ja slaidid",
+            "matched_terms": [
+              "salvestis"
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "alias_applied": true,
+        "target_rank": 1,
+        "matching_pages": 9,
+        "top_results": [
+          {
+            "page_id": 2,
+            "title": "Veebiseminar: salvestis ja slaidid",
+            "matched_terms": [
+              "salvestis",
+              "veebiseminar"
+            ]
+          },
+          {
+            "page_id": 13,
+            "title": "Koolitusvideo salvestis: avaldamine ja kustutamine",
+            "matched_terms": [
+              "salvestis"
+            ]
+          },
+          {
+            "page_id": 9,
+            "title": "„Vebinar 2024“: programmi arhiiv",
+            "matched_terms": [
+              "vebinar"
+            ]
+          }
+        ]
+      },
+      "new_off_intent": [],
+      "displaced_relevant": []
+    },
+    {
+      "case": "recording",
+      "group": "task",
+      "label": "canonical",
+      "query": "veebiseminar salvestis",
+      "target": 2,
+      "baseline": {
+        "alias_applied": false,
+        "target_rank": 1,
+        "matching_pages": 8,
+        "top_results": [
+          {
+            "page_id": 2,
+            "title": "Veebiseminar: salvestis ja slaidid",
+            "matched_terms": [
+              "salvestis",
+              "veebiseminar"
+            ]
+          },
+          {
+            "page_id": 13,
+            "title": "Koolitusvideo salvestis: avaldamine ja kustutamine",
+            "matched_terms": [
+              "salvestis"
+            ]
+          },
+          {
+            "page_id": 1,
+            "title": "Veebiseminar: registreerimine",
+            "matched_terms": [
+              "veebiseminar"
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "alias_applied": false,
+        "target_rank": 1,
+        "matching_pages": 8,
+        "top_results": [
+          {
+            "page_id": 2,
+            "title": "Veebiseminar: salvestis ja slaidid",
+            "matched_terms": [
+              "salvestis",
+              "veebiseminar"
+            ]
+          },
+          {
+            "page_id": 13,
+            "title": "Koolitusvideo salvestis: avaldamine ja kustutamine",
+            "matched_terms": [
+              "salvestis"
+            ]
+          },
+          {
+            "page_id": 1,
+            "title": "Veebiseminar: registreerimine",
+            "matched_terms": [
+              "veebiseminar"
+            ]
+          }
+        ]
+      },
+      "new_off_intent": [],
+      "displaced_relevant": []
+    },
+    {
+      "case": "audio",
+      "group": "task",
+      "label": "adapted",
+      "query": "vebinar heli ei tööta",
+      "target": 3,
+      "baseline": {
+        "alias_applied": false,
+        "target_rank": 1,
+        "matching_pages": 5,
+        "top_results": [
+          {
+            "page_id": 3,
+            "title": "Veebiseminar: heli ei tööta",
+            "matched_terms": [
+              "ei",
+              "heli",
+              "tööta"
+            ]
+          },
+          {
+            "page_id": 9,
+            "title": "„Vebinar 2024“: programmi arhiiv",
+            "matched_terms": [
+              "vebinar"
+            ]
+          },
+          {
+            "page_id": 11,
+            "title": "Veebiseminar: osalemislink ei avane",
+            "matched_terms": [
+              "ei"
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "alias_applied": true,
+        "target_rank": 1,
+        "matching_pages": 9,
+        "top_results": [
+          {
+            "page_id": 3,
+            "title": "Veebiseminar: heli ei tööta",
+            "matched_terms": [
+              "ei",
+              "heli",
+              "tööta",
+              "veebiseminar"
+            ]
+          },
+          {
+            "page_id": 11,
+            "title": "Veebiseminar: osalemislink ei avane",
+            "matched_terms": [
+              "ei",
+              "veebiseminar"
+            ]
+          },
+          {
+            "page_id": 9,
+            "title": "„Vebinar 2024“: programmi arhiiv",
+            "matched_terms": [
+              "vebinar"
+            ]
+          }
+        ]
+      },
+      "new_off_intent": [],
+      "displaced_relevant": []
+    },
+    {
+      "case": "audio",
+      "group": "task",
+      "label": "canonical",
+      "query": "veebiseminar heli ei tööta",
+      "target": 3,
+      "baseline": {
+        "alias_applied": false,
+        "target_rank": 1,
+        "matching_pages": 8,
+        "top_results": [
+          {
+            "page_id": 3,
+            "title": "Veebiseminar: heli ei tööta",
+            "matched_terms": [
+              "ei",
+              "heli",
+              "tööta",
+              "veebiseminar"
+            ]
+          },
+          {
+            "page_id": 11,
+            "title": "Veebiseminar: osalemislink ei avane",
+            "matched_terms": [
+              "ei",
+              "veebiseminar"
+            ]
+          },
+          {
+            "page_id": 5,
+            "title": "Videokoosoleku heli Teamsis",
+            "matched_terms": [
+              "heli"
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "alias_applied": false,
+        "target_rank": 1,
+        "matching_pages": 8,
+        "top_results": [
+          {
+            "page_id": 3,
+            "title": "Veebiseminar: heli ei tööta",
+            "matched_terms": [
+              "ei",
+              "heli",
+              "tööta",
+              "veebiseminar"
+            ]
+          },
+          {
+            "page_id": 11,
+            "title": "Veebiseminar: osalemislink ei avane",
+            "matched_terms": [
+              "ei",
+              "veebiseminar"
+            ]
+          },
+          {
+            "page_id": 5,
+            "title": "Videokoosoleku heli Teamsis",
+            "matched_terms": [
+              "heli"
+            ]
+          }
+        ]
+      },
+      "new_off_intent": [],
+      "displaced_relevant": []
+    },
+    {
+      "case": "glossary",
+      "group": "alias_control",
+      "label": "control",
+      "query": "vebinar kirjapilt",
+      "target": 8,
+      "baseline": {
+        "alias_applied": false,
+        "target_rank": 1,
+        "matching_pages": 2,
+        "top_results": [
+          {
+            "page_id": 8,
+            "title": "Sõnastik: veebiseminar, webinar ja vebinar",
+            "matched_terms": [
+              "kirjapilt",
+              "vebinar"
+            ]
+          },
+          {
+            "page_id": 9,
+            "title": "„Vebinar 2024“: programmi arhiiv",
+            "matched_terms": [
+              "vebinar"
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "alias_applied": true,
+        "target_rank": 1,
+        "matching_pages": 8,
+        "top_results": [
+          {
+            "page_id": 8,
+            "title": "Sõnastik: veebiseminar, webinar ja vebinar",
+            "matched_terms": [
+              "kirjapilt",
+              "vebinar",
+              "veebiseminar"
+            ]
+          },
+          {
+            "page_id": 9,
+            "title": "„Vebinar 2024“: programmi arhiiv",
+            "matched_terms": [
+              "vebinar"
+            ]
+          },
+          {
+            "page_id": 1,
+            "title": "Veebiseminar: registreerimine",
+            "matched_terms": [
+              "veebiseminar"
+            ]
+          }
+        ]
+      },
+      "new_off_intent": [
+        1
+      ],
+      "displaced_relevant": []
+    },
+    {
+      "case": "named-archive",
+      "group": "alias_control",
+      "label": "control",
+      "query": "Vebinar 2024 arhiiv",
+      "target": 9,
+      "baseline": {
+        "alias_applied": false,
+        "target_rank": 1,
+        "matching_pages": 3,
+        "top_results": [
+          {
+            "page_id": 9,
+            "title": "„Vebinar 2024“: programmi arhiiv",
+            "matched_terms": [
+              "2024",
+              "arhiiv",
+              "vebinar"
+            ]
+          },
+          {
+            "page_id": 10,
+            "title": "Iga-aastane veebiseminar: 2024. aasta arhiiv",
+            "matched_terms": [
+              "2024",
+              "arhiiv"
+            ]
+          },
+          {
+            "page_id": 8,
+            "title": "Sõnastik: veebiseminar, webinar ja vebinar",
+            "matched_terms": [
+              "vebinar"
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "alias_applied": true,
+        "target_rank": 1,
+        "matching_pages": 8,
+        "top_results": [
+          {
+            "page_id": 9,
+            "title": "„Vebinar 2024“: programmi arhiiv",
+            "matched_terms": [
+              "2024",
+              "arhiiv",
+              "vebinar"
+            ]
+          },
+          {
+            "page_id": 10,
+            "title": "Iga-aastane veebiseminar: 2024. aasta arhiiv",
+            "matched_terms": [
+              "2024",
+              "arhiiv",
+              "veebiseminar"
+            ]
+          },
+          {
+            "page_id": 8,
+            "title": "Sõnastik: veebiseminar, webinar ja vebinar",
+            "matched_terms": [
+              "vebinar",
+              "veebiseminar"
+            ]
+          }
+        ]
+      },
+      "new_off_intent": [],
+      "displaced_relevant": []
+    },
+    {
+      "case": "inflected-boundary",
+      "group": "unchanged_control",
+      "label": "control",
+      "query": "vestlus vebinaril",
+      "target": 12,
+      "baseline": {
+        "alias_applied": false,
+        "target_rank": 1,
+        "matching_pages": 1,
+        "top_results": [
+          {
+            "page_id": 12,
+            "title": "Vestlus ja küsimused veebiseminaril",
+            "matched_terms": [
+              "vestlus"
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "alias_applied": false,
+        "target_rank": 1,
+        "matching_pages": 1,
+        "top_results": [
+          {
+            "page_id": 12,
+            "title": "Vestlus ja küsimused veebiseminaril",
+            "matched_terms": [
+              "vestlus"
+            ]
+          }
+        ]
+      },
+      "new_off_intent": [],
+      "displaced_relevant": []
+    },
+    {
+      "case": "certificate",
+      "group": "unchanged_control",
+      "label": "control",
+      "query": "koolitustõend allalaadimine",
+      "target": 7,
+      "baseline": {
+        "alias_applied": false,
+        "target_rank": 1,
+        "matching_pages": 1,
+        "top_results": [
+          {
+            "page_id": 7,
+            "title": "Koolitustõend: allalaadimine",
+            "matched_terms": [
+              "allalaadimine",
+              "koolitustõend"
+            ]
+          }
+        ]
+      },
+      "candidate": {
+        "alias_applied": false,
+        "target_rank": 1,
+        "matching_pages": 1,
+        "top_results": [
+          {
+            "page_id": 7,
+            "title": "Koolitustõend: allalaadimine",
+            "matched_terms": [
+              "allalaadimine",
+              "koolitustõend"
+            ]
+          }
+        ]
+      },
+      "new_off_intent": [],
+      "displaced_relevant": []
+    }
+  ]
+}
