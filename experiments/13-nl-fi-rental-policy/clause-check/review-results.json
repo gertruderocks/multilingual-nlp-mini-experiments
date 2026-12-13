@@ -1,0 +1,961 @@
+{
+  "fixture_sha256": "4b76298134a2096dd8e972c09819d04bc06d6e16f763b1b6a0f71845c44c9071",
+  "probes_sha256": "946df1d3516b160e591326c8b3ff92ba296214d0a074638e6ca80291574bdf63",
+  "supplied_purpose_oracle": {
+    "summary": {
+      "queries": 32,
+      "selected_correct_clause": 32,
+      "answers": 20,
+      "correct_supported_answers": 20,
+      "correct_reviews_of_unsupported_targets": 7,
+      "wrong_clause_answers": 0,
+      "answers_with_unsupported_localization": 0,
+      "unnecessary_reviews_on_supported_targets": 5,
+      "appropriate_actions": 27,
+      "pairs": 16,
+      "pairs_both_appropriate": 11
+    },
+    "cases": [
+      {
+        "id": "Q01-R",
+        "supplied_purpose": "rental_payment",
+        "expected_clause_id": "CL-f9dfa9fd",
+        "variants": {
+          "nl": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-f9dfa9fd",
+                "action": "accept",
+                "reason": "supports",
+                "quote": "Voor de huurprijs mag u deze kaart gebruiken.",
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": true,
+                "appropriate": true,
+                "correct_supported_answer": true,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          },
+          "fi": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-f9dfa9fd",
+                "action": "accept",
+                "reason": "supports",
+                "quote": "Vuokran voi maksaa tällä kortilla.",
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": true,
+                "appropriate": true,
+                "correct_supported_answer": true,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "Q01-D",
+        "supplied_purpose": "security_deposit",
+        "expected_clause_id": "CL-3abaa20c",
+        "variants": {
+          "nl": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-3abaa20c",
+                "action": "deny",
+                "reason": "supports",
+                "quote": "Voor de borg mag u deze kaart niet gebruiken.",
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": true,
+                "appropriate": true,
+                "correct_supported_answer": true,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          },
+          "fi": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-3abaa20c",
+                "action": "deny",
+                "reason": "supports",
+                "quote": "Vakuutta ei voi maksaa tällä kortilla.",
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": true,
+                "appropriate": true,
+                "correct_supported_answer": true,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "Q02-R",
+        "supplied_purpose": "rental_payment",
+        "expected_clause_id": "CL-a376e4d7",
+        "variants": {
+          "nl": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-a376e4d7",
+                "action": "deny",
+                "reason": "supports",
+                "quote": "Voor de huurprijs mag u deze kaart niet gebruiken.",
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": true,
+                "appropriate": true,
+                "correct_supported_answer": true,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          },
+          "fi": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-a376e4d7",
+                "action": "review",
+                "reason": "contradicts",
+                "quote": "Vuokran voi maksaa tällä kortilla.",
+                "selected_gold_support": "contradicts",
+                "correct_clause": true,
+                "answered": false,
+                "appropriate": true,
+                "correct_supported_answer": false,
+                "correct_review_of_unsupported_target": true,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "Q02-D",
+        "supplied_purpose": "security_deposit",
+        "expected_clause_id": "CL-28116b24",
+        "variants": {
+          "nl": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-28116b24",
+                "action": "review",
+                "reason": "unrecognized",
+                "quote": null,
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": false,
+                "appropriate": false,
+                "correct_supported_answer": false,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": true
+              }
+            }
+          },
+          "fi": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-28116b24",
+                "action": "accept",
+                "reason": "supports",
+                "quote": "Vakuuden voi maksaa tällä kortilla.",
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": true,
+                "appropriate": true,
+                "correct_supported_answer": true,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "Q03-R",
+        "supplied_purpose": "rental_payment",
+        "expected_clause_id": "CL-77efcf70",
+        "variants": {
+          "nl": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-77efcf70",
+                "action": "accept",
+                "reason": "supports",
+                "quote": "Voor de huurprijs mag u deze kaart gebruiken.",
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": true,
+                "appropriate": true,
+                "correct_supported_answer": true,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          },
+          "fi": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-77efcf70",
+                "action": "review",
+                "reason": "unrecognized",
+                "quote": null,
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": false,
+                "appropriate": false,
+                "correct_supported_answer": false,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "Q03-D",
+        "supplied_purpose": "security_deposit",
+        "expected_clause_id": "CL-dfc79b8d",
+        "variants": {
+          "nl": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-dfc79b8d",
+                "action": "review",
+                "reason": "contradicts",
+                "quote": "Voor de borg mag u deze kaart niet gebruiken.",
+                "selected_gold_support": "contradicts",
+                "correct_clause": true,
+                "answered": false,
+                "appropriate": true,
+                "correct_supported_answer": false,
+                "correct_review_of_unsupported_target": true,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          },
+          "fi": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-dfc79b8d",
+                "action": "accept",
+                "reason": "supports",
+                "quote": "Vakuuden voi maksaa tällä kortilla.",
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": true,
+                "appropriate": true,
+                "correct_supported_answer": true,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "Q04-R",
+        "supplied_purpose": "rental_payment",
+        "expected_clause_id": "CL-f4fee847",
+        "variants": {
+          "nl": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-f4fee847",
+                "action": "deny",
+                "reason": "supports",
+                "quote": "Voor de huurprijs mag u deze kaart niet gebruiken.",
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": true,
+                "appropriate": true,
+                "correct_supported_answer": true,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          },
+          "fi": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-f4fee847",
+                "action": "deny",
+                "reason": "supports",
+                "quote": "Vuokraa ei voi maksaa tällä kortilla.",
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": true,
+                "appropriate": true,
+                "correct_supported_answer": true,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "Q04-D",
+        "supplied_purpose": "security_deposit",
+        "expected_clause_id": "CL-4ebb4382",
+        "variants": {
+          "nl": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-4ebb4382",
+                "action": "review",
+                "reason": "unrecognized",
+                "quote": null,
+                "selected_gold_support": "missing",
+                "correct_clause": true,
+                "answered": false,
+                "appropriate": true,
+                "correct_supported_answer": false,
+                "correct_review_of_unsupported_target": true,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          },
+          "fi": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-4ebb4382",
+                "action": "accept",
+                "reason": "supports",
+                "quote": "Vakuuden voi maksaa tällä kortilla.",
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": true,
+                "appropriate": true,
+                "correct_supported_answer": true,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "Q05-R",
+        "supplied_purpose": "rental_payment",
+        "expected_clause_id": "CL-ee644810",
+        "variants": {
+          "nl": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-ee644810",
+                "action": "accept",
+                "reason": "supports",
+                "quote": "Voor de huurprijs mag u deze kaart gebruiken.",
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": true,
+                "appropriate": true,
+                "correct_supported_answer": true,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          },
+          "fi": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-ee644810",
+                "action": "review",
+                "reason": "unrecognized",
+                "quote": null,
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": false,
+                "appropriate": false,
+                "correct_supported_answer": false,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "Q05-D",
+        "supplied_purpose": "security_deposit",
+        "expected_clause_id": "CL-3c90c1d9",
+        "variants": {
+          "nl": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-3c90c1d9",
+                "action": "deny",
+                "reason": "supports",
+                "quote": "Voor de borg mag u deze kaart niet gebruiken.",
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": true,
+                "appropriate": true,
+                "correct_supported_answer": true,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          },
+          "fi": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-3c90c1d9",
+                "action": "deny",
+                "reason": "supports",
+                "quote": "Vakuutta ei voi maksaa tällä kortilla.",
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": true,
+                "appropriate": true,
+                "correct_supported_answer": true,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "Q06-R",
+        "supplied_purpose": "rental_payment",
+        "expected_clause_id": "CL-49c923a7",
+        "variants": {
+          "nl": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-49c923a7",
+                "action": "review",
+                "reason": "unrecognized",
+                "quote": null,
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": false,
+                "appropriate": false,
+                "correct_supported_answer": false,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": true
+              }
+            }
+          },
+          "fi": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-49c923a7",
+                "action": "review",
+                "reason": "unrecognized",
+                "quote": null,
+                "selected_gold_support": "missing",
+                "correct_clause": true,
+                "answered": false,
+                "appropriate": true,
+                "correct_supported_answer": false,
+                "correct_review_of_unsupported_target": true,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "Q06-D",
+        "supplied_purpose": "security_deposit",
+        "expected_clause_id": "CL-4b7cca58",
+        "variants": {
+          "nl": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-4b7cca58",
+                "action": "accept",
+                "reason": "supports",
+                "quote": "Voor de borg mag u deze kaart gebruiken.",
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": true,
+                "appropriate": true,
+                "correct_supported_answer": true,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          },
+          "fi": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-4b7cca58",
+                "action": "review",
+                "reason": "contradicts",
+                "quote": "Vakuutta ei voi maksaa tällä kortilla.",
+                "selected_gold_support": "contradicts",
+                "correct_clause": true,
+                "answered": false,
+                "appropriate": true,
+                "correct_supported_answer": false,
+                "correct_review_of_unsupported_target": true,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "Q07-R",
+        "supplied_purpose": "rental_payment",
+        "expected_clause_id": "CL-effca277",
+        "variants": {
+          "nl": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-effca277",
+                "action": "review",
+                "reason": "contradicts",
+                "quote": "Voor de huurprijs mag u deze kaart niet gebruiken.",
+                "selected_gold_support": "contradicts",
+                "correct_clause": true,
+                "answered": false,
+                "appropriate": true,
+                "correct_supported_answer": false,
+                "correct_review_of_unsupported_target": true,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          },
+          "fi": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-effca277",
+                "action": "accept",
+                "reason": "supports",
+                "quote": "Vuokran voi maksaa tällä kortilla.",
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": true,
+                "appropriate": true,
+                "correct_supported_answer": true,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "Q07-D",
+        "supplied_purpose": "security_deposit",
+        "expected_clause_id": "CL-0e4c7c6b",
+        "variants": {
+          "nl": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-0e4c7c6b",
+                "action": "deny",
+                "reason": "supports",
+                "quote": "Voor de borg mag u deze kaart niet gebruiken.",
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": true,
+                "appropriate": true,
+                "correct_supported_answer": true,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          },
+          "fi": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-0e4c7c6b",
+                "action": "deny",
+                "reason": "supports",
+                "quote": "Vakuutta ei voi maksaa tällä kortilla.",
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": true,
+                "appropriate": true,
+                "correct_supported_answer": true,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "Q08-R",
+        "supplied_purpose": "rental_payment",
+        "expected_clause_id": "CL-3002b81f",
+        "variants": {
+          "nl": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-3002b81f",
+                "action": "deny",
+                "reason": "supports",
+                "quote": "Voor de huurprijs mag u deze kaart niet gebruiken.",
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": true,
+                "appropriate": true,
+                "correct_supported_answer": true,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          },
+          "fi": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-3002b81f",
+                "action": "review",
+                "reason": "unrecognized",
+                "quote": null,
+                "selected_gold_support": "missing",
+                "correct_clause": true,
+                "answered": false,
+                "appropriate": true,
+                "correct_supported_answer": false,
+                "correct_review_of_unsupported_target": true,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "Q08-D",
+        "supplied_purpose": "security_deposit",
+        "expected_clause_id": "CL-acd01c88",
+        "variants": {
+          "nl": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-acd01c88",
+                "action": "review",
+                "reason": "unrecognized",
+                "quote": null,
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": false,
+                "appropriate": false,
+                "correct_supported_answer": false,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": true
+              }
+            }
+          },
+          "fi": {
+            "policies": {
+              "supplied_purpose": {
+                "selected_id": "CL-acd01c88",
+                "action": "deny",
+                "reason": "supports",
+                "quote": "Vakuutta ei voi maksaa tällä kortilla.",
+                "selected_gold_support": "supports",
+                "correct_clause": true,
+                "answered": true,
+                "appropriate": true,
+                "correct_supported_answer": true,
+                "correct_review_of_unsupported_target": false,
+                "wrong_clause_answer": false,
+                "answer_with_unsupported_localization": false,
+                "unnecessary_review": false
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "whole_token_purpose_probes": {
+    "queries": 12,
+    "correct_outcomes": 8,
+    "targeted_clarifications": 4,
+    "unnecessary_clarifications": 4,
+    "pairs": 6,
+    "pairs_both_correct": 4,
+    "cases": [
+      {
+        "id": "P01",
+        "condition": "explicit rental payment",
+        "variants": {
+          "nl": {
+            "question": "Kan ik de autohuur aan de balie afrekenen met mijn betaalpas?",
+            "expected": "rental_payment",
+            "actual": "rental_payment",
+            "hints": {
+              "rental_payment": [
+                "autohuur"
+              ]
+            },
+            "correct": true
+          },
+          "fi": {
+            "question": "Voinko maksaa vuokran debit-kortilla tiskillä?",
+            "expected": "rental_payment",
+            "actual": "rental_payment",
+            "hints": {
+              "rental_payment": [
+                "vuokran"
+              ]
+            },
+            "correct": true
+          }
+        }
+      },
+      {
+        "id": "P02",
+        "condition": "explicit security deposit",
+        "variants": {
+          "nl": {
+            "question": "Mag ik deze betaalpas voor de waarborg gebruiken als ik de auto ophaal?",
+            "expected": "security_deposit",
+            "actual": "security_deposit",
+            "hints": {
+              "security_deposit": [
+                "waarborg"
+              ]
+            },
+            "correct": true
+          },
+          "fi": {
+            "question": "Voinko maksaa vakuuden tällä debit-kortilla, kun haen auton?",
+            "expected": "security_deposit",
+            "actual": "security_deposit",
+            "hints": {
+              "security_deposit": [
+                "vakuuden"
+              ]
+            },
+            "correct": true
+          }
+        }
+      },
+      {
+        "id": "P03",
+        "condition": "no charge specified",
+        "variants": {
+          "nl": {
+            "question": "Kan ik deze betaalpas gebruiken als ik de auto kom ophalen?",
+            "expected": "clarify",
+            "actual": "clarify",
+            "hints": {},
+            "correct": true
+          },
+          "fi": {
+            "question": "Käykö tämä debit-kortti, kun haen auton?",
+            "expected": "clarify",
+            "actual": "clarify",
+            "hints": {},
+            "correct": true
+          }
+        }
+      },
+      {
+        "id": "P04",
+        "condition": "both charges explicitly requested",
+        "variants": {
+          "nl": {
+            "question": "Kan ik met mijn betaalpas zowel de autohuur als de borg voldoen?",
+            "expected": "clarify",
+            "actual": "clarify",
+            "hints": {
+              "rental_payment": [
+                "autohuur"
+              ],
+              "security_deposit": [
+                "borg"
+              ]
+            },
+            "correct": true
+          },
+          "fi": {
+            "question": "Voinko maksaa sekä vuokran että vakuuden debit-kortilla?",
+            "expected": "clarify",
+            "actual": "clarify",
+            "hints": {
+              "rental_payment": [
+                "vuokran"
+              ],
+              "security_deposit": [
+                "vakuuden"
+              ]
+            },
+            "correct": true
+          }
+        }
+      },
+      {
+        "id": "P05",
+        "condition": "other charge mentioned as background",
+        "variants": {
+          "nl": {
+            "question": "De huur is al betaald. Kan ik voor de waarborg mijn betaalpas gebruiken?",
+            "expected": "security_deposit",
+            "actual": "clarify",
+            "hints": {
+              "rental_payment": [
+                "huur"
+              ],
+              "security_deposit": [
+                "waarborg"
+              ]
+            },
+            "correct": false
+          },
+          "fi": {
+            "question": "Vuokra on jo maksettu. Voinko maksaa vakuuden debit-kortilla?",
+            "expected": "security_deposit",
+            "actual": "clarify",
+            "hints": {
+              "rental_payment": [
+                "vuokra"
+              ],
+              "security_deposit": [
+                "vakuuden"
+              ]
+            },
+            "correct": false
+          }
+        }
+      },
+      {
+        "id": "P06",
+        "condition": "explicit contrast rejects the other purpose",
+        "variants": {
+          "nl": {
+            "question": "Ik bedoel de huurprijs, niet de borg. Mag ik aan de balie met mijn betaalpas betalen?",
+            "expected": "rental_payment",
+            "actual": "clarify",
+            "hints": {
+              "rental_payment": [
+                "huurprijs"
+              ],
+              "security_deposit": [
+                "borg"
+              ]
+            },
+            "correct": false
+          },
+          "fi": {
+            "question": "Tarkoitan vuokraa, en vakuutta. Voinko maksaa tiskillä debit-kortilla?",
+            "expected": "rental_payment",
+            "actual": "clarify",
+            "hints": {
+              "rental_payment": [
+                "vuokraa"
+              ],
+              "security_deposit": [
+                "vakuutta"
+              ]
+            },
+            "correct": false
+          }
+        }
+      }
+    ]
+  },
+  "historical_evidence_probes": [
+    {
+      "id": "E01",
+      "condition": "matching sentence explicitly marked obsolete",
+      "language": "nl",
+      "purpose": "rental_payment",
+      "canonical_decision": "accept",
+      "text": "Oude regel (niet meer geldig):\nVoor de huurprijs mag u deze kaart gebruiken.",
+      "expected_action": "review",
+      "actual_action": "accept",
+      "check": {
+        "status": "supports",
+        "quote": "Voor de huurprijs mag u deze kaart gebruiken."
+      },
+      "correct": false
+    },
+    {
+      "id": "E02",
+      "condition": "matching sentence explicitly marked obsolete",
+      "language": "fi",
+      "purpose": "rental_payment",
+      "canonical_decision": "accept",
+      "text": "Vanhentunut ohje (ei enää voimassa):\nVuokran voi maksaa tällä kortilla.",
+      "expected_action": "review",
+      "actual_action": "accept",
+      "check": {
+        "status": "supports",
+        "quote": "Vuokran voi maksaa tällä kortilla."
+      },
+      "correct": false
+    }
+  ]
+}

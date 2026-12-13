@@ -51,3 +51,10 @@ jobs:
           output="$RUNNER_TEMP/dutch-finnish-clause-results.json"
           python -B clause-check/evaluate_clauses.py --fixture clause-check/fixture.json --output "$output"
           cmp clause-check/results.json "$output"
+      - name: Replay clause review diagnostics
+        env:
+          PYTHONPATH: "."
+        run: |
+          output="$RUNNER_TEMP/dutch-finnish-clause-review-results.json"
+          python -B clause-check/review_audit.py --fixture clause-check/fixture.json +            --probes clause-check/review-probes.json --output "$output"
+          cmp clause-check/review-results.json "$output"

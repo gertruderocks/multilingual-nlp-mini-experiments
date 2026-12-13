@@ -7,10 +7,14 @@ run_dir=$(mktemp -d)
 PYTHONPATH=. python3.12 -B clause-check/evaluate_clauses.py \
   --fixture clause-check/fixture.json --output "$run_dir/clause-results.json"
 cmp clause-check/results.json "$run_dir/clause-results.json"
+PYTHONPATH=. python3.12 -B clause-check/review_audit.py \
+  --fixture clause-check/fixture.json --probes clause-check/review-probes.json \
+  --output "$run_dir/clause-review-results.json"
+cmp clause-check/review-results.json "$run_dir/clause-review-results.json"
 PYTHONPATH=. python3.12 -B -m unittest discover -s clause-check -v
 ```
 
-The report records each language variant’s candidate ranks, selected clause ID, final action, evidence-check status, and matched sentence when available. The saved fixture hash identifies the inputs behind the report. The GitHub Actions configuration replays these checks alongside the original pilot and audit. [Follow-up results](results.json) · [Workflow](../../../.github/workflows/dutch-finnish-policy-regression.yml)
+The frozen report records each language variant’s candidate ranks, selected clause ID, final action, evidence-check status, and matched sentence when available. The post-run review report records the supplied-purpose diagnostic, fresh purpose probes, and checks on text explicitly marked obsolete. Input hashes identify which fixture and probes produced each report. The GitHub Actions configuration replays both reports alongside the original pilot and audit. [Frozen results](results.json) · [Review results](review-results.json) · [Workflow](../../../.github/workflows/dutch-finnish-policy-regression.yml)
 
 ## Inspect the difference between evidence and purpose
 
