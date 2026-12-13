@@ -1,6 +1,8 @@
 # Mini-experiment #9 · When one word changes an Estonian search result
 
-I checked whether an exact-word search could find the same article when a reader used a different Estonian word for the same idea. A query for *näitleja jumestus* (“actor’s makeup”) put the intended article first. When I used *näitleja meik*, search still returned a result, and the intended article was missing. In a separate test on ten new intents, three wording changes returned no results. [Saved results and term matches](results.json)
+An exact-word search for *vangla* (“prison”) put the intended Estonian Wikipedia article first. I replaced it with *türm*, an Estonian word borrowed from Russian *тюрьма* (“prison”), and the search returned zero results. The index contained *vangla*, and *türm* was absent from all 125 article openings. [Estonian dictionary entry for *türm*](https://sonaveeb.ee/search/unif/est/eki/t%C3%BCrm/1/est) · [Saved results and term matches](results.json)
+
+The lighthouse search behaved differently. Both *tuletorn* and *majakas* ranked the intended article first because its opening uses both terms. Estonian *majakas* comes from Russian *маяк* (“lighthouse” or “beacon”). I used pairs like these to check when a wording change affected whether search could find the same page. [Estonian etymology entry for *majakas*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=majakas) · [More tested words borrowed from Russian](#queries-with-words-borrowed-from-russian)
 
 ## How I tested wording changes
 
@@ -14,32 +16,39 @@ Both runs used exact-word BM25, a keyword ranker that scores the words a query s
 
 The results below give ranks in reference, English-derived, and Russian-derived order. An unranked target had no matching query words in its lead.
 
-| Search intent | Reference word and gloss | Alternate words and glosses | Target ranks | Documented source words |
-| --- | --- | --- | --- | --- |
-| Actor’s makeup | *jumestus*, “makeup” | *meik*, “makeup” · *grimm*, “stage makeup” | 1 / unranked / 1 | English [*make-up*](https://arhiiv.eki.ee/dict/vsl/index.cgi?Q=meik) · Russian [*грим*](https://sonaveeb.ee/search/unif/est/eki/grimm/1/est), “stage makeup” |
-| Criminal gang | *jõuk*, “gang” | *gäng*, “gang” (informal) · *kamp*, “group or gang” | 1 / unranked / 1 | English [*gang*](https://arhiiv.eki.ee/dict/vsl/index.cgi?Q=l%C3%A4ng) · Russian [*компания*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=kamp), “company or group” |
-| Book a hotel room on Booking.com | *reserveerida*, “to reserve” | *bukkida*, “to book” (colloquial) · *broneerida*, “to reserve” | 1 / 1 / 1 | English *book up* · Russian *бронировать*, “to book or reserve.” [Estonian Language Institute note](https://keeleabi.eki.ee/pdf/ks5_171.pdf) |
+| Estonian words tested | Target ranks | English meaning in context | Documented source words |
+| --- | --- | --- | --- |
+| *jumestus* / *meik* / *grimm* | 1 / unranked / 1 | Actor’s makeup. *Grimm* means stage makeup. | English [*make-up*](https://arhiiv.eki.ee/dict/vsl/index.cgi?Q=meik) · Russian [*грим*](https://sonaveeb.ee/search/unif/est/eki/grimm/1/est), “stage makeup” |
+| *jõuk* / *gäng* / *kamp* | 1 / unranked / 1 | Criminal gang. *Gäng* is informal. | English [*gang*](https://arhiiv.eki.ee/dict/vsl/index.cgi?Q=l%C3%A4ng) · Russian [*компания*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=kamp), “company or group” |
+| *reserveerida* / *bukkida* / *broneerida* | 1 / 1 / 1 | To book a hotel room on Booking.com. *Bukkida* is colloquial. | English *book up* · Russian *бронировать*, “to book or reserve.” [Estonian Language Institute note](https://keeleabi.eki.ee/pdf/ks5_171.pdf) |
 
 The index lacked *meik* and *gäng*. For the makeup query, *näitleja* (“actor”) matched one other lead. For the gang query, the shared word *kuritegelik* (“criminal”) was also absent, so the search returned zero leads. All three Booking.com queries matched the term *booking* in the intended lead. The lead matched *broneerida*, while the other two booking verbs were absent. Rank alone would have hidden that difference. [Query terms and target matches](results.json)
 
 ## Extension results
 
-The reference phrasing put all ten intended pages first. Seven alternate phrasings kept that rank, and three returned zero results. The three missing words were *läptop*, *vebinar*, and *türm*. The table gives the full Estonian queries, their English gloss, and the documented source of the word that changed. [Saved extension results](results.json)
+The reference phrasing put all ten intended pages first. Seven alternate phrasings kept that rank, and three returned zero results. The tables show each full Estonian query pair and its target ranks in reference-to-alternative order. [Saved extension results](results.json)
 
 Fifteen of the 20 extension queries matched just one article opening. Two matched multiple openings, and three matched none. The test mainly shows whether the intended article enters the results.
 
-| English gloss in context | Estonian reference → alternative | Intended page rank | Documented source |
+### Queries with words borrowed from Russian
+
+| Estonian reference → alternative | Target rank | English meaning in context | Documented source |
 | --- | --- | --- | --- |
-| blog | *ajaveeb* → *blogi* | 1 → 1 | English [*blog*](https://arhiiv.eki.ee/dict/vsl/index.cgi?Q=blogi) |
-| sent email | *saadetud e-kiri* → *saadetud meil* | 1 → 1 | English [*e-mail*](https://eki.ee/teatmik/tsitaatsonade-kirjutamine/) |
-| laptop | *sülearvuti* → *läptop* | 1 → unranked | English [*laptop*](https://sonaveeb.ee/search/unif/est/eki/laptop/1/est) |
-| pixel | *pildipunkt* → *piksel* | 1 → 1 | English [*pixel*](https://eki.ee/teatmik/sulandsonad/) |
-| webinar | *veebiseminar* → *vebinar* | 1 → unranked | English [*webinar*](https://eki.ee/teatmik/sulandsonad/) |
-| prison | *vangla* → *türm* | 1 → unranked | Russian [*тюрьма*](https://sonaveeb.ee/search/unif/est/eki/t%C3%BCrm/1/est), “prison” |
-| lighthouse | *tuletorn* → *majakas* | 1 → 1 | Russian [*маяк*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=majakas), “lighthouse or beacon” |
-| military uniform | *sõjaväe vormiriietus* → *sõjaväe munder* | 1 → 1 | Russian [*мундир*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=munder), “uniform” |
-| rigid school backpack | *jäik koolikott* → *jäik ranits* | 1 → 1 | Russian [*ранец*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=koolivorm), “satchel or knapsack” |
-| uniform greatcoat with a back strap | *põõnaga vormimantel* → *põõnaga sinel* | 1 → 1 | Russian [*шинель*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=sinel), “greatcoat” |
+| *vangla* → *türm* | 1 → no results | prison | Russian [*тюрьма*](https://sonaveeb.ee/search/unif/est/eki/t%C3%BCrm/1/est), “prison” |
+| *tuletorn* → *majakas* | 1 → 1 | lighthouse | Russian [*маяк*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=majakas), “lighthouse or beacon” |
+| *sõjaväe vormiriietus* → *sõjaväe munder* | 1 → 1 | military uniform | Russian [*мундир*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=munder), “uniform” |
+| *jäik koolikott* → *jäik ranits* | 1 → 1 | rigid school backpack | Russian [*ранец*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=koolivorm), “satchel or knapsack” |
+| *põõnaga vormimantel* → *põõnaga sinel* | 1 → 1 | uniform greatcoat with a back strap | Russian [*шинель*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=sinel), “greatcoat” |
+
+### Queries with words borrowed from English
+
+| Estonian reference → alternative | Target rank | English meaning in context | Documented source |
+| --- | --- | --- | --- |
+| *ajaveeb* → *blogi* | 1 → 1 | blog | English [*blog*](https://arhiiv.eki.ee/dict/vsl/index.cgi?Q=blogi) |
+| *saadetud e-kiri* → *saadetud meil* | 1 → 1 | sent email | English [*e-mail*](https://eki.ee/teatmik/tsitaatsonade-kirjutamine/) |
+| *sülearvuti* → *läptop* | 1 → no results | laptop | English [*laptop*](https://sonaveeb.ee/search/unif/est/eki/laptop/1/est) |
+| *pildipunkt* → *piksel* | 1 → 1 | pixel | English [*pixel*](https://eki.ee/teatmik/sulandsonad/) |
+| *veebiseminar* → *vebinar* | 1 → no results | webinar | English [*webinar*](https://eki.ee/teatmik/sulandsonad/) |
 
 The *Ajaveeb* lead contained both *ajaveeb* and *blogi*, so either query found it. The webinar lead contains the Estonian reference term *veebiseminar* and the English spelling *webinar*. The adapted Estonian spelling *vebinar* was absent from all 125 indexed leads. The English-derived examples in the extension cover digital terms. The Russian-derived examples cover topics such as navigation and uniforms. A comparison by borrowing source would need shared intents and enough independently selected cases. [Pinned webinar article](https://et.wikipedia.org/w/index.php?oldid=6388153)
 
