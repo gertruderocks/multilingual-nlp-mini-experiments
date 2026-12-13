@@ -56,6 +56,8 @@ The *Ajaveeb* lead contained both *ajaveeb* and *blogi*, so either query found i
 
 In an employee training portal, someone might search for *vebinar* to find a guide indexed under *veebiseminar*. I’d turn that miss into a regression check for an alias that connects the two spellings. I’d check whether the guide reaches the top ten and whether the standard spelling still finds it. Before shipping, I’d run fresh queries with plausible competing pages and judge the relevance of newly returned results. The Booking.com case shows why I’d log term matches alongside rank.
 
+I tested that alias in a mock training portal in #10. The follow-up checked the first three results and recorded which pages the alias added. [Release review of an Estonian search alias](../10-estonian-search-alias/README.md)
+
 These cases come from two small collections of Wikipedia openings and constructed search queries. Their value is in tracing a failure to exact-word coverage and replaying the diagnosis. To estimate how often users encounter these problems, I’d sample queries from the actual product and judge results against the users’ intents.
 
 ## Reproduce the comparison

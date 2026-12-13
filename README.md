@@ -27,7 +27,7 @@ These ranks track pages chosen in advance. Some target pages cover a different m
 
 ## Estonian studies
 
-These studies start with 99 Estonian Wikipedia article leads. In #5–#7, I used the Estonian Dependency Treebank to find attested word forms and checked the sense against each intended article. In #9, I constructed matched queries using documented Estonian wording alternatives and added targets and related leads from the same Wikipedia snapshot. [Estonian Dependency Treebank](https://universaldependencies.org/treebanks/et_edt/index.html)
+In #5–#7 and #9, I started with 99 Estonian Wikipedia article leads. I used the Estonian Dependency Treebank for attested word forms in #5–#7 and documented wording alternatives for the matched queries in #9. In #10, I tested a search alias in a mock training portal and replayed a known miss on the #9 Wikipedia index. [Estonian Dependency Treebank](https://universaldependencies.org/treebanks/et_edt/index.html)
 
 | Experiment | What I tested | What I found |
 | --- | --- | --- |
@@ -35,6 +35,7 @@ These studies start with 99 Estonian Wikipedia article leads. In #5–#7, I used
 | [06 · Query expansion for ambiguous words](experiments/06-etwiki-query-expansion/README.md) | On the same index, I searched the typed word and its candidate dictionary forms. | Expansion put *Lörts* first after the original search missed it. Two of three fresh targets also ranked first. A first-pass review found 10 off-topic additions across the fresh searches. |
 | [07 · Short and long word forms](experiments/07-etwiki-illatives/README.md) | I tested two documented grammatical forms per article on the same index. | Both forms in all **five pairs** produced the same dictionary search term and the same target rank. Exact-word search found the intended page in one of ten searches. |
 | [09 · Wording changes in Estonian search](experiments/09-etwiki-wording/README.md) | I changed one word per query while keeping the intended article and the rest of the query fixed. | In ten new intents, seven alternative wordings kept the intended page first and **three returned zero results**. In the pilot, the Booking.com page stayed first even when the changed booking verb was absent from the index. |
+| [10 · Release review of an Estonian search alias](experiments/10-estonian-search-alias/README.md) | I tested a one-way alias for a webinar spelling and checked intended ranks and newly added results. | Two mock training guides rose from third to first. A spelling lookup gained an irrelevant registration guide even though the glossary stayed first, so the alias **failed the release check**. |
 
 ## Comparative studies
 
@@ -44,7 +45,7 @@ These studies start with 99 Estonian Wikipedia article leads. In #5–#7, I used
 
 ### Estonian follow-up
 
-**#10 · Testing a search alias in an Estonian training portal.** I’ll test whether a one-way alias for *vebinar* helps readers find webinar guides and what other results the rule adds. [Failure case and release test in #9](experiments/09-etwiki-wording/README.md#use-the-findings-in-a-release-review)
+I’d like to test a narrower alias on fresh queries with independent relevance judgments. Those cases would include both training tasks and searches for exact words or titles. [Release decision in #10](experiments/10-estonian-search-alias/README.md#release-decision)
 
 ### Finnish follow-up ideas
 
