@@ -1,0 +1,39 @@
+name: Russian search regression
+
+"on":
+  pull_request:
+    paths:
+      - ".github/workflows/russian-search-regression.yml"
+      - "experiments/01-fiwiki-retrieval/requirements.txt"
+      - "experiments/01-fiwiki-retrieval/work/**"
+      - "experiments/11-ru-calc-keyboard-repair/**"
+      - "experiments/12-ru-optional-keyboard-repair/**"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/russian-search-regression.yml"
+      - "experiments/01-fiwiki-retrieval/requirements.txt"
+      - "experiments/01-fiwiki-retrieval/work/**"
+      - "experiments/11-ru-calc-keyboard-repair/**"
+      - "experiments/12-ru-optional-keyboard-repair/**"
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: experiments/01-fiwiki-retrieval/work:experiments/11-ru-calc-keyboard-repair
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+      - name: Install pinned dependencies
+        run: python -m pip install -r experiments/01-fiwiki-retrieval/requirements.txt
+      - name: Run offline Russian search regression checks
+        run: python -B -m unittest discover -s experiments/12-ru-optional-keyboard-repair -v

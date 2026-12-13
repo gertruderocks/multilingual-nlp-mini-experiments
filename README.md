@@ -51,11 +51,13 @@ In 11, I compared two triggers for repairing Russian text typed on a US keyboard
 
 The study reuses the Calc topics from the Finnish help-search evaluation in 04.1 and tests for unintended changes to exact input, as in the Estonian alias evaluation in 10. [Finnish help search](experiments/04-fiwiki-tokenization-dense/fi-help-search/README.md) · [Estonian alias release decision](experiments/10-estonian-search-alias/README.md#release-decision)
 
+In 12, I tested offering the correction while keeping the typed query and results available. On 12 fresh mistyped queries, the broader trigger with a code-prefix guard found the known guide in the first three for 12 of 12 if accepted. It still offered a misleading correction for three of six literal lookups. [12 · Optional keyboard correction](experiments/12-ru-optional-keyboard-repair/README.md)
+
 ## Next studies
 
-### Russian follow-up
+### Russian queries and Finnish help
 
-I’d like to test offering a keyboard-layout correction while keeping the original results visible. Fresh Russian queries would include help tasks and literal identifiers. [Pilot criteria in 11](experiments/11-ru-calc-keyboard-repair/README.md#release-decision)
+I’d like to test whether Russian queries can retrieve the matching guide from Finnish Calc help. I would compare multilingual retrieval with translation followed by keyword search on version-matched topics.
 
 ### Estonian follow-up
 
