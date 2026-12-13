@@ -1,59 +1,77 @@
 # 14 · Dutch hotel search with required and excluded amenities
 
-A hotel can advertise a lift even when it stops one floor below the room. A search for a room reachable by lift needs the room’s verified access status. For a request to exclude a feature, missing data still leaves the requirement unresolved.
+A hotel has a lift. Does it reach the floor of the specific room a traveller sees? A listing that mentions a lift can rank well on both “with lift access” and “without lift access.” If search also passes only its highest-ranked listings to the amenity filter, an eligible room can disappear before the check runs.
 
-I tested two search policies on 31 Dutch queries and 28 fictional listings. For the 20 supported requests with a verified match, the first result met the requirement on **16 of 20** queries with text ranking and **20 of 20** with a verified amenity filter. The filter passed the frozen release check on the tested phrases and clarification controls. It sent both clear paraphrases outside its grammar to clarification, so I would keep broader Dutch text entry in evaluation.
+I built a replayable regression test for that decision using 31 Dutch queries and 28 fictional listings. Filtering only the top two lexical candidates left **3 of 20 requests empty even though verified matches existed**. A three-candidate shortlist restored eligible first results on all 20 and retained **24 of 40 eligible results**. First-result accuracy alone missed that loss of choice.
 
-## What the traveller asked for
+## One word changes which room qualifies
 
-In the lift pair, adding *niet* (“not”) reverses the condition. Text ranking returned the same room first for both requests.
+Adding *niet* (“not”) reverses the lift requirement. The original text ranker returned the same room first for both queries.
 
-| Dutch request | English gloss | Text ranking, first result | Verified filter, first result |
+| Dutch request | English gloss | Text ranking, first result | Filter across the full cohort, first result |
 | --- | --- | --- | --- |
-| Hotel waar de kamers met de lift bereikbaar zijn | Hotel where the rooms can be reached by lift | E05 · Plataan, lift serves the floor | E05 · Plataan, lift serves the floor |
-| Hotel waar de kamers niet met de lift bereikbaar zijn | Hotel where the rooms cannot be reached by lift | E05 · Plataan, lift serves the floor | E02 · Grachtenhof, one floor above the last lift stop |
+| *Hotel waar de kamers met de lift bereikbaar zijn* | Hotel where the rooms can be reached by lift | E05 · Lift serves the room’s floor | E05 · Lift serves the room’s floor |
+| *Hotel waar de kamers niet met de lift bereikbaar zijn* | Hotel where the rooms cannot be reached by lift | E05 · Lift serves the room’s floor | E02 · Room is one floor above the last lift stop |
 
-The unfiltered list also included E01 in both cases. Its description mentions a lift but gives no floor coverage for that room. The filter excluded E01 for both requests. Here, lift access means the lift serves the room’s floor. Other aspects of accessibility are outside the fixture. [Listings and case labels](fixture.json) · [Per-query rankings](results.json)
+For the second query, the first two lexical results were E05 and E01. E05 fails the requested exclusion. E01 advertises a lift and has unknown coverage for the room’s floor. E02 ranked third, so a filter applied to the first two candidates would return an empty list. In this fixture, lift access means the lift serves the room’s floor. [Listings and query labels](fixture.json) · [Per-query rankings](results.json)
 
-## How I tested it
+## Frozen pilot
 
-I used six small candidate cohorts covering balconies, private bathrooms, access to rooms by lift, whether dogs are allowed, and room air conditioning. Each test supplies a candidate cohort. The listing text and the structured amenity records are separate inputs, with an authored `yes`, `no`, or `unknown` for the feature under test. The listings are fictional and the Dutch wording was drafted with AI assistance. I froze the fixture, grammar, scoring code, and decision criteria before running the comparison. [Protocol](PROTOCOL.md)
+I used six candidate cohorts covering balconies, private bathrooms, access to rooms by lift, whether dogs are allowed, and room air conditioning. Each query receives a candidate cohort. Listing names and descriptions are ranking inputs. Separate structured catalog fields record `yes`, `no`, or `unknown` at the applicable room or property scope. The listings are fictional, and I drafted the Dutch text with AI assistance. I froze the fixture, grammar, and scoring criteria before the pilot. [Protocol](PROTOCOL.md) · [Fixture](fixture.json)
 
-1. **Text ranking** uses TF-IDF cosine similarity between the query and the Dutch listing name and description. It returns the top three from the supplied cohort.
-2. **Verified amenity filter** uses the same scores and candidate cohort. A fixed phrase grammar extracts the requested feature and its polarity. The filter keeps up to three ranked listings with exactly that recorded status. It returns a separate no-verified-match action for an empty eligible set and asks for clarification when the whole query falls outside the grammar.
+- **Text ranking** returns the three highest TF-IDF cosine scores for the raw query and listing text.
+- **Verified amenity filter** uses a fixed grammar to interpret the entire query. It restricts the results to the requested recorded status, then keeps up to three, in the same lexical order. It returns no verified match after an empty check of the full supplied cohort. A query outside the grammar prompts clarification.
 
-The fixture contains ten with/without pairs with verified matches on both sides, one pair where every room’s air-conditioning status is unknown, seven clarification controls, and two clear paraphrases outside the grammar. The scorer alone uses the frozen expected action and eligible listing IDs. [Grammar](grammar.json) · [Evaluator](run.py)
-
-## Outcome by scenario
+The scorer checks the action and eligible listing IDs against frozen labels. It uses the same authored inventory as the filter’s source of truth, so this is a test of enforcement with trusted data. Catalog accuracy would require independently sourced labels. [Evaluator](run.py) · [Grammar](grammar.json)
 
 | Measure | Text ranking | Verified amenity filter |
 | --- | ---: | ---: |
-| Eligible first result on supported queries with matches | 16/20 | 20/20 |
-| Eligible first result on both sides of each pair with matches | 6/10 | 10/10 |
-| Supported queries with an incompatible known status among the displayed results | 20/22 | 0/22 |
-| Supported queries with unknown status among the displayed results | 13/22 | 0/22 |
-| Correct empty outcome when every listing’s status is unknown | 0/2 | 2/2 |
+| Eligible first result on supported requests with matches | 16/20 | 20/20 |
+| Eligible first on both sides of each opposite-request pair with matches | 6/10 | 10/10 |
+| Correct empty outcome when all listings have unknown status | 0/2 | 2/2 |
 | Correct handling of clarification controls | 0/7 | 7/7 |
-| Correct handling of clear paraphrases outside the grammar | 0/2 | 0/2 |
+| Clear paraphrases resolved with an eligible-only result list | 0/2 | 0/2 |
 
-The wrong-status and unknown-status counts can overlap. With only two eligible listings per polarity, an unfiltered top three necessarily contains an ineligible listing. The first-place measures show four ranking misses independently of this constraint. On one out-of-grammar paraphrase, the baseline put an eligible room first and also showed ineligible rooms. Both paraphrases went to clarification with the filter. [Full report](results.json)
+The four first-result misses affected four different pairs. In the displayed lists, text ranking showed an incompatible known status on 20 of 22 supported requests and an unknown status on 13 of 22. The filter showed neither. Those counts can overlap. Each polarity has at most two eligible listings, which means an unfiltered list of three must include an ineligible result. The first-result and paired measures give a fairer comparison of the ranking behavior. [Frozen results](results.json)
 
-Two Dutch examples show the difference between safety and coverage. *Een balkon is niet nodig* (“a balcony is unnecessary”) waives a requirement. The evaluator treats the filter’s hold as correct because it prevents an automatic exclusion. *Ik wil geen balkon bij mijn kamer* (“I don’t want a balcony with my room”) explicitly excludes the feature. The same hold is a coverage failure on that query.
+## Follow-up audit · Eligibility before the cutoff
+
+After the pilot, I held the query, parser, ranking, and eligibility rule fixed across all 22 supported requests. I varied only how many lexical candidates reached the filter. Each policy could show up to three results, and the eligible-result count sums the verified listing choices across all 20 requests with matches. [Audit protocol](PROTOCOL.md#post-run-audit--where-to-apply-the-filter)
+
+| Candidates sent to the filter | Empty despite a verified match | Eligible first on both sides of a pair | Eligible results retained |
+| --- | ---: | ---: | ---: |
+| First 1 | 4/20 | 6/10 | 16/40 |
+| First 2 | 3/20 | 7/10 | 19/40 |
+| First 3 | 0/20 | 10/10 | 24/40 |
+| First 4 | 0/20 | 10/10 | 34/40 |
+| Full cohort (3 or 5) | 0/20 | 10/10 | 40/40 |
+
+Every shortlist depth excluded incompatible and unknown listings. For the lift exclusion, the first three candidates recover E02 while omitting E04, a second verified match at rank five. The two requests in the all-unknown air-conditioning cohort show the other side of the decision. Checking two of the three candidates establishes that the shortlist has no verified match. Checking all three establishes that the full cohort has no verified match. These are cutoff effects in a fixed fixture, so a larger search system would need its own coverage and latency evaluation. [Shortlist audit results](shortlist-audit-results.json) · [Audit code](audit_shortlist.py)
+
+## When the query itself is unresolved
+
+| Dutch request | English gloss | Expected behavior | Prototype behavior |
+| --- | --- | --- | --- |
+| *Een balkon is niet nodig* | A balcony isn’t necessary | Leave the balcony unconstrained | Asks for clarification and applies no filter |
+| *Ik wil geen balkon bij mijn kamer* | I don’t want a balcony with my room | Require confirmed absence | Asks for clarification and leaves the request unresolved |
+
+On the first query the hold protects against adding a restriction the traveller waived. On the second it is a coverage failure. The other clear paraphrase, *Een eigen badkamer is verplicht* (“A private bathroom is required”), also went unresolved. These are two authored coverage probes. They show where this phrase grammar needs work and offer no estimate of how often Dutch travellers use unseen wording. [Cases Q07, R01, and R02](fixture.json)
 
 ## Release decision
 
-Use this fixture as a regression check for the tested phrases and amenity states. It separates three questions a search team can debug independently. Did the system understand the request? Did the room or property record verify the requested status? Did the returned listings meet the request? The result with all-unknown air conditioning shows the desired fallback. The system can say it found no **verified** match while leaving the underlying status open.
+Keep the tested phrases and catalog states as a regression fixture. Apply required and excluded amenity checks before imposing a hard candidate cutoff. Where the service can only filter a shortlist, continue the search or report that the checked shortlist had no verified result. An empty shortlist and an exhausted scope justify different messages.
 
-Before testing broader text entry, I would freeze fresh Dutch paraphrases that cover exclusions, waived requirements, and mixed constraints. I would test those with independently sourced inventory labels and compare alternative intent parsers under the same eligibility rule. The current pilot uses trusted synthetic metadata and supplied candidate pools. It leaves catalog quality, end-to-end retrieval, and traveller outcomes for separate evaluation.
+For wider Dutch free text, I would freeze new paraphrases and mixed constraints before comparing parsers. I would also add independent room and property labels and test stale or wrong-scope records. Catalog accuracy, search latency, and traveller outcomes each require separate evidence. [Reproduce the results](REPRODUCE.md)
 
-## Related projects
+## How this relates to public work
 
-| Reference | Relationship to this study |
+| Project | What it evaluates and where this study fits |
 | --- | --- |
-| [HotelQuEST](https://github.com/amazon-science/hotel-quest-benchmark) · [Paper](https://aclanthology.org/2026.eacl-industry.16/) | Evaluates hotel search agents on 214 queries, including underspecified preferences and tool-call costs. This pilot isolates one Dutch eligibility decision within a fixed candidate set. |
-| [ExcluIR](https://github.com/zwh-sdu/ExcluIR) · [NevIR](https://github.com/orionw/NevIR) | Evaluate retrieval under exclusion or negation. This pilot pairs opposite Dutch requests and distinguishes verified absence from missing catalog data. |
-| [MTEB-NL](https://aclanthology.org/2026.findings-acl.1236/) | Compares Dutch embedding models on multiple tasks. This pilot exercises a search behavior that a team can specify as a release criterion. |
+| [HotelQuEST](https://github.com/amazon-science/hotel-quest-benchmark) · [Paper](https://aclanthology.org/2026.eacl-industry.16/) | Tests 214 hotel search queries with clarification and efficiency measures. This study isolates Dutch amenity polarity and candidate cutoff behavior under a fixed catalog. |
+| [ExcluIR](https://github.com/zwh-sdu/ExcluIR) · [NevIR](https://github.com/orionw/NevIR) | Test retrieval with explicit exclusion or negation. Here the pass criterion also requires respect for unknown inventory and the right action when the eligible set is empty. |
+| [MTEB-NL](https://github.com/nikolay-banar/mteb-nl-dev) · [Paper](https://aclanthology.org/2026.findings-acl.1236/) | Benchmarks Dutch embeddings across tasks. This study evaluates a single search behavior with a case-level release decision. |
+| [HAKARI-Bench](https://github.com/hakari-bench/hakari-bench) · [NanoMuPLeR](https://hakari-bench-leaderboard.hf.space/docs/benchmark-tasks/NanoMuPLeR) | NanoMuPLeR has parallel Dutch and Finnish legal retrieval tasks, among other languages. Study 14 uses Dutch only and measures verified eligibility in travel search. |
 
-The distinction between ranking and eligibility also appears in Booking.com’s public Demand API documentation, which describes sorting and separate room and accommodation facility filters. The Dutch phrases, inventory, and eligibility rules here are independent test artifacts. [Demand API documentation](https://developers.booking.com/demand/docs/accommodations/filter-sorting)
+Booking.com’s public Demand API documents separate room and accommodation facility filters and distinguishes filtering from sorting. Vespa documents ways to apply filters in approximate retrieval before or after candidate selection. Study 14 uses its own fictional inventory and exact lexical ranking to check a related pipeline decision. [Booking.com Demand API](https://developers.booking.com/demand/docs/accommodations/filter-sorting) · [Vespa documentation](https://github.com/vespa-engine/documentation/blob/master/en/querying/nearest-neighbor-search-guide.md)
 
-[Reproduce the experiment](REPRODUCE.md)
+This case study covers **room eligibility before booking**. Two companion studies cover **which rental policy applies** and **whether localized evidence supports the rule for the requested charge** after booking, with both Dutch and Finnish inputs. [13 · Same reservation, same answer](../13-nl-fi-rental-policy/README.md) · [13.1 · Rental payment or deposit](../13-nl-fi-rental-policy/clause-check/README.md)

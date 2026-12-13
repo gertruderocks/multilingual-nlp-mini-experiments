@@ -29,9 +29,14 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run Dutch amenity regression checks
-        run: python -B -m unittest -v test_amenities.py
+        run: python -B -m unittest -v test_amenities.py test_shortlist.py
       - name: Replay frozen amenity search pilot
         run: |
           output="$RUNNER_TEMP/dutch-amenity-results.json"
           python -B run.py --fixture fixture.json --grammar grammar.json --output "$output"
           cmp results.json "$output"
+      - name: Replay candidate shortlist audit
+        run: |
+          output="$RUNNER_TEMP/dutch-amenity-shortlist-audit-results.json"
+          python -B audit_shortlist.py --fixture fixture.json --grammar grammar.json --output "$output"
+          cmp shortlist-audit-results.json "$output"

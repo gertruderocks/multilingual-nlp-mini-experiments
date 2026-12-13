@@ -61,7 +61,7 @@ In 13.1, the same verified reservation has two rules, one for the rental payment
 
 ## Dutch hotel search
 
-In 14, I tested whether Dutch hotel search honors required and excluded amenities. Filtering by verified room or property data improved first-result eligibility from 16 of 20 to 20 of 20 supported requests with matches. The pilot distinguishes unknown inventory from confirmed absence and records clear Dutch paraphrases the grammar could not handle. [14 · Dutch hotel search with required and excluded amenities](experiments/14-nl-amenity-search/README.md)
+In 14, I tested whether Dutch hotel search honors required and excluded amenities. Filtering only the first two candidates hid every verified match on three of 20 supported requests. The first three candidates restored first-result eligibility on all 20 and retained 24 of 40 eligible results. The study distinguishes a shortlist with no eligible results from a fully checked cohort with no verified match. [14 · Dutch hotel search with required and excluded amenities](experiments/14-nl-amenity-search/README.md)
 
 ## Next studies
 

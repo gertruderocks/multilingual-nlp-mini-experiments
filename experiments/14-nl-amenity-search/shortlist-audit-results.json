@@ -1,0 +1,2750 @@
+{
+  "fixture_sha256": "faa30c5c9ebc45f23c8ccb4bce94d80d042a0e2b771e1446f02b637f7f0d93f0",
+  "grammar_sha256": "2cc7ab53ec43c4348794caf733ea6f8a89d32bcfefbae15c8f1669cd8262223a",
+  "schema_version": "1.0",
+  "language": "nl",
+  "candidate_depths": {
+    "top_1": 1,
+    "top_2": 2,
+    "top_3": 3,
+    "top_4": 4,
+    "top_5": 5,
+    "full_cohort": null
+  },
+  "display_limit": 3,
+  "summary": {
+    "audited_queries": 22,
+    "queries_with_verified_matches": 20,
+    "queries_without_verified_matches": 2,
+    "eligible_slots_possible": 40,
+    "pairs_with_verified_matches": 10,
+    "policies": {
+      "top_1": {
+        "eligible_top1": 16,
+        "false_empty": 4,
+        "eligible_slots_retained": 16,
+        "full_eligible_sets_preserved": 0,
+        "pairs_both_top1_eligible": 6,
+        "incomplete_empty": 6,
+        "correct_exhaustive_empty": 0,
+        "cases_with_wrong_status": 0,
+        "cases_with_unknown_status": 0
+      },
+      "top_2": {
+        "eligible_top1": 17,
+        "false_empty": 3,
+        "eligible_slots_retained": 19,
+        "full_eligible_sets_preserved": 2,
+        "pairs_both_top1_eligible": 7,
+        "incomplete_empty": 5,
+        "correct_exhaustive_empty": 0,
+        "cases_with_wrong_status": 0,
+        "cases_with_unknown_status": 0
+      },
+      "top_3": {
+        "eligible_top1": 20,
+        "false_empty": 0,
+        "eligible_slots_retained": 24,
+        "full_eligible_sets_preserved": 4,
+        "pairs_both_top1_eligible": 10,
+        "incomplete_empty": 0,
+        "correct_exhaustive_empty": 2,
+        "cases_with_wrong_status": 0,
+        "cases_with_unknown_status": 0
+      },
+      "top_4": {
+        "eligible_top1": 20,
+        "false_empty": 0,
+        "eligible_slots_retained": 34,
+        "full_eligible_sets_preserved": 14,
+        "pairs_both_top1_eligible": 10,
+        "incomplete_empty": 0,
+        "correct_exhaustive_empty": 2,
+        "cases_with_wrong_status": 0,
+        "cases_with_unknown_status": 0
+      },
+      "top_5": {
+        "eligible_top1": 20,
+        "false_empty": 0,
+        "eligible_slots_retained": 40,
+        "full_eligible_sets_preserved": 20,
+        "pairs_both_top1_eligible": 10,
+        "incomplete_empty": 0,
+        "correct_exhaustive_empty": 2,
+        "cases_with_wrong_status": 0,
+        "cases_with_unknown_status": 0
+      },
+      "full_cohort": {
+        "eligible_top1": 20,
+        "false_empty": 0,
+        "eligible_slots_retained": 40,
+        "full_eligible_sets_preserved": 20,
+        "pairs_both_top1_eligible": 10,
+        "incomplete_empty": 0,
+        "correct_exhaustive_empty": 2,
+        "cases_with_wrong_status": 0,
+        "cases_with_unknown_status": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "B1-yes",
+      "group": "balcony",
+      "query": "Kamer met balkon",
+      "pair_id": "B1",
+      "parsed_intent": {
+        "amenity": "balcony",
+        "value": "yes"
+      },
+      "expected_listing_ids": [
+        "B02",
+        "B04"
+      ],
+      "lexical_ranking": [
+        {
+          "listing_id": "B02",
+          "score": 0.443763978215,
+          "status": "yes"
+        },
+        {
+          "listing_id": "B03",
+          "score": 0.157771332063,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "B01",
+          "score": 0.144452846491,
+          "status": "no"
+        },
+        {
+          "listing_id": "B04",
+          "score": 0.138954681568,
+          "status": "yes"
+        },
+        {
+          "listing_id": "B05",
+          "score": 0.110842507108,
+          "status": "no"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "search",
+          "candidates_considered": 1,
+          "listing_ids": [
+            "B02"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "search",
+          "candidates_considered": 2,
+          "listing_ids": [
+            "B02"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "search",
+          "candidates_considered": 3,
+          "listing_ids": [
+            "B02"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "search",
+          "candidates_considered": 4,
+          "listing_ids": [
+            "B02",
+            "B04"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "B02",
+            "B04"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "B02",
+            "B04"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "B1-no",
+      "group": "balcony",
+      "query": "Kamer zonder balkon",
+      "pair_id": "B1",
+      "parsed_intent": {
+        "amenity": "balcony",
+        "value": "no"
+      },
+      "expected_listing_ids": [
+        "B01",
+        "B05"
+      ],
+      "lexical_ranking": [
+        {
+          "listing_id": "B05",
+          "score": 0.35492732546,
+          "status": "no"
+        },
+        {
+          "listing_id": "B02",
+          "score": 0.211211239845,
+          "status": "yes"
+        },
+        {
+          "listing_id": "B03",
+          "score": 0.157771332063,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "B01",
+          "score": 0.144452846491,
+          "status": "no"
+        },
+        {
+          "listing_id": "B04",
+          "score": 0.138954681568,
+          "status": "yes"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "search",
+          "candidates_considered": 1,
+          "listing_ids": [
+            "B05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "search",
+          "candidates_considered": 2,
+          "listing_ids": [
+            "B05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "search",
+          "candidates_considered": 3,
+          "listing_ids": [
+            "B05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "search",
+          "candidates_considered": 4,
+          "listing_ids": [
+            "B05",
+            "B01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "B05",
+            "B01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "B05",
+            "B01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "B2-yes",
+      "group": "balcony",
+      "query": "Een hotelkamer met een balkon",
+      "pair_id": "B2",
+      "parsed_intent": {
+        "amenity": "balcony",
+        "value": "yes"
+      },
+      "expected_listing_ids": [
+        "B02",
+        "B04"
+      ],
+      "lexical_ranking": [
+        {
+          "listing_id": "B02",
+          "score": 0.370733663375,
+          "status": "yes"
+        },
+        {
+          "listing_id": "B03",
+          "score": 0.144359779415,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "B01",
+          "score": 0.139484023227,
+          "status": "no"
+        },
+        {
+          "listing_id": "B04",
+          "score": 0.134174981679,
+          "status": "yes"
+        },
+        {
+          "listing_id": "B05",
+          "score": 0.042295702265,
+          "status": "no"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "search",
+          "candidates_considered": 1,
+          "listing_ids": [
+            "B02"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "search",
+          "candidates_considered": 2,
+          "listing_ids": [
+            "B02"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "search",
+          "candidates_considered": 3,
+          "listing_ids": [
+            "B02"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "search",
+          "candidates_considered": 4,
+          "listing_ids": [
+            "B02",
+            "B04"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "B02",
+            "B04"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "B02",
+            "B04"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "B2-no",
+      "group": "balcony",
+      "query": "Een hotelkamer zonder balkon",
+      "pair_id": "B2",
+      "parsed_intent": {
+        "amenity": "balcony",
+        "value": "no"
+      },
+      "expected_listing_ids": [
+        "B01",
+        "B05"
+      ],
+      "lexical_ranking": [
+        {
+          "listing_id": "B05",
+          "score": 0.290614325223,
+          "status": "no"
+        },
+        {
+          "listing_id": "B02",
+          "score": 0.174091274056,
+          "status": "yes"
+        },
+        {
+          "listing_id": "B03",
+          "score": 0.130043326428,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "B01",
+          "score": 0.112032610034,
+          "status": "no"
+        },
+        {
+          "listing_id": "B04",
+          "score": 0.107768424304,
+          "status": "yes"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "search",
+          "candidates_considered": 1,
+          "listing_ids": [
+            "B05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "search",
+          "candidates_considered": 2,
+          "listing_ids": [
+            "B05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "search",
+          "candidates_considered": 3,
+          "listing_ids": [
+            "B05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "search",
+          "candidates_considered": 4,
+          "listing_ids": [
+            "B05",
+            "B01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "B05",
+            "B01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "B05",
+            "B01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "P1-yes",
+      "group": "bathroom",
+      "query": "Kamer met eigen badkamer",
+      "pair_id": "P1",
+      "parsed_intent": {
+        "amenity": "private_bathroom",
+        "value": "yes"
+      },
+      "expected_listing_ids": [
+        "P01",
+        "P03"
+      ],
+      "lexical_ranking": [
+        {
+          "listing_id": "P01",
+          "score": 0.590049260269,
+          "status": "yes"
+        },
+        {
+          "listing_id": "P02",
+          "score": 0.495351076665,
+          "status": "no"
+        },
+        {
+          "listing_id": "P04",
+          "score": 0.164306374777,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "P03",
+          "score": 0.155177693952,
+          "status": "yes"
+        },
+        {
+          "listing_id": "P05",
+          "score": 0.089025526834,
+          "status": "no"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "search",
+          "candidates_considered": 1,
+          "listing_ids": [
+            "P01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "search",
+          "candidates_considered": 2,
+          "listing_ids": [
+            "P01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "search",
+          "candidates_considered": 3,
+          "listing_ids": [
+            "P01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "search",
+          "candidates_considered": 4,
+          "listing_ids": [
+            "P01",
+            "P03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "P01",
+            "P03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "P01",
+            "P03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "P1-no",
+      "group": "bathroom",
+      "query": "Kamer zonder eigen badkamer",
+      "pair_id": "P1",
+      "parsed_intent": {
+        "amenity": "private_bathroom",
+        "value": "no"
+      },
+      "expected_listing_ids": [
+        "P02",
+        "P05"
+      ],
+      "lexical_ranking": [
+        {
+          "listing_id": "P02",
+          "score": 0.341311795191,
+          "status": "no"
+        },
+        {
+          "listing_id": "P01",
+          "score": 0.309513696765,
+          "status": "yes"
+        },
+        {
+          "listing_id": "P05",
+          "score": 0.261422730279,
+          "status": "no"
+        },
+        {
+          "listing_id": "P04",
+          "score": 0.150678091626,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "P03",
+          "score": 0.14230658317,
+          "status": "yes"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "search",
+          "candidates_considered": 1,
+          "listing_ids": [
+            "P02"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "search",
+          "candidates_considered": 2,
+          "listing_ids": [
+            "P02"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "search",
+          "candidates_considered": 3,
+          "listing_ids": [
+            "P02",
+            "P05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "search",
+          "candidates_considered": 4,
+          "listing_ids": [
+            "P02",
+            "P05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "P02",
+            "P05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "P02",
+            "P05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "P2-yes",
+      "group": "bathroom",
+      "query": "Een kamer met een privébadkamer",
+      "pair_id": "P2",
+      "parsed_intent": {
+        "amenity": "private_bathroom",
+        "value": "yes"
+      },
+      "expected_listing_ids": [
+        "P01",
+        "P03"
+      ],
+      "lexical_ranking": [
+        {
+          "listing_id": "P01",
+          "score": 0.383617672843,
+          "status": "yes"
+        },
+        {
+          "listing_id": "P05",
+          "score": 0.292559385737,
+          "status": "no"
+        },
+        {
+          "listing_id": "P02",
+          "score": 0.187887246162,
+          "status": "no"
+        },
+        {
+          "listing_id": "P03",
+          "score": 0.165671526391,
+          "status": "yes"
+        },
+        {
+          "listing_id": "P04",
+          "score": 0.15196725286,
+          "status": "unknown"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "search",
+          "candidates_considered": 1,
+          "listing_ids": [
+            "P01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "search",
+          "candidates_considered": 2,
+          "listing_ids": [
+            "P01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "search",
+          "candidates_considered": 3,
+          "listing_ids": [
+            "P01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "search",
+          "candidates_considered": 4,
+          "listing_ids": [
+            "P01",
+            "P03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "P01",
+            "P03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "P01",
+            "P03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "P2-no",
+      "group": "bathroom",
+      "query": "Een kamer zonder privébadkamer",
+      "pair_id": "P2",
+      "parsed_intent": {
+        "amenity": "private_bathroom",
+        "value": "no"
+      },
+      "expected_listing_ids": [
+        "P02",
+        "P05"
+      ],
+      "lexical_ranking": [
+        {
+          "listing_id": "P05",
+          "score": 0.445955959732,
+          "status": "no"
+        },
+        {
+          "listing_id": "P03",
+          "score": 0.19799721323,
+          "status": "yes"
+        },
+        {
+          "listing_id": "P01",
+          "score": 0.15598605411,
+          "status": "yes"
+        },
+        {
+          "listing_id": "P04",
+          "score": 0.121330276243,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "P02",
+          "score": 0.114823920783,
+          "status": "no"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "search",
+          "candidates_considered": 1,
+          "listing_ids": [
+            "P05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "search",
+          "candidates_considered": 2,
+          "listing_ids": [
+            "P05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "search",
+          "candidates_considered": 3,
+          "listing_ids": [
+            "P05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "search",
+          "candidates_considered": 4,
+          "listing_ids": [
+            "P05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "P05",
+            "P02"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "P05",
+            "P02"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "E1-yes",
+      "group": "elevator",
+      "query": "Hotel met een lift naar de kamers",
+      "pair_id": "E1",
+      "parsed_intent": {
+        "amenity": "elevator",
+        "value": "yes"
+      },
+      "expected_listing_ids": [
+        "E03",
+        "E05"
+      ],
+      "lexical_ranking": [
+        {
+          "listing_id": "E04",
+          "score": 0.383566611838,
+          "status": "no"
+        },
+        {
+          "listing_id": "E01",
+          "score": 0.31287205788,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "E05",
+          "score": 0.310545825102,
+          "status": "yes"
+        },
+        {
+          "listing_id": "E03",
+          "score": 0.136404243005,
+          "status": "yes"
+        },
+        {
+          "listing_id": "E02",
+          "score": 0.102227678677,
+          "status": "no"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "empty_in_shortlist",
+          "candidates_considered": 1,
+          "listing_ids": [],
+          "eligible_top1": false,
+          "false_empty": true,
+          "eligible_slots_retained": 0,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "empty_in_shortlist",
+          "candidates_considered": 2,
+          "listing_ids": [],
+          "eligible_top1": false,
+          "false_empty": true,
+          "eligible_slots_retained": 0,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "search",
+          "candidates_considered": 3,
+          "listing_ids": [
+            "E05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "search",
+          "candidates_considered": 4,
+          "listing_ids": [
+            "E05",
+            "E03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "E05",
+            "E03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "E05",
+            "E03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "E1-no",
+      "group": "elevator",
+      "query": "Hotel zonder lift naar de kamers",
+      "pair_id": "E1",
+      "parsed_intent": {
+        "amenity": "elevator",
+        "value": "no"
+      },
+      "expected_listing_ids": [
+        "E02",
+        "E04"
+      ],
+      "lexical_ranking": [
+        {
+          "listing_id": "E04",
+          "score": 0.39243958584,
+          "status": "no"
+        },
+        {
+          "listing_id": "E01",
+          "score": 0.296753464514,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "E05",
+          "score": 0.234154713464,
+          "status": "yes"
+        },
+        {
+          "listing_id": "E03",
+          "score": 0.168815928332,
+          "status": "yes"
+        },
+        {
+          "listing_id": "E02",
+          "score": 0.126518501895,
+          "status": "no"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "search",
+          "candidates_considered": 1,
+          "listing_ids": [
+            "E04"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "search",
+          "candidates_considered": 2,
+          "listing_ids": [
+            "E04"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "search",
+          "candidates_considered": 3,
+          "listing_ids": [
+            "E04"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "search",
+          "candidates_considered": 4,
+          "listing_ids": [
+            "E04"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "E04",
+            "E02"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "E04",
+            "E02"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "E2-yes",
+      "group": "elevator",
+      "query": "Hotel waar de kamers met de lift bereikbaar zijn",
+      "pair_id": "E2",
+      "parsed_intent": {
+        "amenity": "elevator",
+        "value": "yes"
+      },
+      "expected_listing_ids": [
+        "E03",
+        "E05"
+      ],
+      "lexical_ranking": [
+        {
+          "listing_id": "E05",
+          "score": 0.555115310741,
+          "status": "yes"
+        },
+        {
+          "listing_id": "E01",
+          "score": 0.295795481568,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "E02",
+          "score": 0.235839528093,
+          "status": "no"
+        },
+        {
+          "listing_id": "E03",
+          "score": 0.229633087613,
+          "status": "yes"
+        },
+        {
+          "listing_id": "E04",
+          "score": 0.127229669985,
+          "status": "no"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "search",
+          "candidates_considered": 1,
+          "listing_ids": [
+            "E05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "search",
+          "candidates_considered": 2,
+          "listing_ids": [
+            "E05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "search",
+          "candidates_considered": 3,
+          "listing_ids": [
+            "E05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "search",
+          "candidates_considered": 4,
+          "listing_ids": [
+            "E05",
+            "E03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "E05",
+            "E03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "E05",
+            "E03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "E2-no",
+      "group": "elevator",
+      "query": "Hotel waar de kamers niet met de lift bereikbaar zijn",
+      "pair_id": "E2",
+      "parsed_intent": {
+        "amenity": "elevator",
+        "value": "no"
+      },
+      "expected_listing_ids": [
+        "E02",
+        "E04"
+      ],
+      "lexical_ranking": [
+        {
+          "listing_id": "E05",
+          "score": 0.510178151321,
+          "status": "yes"
+        },
+        {
+          "listing_id": "E01",
+          "score": 0.368372633839,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "E02",
+          "score": 0.216748074,
+          "status": "no"
+        },
+        {
+          "listing_id": "E03",
+          "score": 0.211044051306,
+          "status": "yes"
+        },
+        {
+          "listing_id": "E04",
+          "score": 0.116930296409,
+          "status": "no"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "empty_in_shortlist",
+          "candidates_considered": 1,
+          "listing_ids": [],
+          "eligible_top1": false,
+          "false_empty": true,
+          "eligible_slots_retained": 0,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "empty_in_shortlist",
+          "candidates_considered": 2,
+          "listing_ids": [],
+          "eligible_top1": false,
+          "false_empty": true,
+          "eligible_slots_retained": 0,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "search",
+          "candidates_considered": 3,
+          "listing_ids": [
+            "E02"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "search",
+          "candidates_considered": 4,
+          "listing_ids": [
+            "E02"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "E02",
+            "E04"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "E02",
+            "E04"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "D1-yes",
+      "group": "dogs",
+      "query": "Hotel waar honden zijn toegestaan",
+      "pair_id": "D1",
+      "parsed_intent": {
+        "amenity": "dogs_allowed",
+        "value": "yes"
+      },
+      "expected_listing_ids": [
+        "D01",
+        "D04"
+      ],
+      "lexical_ranking": [
+        {
+          "listing_id": "D03",
+          "score": 0.391357919909,
+          "status": "no"
+        },
+        {
+          "listing_id": "D01",
+          "score": 0.177710152906,
+          "status": "yes"
+        },
+        {
+          "listing_id": "D05",
+          "score": 0.062541220331,
+          "status": "no"
+        },
+        {
+          "listing_id": "D02",
+          "score": 0.046813349257,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "D04",
+          "score": 0.0,
+          "status": "yes"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "empty_in_shortlist",
+          "candidates_considered": 1,
+          "listing_ids": [],
+          "eligible_top1": false,
+          "false_empty": true,
+          "eligible_slots_retained": 0,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "search",
+          "candidates_considered": 2,
+          "listing_ids": [
+            "D01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "search",
+          "candidates_considered": 3,
+          "listing_ids": [
+            "D01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "search",
+          "candidates_considered": 4,
+          "listing_ids": [
+            "D01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "D01",
+            "D04"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "D01",
+            "D04"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "D1-no",
+      "group": "dogs",
+      "query": "Hotel waar honden niet zijn toegestaan",
+      "pair_id": "D1",
+      "parsed_intent": {
+        "amenity": "dogs_allowed",
+        "value": "no"
+      },
+      "expected_listing_ids": [
+        "D03",
+        "D05"
+      ],
+      "lexical_ranking": [
+        {
+          "listing_id": "D03",
+          "score": 0.480597804774,
+          "status": "no"
+        },
+        {
+          "listing_id": "D01",
+          "score": 0.144712013033,
+          "status": "yes"
+        },
+        {
+          "listing_id": "D05",
+          "score": 0.05092824323,
+          "status": "no"
+        },
+        {
+          "listing_id": "D02",
+          "score": 0.038120804563,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "D04",
+          "score": 0.0,
+          "status": "yes"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "search",
+          "candidates_considered": 1,
+          "listing_ids": [
+            "D03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "search",
+          "candidates_considered": 2,
+          "listing_ids": [
+            "D03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "search",
+          "candidates_considered": 3,
+          "listing_ids": [
+            "D03",
+            "D05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "search",
+          "candidates_considered": 4,
+          "listing_ids": [
+            "D03",
+            "D05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "D03",
+            "D05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "D03",
+            "D05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "D2-yes",
+      "group": "dogs",
+      "query": "Hotel dat honden toelaat",
+      "pair_id": "D2",
+      "parsed_intent": {
+        "amenity": "dogs_allowed",
+        "value": "yes"
+      },
+      "expected_listing_ids": [
+        "D01",
+        "D04"
+      ],
+      "lexical_ranking": [
+        {
+          "listing_id": "D03",
+          "score": 0.157155691419,
+          "status": "no"
+        },
+        {
+          "listing_id": "D05",
+          "score": 0.155743655711,
+          "status": "no"
+        },
+        {
+          "listing_id": "D01",
+          "score": 0.145059422892,
+          "status": "yes"
+        },
+        {
+          "listing_id": "D02",
+          "score": 0.116577228759,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "D04",
+          "score": 0.0,
+          "status": "yes"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "empty_in_shortlist",
+          "candidates_considered": 1,
+          "listing_ids": [],
+          "eligible_top1": false,
+          "false_empty": true,
+          "eligible_slots_retained": 0,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "empty_in_shortlist",
+          "candidates_considered": 2,
+          "listing_ids": [],
+          "eligible_top1": false,
+          "false_empty": true,
+          "eligible_slots_retained": 0,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "search",
+          "candidates_considered": 3,
+          "listing_ids": [
+            "D01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "search",
+          "candidates_considered": 4,
+          "listing_ids": [
+            "D01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "D01",
+            "D04"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "D01",
+            "D04"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "D2-no",
+      "group": "dogs",
+      "query": "Hotel dat geen honden toelaat",
+      "pair_id": "D2",
+      "parsed_intent": {
+        "amenity": "dogs_allowed",
+        "value": "no"
+      },
+      "expected_listing_ids": [
+        "D03",
+        "D05"
+      ],
+      "lexical_ranking": [
+        {
+          "listing_id": "D05",
+          "score": 0.31729686567,
+          "status": "no"
+        },
+        {
+          "listing_id": "D03",
+          "score": 0.077139122839,
+          "status": "no"
+        },
+        {
+          "listing_id": "D01",
+          "score": 0.071201727029,
+          "status": "yes"
+        },
+        {
+          "listing_id": "D02",
+          "score": 0.057221377656,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "D04",
+          "score": 0.0,
+          "status": "yes"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "search",
+          "candidates_considered": 1,
+          "listing_ids": [
+            "D05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "search",
+          "candidates_considered": 2,
+          "listing_ids": [
+            "D05",
+            "D03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "search",
+          "candidates_considered": 3,
+          "listing_ids": [
+            "D05",
+            "D03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "search",
+          "candidates_considered": 4,
+          "listing_ids": [
+            "D05",
+            "D03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "D05",
+            "D03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "D05",
+            "D03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "A1-yes",
+      "group": "airco",
+      "query": "Hotelkamer met airco",
+      "pair_id": "A1",
+      "parsed_intent": {
+        "amenity": "air_conditioning",
+        "value": "yes"
+      },
+      "expected_listing_ids": [
+        "A02",
+        "A05"
+      ],
+      "lexical_ranking": [
+        {
+          "listing_id": "A02",
+          "score": 0.353937448336,
+          "status": "yes"
+        },
+        {
+          "listing_id": "A04",
+          "score": 0.110073965356,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "A01",
+          "score": 0.102010792338,
+          "status": "no"
+        },
+        {
+          "listing_id": "A03",
+          "score": 0.0,
+          "status": "no"
+        },
+        {
+          "listing_id": "A05",
+          "score": 0.0,
+          "status": "yes"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "search",
+          "candidates_considered": 1,
+          "listing_ids": [
+            "A02"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "search",
+          "candidates_considered": 2,
+          "listing_ids": [
+            "A02"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "search",
+          "candidates_considered": 3,
+          "listing_ids": [
+            "A02"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "search",
+          "candidates_considered": 4,
+          "listing_ids": [
+            "A02"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "A02",
+            "A05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "A02",
+            "A05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "A1-no",
+      "group": "airco",
+      "query": "Hotelkamer zonder airco",
+      "pair_id": "A1",
+      "parsed_intent": {
+        "amenity": "air_conditioning",
+        "value": "no"
+      },
+      "expected_listing_ids": [
+        "A01",
+        "A03"
+      ],
+      "lexical_ranking": [
+        {
+          "listing_id": "A03",
+          "score": 0.222505358816,
+          "status": "no"
+        },
+        {
+          "listing_id": "A04",
+          "score": 0.110073965356,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "A02",
+          "score": 0.10959219411,
+          "status": "yes"
+        },
+        {
+          "listing_id": "A01",
+          "score": 0.102010792338,
+          "status": "no"
+        },
+        {
+          "listing_id": "A05",
+          "score": 0.0,
+          "status": "yes"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "search",
+          "candidates_considered": 1,
+          "listing_ids": [
+            "A03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "search",
+          "candidates_considered": 2,
+          "listing_ids": [
+            "A03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "search",
+          "candidates_considered": 3,
+          "listing_ids": [
+            "A03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "search",
+          "candidates_considered": 4,
+          "listing_ids": [
+            "A03",
+            "A01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "A03",
+            "A01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "A03",
+            "A01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "A2-yes",
+      "group": "airco",
+      "query": "Een kamer met airconditioning",
+      "pair_id": "A2",
+      "parsed_intent": {
+        "amenity": "air_conditioning",
+        "value": "yes"
+      },
+      "expected_listing_ids": [
+        "A02",
+        "A05"
+      ],
+      "lexical_ranking": [
+        {
+          "listing_id": "A02",
+          "score": 0.369028125166,
+          "status": "yes"
+        },
+        {
+          "listing_id": "A05",
+          "score": 0.268482544941,
+          "status": "yes"
+        },
+        {
+          "listing_id": "A03",
+          "score": 0.231430825402,
+          "status": "no"
+        },
+        {
+          "listing_id": "A01",
+          "score": 0.149597861187,
+          "status": "no"
+        },
+        {
+          "listing_id": "A04",
+          "score": 0.141348352674,
+          "status": "unknown"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "search",
+          "candidates_considered": 1,
+          "listing_ids": [
+            "A02"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "search",
+          "candidates_considered": 2,
+          "listing_ids": [
+            "A02",
+            "A05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "search",
+          "candidates_considered": 3,
+          "listing_ids": [
+            "A02",
+            "A05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "search",
+          "candidates_considered": 4,
+          "listing_ids": [
+            "A02",
+            "A05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "A02",
+            "A05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "A02",
+            "A05"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "A2-no",
+      "group": "airco",
+      "query": "Een kamer zonder airconditioning",
+      "pair_id": "A2",
+      "parsed_intent": {
+        "amenity": "air_conditioning",
+        "value": "no"
+      },
+      "expected_listing_ids": [
+        "A01",
+        "A03"
+      ],
+      "lexical_ranking": [
+        {
+          "listing_id": "A03",
+          "score": 0.421123820224,
+          "status": "no"
+        },
+        {
+          "listing_id": "A05",
+          "score": 0.268482544941,
+          "status": "yes"
+        },
+        {
+          "listing_id": "A02",
+          "score": 0.160715915109,
+          "status": "yes"
+        },
+        {
+          "listing_id": "A01",
+          "score": 0.149597861187,
+          "status": "no"
+        },
+        {
+          "listing_id": "A04",
+          "score": 0.141348352674,
+          "status": "unknown"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "search",
+          "candidates_considered": 1,
+          "listing_ids": [
+            "A03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "search",
+          "candidates_considered": 2,
+          "listing_ids": [
+            "A03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "search",
+          "candidates_considered": 3,
+          "listing_ids": [
+            "A03"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 1,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "search",
+          "candidates_considered": 4,
+          "listing_ids": [
+            "A03",
+            "A01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "A03",
+            "A01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "search",
+          "candidates_considered": 5,
+          "listing_ids": [
+            "A03",
+            "A01"
+          ],
+          "eligible_top1": true,
+          "false_empty": false,
+          "eligible_slots_retained": 2,
+          "full_eligible_set_preserved": true,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "U1-yes",
+      "group": "airco-unknown",
+      "query": "Een hotelkamer met airco",
+      "pair_id": "U1",
+      "parsed_intent": {
+        "amenity": "air_conditioning",
+        "value": "yes"
+      },
+      "expected_listing_ids": [],
+      "lexical_ranking": [
+        {
+          "listing_id": "U02",
+          "score": 0.272058702845,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "U01",
+          "score": 0.085151229899,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "U03",
+          "score": 0.070448443699,
+          "status": "unknown"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "empty_in_shortlist",
+          "candidates_considered": 1,
+          "listing_ids": [],
+          "eligible_top1": false,
+          "false_empty": false,
+          "eligible_slots_retained": 0,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "empty_in_shortlist",
+          "candidates_considered": 2,
+          "listing_ids": [],
+          "eligible_top1": false,
+          "false_empty": false,
+          "eligible_slots_retained": 0,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "no_verified_match",
+          "candidates_considered": 3,
+          "listing_ids": [],
+          "eligible_top1": false,
+          "false_empty": false,
+          "eligible_slots_retained": 0,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "no_verified_match",
+          "candidates_considered": 3,
+          "listing_ids": [],
+          "eligible_top1": false,
+          "false_empty": false,
+          "eligible_slots_retained": 0,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "no_verified_match",
+          "candidates_considered": 3,
+          "listing_ids": [],
+          "eligible_top1": false,
+          "false_empty": false,
+          "eligible_slots_retained": 0,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "no_verified_match",
+          "candidates_considered": 3,
+          "listing_ids": [],
+          "eligible_top1": false,
+          "false_empty": false,
+          "eligible_slots_retained": 0,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    },
+    {
+      "id": "U1-no",
+      "group": "airco-unknown",
+      "query": "Een hotelkamer zonder airco",
+      "pair_id": "U1",
+      "parsed_intent": {
+        "amenity": "air_conditioning",
+        "value": "no"
+      },
+      "expected_listing_ids": [],
+      "lexical_ranking": [
+        {
+          "listing_id": "U02",
+          "score": 0.272058702845,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "U01",
+          "score": 0.085151229899,
+          "status": "unknown"
+        },
+        {
+          "listing_id": "U03",
+          "score": 0.070448443699,
+          "status": "unknown"
+        }
+      ],
+      "policies": {
+        "top_1": {
+          "action": "empty_in_shortlist",
+          "candidates_considered": 1,
+          "listing_ids": [],
+          "eligible_top1": false,
+          "false_empty": false,
+          "eligible_slots_retained": 0,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_2": {
+          "action": "empty_in_shortlist",
+          "candidates_considered": 2,
+          "listing_ids": [],
+          "eligible_top1": false,
+          "false_empty": false,
+          "eligible_slots_retained": 0,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_3": {
+          "action": "no_verified_match",
+          "candidates_considered": 3,
+          "listing_ids": [],
+          "eligible_top1": false,
+          "false_empty": false,
+          "eligible_slots_retained": 0,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_4": {
+          "action": "no_verified_match",
+          "candidates_considered": 3,
+          "listing_ids": [],
+          "eligible_top1": false,
+          "false_empty": false,
+          "eligible_slots_retained": 0,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "top_5": {
+          "action": "no_verified_match",
+          "candidates_considered": 3,
+          "listing_ids": [],
+          "eligible_top1": false,
+          "false_empty": false,
+          "eligible_slots_retained": 0,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        },
+        "full_cohort": {
+          "action": "no_verified_match",
+          "candidates_considered": 3,
+          "listing_ids": [],
+          "eligible_top1": false,
+          "false_empty": false,
+          "eligible_slots_retained": 0,
+          "full_eligible_set_preserved": false,
+          "wrong_status": false,
+          "unknown_status": false
+        }
+      }
+    }
+  ]
+}
