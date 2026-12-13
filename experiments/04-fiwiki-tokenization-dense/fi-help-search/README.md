@@ -61,3 +61,5 @@ Retaining the caches reversed the local latency comparison. The BM25 setup reuse
 In a pilot, I’d test both search setups on fresh help queries judged by Finnish-speaking reviewers. I’d keep the printing and scrolling pair and exact feature names in the regression set. I’d test a no-qualified-match rule on separate examples, including partial matches, and check that it still serves actionable help when available. I’d agree on relevance and latency targets before testing the service on representative traffic and cache conditions.
 
 The study used one help collection and AI-assisted judgments of whole pages. A help assistant that shows or summarizes passages needs a separate check that the passages support the steps it presents. [Inputs and replay instructions](REPRODUCE.md)
+
+Study 11 uses the Russian editions of the same Calc topics to test how keyboard-layout repair changes the help results. [Russian help search](../../11-ru-calc-keyboard-repair/README.md)

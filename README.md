@@ -1,6 +1,6 @@
 # Multilingual NLP mini-experiments
 
-I build small, reproducible evaluations of multilingual search and other NLP tasks. I publish the test inputs, scoring code, individual results, and replay instructions so readers can see where a method helped and where it failed. The series covers Finnish, Estonian, and Russian search and compares how tokenizers split Finnish and Estonian words.
+I build reproducible evaluations of multilingual search. The series uses Finnish, Estonian, and Russian to test what happens when a word changes form, a reader changes their wording, or someone types on the wrong keyboard layout. The studies include test inputs, scoring code, per-query results, and replay instructions. A comparative study also examines where two tokenizers split Finnish and Estonian words.
 
 [Finnish studies](#finnish-studies) · [Estonian studies](#estonian-studies) · [Comparative studies](#comparative-studies) · [Russian studies](#russian-studies) · [Next studies](#next-studies)
 
@@ -47,9 +47,15 @@ In 06.1, I tested whether adding a context word to an ambiguous query helps and 
 
 ## Russian studies
 
-In 11, I compared two triggers for repairing Russian text typed on a US keyboard layout in Calc help search. Checking for a missing query word recovered two tasks that an empty-results-only rule missed. The broader rule also rewrote an intentional code and failed the release check. [11 · Russian keyboard-layout errors in help search](experiments/11-ru-calc-keyboard-repair/README.md)
+In 11, I compared two triggers for repairing Russian text typed on a US keyboard layout. Two Calc help searches moved actionable instructions to first place while returning the same number of pages. The broader rule also rewrote a literal code and failed the release check. [11 · Russian keyboard-layout errors in help search](experiments/11-ru-calc-keyboard-repair/README.md)
+
+The study reuses the Calc topics from the Finnish help-search evaluation in 04.1 and tests for unintended changes to exact input, as in the Estonian alias evaluation in 10. [Finnish help search](experiments/04-fiwiki-tokenization-dense/fi-help-search/README.md) · [Estonian alias release decision](experiments/10-estonian-search-alias/README.md#release-decision)
 
 ## Next studies
+
+### Russian follow-up
+
+I’d like to test offering a keyboard-layout correction while keeping the original results visible. Fresh Russian queries would include help tasks and literal identifiers. [Pilot criteria in 11](experiments/11-ru-calc-keyboard-repair/README.md#release-decision)
 
 ### Estonian follow-up
 

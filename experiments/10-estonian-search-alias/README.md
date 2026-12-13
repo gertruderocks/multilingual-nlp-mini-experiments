@@ -59,6 +59,8 @@ I’d keep the two terms as candidates for a narrower alias that fires in a trai
 
 OpenSearch Dashboards Search Relevance lets teams compare search configurations, examine changes for individual queries, and evaluate results against relevance judgments. Study 10 applies that before-and-after view to one concrete deployment question. It adds an explicit release criterion for new off-intent pages on literal lookups. The result supports holding this rule on the authored fixture. A production decision would use representative queries, independent judgments, and rankings from the deployed engine. [OpenSearch Search Relevance Tools](https://github.com/opensearch-project/dashboards-search-relevance)
 
+Study 11 checks for a related regression when repairing a Russian keyboard-layout error can change a literal identifier. [Russian keyboard-layout repair](../11-ru-calc-keyboard-repair/README.md#one-token-with-two-intended-meanings)
+
 ## Reproduce the comparison
 
 ### Mock portal
