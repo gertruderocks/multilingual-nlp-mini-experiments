@@ -35,3 +35,8 @@ jobs:
           output="$RUNNER_TEMP/dutch-finnish-policy-results.json"
           python -B run.py --fixture fixture.json --output "$output"
           cmp results.json "$output"
+      - name: Replay post-run audit
+        run: |
+          output="$RUNNER_TEMP/dutch-finnish-policy-audit-results.json"
+          python -B audit.py --fixture fixture.json --output "$output"
+          cmp audit-results.json "$output"

@@ -1,6 +1,6 @@
 # Multilingual NLP mini-experiments
 
-I build reproducible evaluations of multilingual search. The series uses Finnish, Estonian, and Russian to test what happens when a word changes form, a reader changes their wording, or someone types on the wrong keyboard layout. The studies include test inputs, scoring code, per-query results, and replay instructions. A comparative study also examines where two tokenizers split Finnish and Estonian words.
+I build reproducible evaluations of multilingual search and support systems. The studies test how changes to word form, wording, keyboard layout, and booking context affect results in Finnish, Estonian, Russian, and Dutch. They include test inputs, scoring code, per-query results, and replay instructions.
 
 [Finnish studies](#finnish-studies) · [Estonian studies](#estonian-studies) · [Comparative studies](#comparative-studies) · [Russian studies](#russian-studies) · [Dutch and Finnish travel support](#dutch-and-finnish-travel-support) · [Next studies](#next-studies)
 
@@ -55,7 +55,7 @@ In 12, I tested offering a correction while keeping the typed query and rankings
 
 ## Dutch and Finnish travel support
 
-In 13, I tested whether the same fictional rental reservation received the correct policy decision in Dutch and Finnish. Filtering by the supplied booking details improved both-language correctness from two of eight to eight of eight complete reservations on the frozen pilot. [13 · Same reservation, same answer](experiments/13-nl-fi-rental-policy/README.md)
+In 13, I tested whether the same fictional rental reservation received the correct policy and decision in Dutch and Finnish. Both languages could agree on the wrong branch’s policy. Filtering by the supplied booking details improved paired correctness from two of eight to eight of eight complete reservations at the frozen ranking settings. [13 · Same reservation, same answer](experiments/13-nl-fi-rental-policy/README.md)
 
 ## Next studies
 

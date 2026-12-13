@@ -6,10 +6,12 @@ From this study directory, use Python 3.12. The run uses only the standard libra
 run_dir=$(mktemp -d)
 python3.12 -B run.py --fixture fixture.json --output "$run_dir/results.json"
 cmp results.json "$run_dir/results.json"
+python3.12 -B audit.py --fixture fixture.json --output "$run_dir/audit-results.json"
+cmp audit-results.json "$run_dir/audit-results.json"
 python3.12 -B -m unittest -v test_policy.py
 ```
 
-The saved result includes each query, supplied reservation facts, top-ranked cards with score components, selected evidence, and decision. The GitHub Actions configuration runs the same regression tests and checks the full replay against the saved output. [Workflow](../../.github/workflows/dutch-finnish-policy-regression.yml)
+The saved pilot includes each query, supplied reservation facts, top-ranked cards with score components, selected evidence, and decision. The post-run audit checks higher metadata weights, exact lookup, wrong supplied booking context, and one alternate payment question. The GitHub Actions configuration runs the regression tests and compares both replays against the saved output. [Pilot results](results.json) · [Audit results](audit-results.json) · [Workflow](../../.github/workflows/dutch-finnish-policy-regression.yml)
 
 ## Walk through the branch switch
 

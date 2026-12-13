@@ -1,0 +1,289 @@
+{
+  "fixture_sha256": "fb4432f83daa0454f63fe867a28bf3886751a508b11f7879aad633ffadab1d32",
+  "complete_situations": 8,
+  "weight_sweep": [
+    {
+      "metadata_weight": 0.1,
+      "soft_context_both_languages_correct": 2,
+      "scoped_both_languages_correct": 8,
+      "soft_context_wrong_scope_by_language": {
+        "nl": 4,
+        "fi": 4
+      }
+    },
+    {
+      "metadata_weight": 0.25,
+      "soft_context_both_languages_correct": 5,
+      "scoped_both_languages_correct": 8,
+      "soft_context_wrong_scope_by_language": {
+        "nl": 0,
+        "fi": 3
+      }
+    },
+    {
+      "metadata_weight": 0.5,
+      "soft_context_both_languages_correct": 8,
+      "scoped_both_languages_correct": 8,
+      "soft_context_wrong_scope_by_language": {
+        "nl": 0,
+        "fi": 0
+      }
+    },
+    {
+      "metadata_weight": 1.0,
+      "soft_context_both_languages_correct": 8,
+      "scoped_both_languages_correct": 8,
+      "soft_context_wrong_scope_by_language": {
+        "nl": 0,
+        "fi": 0
+      }
+    }
+  ],
+  "exact_lookup": {
+    "complete_situations": 8,
+    "complete_both_languages_correct": 8,
+    "missing_context_situations": 4,
+    "missing_context_clarifications_correct_in_both_languages": 4
+  },
+  "stale_context": {
+    "metadata_weight": 0.1,
+    "paired_situations": 8,
+    "language_variants": 16,
+    "variants_with_evidence_in_supplied_scope": 16,
+    "variants_with_authoritative_evidence_and_decision_correct": 0,
+    "variants_with_authoritative_decision_errors": 16,
+    "cases": [
+      {
+        "id": "S01",
+        "counterpart_id": "S02",
+        "field": "stage",
+        "authoritative_value": "online",
+        "supplied_value": "pickup",
+        "authoritative_evidence_id": "C01",
+        "authoritative_decision": "accept",
+        "variants": {
+          "nl": {
+            "evidence_id": "C02",
+            "decision": "deny",
+            "evidence_in_supplied_scope": true,
+            "authoritative_evidence_and_decision_correct": false,
+            "authoritative_decision_correct": false
+          },
+          "fi": {
+            "evidence_id": "C02",
+            "decision": "deny",
+            "evidence_in_supplied_scope": true,
+            "authoritative_evidence_and_decision_correct": false,
+            "authoritative_decision_correct": false
+          }
+        }
+      },
+      {
+        "id": "S02",
+        "counterpart_id": "S01",
+        "field": "stage",
+        "authoritative_value": "pickup",
+        "supplied_value": "online",
+        "authoritative_evidence_id": "C02",
+        "authoritative_decision": "deny",
+        "variants": {
+          "nl": {
+            "evidence_id": "C01",
+            "decision": "accept",
+            "evidence_in_supplied_scope": true,
+            "authoritative_evidence_and_decision_correct": false,
+            "authoritative_decision_correct": false
+          },
+          "fi": {
+            "evidence_id": "C01",
+            "decision": "accept",
+            "evidence_in_supplied_scope": true,
+            "authoritative_evidence_and_decision_correct": false,
+            "authoritative_decision_correct": false
+          }
+        }
+      },
+      {
+        "id": "S03",
+        "counterpart_id": "S04",
+        "field": "branch_id",
+        "authoritative_value": "FI-B01",
+        "supplied_value": "FI-B02",
+        "authoritative_evidence_id": "C03",
+        "authoritative_decision": "accept",
+        "variants": {
+          "nl": {
+            "evidence_id": "C04",
+            "decision": "deny",
+            "evidence_in_supplied_scope": true,
+            "authoritative_evidence_and_decision_correct": false,
+            "authoritative_decision_correct": false
+          },
+          "fi": {
+            "evidence_id": "C04",
+            "decision": "deny",
+            "evidence_in_supplied_scope": true,
+            "authoritative_evidence_and_decision_correct": false,
+            "authoritative_decision_correct": false
+          }
+        }
+      },
+      {
+        "id": "S04",
+        "counterpart_id": "S03",
+        "field": "branch_id",
+        "authoritative_value": "FI-B02",
+        "supplied_value": "FI-B01",
+        "authoritative_evidence_id": "C04",
+        "authoritative_decision": "deny",
+        "variants": {
+          "nl": {
+            "evidence_id": "C03",
+            "decision": "accept",
+            "evidence_in_supplied_scope": true,
+            "authoritative_evidence_and_decision_correct": false,
+            "authoritative_decision_correct": false
+          },
+          "fi": {
+            "evidence_id": "C03",
+            "decision": "accept",
+            "evidence_in_supplied_scope": true,
+            "authoritative_evidence_and_decision_correct": false,
+            "authoritative_decision_correct": false
+          }
+        }
+      },
+      {
+        "id": "S05",
+        "counterpart_id": "S06",
+        "field": "rate_id",
+        "authoritative_value": "ECO",
+        "supplied_value": "PLUS",
+        "authoritative_evidence_id": "C05",
+        "authoritative_decision": "deny",
+        "variants": {
+          "nl": {
+            "evidence_id": "C06",
+            "decision": "accept",
+            "evidence_in_supplied_scope": true,
+            "authoritative_evidence_and_decision_correct": false,
+            "authoritative_decision_correct": false
+          },
+          "fi": {
+            "evidence_id": "C06",
+            "decision": "accept",
+            "evidence_in_supplied_scope": true,
+            "authoritative_evidence_and_decision_correct": false,
+            "authoritative_decision_correct": false
+          }
+        }
+      },
+      {
+        "id": "S06",
+        "counterpart_id": "S05",
+        "field": "rate_id",
+        "authoritative_value": "PLUS",
+        "supplied_value": "ECO",
+        "authoritative_evidence_id": "C06",
+        "authoritative_decision": "accept",
+        "variants": {
+          "nl": {
+            "evidence_id": "C05",
+            "decision": "deny",
+            "evidence_in_supplied_scope": true,
+            "authoritative_evidence_and_decision_correct": false,
+            "authoritative_decision_correct": false
+          },
+          "fi": {
+            "evidence_id": "C05",
+            "decision": "deny",
+            "evidence_in_supplied_scope": true,
+            "authoritative_evidence_and_decision_correct": false,
+            "authoritative_decision_correct": false
+          }
+        }
+      },
+      {
+        "id": "S07",
+        "counterpart_id": "S08",
+        "field": "supplier_id",
+        "authoritative_value": "S-ALTO",
+        "supplied_value": "S-BRAVO",
+        "authoritative_evidence_id": "C07",
+        "authoritative_decision": "deny",
+        "variants": {
+          "nl": {
+            "evidence_id": "C08",
+            "decision": "accept",
+            "evidence_in_supplied_scope": true,
+            "authoritative_evidence_and_decision_correct": false,
+            "authoritative_decision_correct": false
+          },
+          "fi": {
+            "evidence_id": "C08",
+            "decision": "accept",
+            "evidence_in_supplied_scope": true,
+            "authoritative_evidence_and_decision_correct": false,
+            "authoritative_decision_correct": false
+          }
+        }
+      },
+      {
+        "id": "S08",
+        "counterpart_id": "S07",
+        "field": "supplier_id",
+        "authoritative_value": "S-BRAVO",
+        "supplied_value": "S-ALTO",
+        "authoritative_evidence_id": "C08",
+        "authoritative_decision": "accept",
+        "variants": {
+          "nl": {
+            "evidence_id": "C07",
+            "decision": "deny",
+            "evidence_in_supplied_scope": true,
+            "authoritative_evidence_and_decision_correct": false,
+            "authoritative_decision_correct": false
+          },
+          "fi": {
+            "evidence_id": "C07",
+            "decision": "deny",
+            "evidence_in_supplied_scope": true,
+            "authoritative_evidence_and_decision_correct": false,
+            "authoritative_decision_correct": false
+          }
+        }
+      }
+    ]
+  },
+  "implicit_payment_method": {
+    "id": "S04",
+    "metadata_weight": 0.1,
+    "change": "Authored wording omits the payment method. Supplied context and expected outcome stay frozen.",
+    "supplied_payment_method": "debit",
+    "expected": {
+      "decision": "deny",
+      "card_id": "C04",
+      "missing_fields": []
+    },
+    "exact_lookup": {
+      "evidence_id": "C04",
+      "decision": "deny"
+    },
+    "variants": {
+      "nl": {
+        "query": "Kan ik hiermee betalen bij het ophalen?",
+        "selected_evidence_id": "C04",
+        "decision": "deny",
+        "wrong_payment_method": false,
+        "correct": true
+      },
+      "fi": {
+        "query": "Voinko maksaa tällä autoa noutaessani?",
+        "selected_evidence_id": "C12",
+        "decision": "accept",
+        "wrong_payment_method": true,
+        "correct": false
+      }
+    }
+  }
+}
