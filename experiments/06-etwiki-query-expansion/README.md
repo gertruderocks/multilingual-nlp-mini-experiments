@@ -3,20 +3,22 @@
 
 # 06 · Query expansion for ambiguous Estonian searches
 
-An Estonian keyword search returned nothing for *lörtsis* (“in slush”). The analyzer proposed two **lemmas** (dictionary headwords), and the baseline fell back to the typed form. Expanding the query to both candidates put *Lörts* first. For *aastasse*, as in “from year to year,” expansion added nine off-topic pages to the first ten. All nine matched the intended lemma, *aasta* (“year”). I built a replay to inspect both effects before changing a search default. [Slush ranks](results.json#L3096-L3173) · [Year ranks](results.json#L3342-L3510)
+An Estonian Wikipedia keyword search returned nothing for *lörtsis* (“in slush”). With **query expansion**, I kept the typed form and tried both possible **lemmas** (dictionary headwords) alongside it. That put *Lörts* first. For *aastasse*, as in “from year to year,” the same rule added nine pages to the first ten that an AI review judged off-topic. Each matched the intended lemma *aasta* (“year”). [Slush ranks](results.json#L3096-L3173) · [Year ranks](results.json#L3342-L3510) · [All experiments](../../README.md)
+
+I compared both rules on the same 99 article openings to see which targets expansion recovered and what else it returned. Expansion brought **two of three fresh targets** into the first ten. The third, *Aasta*, ranked 23rd. A release check needs to track which useful pages readers actually see even when the analyzer supplies the intended headword. [Fresh-query results](results.json)
 
 ## How I tested it
 
-I held the index, BM25 scoring settings, and 99 Estonian Wikipedia article openings fixed. The index was built with **lemmatization** using Vabamorf through EstNLTK. The search adapter used a lemma when the morphological analyses yielded exactly one distinct alphabetic lemma. Otherwise it indexed the surface form. Both query rules used Unicode normalization (NFC) and case folding. The experiment varied the terms used to query that index. [Frozen index inputs](../05-etwiki-retrieval/fixture.json) · [Protocol](PROTOCOL.md)
+Both rules used the same index and **BM25** keyword ranker. I built the index with Vabamorf through EstNLTK. Vabamorf is a **morphological analyzer**, a tool that proposes lemmas and grammatical features. The indexing rule used one lemma when all proposed lemmas agreed on an alphabetic form. Otherwise it kept the **surface form**, the word as written after standardizing equivalent Unicode characters and applying **case folding** to ignore capitalization. The comparison changed only the query terms. [Frozen index inputs](../05-etwiki-retrieval/fixture.json) · [Protocol](PROTOCOL.md)
 
 | Query rule | What it sent to BM25 for *lörtsis* |
 | --- | --- |
 | Baseline used the same lemmatization and surface-form fallback as the index | *lörtsis*, because Vabamorf proposed *lörts* and *lörtsima* |
-| Lexical query expansion kept the surface form and added each distinct alphabetic candidate lemma | *lörtsis*, *lörts*, *lörtsima* |
+| Query expansion kept the surface form and added each distinct candidate lemma made up of letters | *lörtsis*, *lörts*, *lörtsima* |
 
 Any query term could match. For each page I kept the highest BM25 term score, so matching additional terms earned no extra credit. This is the same score-combination rule that Elasticsearch documents for `dis_max` with a zero tie breaker. Here it operates on terms derived from one Estonian query word. [Scoring code](compare.py) · [Elasticsearch `dis_max`](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-dis-max-query)
 
-I replayed all 36 searches from 05 and treated the observed *lörtsis* miss as a diagnostic. For new cases, I used the pinned Estonian Dependency Treebank to find singular noun forms for which Vabamorf offered at least two distinct alphabetic candidate lemmas. The annotated lemma had to match an unused article title, the opening had to cover the same sense and contain the lemma, and the query surface form had to be absent from that opening. Four candidates across three articles met these conditions. I froze one per article before scoring. [05 baseline](../05-etwiki-retrieval/README.md) · [Selection code](select_queries.py) · [Sense decisions](sense-reviews.json) · [Fresh queries](fresh-queries.json)
+I replayed all 36 searches from Study 05 and used its known *lörtsis* miss to diagnose the fallback rule. For new cases, I used UD Estonian-EDT, a collection of grammatically annotated Estonian sentences. I looked for singular noun forms for which Vabamorf offered at least two distinct alphabetic lemmas, including the annotated one. The annotated lemma had to match an unused article title. The opening had to cover the same meaning, contain the lemma, and omit the query surface form. Four candidates across three articles met these conditions. I froze one per article before scoring. [05 baseline](../05-etwiki-retrieval/README.md) · [Selection code](select_queries.py) · [Sense decisions](sense-reviews.json) · [Fresh queries](fresh-queries.json)
 
 ## Target ranks
 
@@ -31,7 +33,7 @@ The first row is the known miss. The other three were fresh targets. **Unranked*
 
 ## What else turned up?
 
-For the known miss and the three fresh queries, I pooled both top-ten lists. An AI reviewer read the intended meaning and 16 query–article pairs in page-ID order, with query rule, scores, and ranks hidden. An article counted as relevant if its opening substantially covered the intended topic. I recorded which judged pages entered or left the first ten. [Relevance criteria](PROTOCOL.md#review-the-first-ten-results) · [Judgments and reasons](relevance-labels.csv)
+For the known miss and the three fresh queries, I combined both top-ten lists. The review packet code supplies the query word, its assigned article’s opening, and the candidate openings in page-ID order. It omits ranks, scores, and query rules. An exploratory AI review graded 16 query–article pairs for coverage of the intended topic. I recorded which judged pages entered or left the first ten. [Relevance criteria](PROTOCOL.md#review-the-first-ten-results) · [Judgments and reasons](relevance-labels.csv)
 
 | Query group | Relevant entries added | Off-topic entries added | Entries displaced |
 | --- | ---: | ---: | ---: |
@@ -83,9 +85,7 @@ To recreate the review packet, use the directory printed above. Run `review.py` 
 
 ## Next steps
 
-In 06.1, I added a context word to *aastasse* and held the query text fixed when comparing matching either or both expanded term groups. A word taken from the *Aasta* page moved it from a tie for 22nd–23rd to second under both rules. Requiring both groups still left a precipitation article first and excluded useful slush and snow articles on two other queries. [06.1 · When context words help Estonian query expansion](context-queries/README.md)
-
-For a release check, I’d widen the test to ambiguous searches that already show useful results. I’d measure which pages enter and leave the first ten on fresh queries and ask Estonian-speaking reviewers to judge the changes.
+In 06.1, I added a context word to *aastasse*. With the two-word query held fixed, I compared accepting either word with requiring both, allowing candidate lemmas for each word. A word taken from the *Aasta* page moved it from a tie for 22nd–23rd to second under both rules. Requiring both still left a precipitation article first and excluded the assigned slush and snow articles on two other queries. [06.1 · When context words help Estonian query expansion](context-queries/README.md)
 
 <a name="experiment-7--short-and-long-word-forms"></a>
 
