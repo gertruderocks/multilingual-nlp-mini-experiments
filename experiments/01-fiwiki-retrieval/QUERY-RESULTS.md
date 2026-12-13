@@ -1,8 +1,10 @@
 # Finnish word forms and search ranks
 
-The table shows the 20 searches that used an inflected form of the article title. Each linked article is the intended result. Surface-form BM25 matched tokens after Unicode NFC normalization and case folding. Lemmatized BM25 used an eligible lemma (dictionary headword) when the analyzer readings agreed and otherwise kept the normalized surface form. The English glosses describe the linked articles. “Unranked” means the intended article received no positive score. Other articles could still appear in the results. [Finnish search experiment](README.md)
+The table shows 20 searches using **inflected forms** of article titles, such as *ruuassa* (“in the food”) for *Ruoka* (“food”). Each linked article is the target assigned before scoring. Both versions used **BM25**, a keyword ranking method. The surface-form version used the words as written after Unicode normalization and case folding. The lemmatized version used an eligible **lemma** (dictionary headword) when the word analyzer agreed on one. It kept the normalized word form otherwise.
 
-| Intended article | Inflected query | Search term in lemmatized BM25 | Surface-form BM25 rank | Lemmatized BM25 rank |
+The English glosses describe the linked articles. “Unranked” means the assigned article received no positive score. Other articles could still appear in the results. [Finnish search experiment](README.md)
+
+| Assigned article | Inflected query | Search term in lemmatized BM25 | Surface-form BM25 rank | Lemmatized BM25 rank |
 | --- | --- | --- | ---: | ---: |
 | [Hulluus](https://fi.wikipedia.org/w/index.php?oldid=24042451) (madness) | `Hulluudessa` | `hulluus` | Unranked | 1 |
 | [Liike](https://fi.wikipedia.org/w/index.php?oldid=22265925) (movement or shop) | `Liikkeessä` | `liikkeessä` | Unranked | Unranked |
@@ -25,11 +27,13 @@ The table shows the 20 searches that used an inflected form of the article title
 | [Pahoinvointi](https://fi.wikipedia.org/w/index.php?oldid=22518706) (nausea) | `Pahoinvoinnissa` | `pahoinvointi` | Unranked | 1 |
 | [Lehti](https://fi.wikipedia.org/w/index.php?oldid=22197930) (leaf or periodical) | `Lehdessä` | `lehti` | Unranked | 3 |
 
-The Finnish-FTB example for *teossa* uses the common noun *teko* (“deed”). The target page documents the word processor that shares the title. [How experiment 02 handled this case](../02-fiwiki-query-expansion/README.md#relevance-of-the-top-ten)
+<a name="teossa-source-context"></a>
+
+The source sentence in Finnish-FTB, a collection of annotated Finnish sentences, uses *heinän teossa* (“making hay”). The assigned *Teko* page describes a word processor. [How experiment 02 handled this case](../02-fiwiki-query-expansion/README.md#relevance-of-the-top-ten)
 
 ## Exact-title and made-up searches
 
-Each article also had an exact-title comparison query and an edit-matched nonword control. The rank columns show the intended article’s position for the exact-title query. The nonwords returned zero matches under both search configurations.
+Each article also had an exact-title comparison query and an **edit-matched nonword**, a made-up word built using the same kinds of spelling changes as the inflected query. The rank columns show the assigned article’s position for the exact-title query. The nonwords returned zero matches under both search configurations.
 
 | Exact title | Edit-matched nonword | Exact-title rank in surface-form BM25 | Exact-title rank in lemmatized BM25 |
 | --- | --- | ---: | ---: |
