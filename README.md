@@ -27,13 +27,14 @@ These ranks track pages chosen in advance. Some target pages cover a different m
 
 ## Estonian studies
 
-These studies share a set of 99 Estonian Wikipedia article leads. Experiment #7 adds four target leads to compare short and long word forms. I used the Estonian Dependency Treebank to find attested word forms and checked the sense against each intended article. [Estonian Dependency Treebank](https://universaldependencies.org/treebanks/et_edt/index.html)
+These studies start with 99 Estonian Wikipedia article leads. In #5–#7, I used the Estonian Dependency Treebank to find attested word forms and checked the sense against each intended article. In #9, I constructed matched queries using documented Estonian wording alternatives and added targets and related leads from the same Wikipedia snapshot. [Estonian Dependency Treebank](https://universaldependencies.org/treebanks/et_edt/index.html)
 
 | Experiment | What I tested | What I found |
 | --- | --- | --- |
 | [05 · Exact-word and dictionary-form search](experiments/05-etwiki-retrieval/README.md) | I compared exact-word search with dictionary-form search for 12 inflected queries. | Dictionary-form search put **11 of 12** targets in the first ten. Vabamorf returned two readings for *lörtsis*, so the search kept the typed word and missed *Lörts*. |
 | [06 · Query expansion for ambiguous words](experiments/06-etwiki-query-expansion/README.md) | On the same index, I searched the typed word and its candidate dictionary forms. | Expansion put *Lörts* first after the original search missed it. Two of three fresh targets also ranked first. A first-pass review found 10 off-topic additions across the fresh searches. |
 | [07 · Short and long word forms](experiments/07-etwiki-illatives/README.md) | I tested two documented grammatical forms per article on the same index. | Both forms in all **five pairs** produced the same dictionary search term and the same target rank. Exact-word search found the intended page in one of ten searches. |
+| [09 · Wording changes in Estonian search](experiments/09-etwiki-wording/README.md) | I changed one word per query while keeping the intended article and the rest of the query fixed. | In ten new intents, seven alternative wordings kept the intended page first and **three returned zero results**. In the pilot, the Booking.com page stayed first even when the changed booking verb was absent from the index. |
 
 ## Comparative studies
 
@@ -43,7 +44,7 @@ These studies share a set of 99 Estonian Wikipedia article leads. Experiment #7 
 
 ### Estonian follow-up
 
-**#9 · English and Russian influence on Estonian search.** I’ll test how wording influenced by English or Russian affects retrieval for queries written in Estonian. [Estonian follow-ups](experiments/05-etwiki-retrieval/README.md#estonian-follow-ups)
+**#10 · Testing a search alias in an Estonian training portal.** I’ll test whether a one-way alias for *vebinar* helps readers find webinar guides and what other results the rule adds. [Failure case and release test in #9](experiments/09-etwiki-wording/README.md#use-the-findings-in-a-release-review)
 
 ### Finnish follow-up ideas
 
