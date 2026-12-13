@@ -37,6 +37,18 @@ query='добавить hfphzlyjcnm'
   --policy guarded --literal-mode 'настройка pflfnm Calc'
 ```
 
+## Replay the post-run diagnostic
+
+This query begins with a format-code cue and includes a real layout error. The missing-token policy offers *код формата для ведущих нулей*. The guarded policy suppresses the offer. The known guide, `integer_leading_zero`, remains third in the original and corrected rankings. This example sits outside the frozen results.
+
+```sh
+query='код ajhvfnf для ведущих нулей'
+"$python" -B "$study/run.py" --corpus "$run_dir/corpus.json" search \
+  --policy missing_token --action accept "$query"
+"$python" -B "$study/run.py" --corpus "$run_dir/corpus.json" search \
+  --policy guarded "$query"
+```
+
 ## Run the offline regression check
 
 With the same environment and pinned dependencies, run the command used in GitHub Actions. These tests use synthetic pages. They do not need the reconstructed corpus, model calls, or relevance labels.
