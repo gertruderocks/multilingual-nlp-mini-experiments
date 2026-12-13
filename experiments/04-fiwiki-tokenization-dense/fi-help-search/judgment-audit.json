@@ -1,0 +1,23 @@
+{
+  "scope": "Independent rank-blind AI second pass on a selected six-query subset.",
+  "query_ids": [
+    "E02",
+    "R01",
+    "R05",
+    "A01",
+    "A03",
+    "U02"
+  ],
+  "article_query_pairs_compared": 50,
+  "initial_exact_agreements": 49,
+  "disagreements": [
+    {
+      "query_id": "A03",
+      "doc_id": "filters",
+      "first_grade": 1,
+      "second_grade": 0,
+      "final_grade": 0,
+      "adjudication": "The general filters page describes how hidden rows behave for deletion and formatting. The copy task depends on whether copying preserves that selection, which the page leaves open."
+    }
+  ]
+}

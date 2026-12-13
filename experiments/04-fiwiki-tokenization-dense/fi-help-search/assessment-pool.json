@@ -1,0 +1,330 @@
+[
+  {
+    "query_id": "E01",
+    "doc_ids": [
+      "rounding_numbers",
+      "calc_date",
+      "cellcopy",
+      "autofilter",
+      "calc_series",
+      "html_doc",
+      "currency_format",
+      "database_define",
+      "validity"
+    ]
+  },
+  {
+    "query_id": "E02",
+    "doc_ids": [
+      "filters",
+      "autofilter",
+      "datapilot_filtertable",
+      "database_filter",
+      "calc_series",
+      "cellcopy"
+    ]
+  },
+  {
+    "query_id": "E03",
+    "doc_ids": [
+      "filters",
+      "datapilot_tipps",
+      "cellcopy",
+      "datapilot_grouping",
+      "autofilter",
+      "datapilot_filtertable",
+      "datapilot"
+    ]
+  },
+  {
+    "query_id": "E04",
+    "doc_ids": [
+      "consolidate",
+      "database_define",
+      "calc_date",
+      "cell_protect",
+      "print_title_row",
+      "cellcopy",
+      "printranges",
+      "print_exact",
+      "print_landscape"
+    ]
+  },
+  {
+    "query_id": "E05",
+    "doc_ids": [
+      "cellcopy",
+      "cellstyle_minusvalue",
+      "validity",
+      "csv_files",
+      "rounding_numbers",
+      "consolidate",
+      "filters",
+      "csv_formula",
+      "calc_date"
+    ]
+  },
+  {
+    "query_id": "E06",
+    "doc_ids": [
+      "validity",
+      "cellstyle_minusvalue",
+      "format_value",
+      "currency_format",
+      "filters",
+      "cellcopy",
+      "format_value_userdef",
+      "autofilter",
+      "csv_formula"
+    ]
+  },
+  {
+    "query_id": "R01",
+    "doc_ids": [
+      "cellcopy",
+      "dbase_files",
+      "line_fix",
+      "datapilot_grouping",
+      "consolidate",
+      "row_height",
+      "print_title_row"
+    ]
+  },
+  {
+    "query_id": "R02",
+    "doc_ids": [
+      "cellstyle_minusvalue",
+      "text_numbers",
+      "integer_leading_zero",
+      "calc_series",
+      "currency_format",
+      "validity",
+      "cell_unprotect"
+    ]
+  },
+  {
+    "query_id": "R03",
+    "doc_ids": [
+      "validity",
+      "dbase_files",
+      "print_landscape",
+      "calc_timevalues",
+      "calc_date",
+      "consolidate",
+      "calc_series"
+    ]
+  },
+  {
+    "query_id": "R04",
+    "doc_ids": [
+      "print_landscape",
+      "table_rotate",
+      "calc_series",
+      "html_doc",
+      "validity",
+      "print_title_row",
+      "autofilter",
+      "csv_formula",
+      "calc_date",
+      "consolidate"
+    ]
+  },
+  {
+    "query_id": "R05",
+    "doc_ids": [
+      "calc_series",
+      "calc_timevalues",
+      "database_sort",
+      "formula_copy",
+      "integer_leading_zero",
+      "calc_date",
+      "cellstyle_by_formula",
+      "validity",
+      "consolidate",
+      "datapilot_updatetable"
+    ]
+  },
+  {
+    "query_id": "R06",
+    "doc_ids": [
+      "database_filter",
+      "cell_protect",
+      "rounding_numbers",
+      "text_numbers",
+      "calc_series",
+      "consolidate",
+      "currency_format",
+      "cellstyle_by_formula"
+    ]
+  },
+  {
+    "query_id": "A01",
+    "doc_ids": [
+      "consolidate",
+      "print_title_row",
+      "print_landscape",
+      "print_details",
+      "line_fix",
+      "datapilot",
+      "printranges",
+      "print_exact"
+    ]
+  },
+  {
+    "query_id": "A02",
+    "doc_ids": [
+      "cellstyle_by_formula",
+      "datapilot_filtertable",
+      "autofilter",
+      "formula_value",
+      "calc_series",
+      "datapilot_tipps",
+      "datapilot",
+      "datapilot_updatetable",
+      "validity",
+      "datapilot_grouping"
+    ]
+  },
+  {
+    "query_id": "A03",
+    "doc_ids": [
+      "cellcopy",
+      "format_value",
+      "csv_formula",
+      "filters",
+      "database_filter",
+      "autofilter",
+      "print_landscape",
+      "cell_protect",
+      "cell_unprotect",
+      "datapilot_filtertable"
+    ]
+  },
+  {
+    "query_id": "A04",
+    "doc_ids": [
+      "cell_protect",
+      "cellstyle_minusvalue",
+      "print_title_row",
+      "print_landscape",
+      "csv_formula",
+      "printranges",
+      "datapilot",
+      "cellcopy",
+      "print_exact"
+    ]
+  },
+  {
+    "query_id": "A05",
+    "doc_ids": [
+      "format_value",
+      "calc_timevalues",
+      "csv_formula",
+      "rounding_numbers",
+      "format_value_userdef",
+      "currency_format",
+      "print_title_row",
+      "calc_series",
+      "formula_value",
+      "calc_date"
+    ]
+  },
+  {
+    "query_id": "A06",
+    "doc_ids": [
+      "cell_unprotect",
+      "calc_series",
+      "csv_files",
+      "integer_leading_zero",
+      "formula_copy",
+      "csv_formula",
+      "line_fix",
+      "cell_protect"
+    ]
+  },
+  {
+    "query_id": "U01",
+    "doc_ids": [
+      "calc_series",
+      "validity",
+      "database_define",
+      "html_doc",
+      "cellstyle_by_formula",
+      "print_exact",
+      "cell_protect",
+      "cellcopy",
+      "cellstyle_minusvalue"
+    ]
+  },
+  {
+    "query_id": "U02",
+    "doc_ids": [
+      "consolidate",
+      "dbase_files",
+      "datapilot_updatetable",
+      "datapilot_tipps",
+      "datapilot",
+      "calc_timevalues",
+      "calc_series",
+      "datapilot_filtertable",
+      "datapilot_grouping"
+    ]
+  },
+  {
+    "query_id": "U03",
+    "doc_ids": [
+      "currency_format",
+      "csv_files",
+      "filters",
+      "csv_formula",
+      "autofilter",
+      "print_title_row",
+      "validity",
+      "calc_series",
+      "print_exact",
+      "database_filter",
+      "consolidate"
+    ]
+  },
+  {
+    "query_id": "U04",
+    "doc_ids": [
+      "html_doc",
+      "calc_series",
+      "validity",
+      "database_filter",
+      "format_value_userdef",
+      "cell_protect",
+      "cellcopy",
+      "cell_unprotect"
+    ]
+  },
+  {
+    "query_id": "U05",
+    "doc_ids": [
+      "print_title_row",
+      "print_exact",
+      "datapilot_tipps",
+      "printranges",
+      "cellcopy",
+      "consolidate",
+      "validity",
+      "database_filter",
+      "line_fix"
+    ]
+  },
+  {
+    "query_id": "U06",
+    "doc_ids": [
+      "consolidate",
+      "printranges",
+      "csv_files",
+      "validity",
+      "database_define",
+      "datapilot_updatetable",
+      "html_doc",
+      "print_landscape",
+      "print_exact"
+    ]
+  }
+]

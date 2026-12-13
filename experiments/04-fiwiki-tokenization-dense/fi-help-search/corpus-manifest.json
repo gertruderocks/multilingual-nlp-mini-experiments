@@ -1,0 +1,251 @@
+[
+  {
+    "id": "autofilter",
+    "title": "Automaattisen suodatuksen käyttö",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/autofilter.html",
+    "raw_sha256": "717213ce8e80135d26e9992fe2549a711adfa444953d14aa1358825919f356b3",
+    "localization": "Finnish with English fallback passages"
+  },
+  {
+    "id": "calc_date",
+    "title": "Päivämäärillä ja ajoilla laskeminen",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/calc_date.html",
+    "raw_sha256": "8807cea98b7192e3a0d8a2ec09af47e88943e93a8d56baddf090fc8713d60aa4",
+    "localization": "Finnish with English fallback passages"
+  },
+  {
+    "id": "calc_series",
+    "title": "Viereisten solujen aineistoon perustuva automaattitäyttö",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/calc_series.html",
+    "raw_sha256": "2112517954daa36c0abc603e790e22013f7f706e784efeae63e4ec077e3cd9ef"
+  },
+  {
+    "id": "calc_timevalues",
+    "title": "Aikaerojen laskenta",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/calc_timevalues.html",
+    "raw_sha256": "23b13176b33791861b155bba1394a31a7422ff8e060e6a703e039d6f82532233"
+  },
+  {
+    "id": "cell_protect",
+    "title": "Solujen suojaaminen muutoksilta",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/cell_protect.html",
+    "raw_sha256": "ae5649896909e544e08eb8925ef078f457879b03ed4b13f1742c3d171a000e2b",
+    "localization": "Finnish with English fallback passages"
+  },
+  {
+    "id": "cell_unprotect",
+    "title": "Suojauksen purku soluista",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/cell_unprotect.html",
+    "raw_sha256": "1e3188791a8dbe2aab5a523f0625042cf1e06b9c825f0cc78d4635439aefa083",
+    "localization": "Finnish with English fallback passages"
+  },
+  {
+    "id": "cellcopy",
+    "title": "Vain näkyvien solujen kopiointi",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/cellcopy.html",
+    "raw_sha256": "386cb0dfa011ef0824c5e394ba0476de7c724c091a5a2d20ec68bc7a22d22775",
+    "localization": "Finnish with English fallback passages"
+  },
+  {
+    "id": "cellstyle_by_formula",
+    "title": "Muotoilun asettaminen kaavalla",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/cellstyle_by_formula.html",
+    "raw_sha256": "23441a0f322f2ebadf28eaab93194790e9f5ee1ec3a2a84cb21bbc57f47ee133",
+    "localization": "Finnish with English fallback passages"
+  },
+  {
+    "id": "cellstyle_minusvalue",
+    "title": "Negatiivisten lukujen korostaminen",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/cellstyle_minusvalue.html",
+    "raw_sha256": "0e095aa8f587e3d94c41cb48d568294755c7aefde502ec7b8543b6518c042d35"
+  },
+  {
+    "id": "consolidate",
+    "title": "Tietojen yhdistäminen",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/consolidate.html",
+    "raw_sha256": "bf6804380bf4d980c7623742dc1a0793e77b60e1464170a88f7e34085700d39a"
+  },
+  {
+    "id": "csv_files",
+    "title": "CSV-tekstitiedostojen avaaminen ja tallentaminen",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/csv_files.html",
+    "raw_sha256": "e2a36501bff4ed5047e1f344893b1065fe18a8c441d44022684b2aa117d442cf",
+    "localization": "Finnish with English fallback passages"
+  },
+  {
+    "id": "csv_formula",
+    "title": "CSV-tekstitiedostojen tuonti ja vienti kaavojen kera",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/csv_formula.html",
+    "raw_sha256": "fd88b7d0d3190547e1802d9aa66aef513712513a770ca5a58886facdeb4b662a"
+  },
+  {
+    "id": "currency_format",
+    "title": "Valuuttalukumuoto soluissa",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/currency_format.html",
+    "raw_sha256": "3ac2c1f8987d2730b5af5f629b9d543e4aa479c3c902dc6e3479401f01f6dccd",
+    "localization": "Finnish with English fallback passages"
+  },
+  {
+    "id": "database_define",
+    "title": "Calcin tietokanta-alueiden määritys",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/database_define.html",
+    "raw_sha256": "1e73ac016dc8366454c1cbea54a80b264e88eda3f9f0d614cc648dbfc306f369"
+  },
+  {
+    "id": "database_filter",
+    "title": "Solualueiden suodatus",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/database_filter.html",
+    "raw_sha256": "8a1b699bc9824e2531fffcb7945426ec22e6afc66eb8a8c64e8e4c05d202d9af"
+  },
+  {
+    "id": "database_sort",
+    "title": "Lajittelu tietokanta-alueilla",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/database_sort.html",
+    "raw_sha256": "0a4d0a9b0389306052740a245183e7727254c0953a0811a3c943770bb9bbe5d7"
+  },
+  {
+    "id": "datapilot",
+    "title": "Pivot-taulukko",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/datapilot.html",
+    "raw_sha256": "9b5cd8b4cb5b3d0794f4e7f8ae42281d81c245920ee50f2f5558fbb620319504"
+  },
+  {
+    "id": "datapilot_filtertable",
+    "title": "Pivot-taulukoiden suodattaminen",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/datapilot_filtertable.html",
+    "raw_sha256": "3955dd465f0ec69918b378d348853a7c8e2e7a5dbad9b27cc84a1be878bd2027"
+  },
+  {
+    "id": "datapilot_grouping",
+    "title": "Pivot-taulukoiden ryhmittely",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/datapilot_grouping.html",
+    "raw_sha256": "ed4d44a429279962035641c222e052bf320f8eb6b4ca6e343f61128cff9d9d3e"
+  },
+  {
+    "id": "datapilot_tipps",
+    "title": "Pivot-taulukon tuotosalueiden valitseminen",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/datapilot_tipps.html",
+    "raw_sha256": "3aa45c1beb051a7d2df7a9af0382ef597b90f52e137a40b02481480d92617ecf"
+  },
+  {
+    "id": "datapilot_updatetable",
+    "title": "Pivot-taulukoiden päivittäminen",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/datapilot_updatetable.html",
+    "raw_sha256": "da637153bb3193960fbb3ebfd7975343bfecb1967bcba8e49625ec9063c6b132"
+  },
+  {
+    "id": "dbase_files",
+    "title": "dBASE-tiedostojen tuonti ja vienti",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/dbase_files.html",
+    "raw_sha256": "34d676323ffbc0a8a1054f0a1407663d5b080441dccd9d2d5f844c3e47c6db4e"
+  },
+  {
+    "id": "filters",
+    "title": "Suodattimien käyttö",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/filters.html",
+    "raw_sha256": "2092dac4c8de470770ce3bec3ad638adae70253e0531f086db6e3bf0410ef4ed"
+  },
+  {
+    "id": "format_value",
+    "title": "Desimaalilukujen muotoilu",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/format_value.html",
+    "raw_sha256": "d4ad38c3ea02f81770f8c30cd7586a1177682be9739fcbe62d8c85e227003e52"
+  },
+  {
+    "id": "format_value_userdef",
+    "title": "Mukautetut lukumuodot",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/format_value_userdef.html",
+    "raw_sha256": "89f77d2ea38cdee1508207394f1fbc2052b80d803f4dc668fb4ae2ff91a6cbb9"
+  },
+  {
+    "id": "formula_copy",
+    "title": "Kaavojen kopiointi",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/formula_copy.html",
+    "raw_sha256": "f25b43a49bb9cd63581764b9943c92a2642c53fc50a73eef0f48aaacc05650bb"
+  },
+  {
+    "id": "formula_value",
+    "title": "Kaavojen tai arvojen esittäminen",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/formula_value.html",
+    "raw_sha256": "74193cf506c8ae847528b0ef193ffea10db6eb99a08b71628a085731d0b7c09f"
+  },
+  {
+    "id": "html_doc",
+    "title": "Taulukoiden tallentaminen ja avaaminen HTML-muodossa",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/html_doc.html",
+    "raw_sha256": "f41e393b1aec4d6e9783db1cc21527eb6a2d9170f63ae0a0991b17012017f876"
+  },
+  {
+    "id": "integer_leading_zero",
+    "title": "Luvun syöttäminen etunollin",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/integer_leading_zero.html",
+    "raw_sha256": "f6e3e9a0087d7e4b7fcb001bc0e631ccab41c0330eebb6349cc1752d301c0dec"
+  },
+  {
+    "id": "line_fix",
+    "title": "Rivien tai sarakkeiden lukitseminen otsikoiksi",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/line_fix.html",
+    "raw_sha256": "a3e70e521e6945a7c0e3333859f60f04bfd67a6c1417a2f796bd46121db08585"
+  },
+  {
+    "id": "print_details",
+    "title": "Taulukon yksityiskohtien tulostaminen",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/print_details.html",
+    "raw_sha256": "51b93b1db46d80323a95d127a76a27b547186e2a2c1d3007b49d215722305166"
+  },
+  {
+    "id": "print_exact",
+    "title": "Tulostettavien sivujen lukumäärän määritys",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/print_exact.html",
+    "raw_sha256": "9e4ab259122672f5db11eb1d45bcb0ac2c2e11743a934180546502ab80fbcbb6"
+  },
+  {
+    "id": "print_landscape",
+    "title": "Taulukoiden tulostaminen vaakasivuille",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/print_landscape.html",
+    "raw_sha256": "7ba76f658d92dcaa49b97ff8fd51c95c2d49fde1280029f269d6ec0953d4b45a"
+  },
+  {
+    "id": "print_title_row",
+    "title": "Rivien tai sarakkeiden toistaminen jokaiselle tulostesivulle",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/print_title_row.html",
+    "raw_sha256": "b9755f5a3547b6accf171ca04f69cc052b863bdaf2976bda202d0b0361121b9c",
+    "localization": "Finnish with English fallback passages"
+  },
+  {
+    "id": "printranges",
+    "title": "Taulukon tulostusalueiden määritys",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/printranges.html",
+    "raw_sha256": "4e9f1200b615c8824f772eba22d718c569f5eaa3fb4d2df4e062d41b0c3291b7"
+  },
+  {
+    "id": "rounding_numbers",
+    "title": "Lukujen pyöristys",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/rounding_numbers.html",
+    "raw_sha256": "09bea8299bb2ffb846bd133ee003e1571055910f51084e8613f24dcb6d9594ca"
+  },
+  {
+    "id": "row_height",
+    "title": "Rivikorkeuden ja sarakeleveyden muuttaminen",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/row_height.html",
+    "raw_sha256": "3fa37a488d79ebe02d2cac08284cd2787c5adc9f7f43c18dd70b71b1637b5d8b"
+  },
+  {
+    "id": "table_rotate",
+    "title": "Taulukoiden kierto (transponointi)",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/table_rotate.html",
+    "raw_sha256": "588b29a61ad9d2e59972300f7cf395cafd3a7cc3952421a0bdcbf671baba40aa"
+  },
+  {
+    "id": "text_numbers",
+    "title": "Lukujen muotoilu tekstinä",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/text_numbers.html",
+    "raw_sha256": "b45480d8d0c3fb94cf973893a648e5ae6434ecb54d98a122954c48453e22c531"
+  },
+  {
+    "id": "validity",
+    "title": "Solusisältöjen kelpoisuus",
+    "url": "https://help.libreoffice.org/26.2/fi/text/scalc/guide/validity.html",
+    "raw_sha256": "3019025fa511e1439c002d0c5ec0d7d63200feeb41e32a05322c555928535c51"
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "environment": {
+    "python": "3.12.3",
+    "system": "Darwin",
+    "machine": "arm64",
+    "packages": {
+      "pyomorfi": "1.0.1",
+      "kfst": "4.3.3",
+      "numpy": "2.2.6",
+      "torch": "2.9.1",
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2"
+    },
+    "e5_torch_cpu_threads": 4
+  },
+  "inputs": {
+    "articles": 40,
+    "queries": 24,
+    "top_k": 5,
+    "corpus_sha256": "98d1c97621285f708276b99a76e2444df9b63ce240f8ea119c7276645e70802c",
+    "queries_sha256": "bc59cc11f19535ad66ff847156ce892114505c4f3a22d4552072967f9ed5940c"
+  },
+  "expanded_bm25": {
+    "k1": 1.2,
+    "b": 0.75,
+    "import_and_analyzer_load_ms": 4686.254791,
+    "build_ms": 2066.967834,
+    "index_payload_bytes": 49845
+  },
+  "e5": {
+    "model": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "import_ms": 2057.185459,
+    "verified_assets_and_model_load_ms": 884.909625,
+    "build_ms": 2344.003209,
+    "passages": 53,
+    "dimensions": 384,
+    "vector_dtype": "float32",
+    "vector_matrix_bytes": 81408,
+    "index_payload_bytes": 82246,
+    "model_weights_bytes": 470641600
+  },
+  "online": {
+    "repetitions_per_query": 12,
+    "warmups_per_query": 1,
+    "cleared_token_cache_latency_ms": {
+      "expanded_bm25": {
+        "calls": 288,
+        "p50_ms": 10.3368125,
+        "p95_ms": 12.306084
+      },
+      "e5": {
+        "calls": 288,
+        "p50_ms": 7.6216455,
+        "p95_ms": 8.972625
+      }
+    },
+    "retained_token_cache_latency_ms": {
+      "expanded_bm25": {
+        "calls": 288,
+        "p50_ms": 0.0890835,
+        "p95_ms": 0.131834
+      },
+      "e5": {
+        "calls": 288,
+        "p50_ms": 8.387146,
+        "p95_ms": 10.707959
+      }
+    }
+  }
+}

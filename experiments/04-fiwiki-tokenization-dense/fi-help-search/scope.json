@@ -1,0 +1,32 @@
+[
+  {
+    "query_id": "U01",
+    "actionable_in_corpus": false,
+    "rationale": "cellstyle_by_formula compares cell values to change formatting. validity can run an existing macro for an invalid input, but gives neither an email-sending macro nor a trigger for a stock balance falling below a cell's threshold. The collection provides no complete email alert procedure."
+  },
+  {
+    "query_id": "U02",
+    "actionable_in_corpus": false,
+    "rationale": "datapilot_updatetable gives the manual Data > Pivot Table > Refresh command. consolidate updates linked consolidation results when source cells change, a different operation. Neither establishes a timed pivot refresh during an open session."
+  },
+  {
+    "query_id": "U03",
+    "actionable_in_corpus": false,
+    "rationale": "csv_files and csv_formula explain delimiter and formula handling during CSV import. database_filter, filters, and autofilter filter records in an existing sheet. These pages supply no way to discard repeated invoice IDs before importing the rows."
+  },
+  {
+    "query_id": "U04",
+    "actionable_in_corpus": false,
+    "rationale": "cell_protect describes marking cells as editable, then activating protection through a sheet-level password. cell_unprotect removes that protection through the sheet password. Neither procedure assigns a different password and editable range to each user."
+  },
+  {
+    "query_id": "U05",
+    "actionable_in_corpus": false,
+    "rationale": "printranges documents manually selecting additional cells or dragging the print range boundary. print_exact and print_landscape cover page layout and manual boundaries. autofilter mentions automatic range expansion for filtering, which does not extend a print range."
+  },
+  {
+    "query_id": "U06",
+    "actionable_in_corpus": false,
+    "rationale": "html_doc explains opening a static HTML document, and csv_files opens a CSV file. Neither creates a refreshable web data source or explains signing in through a company's identity provider."
+  }
+]

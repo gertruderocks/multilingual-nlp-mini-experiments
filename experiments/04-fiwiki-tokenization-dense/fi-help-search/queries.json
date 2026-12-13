@@ -1,0 +1,269 @@
+[
+  {
+    "id": "E01",
+    "group": "exact",
+    "query": "Miten käytän Calcin Kelpoisuus-toimintoa niin, että syöttösoluun hyväksytään vain kokonaisluvut väliltä 1–12?",
+    "gloss": "How do I use Calc’s Validity feature so the input cell accepts only whole numbers from 1 to 12?",
+    "intent": "Configure data validity to restrict an input cell to whole numbers from 1 through 12.",
+    "source_hints": [
+      "validity"
+    ]
+  },
+  {
+    "id": "E02",
+    "group": "exact",
+    "query": "Miten otan automaattisen suodatuksen käyttöön, jotta voin valita sarakeotsikosta vain avoimet tilaukset?",
+    "gloss": "How do I turn on AutoFilter so I can choose only open orders from the column header?",
+    "intent": "Enable the header dropdown on a normal data range and use it to filter rows by a column value.",
+    "source_hints": [
+      "autofilter",
+      "filters"
+    ]
+  },
+  {
+    "id": "E03",
+    "group": "exact",
+    "query": "Miten suodatan pivot-taulukon niin, että yhteenvedossa näkyy myynti vain valitsemistani tuoteryhmistä?",
+    "gloss": "How do I filter a pivot table so the summary shows sales from only the product groups I choose?",
+    "intent": "Filter an existing pivot table by selected product-group values.",
+    "source_hints": [
+      "datapilot_filtertable",
+      "datapilot",
+      "autofilter"
+    ]
+  },
+  {
+    "id": "E04",
+    "group": "exact",
+    "query": "Miten määritän tulostusalueen, kun haluan tulostaa vain laskelman soluista B2–H25?",
+    "gloss": "How do I set a print range when I want to print only the calculation in cells B2 through H25?",
+    "intent": "Set a rectangular print range so cells outside the selected area are excluded from printing.",
+    "source_hints": [
+      "printranges"
+    ]
+  },
+  {
+    "id": "E05",
+    "group": "exact",
+    "query": "Miten valitsen CSV-tuonnissa puolipisteen kenttäerottimeksi?",
+    "gloss": "How do I choose a semicolon as the field delimiter during CSV import?",
+    "intent": "Set the field delimiter to a semicolon in the text import dialog so incoming data lands in separate columns.",
+    "source_hints": [
+      "csv_files",
+      "csv_formula"
+    ]
+  },
+  {
+    "id": "E06",
+    "group": "exact",
+    "query": "Miten käytän valuuttalukumuotoa niin, että ostohinnat näkyvät euroina?",
+    "gloss": "How do I use the Currency number format so purchase prices appear in euros?",
+    "intent": "Set the currency number format to euros while preserving numeric amounts for calculation.",
+    "source_hints": [
+      "currency_format",
+      "format_value"
+    ]
+  },
+  {
+    "id": "R01",
+    "group": "rephrased",
+    "query": "Kun vieritän pitkää listaa alaspäin, miten saan ylimmän rivin pysymään näkyvissä?",
+    "gloss": "When I scroll down a long list, how do I keep the top row visible?",
+    "intent": "Keep the top row visible as the on-screen worksheet scrolls.",
+    "source_hints": [
+      "line_fix"
+    ]
+  },
+  {
+    "id": "R02",
+    "group": "rephrased",
+    "query": "Postinumeron alusta katoaa nolla, kun kirjoitan numeron soluun. Miten saan nollan säilymään?",
+    "gloss": "The zero at the start of a postal code disappears when I type it into a cell. How do I keep the zero?",
+    "intent": "Retain a leading zero when entering a postal code as an identifier.",
+    "source_hints": [
+      "integer_leading_zero",
+      "text_numbers"
+    ]
+  },
+  {
+    "id": "R03",
+    "group": "rephrased",
+    "query": "Miten saan ensimmäisen päivämäärän alle loput maanantait niin, ettei jokaista päivämäärää tarvitse kirjoittaa käsin?",
+    "gloss": "How do I fill in the remaining Mondays below the first date without typing in each date by hand?",
+    "intent": "Fill a column with dates at seven-day intervals from a starting Monday.",
+    "source_hints": [
+      "calc_series",
+      "calc_date"
+    ]
+  },
+  {
+    "id": "R04",
+    "group": "rephrased",
+    "query": "Kuukausien nimet ovat nyt vierekkäin. Miten saan ne allekkain niin, että myös muut tiedot vaihtavat suuntaa?",
+    "gloss": "The month names are side by side now. How do I make them run downward and switch the orientation of the rest of the data too?",
+    "intent": "Transpose a rectangular data range so rows become columns and columns become rows.",
+    "source_hints": [
+      "table_rotate"
+    ]
+  },
+  {
+    "id": "R05",
+    "group": "rephrased",
+    "query": "Työvuoro alkaa illalla ja päättyy aamulla. Miten lasken sen keston, kun alku- ja loppukellonaika ovat eri soluissa?",
+    "gloss": "A shift starts in the evening and ends in the morning. How do I calculate its duration when the start and end times are in separate cells?",
+    "intent": "Compute the elapsed duration from two time-of-day cells when the shift crosses midnight.",
+    "source_hints": [
+      "calc_timevalues",
+      "calc_date"
+    ]
+  },
+  {
+    "id": "R06",
+    "group": "rephrased",
+    "query": "Eri toimipisteiden luvut ovat omilla välilehdillään, samoissa soluissa. Miten saan niiden summat yhdelle välilehdelle?",
+    "gloss": "The figures for different offices are on separate tabs in the same cells. How do I get their totals on one tab?",
+    "intent": "Sum corresponding cells across similarly structured sheets into a single summary sheet.",
+    "source_hints": [
+      "consolidate"
+    ]
+  },
+  {
+    "id": "A01",
+    "group": "ambiguous",
+    "query": "Raportti jatkuu usealle sivulle. Miten saan sarakeotsikot toistumaan jokaisen tulostetun sivun yläreunassa?",
+    "gloss": "The report spans several pages. How do I put the column headers at the top of every printed page?",
+    "intent": "Repeat the worksheet's column-heading row on every printed page.",
+    "source_hints": [
+      "print_title_row",
+      "line_fix",
+      "print_details"
+    ]
+  },
+  {
+    "id": "A02",
+    "group": "ambiguous",
+    "query": "Lisäsin myyntilukuja pivotin käyttämälle solualueelle. Miten saan jo tekemäni yhteenvedon laskemaan ne mukaan?",
+    "gloss": "I added sales figures within the range the pivot uses. How do I make my existing summary include them?",
+    "intent": "Manually refresh an existing pivot table after changes within its existing source range.",
+    "source_hints": [
+      "datapilot_updatetable",
+      "datapilot",
+      "datapilot_filtertable"
+    ]
+  },
+  {
+    "id": "A03",
+    "group": "ambiguous",
+    "query": "Suodatin tilauslistan. Miten kopioin toiseen taulukkoon vain näytöllä näkyvät tilaukset?",
+    "gloss": "I filtered the order list. How do I copy only the orders visible on screen to another sheet?",
+    "intent": "Copy the currently visible rows after a filter has already been applied.",
+    "source_hints": [
+      "cellcopy",
+      "autofilter",
+      "database_filter"
+    ]
+  },
+  {
+    "id": "A04",
+    "group": "ambiguous",
+    "query": "Leveä raportti katkeaa tulosteessa. Miten vaihdan paperin vaakasuuntaan?",
+    "gloss": "A wide report is cut off in print. How do I switch the paper to landscape orientation?",
+    "intent": "Change the printed page orientation to landscape. Changing the print range or fitting the content to a page is a neighboring action.",
+    "source_hints": [
+      "print_landscape",
+      "print_exact",
+      "printranges"
+    ]
+  },
+  {
+    "id": "A05",
+    "group": "ambiguous",
+    "query": "Miten pyöristän kaavan tuloksen kahden desimaalin tarkkuuteen niin, että myös seuraava laskutoimitus käyttää pyöristettyä arvoa?",
+    "gloss": "How do I round a formula result to two decimal places so the next calculation uses the rounded value too?",
+    "intent": "Round the numeric formula result itself before reuse in calculations, beyond display formatting.",
+    "source_hints": [
+      "rounding_numbers",
+      "format_value",
+      "format_value_userdef"
+    ]
+  },
+  {
+    "id": "A06",
+    "group": "ambiguous",
+    "query": "Miten estän kaavojen päälle kirjoittamisen yhteisessä taulukossa niin, että muut voivat edelleen muokata syöttösoluja?",
+    "gloss": "How do I prevent people from overwriting formulas in a shared sheet while still allowing them to edit input cells?",
+    "intent": "Protect formula cells from editing while leaving a designated input range editable.",
+    "source_hints": [
+      "cell_protect",
+      "cell_unprotect",
+      "line_fix"
+    ]
+  },
+  {
+    "id": "U01",
+    "group": "unsupported",
+    "query": "Miten saan Calcin lähettämään automaattisesti sähköpostin, jos varastosaldo alittaa soluun merkityn rajan?",
+    "gloss": "How do I make Calc automatically send an email if the stock level falls below the limit recorded in a cell?",
+    "intent": "Trigger an automatic outgoing email from a worksheet value comparison.",
+    "source_hints": [
+      "cellstyle_by_formula",
+      "cellstyle_minusvalue",
+      "validity"
+    ]
+  },
+  {
+    "id": "U02",
+    "group": "unsupported",
+    "query": "Miten saan pivot-taulukon päivittymään itsestään viiden minuutin välein, kun tiedosto on auki?",
+    "gloss": "How do I make the pivot table refresh itself every five minutes while the file is open?",
+    "intent": "Schedule recurring automatic refresh of a pivot table during an open session.",
+    "source_hints": [
+      "datapilot_updatetable",
+      "datapilot"
+    ]
+  },
+  {
+    "id": "U03",
+    "group": "unsupported",
+    "query": "Miten CSV-tuonti voi jättää saman laskunumeron toistuvat rivit pois jo ennen kuin tiedot tulevat taulukkoon?",
+    "gloss": "How can CSV import skip repeated rows with the same invoice number before the data enters the sheet?",
+    "intent": "Deduplicate incoming CSV records by invoice ID during import, before any rows are added to the sheet.",
+    "source_hints": [
+      "csv_files",
+      "database_filter"
+    ]
+  },
+  {
+    "id": "U04",
+    "group": "unsupported",
+    "query": "Miten annan jokaiselle käyttäjälle oman salasanan, jolla hän saa muokata vain hänelle osoitettua solualuetta?",
+    "gloss": "How do I give each user a personal password that lets them edit only their assigned cell range?",
+    "intent": "Configure user-specific passwords for editing different ranges in the same sheet.",
+    "source_hints": [
+      "cell_protect",
+      "cell_unprotect"
+    ]
+  },
+  {
+    "id": "U05",
+    "group": "unsupported",
+    "query": "Voinko asettaa tulostusalueen laajenemaan automaattisesti aina, kun raportin loppuun lisätään uusi rivi?",
+    "gloss": "Can I make the print range expand automatically whenever a new row is appended to the report?",
+    "intent": "Set up automatic expansion of an existing print range to cover rows appended below it.",
+    "source_hints": [
+      "printranges",
+      "print_exact"
+    ]
+  },
+  {
+    "id": "U06",
+    "group": "unsupported",
+    "query": "Miten tuon Calc-taulukkoon päivittyvän myyntiraportin intranetistä, jos sivu vaatii yrityksen kertakirjautumisen?",
+    "gloss": "How do I bring a refreshable sales report from the intranet into Calc when the page requires company single sign-on?",
+    "intent": "Configure refreshable web-data import from a protected intranet source using enterprise single sign-on.",
+    "source_hints": [
+      "html_doc",
+      "csv_files"
+    ]
+  }
+]

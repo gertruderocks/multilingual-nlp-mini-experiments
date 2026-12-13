@@ -1,0 +1,1162 @@
+[
+  {
+    "query_id": "E01",
+    "labels": [
+      {
+        "doc_id": "rounding_numbers",
+        "grade": 0,
+        "rationale": "Rounding controls number display or calculation precision without enforcing input limits."
+      },
+      {
+        "doc_id": "calc_date",
+        "grade": 0,
+        "rationale": "The example calculates and formats differences between dates."
+      },
+      {
+        "doc_id": "cellcopy",
+        "grade": 0,
+        "rationale": "It describes editing or copying only visible cells."
+      },
+      {
+        "doc_id": "autofilter",
+        "grade": 0,
+        "rationale": "It filters existing rows and does not validate new cell values."
+      },
+      {
+        "doc_id": "calc_series",
+        "grade": 0,
+        "rationale": "It generates series of values and does not restrict entries."
+      },
+      {
+        "doc_id": "html_doc",
+        "grade": 0,
+        "rationale": "It describes saving and opening sheets as HTML."
+      },
+      {
+        "doc_id": "currency_format",
+        "grade": 0,
+        "rationale": "Currency formatting changes number display without restricting acceptable input."
+      },
+      {
+        "doc_id": "database_define",
+        "grade": 0,
+        "rationale": "It defines a database range without a validity rule."
+      },
+      {
+        "doc_id": "validity",
+        "grade": 1,
+        "rationale": "It gives the validity dialog, whole-number setting, and Stop action but leaves the interval condition and bounds unspecified."
+      }
+    ]
+  },
+  {
+    "query_id": "E02",
+    "labels": [
+      {
+        "doc_id": "filters",
+        "grade": 1,
+        "rationale": "It identifies AutoFilter for matching one field value but omits how to enable or use the header dropdown."
+      },
+      {
+        "doc_id": "autofilter",
+        "grade": 2,
+        "rationale": "It explains applying AutoFilter to the selected range and choosing the desired condition from the column header."
+      },
+      {
+        "doc_id": "datapilot_filtertable",
+        "grade": 0,
+        "rationale": "Its dropdowns and filtering instructions are specific to pivot tables."
+      },
+      {
+        "doc_id": "database_filter",
+        "grade": 2,
+        "rationale": "Its AutoFilter section gives the menu command, the header dropdown, and selection of a value or string."
+      },
+      {
+        "doc_id": "calc_series",
+        "grade": 0,
+        "rationale": "It fills cells with a series and does not filter rows."
+      },
+      {
+        "doc_id": "cellcopy",
+        "grade": 0,
+        "rationale": "It explains editing rows that are already visible."
+      }
+    ]
+  },
+  {
+    "query_id": "E03",
+    "labels": [
+      {
+        "doc_id": "filters",
+        "grade": 0,
+        "rationale": "It explains filtering ordinary data ranges without pivot field options."
+      },
+      {
+        "doc_id": "datapilot_tipps",
+        "grade": 0,
+        "rationale": "It explains pivot creation options and output locations without instructions for filtering a summary."
+      },
+      {
+        "doc_id": "cellcopy",
+        "grade": 0,
+        "rationale": "It describes copying or editing visible cells without selecting pivot field values."
+      },
+      {
+        "doc_id": "datapilot_grouping",
+        "grade": 0,
+        "rationale": "It groups pivot entries by value or date without selecting which items remain visible."
+      },
+      {
+        "doc_id": "autofilter",
+        "grade": 0,
+        "rationale": "Its dropdowns are for ordinary worksheets and act on worksheet rows."
+      },
+      {
+        "doc_id": "datapilot_filtertable",
+        "grade": 2,
+        "rationale": "It explains opening the pivot field dropdown and selecting the items to display."
+      },
+      {
+        "doc_id": "datapilot",
+        "grade": 0,
+        "rationale": "The overview describes pivot summaries without a way to select visible field items."
+      }
+    ]
+  },
+  {
+    "query_id": "E04",
+    "labels": [
+      {
+        "doc_id": "consolidate",
+        "grade": 0,
+        "rationale": "It combines source ranges for calculations without defining printable cells."
+      },
+      {
+        "doc_id": "database_define",
+        "grade": 0,
+        "rationale": "It defines a range for database operations."
+      },
+      {
+        "doc_id": "calc_date",
+        "grade": 0,
+        "rationale": "It calculates and formats date differences."
+      },
+      {
+        "doc_id": "cell_protect",
+        "grade": 0,
+        "rationale": "Its protection setting hides cells from printing without defining the permitted rectangular range."
+      },
+      {
+        "doc_id": "print_title_row",
+        "grade": 0,
+        "rationale": "The procedure sets repeating rows or columns without defining the rectangle to print."
+      },
+      {
+        "doc_id": "cellcopy",
+        "grade": 0,
+        "rationale": "It manages visibility while editing without restricting what prints."
+      },
+      {
+        "doc_id": "printranges",
+        "grade": 2,
+        "rationale": "It explains selecting cells to define a print range and confirms that cells outside it are excluded."
+      },
+      {
+        "doc_id": "print_exact",
+        "grade": 1,
+        "rationale": "It identifies an Add Print Range command in page-break preview but omits how to define the exact rectangle."
+      },
+      {
+        "doc_id": "print_landscape",
+        "grade": 1,
+        "rationale": "It mentions resizing printable areas and printing selected cells but omits how to define a specific print range."
+      }
+    ]
+  },
+  {
+    "query_id": "E05",
+    "labels": [
+      {
+        "doc_id": "cellcopy",
+        "grade": 0,
+        "rationale": "It covers editing visible spreadsheet cells."
+      },
+      {
+        "doc_id": "cellstyle_minusvalue",
+        "grade": 0,
+        "rationale": "Its semicolon separates sections of a number format code."
+      },
+      {
+        "doc_id": "validity",
+        "grade": 0,
+        "rationale": "It sets rules for acceptable cell inputs without configuring text import."
+      },
+      {
+        "doc_id": "csv_files",
+        "grade": 2,
+        "rationale": "It explains opening Text Import and choosing the delimiter that matches the file to split the data into columns."
+      },
+      {
+        "doc_id": "rounding_numbers",
+        "grade": 0,
+        "rationale": "It sets numeric rounding and display precision."
+      },
+      {
+        "doc_id": "consolidate",
+        "grade": 0,
+        "rationale": "It merges data ranges already present in spreadsheets."
+      },
+      {
+        "doc_id": "filters",
+        "grade": 0,
+        "rationale": "It filters rows already present in a spreadsheet."
+      },
+      {
+        "doc_id": "csv_formula",
+        "grade": 1,
+        "rationale": "It identifies semicolons as valid field separators and opens Text Import but omits where to set the separator for importing."
+      },
+      {
+        "doc_id": "calc_date",
+        "grade": 0,
+        "rationale": "It demonstrates date calculation and formatting."
+      }
+    ]
+  },
+  {
+    "query_id": "E06",
+    "labels": [
+      {
+        "doc_id": "validity",
+        "grade": 0,
+        "rationale": "It sets rules for acceptable cell inputs without formatting them as currency."
+      },
+      {
+        "doc_id": "cellstyle_minusvalue",
+        "grade": 0,
+        "rationale": "It configures the color of negative numbers without setting a currency."
+      },
+      {
+        "doc_id": "format_value",
+        "grade": 1,
+        "rationale": "It locates the Numbers tab and explains that formatting preserves numeric values but omits which currency options select euros."
+      },
+      {
+        "doc_id": "currency_format",
+        "grade": 2,
+        "rationale": "It explains selecting a euro currency number format through the cell formatting controls while retaining numeric values."
+      },
+      {
+        "doc_id": "filters",
+        "grade": 0,
+        "rationale": "It controls which spreadsheet rows are visible."
+      },
+      {
+        "doc_id": "cellcopy",
+        "grade": 0,
+        "rationale": "It explains editing visible cells without setting their currency format."
+      },
+      {
+        "doc_id": "format_value_userdef",
+        "grade": 1,
+        "rationale": "It explains applying a custom display format to numbers but provides no euro format code or currency setting."
+      },
+      {
+        "doc_id": "autofilter",
+        "grade": 0,
+        "rationale": "It filters rows by data values without changing number formats."
+      },
+      {
+        "doc_id": "csv_formula",
+        "grade": 0,
+        "rationale": "It manages formulas and values during CSV import or export without currency formatting."
+      }
+    ]
+  },
+  {
+    "query_id": "R01",
+    "labels": [
+      {
+        "doc_id": "cellcopy",
+        "grade": 0,
+        "rationale": "Explains copying visible cells when other rows are hidden. It gives no scrolling controls."
+      },
+      {
+        "doc_id": "dbase_files",
+        "grade": 0,
+        "rationale": "Explains preserving a special first row for dBASE export. It gives no way to pin a row on screen."
+      },
+      {
+        "doc_id": "line_fix",
+        "grade": 2,
+        "rationale": "Select the row immediately below the top row and use the freeze command to keep the row above visible while scrolling."
+      },
+      {
+        "doc_id": "datapilot_grouping",
+        "grade": 0,
+        "rationale": "Groups pivot table entries and does not change which rows remain visible while scrolling."
+      },
+      {
+        "doc_id": "consolidate",
+        "grade": 0,
+        "rationale": "Combines source ranges and can match row labels. It does not keep a header in view."
+      },
+      {
+        "doc_id": "row_height",
+        "grade": 0,
+        "rationale": "Resizes rows and columns. It gives no method for holding a row in view."
+      },
+      {
+        "doc_id": "print_title_row",
+        "grade": 0,
+        "rationale": "Repeats rows on printed pages. It gives no procedure for onscreen scrolling."
+      }
+    ]
+  },
+  {
+    "query_id": "R02",
+    "labels": [
+      {
+        "doc_id": "cellstyle_minusvalue",
+        "grade": 0,
+        "rationale": "Styles negative numbers. It gives no text input or zero-preserving format for identifiers."
+      },
+      {
+        "doc_id": "text_numbers",
+        "grade": 2,
+        "rationale": "Explains preformatting cells as text or prefixing input with an apostrophe. It specifically identifies leading-zero postal codes as a use case."
+      },
+      {
+        "doc_id": "integer_leading_zero",
+        "grade": 2,
+        "rationale": "Shows how to enter a leading-zero string using an apostrophe, which preserves the digits as text."
+      },
+      {
+        "doc_id": "calc_series",
+        "grade": 0,
+        "rationale": "Fills sequences or repeats values. It gives no way to retain leading zeros in an entered identifier."
+      },
+      {
+        "doc_id": "currency_format",
+        "grade": 0,
+        "rationale": "Explains currency symbols and regional separators. It gives no identifier-preserving entry method."
+      },
+      {
+        "doc_id": "validity",
+        "grade": 0,
+        "rationale": "Constrains allowed inputs. It does not explain storing all the digits of a postal code."
+      },
+      {
+        "doc_id": "cell_unprotect",
+        "grade": 0,
+        "rationale": "Removes sheet or document protection. It gives no control over recognition or formatting of entered digits."
+      }
+    ]
+  },
+  {
+    "query_id": "R03",
+    "labels": [
+      {
+        "doc_id": "validity",
+        "grade": 0,
+        "rationale": "Configures which dates can be entered. It does not generate a weekly series."
+      },
+      {
+        "doc_id": "dbase_files",
+        "grade": 0,
+        "rationale": "Imports and exports dBASE data. It gives no date-series procedure."
+      },
+      {
+        "doc_id": "print_landscape",
+        "grade": 0,
+        "rationale": "Configures landscape printing. It gives no method to fill dates."
+      },
+      {
+        "doc_id": "calc_timevalues",
+        "grade": 0,
+        "rationale": "Calculates a difference between two time-of-day cells. It does not show how to increment and fill calendar dates."
+      },
+      {
+        "doc_id": "calc_date",
+        "grade": 1,
+        "rationale": "Demonstrates that spreadsheet date arithmetic yields differences in days, which supports choosing a seven-day offset. It does not show filling a date series."
+      },
+      {
+        "doc_id": "consolidate",
+        "grade": 0,
+        "rationale": "Aggregates multiple source ranges. It gives no procedure to generate future dates."
+      },
+      {
+        "doc_id": "calc_series",
+        "grade": 2,
+        "rationale": "Describes selecting a range and setting a date-series increment in a chosen unit. The stated interval maps to seven days from the starting cell."
+      }
+    ]
+  },
+  {
+    "query_id": "R04",
+    "labels": [
+      {
+        "doc_id": "print_landscape",
+        "grade": 0,
+        "rationale": "Changes page orientation for printing. It leaves worksheet row and column positions intact."
+      },
+      {
+        "doc_id": "table_rotate",
+        "grade": 2,
+        "rationale": "Shows how to select a range, specify a destination, and transpose the whole range using Paste Special."
+      },
+      {
+        "doc_id": "calc_series",
+        "grade": 0,
+        "rationale": "Extends existing sequences or fills neighboring cells. It does not transpose a populated rectangle."
+      },
+      {
+        "doc_id": "html_doc",
+        "grade": 0,
+        "rationale": "Saves and opens spreadsheets as HTML. It gives no transposition procedure."
+      },
+      {
+        "doc_id": "validity",
+        "grade": 0,
+        "rationale": "Controls admissible cell values. It does not reorient ranges."
+      },
+      {
+        "doc_id": "print_title_row",
+        "grade": 0,
+        "rationale": "Repeats sheet headers on printed pages. It gives no way to swap rows and columns."
+      },
+      {
+        "doc_id": "autofilter",
+        "grade": 0,
+        "rationale": "Shows or hides rows based on values. It does not exchange row and column positions."
+      },
+      {
+        "doc_id": "csv_formula",
+        "grade": 0,
+        "rationale": "Imports and exports formula or result values. It gives no way to transpose a range."
+      },
+      {
+        "doc_id": "calc_date",
+        "grade": 0,
+        "rationale": "Performs date arithmetic. It does not move month names or neighboring values to an exchanged axis."
+      },
+      {
+        "doc_id": "consolidate",
+        "grade": 0,
+        "rationale": "Aggregates values in corresponding positions or with matching labels. It does not exchange row and column positions."
+      }
+    ]
+  },
+  {
+    "query_id": "R05",
+    "labels": [
+      {
+        "doc_id": "calc_series",
+        "grade": 0,
+        "rationale": "Fills adjacent cells with a series. It gives no elapsed-time formula."
+      },
+      {
+        "doc_id": "calc_timevalues",
+        "grade": 2,
+        "rationale": "Gives a two-cell subtraction formula with a day adjustment when the end time is earlier on the clock, plus a worked overnight example."
+      },
+      {
+        "doc_id": "database_sort",
+        "grade": 0,
+        "rationale": "Sorts a range. It gives no elapsed-time calculation."
+      },
+      {
+        "doc_id": "formula_copy",
+        "grade": 0,
+        "rationale": "Copies an existing formula to other cells. It does not supply a duration formula or explain midnight rollover."
+      },
+      {
+        "doc_id": "integer_leading_zero",
+        "grade": 0,
+        "rationale": "Preserves leading digits through text or numeric formatting. It gives no time arithmetic."
+      },
+      {
+        "doc_id": "calc_date",
+        "grade": 1,
+        "rationale": "Shows how subtraction yields a day fraction and how to convert it to hours or minutes. It leaves the correction for an end clock time on the next day unstated."
+      },
+      {
+        "doc_id": "cellstyle_by_formula",
+        "grade": 0,
+        "rationale": "Uses formulas to apply a visual style. It gives no duration calculation."
+      },
+      {
+        "doc_id": "validity",
+        "grade": 0,
+        "rationale": "Allows validation of entered clock times. It does not calculate elapsed time between them."
+      },
+      {
+        "doc_id": "consolidate",
+        "grade": 0,
+        "rationale": "Aggregates corresponding values. It gives no subtraction procedure or midnight correction."
+      },
+      {
+        "doc_id": "datapilot_updatetable",
+        "grade": 0,
+        "rationale": "Refreshes pivot table results. It gives no procedure for calculating a shift duration."
+      }
+    ]
+  },
+  {
+    "query_id": "R06",
+    "labels": [
+      {
+        "doc_id": "database_filter",
+        "grade": 0,
+        "rationale": "Shows or hides records by condition. It does not combine corresponding cells across sheets."
+      },
+      {
+        "doc_id": "cell_protect",
+        "grade": 0,
+        "rationale": "Describes cell and sheet protection settings. It gives no cross-sheet aggregation."
+      },
+      {
+        "doc_id": "rounding_numbers",
+        "grade": 0,
+        "rationale": "Adjusts displayed precision. It does not calculate totals across sheets."
+      },
+      {
+        "doc_id": "text_numbers",
+        "grade": 0,
+        "rationale": "Formats number-like input as text. It gives no procedure for summing sheet values."
+      },
+      {
+        "doc_id": "calc_series",
+        "grade": 0,
+        "rationale": "Fills adjacent cells with patterned values. It does not gather matching cells from separate sheets."
+      },
+      {
+        "doc_id": "consolidate",
+        "grade": 2,
+        "rationale": "Adds multiple source ranges, selects a destination, and applies Sum to matching cell positions by default."
+      },
+      {
+        "doc_id": "currency_format",
+        "grade": 0,
+        "rationale": "Formats currency values and symbols. It gives no way to sum corresponding cells in separate sheets."
+      },
+      {
+        "doc_id": "cellstyle_by_formula",
+        "grade": 0,
+        "rationale": "Applies a cell style through a formula. It gives no cross-sheet summation method."
+      }
+    ]
+  },
+  {
+    "query_id": "A01",
+    "labels": [
+      {
+        "doc_id": "consolidate",
+        "grade": 0,
+        "rationale": "Matches headers for data consolidation."
+      },
+      {
+        "doc_id": "print_title_row",
+        "grade": 2,
+        "rationale": "Shows how to choose worksheet rows to repeat on every printed page."
+      },
+      {
+        "doc_id": "print_landscape",
+        "grade": 0,
+        "rationale": "Changes printed page orientation and selects pages."
+      },
+      {
+        "doc_id": "print_details",
+        "grade": 0,
+        "rationale": "Prints built-in row and column identifiers or other sheet details."
+      },
+      {
+        "doc_id": "line_fix",
+        "grade": 1,
+        "rationale": "Gives the print-range menu path for repeating a row but omits how to set the repeat row."
+      },
+      {
+        "doc_id": "datapilot",
+        "grade": 0,
+        "rationale": "Introduces pivot-table summaries."
+      },
+      {
+        "doc_id": "printranges",
+        "grade": 0,
+        "rationale": "Defines printable cells and page breaks without setting repeating rows."
+      },
+      {
+        "doc_id": "print_exact",
+        "grade": 0,
+        "rationale": "Adjusts page breaks and print pagination."
+      }
+    ]
+  },
+  {
+    "query_id": "A02",
+    "labels": [
+      {
+        "doc_id": "cellstyle_by_formula",
+        "grade": 0,
+        "rationale": "Applies cell styles with formulas."
+      },
+      {
+        "doc_id": "datapilot_filtertable",
+        "grade": 0,
+        "rationale": "Changes which fields or items a pivot table displays."
+      },
+      {
+        "doc_id": "autofilter",
+        "grade": 0,
+        "rationale": "Filters rows in a data range."
+      },
+      {
+        "doc_id": "formula_value",
+        "grade": 0,
+        "rationale": "Switches between displaying formulas and results."
+      },
+      {
+        "doc_id": "calc_series",
+        "grade": 0,
+        "rationale": "Fills cells with a series."
+      },
+      {
+        "doc_id": "datapilot_tipps",
+        "grade": 0,
+        "rationale": "Chooses the output range and options when creating a pivot table."
+      },
+      {
+        "doc_id": "datapilot",
+        "grade": 0,
+        "rationale": "Provides a pivot-table overview without a refresh procedure."
+      },
+      {
+        "doc_id": "datapilot_updatetable",
+        "grade": 2,
+        "rationale": "Gives the Data > Pivot Table > Refresh command for changed source data."
+      },
+      {
+        "doc_id": "validity",
+        "grade": 0,
+        "rationale": "Sets admissible values for cell entry."
+      },
+      {
+        "doc_id": "datapilot_grouping",
+        "grade": 0,
+        "rationale": "Groups entries in a pivot table."
+      }
+    ]
+  },
+  {
+    "query_id": "A03",
+    "labels": [
+      {
+        "doc_id": "cellcopy",
+        "grade": 2,
+        "rationale": "Tells readers to copy the selected filtered range and confirms that only its visible cells are copied."
+      },
+      {
+        "doc_id": "format_value",
+        "grade": 0,
+        "rationale": "Changes decimal display formatting."
+      },
+      {
+        "doc_id": "csv_formula",
+        "grade": 0,
+        "rationale": "Imports or exports spreadsheet data and formulas as CSV."
+      },
+      {
+        "doc_id": "filters",
+        "grade": 0,
+        "rationale": "The general filters page describes how hidden rows behave for deletion and formatting. The copy task depends on whether copying preserves that selection, which the page leaves open."
+      },
+      {
+        "doc_id": "database_filter",
+        "grade": 0,
+        "rationale": "Applies or removes a filter without explaining how to copy a filtered selection."
+      },
+      {
+        "doc_id": "autofilter",
+        "grade": 0,
+        "rationale": "Sets or clears AutoFilter criteria without explaining copying."
+      },
+      {
+        "doc_id": "print_landscape",
+        "grade": 0,
+        "rationale": "Sets printed page orientation."
+      },
+      {
+        "doc_id": "cell_protect",
+        "grade": 0,
+        "rationale": "Sets cell protection."
+      },
+      {
+        "doc_id": "cell_unprotect",
+        "grade": 0,
+        "rationale": "Removes sheet or spreadsheet structure protection."
+      },
+      {
+        "doc_id": "datapilot_filtertable",
+        "grade": 0,
+        "rationale": "Filters pivot-table items without copying the visible rows."
+      }
+    ]
+  },
+  {
+    "query_id": "A04",
+    "labels": [
+      {
+        "doc_id": "cell_protect",
+        "grade": 0,
+        "rationale": "Configures cell and sheet protection."
+      },
+      {
+        "doc_id": "cellstyle_minusvalue",
+        "grade": 0,
+        "rationale": "Changes the color of negative values."
+      },
+      {
+        "doc_id": "print_title_row",
+        "grade": 0,
+        "rationale": "Sets rows or columns to repeat on printed pages."
+      },
+      {
+        "doc_id": "print_landscape",
+        "grade": 2,
+        "rationale": "Shows how to select Landscape in the Page tab of Format > Page Style."
+      },
+      {
+        "doc_id": "csv_formula",
+        "grade": 0,
+        "rationale": "Imports and exports CSV formulas and values."
+      },
+      {
+        "doc_id": "printranges",
+        "grade": 0,
+        "rationale": "Sets the printable range and adjusts page breaks."
+      },
+      {
+        "doc_id": "datapilot",
+        "grade": 0,
+        "rationale": "Introduces pivot tables."
+      },
+      {
+        "doc_id": "cellcopy",
+        "grade": 0,
+        "rationale": "Covers copying visible cells."
+      },
+      {
+        "doc_id": "print_exact",
+        "grade": 0,
+        "rationale": "Adjusts pagination through page-break preview."
+      }
+    ]
+  },
+  {
+    "query_id": "A05",
+    "labels": [
+      {
+        "doc_id": "format_value",
+        "grade": 1,
+        "rationale": "Confirms that display rounding preserves the underlying precision but offers no way to change what calculations use."
+      },
+      {
+        "doc_id": "calc_timevalues",
+        "grade": 0,
+        "rationale": "Calculates time differences without rounding."
+      },
+      {
+        "doc_id": "csv_formula",
+        "grade": 0,
+        "rationale": "Selects formulas or their existing results for CSV import and export."
+      },
+      {
+        "doc_id": "rounding_numbers",
+        "grade": 2,
+        "rationale": "Explains setting two decimal places and enabling Precision as shown so subsequent calculations use displayed precision."
+      },
+      {
+        "doc_id": "format_value_userdef",
+        "grade": 0,
+        "rationale": "Rounds the display through a custom number format."
+      },
+      {
+        "doc_id": "currency_format",
+        "grade": 0,
+        "rationale": "Configures currency symbols and separators."
+      },
+      {
+        "doc_id": "print_title_row",
+        "grade": 0,
+        "rationale": "Repeats title rows in print."
+      },
+      {
+        "doc_id": "calc_series",
+        "grade": 0,
+        "rationale": "Generates series across cells."
+      },
+      {
+        "doc_id": "formula_value",
+        "grade": 0,
+        "rationale": "Toggles formula and result display without changing calculation precision."
+      },
+      {
+        "doc_id": "calc_date",
+        "grade": 0,
+        "rationale": "Calculates and displays elapsed dates and times without rounding the result."
+      }
+    ]
+  },
+  {
+    "query_id": "A06",
+    "labels": [
+      {
+        "doc_id": "cell_unprotect",
+        "grade": 0,
+        "rationale": "Removes protection from the whole sheet rather than keeping formula cells protected."
+      },
+      {
+        "doc_id": "calc_series",
+        "grade": 0,
+        "rationale": "Fills adjacent cells with a series."
+      },
+      {
+        "doc_id": "csv_files",
+        "grade": 0,
+        "rationale": "Opens or saves CSV data."
+      },
+      {
+        "doc_id": "integer_leading_zero",
+        "grade": 0,
+        "rationale": "Preserves leading zeroes in entered numbers."
+      },
+      {
+        "doc_id": "formula_copy",
+        "grade": 0,
+        "rationale": "Copies formulas into other cells."
+      },
+      {
+        "doc_id": "csv_formula",
+        "grade": 0,
+        "rationale": "Imports and exports formulas and values in CSV."
+      },
+      {
+        "doc_id": "line_fix",
+        "grade": 0,
+        "rationale": "Freezes rows or columns while scrolling."
+      },
+      {
+        "doc_id": "cell_protect",
+        "grade": 2,
+        "rationale": "Explains clearing Protected for input cells and then enabling sheet protection to lock other cells."
+      }
+    ]
+  },
+  {
+    "query_id": "U01",
+    "labels": [
+      {
+        "doc_id": "calc_series",
+        "grade": 0,
+        "rationale": "Fills cells with a numerical or patterned series."
+      },
+      {
+        "doc_id": "validity",
+        "grade": 1,
+        "rationale": "Configures a macro on invalid input, but omits ongoing balance monitoring and sending email."
+      },
+      {
+        "doc_id": "database_define",
+        "grade": 0,
+        "rationale": "Defines data ranges for sorting, grouping, or searching."
+      },
+      {
+        "doc_id": "html_doc",
+        "grade": 0,
+        "rationale": "Opens or saves worksheets as HTML documents."
+      },
+      {
+        "doc_id": "cellstyle_by_formula",
+        "grade": 0,
+        "rationale": "Changes formatting based on a threshold, without a mechanism to execute an action."
+      },
+      {
+        "doc_id": "print_exact",
+        "grade": 0,
+        "rationale": "Adjusts the worksheet pagination and page breaks."
+      },
+      {
+        "doc_id": "cell_protect",
+        "grade": 0,
+        "rationale": "Controls editing and visibility through sheet protection."
+      },
+      {
+        "doc_id": "cellcopy",
+        "grade": 0,
+        "rationale": "Selects or copies visible cells after filtering or hiding rows."
+      },
+      {
+        "doc_id": "cellstyle_minusvalue",
+        "grade": 0,
+        "rationale": "Displays negative numbers in a different color."
+      }
+    ]
+  },
+  {
+    "query_id": "U02",
+    "labels": [
+      {
+        "doc_id": "consolidate",
+        "grade": 0,
+        "rationale": "Updates consolidated cell formulas from their sources, a different operation from refreshing a pivot table."
+      },
+      {
+        "doc_id": "dbase_files",
+        "grade": 0,
+        "rationale": "Imports or exports dBASE files."
+      },
+      {
+        "doc_id": "datapilot_updatetable",
+        "grade": 1,
+        "rationale": "Gives the explicit manual Refresh command, but no recurring schedule."
+      },
+      {
+        "doc_id": "datapilot_tipps",
+        "grade": 0,
+        "rationale": "Sets the output range and display options of a pivot table."
+      },
+      {
+        "doc_id": "datapilot",
+        "grade": 0,
+        "rationale": "Introduces pivot tables, without a refresh procedure."
+      },
+      {
+        "doc_id": "calc_timevalues",
+        "grade": 0,
+        "rationale": "Calculates time differences in formulas."
+      },
+      {
+        "doc_id": "calc_series",
+        "grade": 0,
+        "rationale": "Fills cells with a series, including time-based increments."
+      },
+      {
+        "doc_id": "datapilot_filtertable",
+        "grade": 0,
+        "rationale": "Filters the displayed pivot table data."
+      },
+      {
+        "doc_id": "datapilot_grouping",
+        "grade": 0,
+        "rationale": "Groups numeric or date values within a pivot table."
+      }
+    ]
+  },
+  {
+    "query_id": "U03",
+    "labels": [
+      {
+        "doc_id": "currency_format",
+        "grade": 0,
+        "rationale": "Formats currency values and separators."
+      },
+      {
+        "doc_id": "csv_files",
+        "grade": 1,
+        "rationale": "Shows how to enter the CSV import dialog and inspect its columns, but gives no invoice-key deduplication step."
+      },
+      {
+        "doc_id": "filters",
+        "grade": 0,
+        "rationale": "Filters existing worksheet rows without deduplicating data during import."
+      },
+      {
+        "doc_id": "csv_formula",
+        "grade": 1,
+        "rationale": "Shows how to open the CSV import dialog, but its special handling concerns formulas and their values."
+      },
+      {
+        "doc_id": "autofilter",
+        "grade": 0,
+        "rationale": "Hides rows that do not match a criterion after they are already in the sheet."
+      },
+      {
+        "doc_id": "print_title_row",
+        "grade": 0,
+        "rationale": "Repeats headers on each printed page."
+      },
+      {
+        "doc_id": "validity",
+        "grade": 0,
+        "rationale": "Validates entries in worksheet cells without a pre-import CSV procedure."
+      },
+      {
+        "doc_id": "calc_series",
+        "grade": 0,
+        "rationale": "Fills cells based on patterns or adjacent values."
+      },
+      {
+        "doc_id": "print_exact",
+        "grade": 0,
+        "rationale": "Controls pagination in a printed worksheet."
+      },
+      {
+        "doc_id": "database_filter",
+        "grade": 0,
+        "rationale": "Shows matching records in a range that already exists in the worksheet."
+      },
+      {
+        "doc_id": "consolidate",
+        "grade": 0,
+        "rationale": "Aggregates existing worksheet ranges rather than retaining one incoming CSV row per invoice."
+      }
+    ]
+  },
+  {
+    "query_id": "U04",
+    "labels": [
+      {
+        "doc_id": "html_doc",
+        "grade": 0,
+        "rationale": "Opens and saves worksheets as HTML."
+      },
+      {
+        "doc_id": "calc_series",
+        "grade": 0,
+        "rationale": "Fills worksheet cells in a patterned sequence."
+      },
+      {
+        "doc_id": "validity",
+        "grade": 0,
+        "rationale": "Constrains values entered into cells rather than granting editing permissions."
+      },
+      {
+        "doc_id": "database_filter",
+        "grade": 0,
+        "rationale": "Filters rows by value without modifying access."
+      },
+      {
+        "doc_id": "format_value_userdef",
+        "grade": 0,
+        "rationale": "Defines numeric display formats."
+      },
+      {
+        "doc_id": "cell_protect",
+        "grade": 1,
+        "rationale": "Combines selected editable cells with an optional sheet password, but does not assign credentials by user and range."
+      },
+      {
+        "doc_id": "cellcopy",
+        "grade": 0,
+        "rationale": "Limits selection or copying to visible cells."
+      },
+      {
+        "doc_id": "cell_unprotect",
+        "grade": 1,
+        "rationale": "Explains that the supplied password removes protection for the sheet, with no user-specific range procedure."
+      }
+    ]
+  },
+  {
+    "query_id": "U05",
+    "labels": [
+      {
+        "doc_id": "print_title_row",
+        "grade": 0,
+        "rationale": "Repeats selected headers on printed pages without expanding the print area."
+      },
+      {
+        "doc_id": "print_exact",
+        "grade": 0,
+        "rationale": "Controls where pages break and mentions adding a print area, without covering expansion to added rows."
+      },
+      {
+        "doc_id": "datapilot_tipps",
+        "grade": 0,
+        "rationale": "Chooses the destination range for pivot table output."
+      },
+      {
+        "doc_id": "printranges",
+        "grade": 1,
+        "rationale": "Shows how to add selected cells to a print area manually, without automatic expansion."
+      },
+      {
+        "doc_id": "cellcopy",
+        "grade": 0,
+        "rationale": "Explains copying only visible cells."
+      },
+      {
+        "doc_id": "consolidate",
+        "grade": 0,
+        "rationale": "Combines or links spreadsheet data ranges without changing print coverage."
+      },
+      {
+        "doc_id": "validity",
+        "grade": 0,
+        "rationale": "Validates newly entered cell data."
+      },
+      {
+        "doc_id": "database_filter",
+        "grade": 0,
+        "rationale": "Filters worksheet data ranges."
+      },
+      {
+        "doc_id": "line_fix",
+        "grade": 0,
+        "rationale": "Freezes headers for scrolling and mentions repeating them when printing."
+      }
+    ]
+  },
+  {
+    "query_id": "U06",
+    "labels": [
+      {
+        "doc_id": "consolidate",
+        "grade": 0,
+        "rationale": "Links formulas to worksheet ranges rather than fetching data from an authenticated web source."
+      },
+      {
+        "doc_id": "printranges",
+        "grade": 0,
+        "rationale": "Defines cells for printing or PDF export."
+      },
+      {
+        "doc_id": "csv_files",
+        "grade": 0,
+        "rationale": "Imports a CSV file by opening it, with no intranet connection or refresh setup."
+      },
+      {
+        "doc_id": "validity",
+        "grade": 0,
+        "rationale": "Validates worksheet entries."
+      },
+      {
+        "doc_id": "database_define",
+        "grade": 0,
+        "rationale": "Defines a range from worksheet data already in Calc."
+      },
+      {
+        "doc_id": "datapilot_updatetable",
+        "grade": 0,
+        "rationale": "Refreshes a pivot table from its existing source data."
+      },
+      {
+        "doc_id": "html_doc",
+        "grade": 0,
+        "rationale": "Opens an HTML document in Calc without a refreshable authenticated connection."
+      },
+      {
+        "doc_id": "print_landscape",
+        "grade": 0,
+        "rationale": "Sets worksheet printing to landscape."
+      },
+      {
+        "doc_id": "print_exact",
+        "grade": 0,
+        "rationale": "Sets the page breaks for a printout."
+      }
+    ]
+  }
+]

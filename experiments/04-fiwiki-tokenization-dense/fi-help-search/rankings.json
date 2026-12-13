@@ -1,0 +1,1178 @@
+[
+  {
+    "query_id": "E01",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "validity",
+          "score": 11.775647305541638
+        },
+        {
+          "doc_id": "cellcopy",
+          "score": 8.348000992238095
+        },
+        {
+          "doc_id": "currency_format",
+          "score": 7.973368371509201
+        },
+        {
+          "doc_id": "html_doc",
+          "score": 7.40591261928571
+        },
+        {
+          "doc_id": "autofilter",
+          "score": 6.342802095768435
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "validity",
+          "score": 0.891062
+        },
+        {
+          "doc_id": "calc_series",
+          "score": 0.8795
+        },
+        {
+          "doc_id": "calc_date",
+          "score": 0.8657
+        },
+        {
+          "doc_id": "database_define",
+          "score": 0.85672
+        },
+        {
+          "doc_id": "rounding_numbers",
+          "score": 0.854967
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "E02",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "autofilter",
+          "score": 12.30469084362129
+        },
+        {
+          "doc_id": "database_filter",
+          "score": 10.90898559039399
+        },
+        {
+          "doc_id": "filters",
+          "score": 10.663677746047096
+        },
+        {
+          "doc_id": "cellcopy",
+          "score": 8.461404294532839
+        },
+        {
+          "doc_id": "calc_series",
+          "score": 5.2843049886849585
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "database_filter",
+          "score": 0.890549
+        },
+        {
+          "doc_id": "autofilter",
+          "score": 0.88727
+        },
+        {
+          "doc_id": "filters",
+          "score": 0.876689
+        },
+        {
+          "doc_id": "calc_series",
+          "score": 0.869356
+        },
+        {
+          "doc_id": "datapilot_filtertable",
+          "score": 0.858123
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "E03",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "cellcopy",
+          "score": 10.217162424897154
+        },
+        {
+          "doc_id": "datapilot_filtertable",
+          "score": 7.796964568628525
+        },
+        {
+          "doc_id": "filters",
+          "score": 7.075241859849642
+        },
+        {
+          "doc_id": "datapilot_tipps",
+          "score": 6.862394922260718
+        },
+        {
+          "doc_id": "autofilter",
+          "score": 6.496025149335403
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "datapilot_grouping",
+          "score": 0.896328
+        },
+        {
+          "doc_id": "datapilot_tipps",
+          "score": 0.892288
+        },
+        {
+          "doc_id": "datapilot_filtertable",
+          "score": 0.884665
+        },
+        {
+          "doc_id": "datapilot",
+          "score": 0.880196
+        },
+        {
+          "doc_id": "autofilter",
+          "score": 0.85957
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "E04",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "printranges",
+          "score": 11.32899923640609
+        },
+        {
+          "doc_id": "cellcopy",
+          "score": 7.656400104378206
+        },
+        {
+          "doc_id": "print_exact",
+          "score": 7.390227637893528
+        },
+        {
+          "doc_id": "cell_protect",
+          "score": 6.681319059940068
+        },
+        {
+          "doc_id": "consolidate",
+          "score": 5.555434815593933
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "printranges",
+          "score": 0.8835
+        },
+        {
+          "doc_id": "database_define",
+          "score": 0.873976
+        },
+        {
+          "doc_id": "print_landscape",
+          "score": 0.872005
+        },
+        {
+          "doc_id": "calc_date",
+          "score": 0.863195
+        },
+        {
+          "doc_id": "print_title_row",
+          "score": 0.861449
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "E05",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "cellstyle_minusvalue",
+          "score": 5.220623631442835
+        },
+        {
+          "doc_id": "cellcopy",
+          "score": 2.846573836801193
+        },
+        {
+          "doc_id": "consolidate",
+          "score": 2.2111183235375047
+        },
+        {
+          "doc_id": "rounding_numbers",
+          "score": 0.21984297428954538
+        },
+        {
+          "doc_id": "validity",
+          "score": 0.2188605938692399
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "csv_files",
+          "score": 0.862599
+        },
+        {
+          "doc_id": "csv_formula",
+          "score": 0.850651
+        },
+        {
+          "doc_id": "filters",
+          "score": 0.819609
+        },
+        {
+          "doc_id": "calc_date",
+          "score": 0.819134
+        },
+        {
+          "doc_id": "validity",
+          "score": 0.818798
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "E06",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "currency_format",
+          "score": 9.387860551324344
+        },
+        {
+          "doc_id": "cellcopy",
+          "score": 7.230029425069716
+        },
+        {
+          "doc_id": "filters",
+          "score": 6.255170064800226
+        },
+        {
+          "doc_id": "autofilter",
+          "score": 5.35926050620769
+        },
+        {
+          "doc_id": "validity",
+          "score": 3.9562214268368794
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "currency_format",
+          "score": 0.890495
+        },
+        {
+          "doc_id": "format_value_userdef",
+          "score": 0.83747
+        },
+        {
+          "doc_id": "format_value",
+          "score": 0.835594
+        },
+        {
+          "doc_id": "cellstyle_minusvalue",
+          "score": 0.832914
+        },
+        {
+          "doc_id": "csv_formula",
+          "score": 0.832743
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "R01",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "line_fix",
+          "score": 6.3032781328011245
+        },
+        {
+          "doc_id": "dbase_files",
+          "score": 6.054914750455197
+        },
+        {
+          "doc_id": "print_title_row",
+          "score": 4.830222949029588
+        },
+        {
+          "doc_id": "consolidate",
+          "score": 4.603457525244297
+        },
+        {
+          "doc_id": "cellcopy",
+          "score": 4.4949046972802735
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "print_title_row",
+          "score": 0.845674
+        },
+        {
+          "doc_id": "consolidate",
+          "score": 0.844574
+        },
+        {
+          "doc_id": "row_height",
+          "score": 0.839715
+        },
+        {
+          "doc_id": "cellcopy",
+          "score": 0.830548
+        },
+        {
+          "doc_id": "datapilot_grouping",
+          "score": 0.829639
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "R02",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "integer_leading_zero",
+          "score": 11.53313693413943
+        },
+        {
+          "doc_id": "calc_series",
+          "score": 8.425877888399306
+        },
+        {
+          "doc_id": "text_numbers",
+          "score": 7.982212040353747
+        },
+        {
+          "doc_id": "cellstyle_minusvalue",
+          "score": 6.802429538361321
+        },
+        {
+          "doc_id": "currency_format",
+          "score": 6.232050807131884
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "cell_unprotect",
+          "score": 0.866271
+        },
+        {
+          "doc_id": "text_numbers",
+          "score": 0.864837
+        },
+        {
+          "doc_id": "integer_leading_zero",
+          "score": 0.859053
+        },
+        {
+          "doc_id": "calc_series",
+          "score": 0.852947
+        },
+        {
+          "doc_id": "validity",
+          "score": 0.851957
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "R03",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "validity",
+          "score": 10.26224540886251
+        },
+        {
+          "doc_id": "calc_series",
+          "score": 8.321407711376091
+        },
+        {
+          "doc_id": "dbase_files",
+          "score": 6.9097559614959625
+        },
+        {
+          "doc_id": "calc_date",
+          "score": 5.3866015149768325
+        },
+        {
+          "doc_id": "consolidate",
+          "score": 4.904438962679509
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "calc_date",
+          "score": 0.850417
+        },
+        {
+          "doc_id": "calc_series",
+          "score": 0.841634
+        },
+        {
+          "doc_id": "calc_timevalues",
+          "score": 0.840388
+        },
+        {
+          "doc_id": "validity",
+          "score": 0.834332
+        },
+        {
+          "doc_id": "print_landscape",
+          "score": 0.828442
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "R04",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "html_doc",
+          "score": 11.95893612807472
+        },
+        {
+          "doc_id": "validity",
+          "score": 9.2635319203154
+        },
+        {
+          "doc_id": "autofilter",
+          "score": 8.473985764840522
+        },
+        {
+          "doc_id": "print_landscape",
+          "score": 7.336120949318123
+        },
+        {
+          "doc_id": "print_title_row",
+          "score": 7.056086763192897
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "calc_date",
+          "score": 0.854254
+        },
+        {
+          "doc_id": "calc_series",
+          "score": 0.848247
+        },
+        {
+          "doc_id": "csv_formula",
+          "score": 0.84801
+        },
+        {
+          "doc_id": "consolidate",
+          "score": 0.844872
+        },
+        {
+          "doc_id": "autofilter",
+          "score": 0.841911
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "R05",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "integer_leading_zero",
+          "score": 7.732520587082117
+        },
+        {
+          "doc_id": "consolidate",
+          "score": 7.302405107073539
+        },
+        {
+          "doc_id": "formula_copy",
+          "score": 6.92498862243343
+        },
+        {
+          "doc_id": "datapilot_updatetable",
+          "score": 5.563227987167157
+        },
+        {
+          "doc_id": "cellstyle_by_formula",
+          "score": 5.01765143550087
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "calc_timevalues",
+          "score": 0.891291
+        },
+        {
+          "doc_id": "calc_date",
+          "score": 0.883847
+        },
+        {
+          "doc_id": "validity",
+          "score": 0.875531
+        },
+        {
+          "doc_id": "calc_series",
+          "score": 0.865935
+        },
+        {
+          "doc_id": "database_sort",
+          "score": 0.848722
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "R06",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "currency_format",
+          "score": 10.581254036952812
+        },
+        {
+          "doc_id": "consolidate",
+          "score": 8.821942732700816
+        },
+        {
+          "doc_id": "cell_protect",
+          "score": 8.411673398151688
+        },
+        {
+          "doc_id": "calc_series",
+          "score": 8.159244843390635
+        },
+        {
+          "doc_id": "cellstyle_by_formula",
+          "score": 7.816674157547467
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "consolidate",
+          "score": 0.87244
+        },
+        {
+          "doc_id": "calc_series",
+          "score": 0.871136
+        },
+        {
+          "doc_id": "text_numbers",
+          "score": 0.864781
+        },
+        {
+          "doc_id": "rounding_numbers",
+          "score": 0.860476
+        },
+        {
+          "doc_id": "database_filter",
+          "score": 0.859679
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "A01",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "print_landscape",
+          "score": 11.601755153150437
+        },
+        {
+          "doc_id": "print_exact",
+          "score": 10.676096875087172
+        },
+        {
+          "doc_id": "print_title_row",
+          "score": 8.681465421215542
+        },
+        {
+          "doc_id": "printranges",
+          "score": 6.195874889049885
+        },
+        {
+          "doc_id": "datapilot",
+          "score": 4.659249585892245
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "print_title_row",
+          "score": 0.898825
+        },
+        {
+          "doc_id": "print_landscape",
+          "score": 0.884362
+        },
+        {
+          "doc_id": "print_exact",
+          "score": 0.871551
+        },
+        {
+          "doc_id": "printranges",
+          "score": 0.86945
+        },
+        {
+          "doc_id": "consolidate",
+          "score": 0.866437
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "A02",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "validity",
+          "score": 10.265840567601886
+        },
+        {
+          "doc_id": "autofilter",
+          "score": 6.930835007015549
+        },
+        {
+          "doc_id": "calc_series",
+          "score": 6.577518639564792
+        },
+        {
+          "doc_id": "datapilot_grouping",
+          "score": 5.78098102197959
+        },
+        {
+          "doc_id": "cellstyle_by_formula",
+          "score": 5.080558880789271
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "datapilot_grouping",
+          "score": 0.882226
+        },
+        {
+          "doc_id": "datapilot_tipps",
+          "score": 0.868969
+        },
+        {
+          "doc_id": "validity",
+          "score": 0.868504
+        },
+        {
+          "doc_id": "formula_value",
+          "score": 0.866321
+        },
+        {
+          "doc_id": "datapilot_updatetable",
+          "score": 0.86501
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "A03",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "cellcopy",
+          "score": 14.760661494302703
+        },
+        {
+          "doc_id": "filters",
+          "score": 8.986544214228715
+        },
+        {
+          "doc_id": "cell_protect",
+          "score": 7.833840805422412
+        },
+        {
+          "doc_id": "format_value",
+          "score": 7.691168654476128
+        },
+        {
+          "doc_id": "autofilter",
+          "score": 5.56999911663094
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "csv_formula",
+          "score": 0.87471
+        },
+        {
+          "doc_id": "print_landscape",
+          "score": 0.87467
+        },
+        {
+          "doc_id": "cellcopy",
+          "score": 0.871754
+        },
+        {
+          "doc_id": "datapilot_filtertable",
+          "score": 0.869342
+        },
+        {
+          "doc_id": "cell_unprotect",
+          "score": 0.869236
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "A04",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "datapilot",
+          "score": 4.659249585892245
+        },
+        {
+          "doc_id": "cellstyle_minusvalue",
+          "score": 3.8586798561866726
+        },
+        {
+          "doc_id": "cellcopy",
+          "score": 2.846573836801193
+        },
+        {
+          "doc_id": "print_landscape",
+          "score": 2.8332509262955137
+        },
+        {
+          "doc_id": "cell_protect",
+          "score": 2.2869029236804046
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "print_landscape",
+          "score": 0.878383
+        },
+        {
+          "doc_id": "printranges",
+          "score": 0.86529
+        },
+        {
+          "doc_id": "print_exact",
+          "score": 0.864079
+        },
+        {
+          "doc_id": "print_title_row",
+          "score": 0.863348
+        },
+        {
+          "doc_id": "csv_formula",
+          "score": 0.852666
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "A05",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "currency_format",
+          "score": 8.6224605896629
+        },
+        {
+          "doc_id": "calc_timevalues",
+          "score": 8.139135265070768
+        },
+        {
+          "doc_id": "calc_date",
+          "score": 7.600895171293559
+        },
+        {
+          "doc_id": "formula_value",
+          "score": 6.7196713620158075
+        },
+        {
+          "doc_id": "print_title_row",
+          "score": 6.647596439706363
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "rounding_numbers",
+          "score": 0.879164
+        },
+        {
+          "doc_id": "formula_value",
+          "score": 0.861151
+        },
+        {
+          "doc_id": "calc_series",
+          "score": 0.859287
+        },
+        {
+          "doc_id": "calc_timevalues",
+          "score": 0.857566
+        },
+        {
+          "doc_id": "csv_formula",
+          "score": 0.850052
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "A06",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "cell_protect",
+          "score": 8.151540579813178
+        },
+        {
+          "doc_id": "csv_formula",
+          "score": 8.09941123319719
+        },
+        {
+          "doc_id": "csv_files",
+          "score": 7.273983811922061
+        },
+        {
+          "doc_id": "formula_copy",
+          "score": 6.978410323443926
+        },
+        {
+          "doc_id": "calc_series",
+          "score": 6.368019254532894
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "cell_protect",
+          "score": 0.871943
+        },
+        {
+          "doc_id": "cell_unprotect",
+          "score": 0.86636
+        },
+        {
+          "doc_id": "calc_series",
+          "score": 0.860787
+        },
+        {
+          "doc_id": "formula_copy",
+          "score": 0.860473
+        },
+        {
+          "doc_id": "integer_leading_zero",
+          "score": 0.856636
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "U01",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "calc_series",
+          "score": 8.369345937808413
+        },
+        {
+          "doc_id": "validity",
+          "score": 5.826976738526172
+        },
+        {
+          "doc_id": "print_exact",
+          "score": 5.454781084076164
+        },
+        {
+          "doc_id": "cellcopy",
+          "score": 4.289999091928194
+        },
+        {
+          "doc_id": "database_define",
+          "score": 3.895249762823015
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "calc_series",
+          "score": 0.864046
+        },
+        {
+          "doc_id": "cell_protect",
+          "score": 0.855503
+        },
+        {
+          "doc_id": "database_define",
+          "score": 0.855307
+        },
+        {
+          "doc_id": "validity",
+          "score": 0.854191
+        },
+        {
+          "doc_id": "html_doc",
+          "score": 0.848964
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "U02",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "consolidate",
+          "score": 7.660591396462408
+        },
+        {
+          "doc_id": "dbase_files",
+          "score": 5.860259401162556
+        },
+        {
+          "doc_id": "datapilot_updatetable",
+          "score": 5.563227987167157
+        },
+        {
+          "doc_id": "calc_series",
+          "score": 4.462236978413953
+        },
+        {
+          "doc_id": "calc_timevalues",
+          "score": 4.3471463154249745
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "datapilot_updatetable",
+          "score": 0.885621
+        },
+        {
+          "doc_id": "datapilot",
+          "score": 0.869038
+        },
+        {
+          "doc_id": "datapilot_filtertable",
+          "score": 0.86539
+        },
+        {
+          "doc_id": "datapilot_tipps",
+          "score": 0.863896
+        },
+        {
+          "doc_id": "datapilot_grouping",
+          "score": 0.859274
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "U03",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "currency_format",
+          "score": 10.011808943429294
+        },
+        {
+          "doc_id": "consolidate",
+          "score": 8.764202959111985
+        },
+        {
+          "doc_id": "autofilter",
+          "score": 8.239821661090504
+        },
+        {
+          "doc_id": "filters",
+          "score": 6.747340574300011
+        },
+        {
+          "doc_id": "validity",
+          "score": 6.461179787532219
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "csv_formula",
+          "score": 0.876254
+        },
+        {
+          "doc_id": "csv_files",
+          "score": 0.873114
+        },
+        {
+          "doc_id": "calc_series",
+          "score": 0.841658
+        },
+        {
+          "doc_id": "print_title_row",
+          "score": 0.836849
+        },
+        {
+          "doc_id": "print_exact",
+          "score": 0.83533
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "U04",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "cell_protect",
+          "score": 14.685075829254066
+        },
+        {
+          "doc_id": "cell_unprotect",
+          "score": 9.33912411113775
+        },
+        {
+          "doc_id": "html_doc",
+          "score": 8.26305542242608
+        },
+        {
+          "doc_id": "cellcopy",
+          "score": 7.758841741375499
+        },
+        {
+          "doc_id": "format_value_userdef",
+          "score": 7.241021334548306
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "cell_protect",
+          "score": 0.884476
+        },
+        {
+          "doc_id": "validity",
+          "score": 0.869888
+        },
+        {
+          "doc_id": "calc_series",
+          "score": 0.869686
+        },
+        {
+          "doc_id": "database_filter",
+          "score": 0.86393
+        },
+        {
+          "doc_id": "cell_unprotect",
+          "score": 0.862064
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "U05",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "printranges",
+          "score": 10.862530403300472
+        },
+        {
+          "doc_id": "print_exact",
+          "score": 8.368666023524018
+        },
+        {
+          "doc_id": "database_filter",
+          "score": 7.454477842130503
+        },
+        {
+          "doc_id": "validity",
+          "score": 6.627539078159732
+        },
+        {
+          "doc_id": "datapilot_tipps",
+          "score": 6.568975063992234
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "printranges",
+          "score": 0.876956
+        },
+        {
+          "doc_id": "print_title_row",
+          "score": 0.874413
+        },
+        {
+          "doc_id": "consolidate",
+          "score": 0.871924
+        },
+        {
+          "doc_id": "cellcopy",
+          "score": 0.864011
+        },
+        {
+          "doc_id": "line_fix",
+          "score": 0.859561
+        }
+      ]
+    }
+  },
+  {
+    "query_id": "U06",
+    "ranks": {
+      "expanded_bm25": [
+        {
+          "doc_id": "consolidate",
+          "score": 4.993453097902507
+        },
+        {
+          "doc_id": "datapilot_updatetable",
+          "score": 4.233986783544519
+        },
+        {
+          "doc_id": "print_landscape",
+          "score": 4.187282059967222
+        },
+        {
+          "doc_id": "print_exact",
+          "score": 3.4927077339164905
+        },
+        {
+          "doc_id": "validity",
+          "score": 3.032323976087519
+        }
+      ],
+      "e5": [
+        {
+          "doc_id": "print_exact",
+          "score": 0.858318
+        },
+        {
+          "doc_id": "html_doc",
+          "score": 0.853881
+        },
+        {
+          "doc_id": "print_landscape",
+          "score": 0.851829
+        },
+        {
+          "doc_id": "database_define",
+          "score": 0.84505
+        },
+        {
+          "doc_id": "printranges",
+          "score": 0.842028
+        }
+      ]
+    }
+  }
+]
