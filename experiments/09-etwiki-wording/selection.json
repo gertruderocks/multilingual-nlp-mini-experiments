@@ -1,0 +1,146 @@
+{
+  "pilot": [
+    {
+      "title": "Grimm",
+      "intent": "Find an overview of makeup used to give an actor a character's appearance.",
+      "frame": "näitleja {term}",
+      "sense_note": "The actor context narrows the general makeup terms to performance. Grimm can include specialized techniques.",
+      "forms": {
+        "reference": {"word": "jumestus", "gloss": "makeup"},
+        "english": {"word": "meik", "gloss": "makeup", "source_word": "make-up", "source": "https://arhiiv.eki.ee/dict/vsl/index.cgi?Q=meik"},
+        "russian": {"word": "grimm", "gloss": "stage or screen makeup", "source_word": "грим", "source": "https://sonaveeb.ee/search/unif/est/eki/grimm/1/est"}
+      }
+    },
+    {
+      "title": "Jõuk",
+      "intent": "Find an overview of a gang whose members act together.",
+      "frame": "kuritegelik {term}",
+      "sense_note": "Kuritegelik means criminal. The adjective narrows kamp and gäng to the gang sense.",
+      "forms": {
+        "reference": {"word": "jõuk", "gloss": "gang"},
+        "english": {"word": "gäng", "gloss": "gang (informal)", "source_word": "gang", "source": "https://arhiiv.eki.ee/dict/vsl/index.cgi?Q=l%C3%A4ng"},
+        "russian": {"word": "kamp", "gloss": "group or gang", "source_word": "компания", "source_gloss": "company or group", "source": "https://arhiiv.eki.ee/dict/ety/index.cgi?Q=kamp"}
+      }
+    },
+    {
+      "title": "Booking.com",
+      "intent": "Find out whether Booking.com can be used to reserve a hotel room.",
+      "frame": "kas Booking.com-is saab hotellituba {term}",
+      "sense_note": "The article describes the reservation service. All three queries retain the service name.",
+      "forms": {
+        "reference": {"word": "reserveerida", "gloss": "to reserve"},
+        "english": {"word": "bukkida", "gloss": "to book (colloquial)", "lemma": "bukkima", "source_word": "book up", "source": "https://keeleabi.eki.ee/pdf/ks5_171.pdf"},
+        "russian": {"word": "broneerida", "gloss": "to reserve", "lemma": "broneerima", "source_word": "бронировать", "source_gloss": "to book or reserve", "source": "https://keeleabi.eki.ee/pdf/ks5_171.pdf"}
+      }
+    }
+  ],
+  "extension": [
+    {
+      "title": "Ajaveeb",
+      "intent": "Find an explanation of a blog.",
+      "frame": "{term}",
+      "forms": {
+        "reference": {"word": "ajaveeb", "gloss": "blog"},
+        "english": {"word": "blogi", "gloss": "blog", "source_word": "blog", "source": "https://arhiiv.eki.ee/dict/vsl/index.cgi?Q=blogi"}
+      }
+    },
+    {
+      "title": "E-kiri",
+      "intent": "Find an explanation of an email message.",
+      "frame": "saadetud {term}",
+      "sense_note": "Saadetud means sent and narrows the intended sense of meil to an email message.",
+      "forms": {
+        "reference": {"word": "e-kiri", "gloss": "email message"},
+        "english": {"word": "meil", "gloss": "email message", "source_word": "e-mail", "source": "https://www.etera.ee/api/oai2/download/72726.pdf#page=23"}
+      }
+    },
+    {
+      "title": "Sülearvuti",
+      "intent": "Find an explanation of a laptop computer.",
+      "frame": "{term}",
+      "forms": {
+        "reference": {"word": "sülearvuti", "gloss": "laptop"},
+        "english": {"word": "läptop", "gloss": "laptop (colloquial)", "source_word": "laptop", "source": "https://sonaveeb.ee/search/unif/est/eki/laptop/1/est"}
+      }
+    },
+    {
+      "title": "Piksel",
+      "intent": "Find a definition of a pixel.",
+      "frame": "{term}",
+      "forms": {
+        "reference": {"word": "pildipunkt", "gloss": "pixel"},
+        "english": {"word": "piksel", "gloss": "pixel", "source_word": "pixel", "source": "https://eki.ee/teatmik/sulandsonad/"}
+      }
+    },
+    {
+      "title": "Veebiseminar",
+      "intent": "Find an explanation of a webinar.",
+      "frame": "{term}",
+      "forms": {
+        "reference": {"word": "veebiseminar", "gloss": "webinar"},
+        "english": {"word": "vebinar", "gloss": "webinar", "source_word": "webinar", "source": "https://eki.ee/teatmik/sulandsonad/"}
+      }
+    },
+    {
+      "title": "Vangla",
+      "intent": "Find an explanation of a prison as an institution.",
+      "frame": "{term}",
+      "forms": {
+        "reference": {"word": "vangla", "gloss": "prison"},
+        "russian": {"word": "türm", "gloss": "prison (informal)", "source_word": "тюрьма", "source_gloss": "prison", "source": "https://arhiiv.eki.ee/dict/ety/index.cgi?Q=t%C3%BCrm"}
+      }
+    },
+    {
+      "title": "Tuletorn",
+      "intent": "Find an explanation of a lighthouse.",
+      "frame": "{term}",
+      "forms": {
+        "reference": {"word": "tuletorn", "gloss": "lighthouse"},
+        "russian": {"word": "majakas", "gloss": "lighthouse or beacon", "source_word": "маяк", "source_gloss": "lighthouse or beacon", "source": "https://arhiiv.eki.ee/dict/ety/index.cgi?Q=majakas"}
+      }
+    },
+    {
+      "title": "Munder",
+      "intent": "Find an explanation of a military uniform.",
+      "frame": "sõjaväe {term}",
+      "forms": {
+        "reference": {"word": "vormiriietus", "gloss": "uniform"},
+        "russian": {"word": "munder", "gloss": "uniform", "source_word": "мундир", "source_gloss": "uniform", "source": "https://arhiiv.eki.ee/dict/ety/index.cgi?Q=munder"}
+      }
+    },
+    {
+      "title": "Ranits",
+      "intent": "Find a description of a rigid school bag carried on the back.",
+      "frame": "jäik {term}",
+      "forms": {
+        "reference": {"word": "koolikott", "gloss": "school bag"},
+        "russian": {"word": "ranits", "gloss": "rigid school backpack", "source_word": "ранец", "source_gloss": "satchel or knapsack", "source": "https://arhiiv.eki.ee/dict/ety/index.cgi?Q=koolivorm"}
+      }
+    },
+    {
+      "title": "Sinel",
+      "intent": "Find a description of a uniform greatcoat with a strap across the back.",
+      "frame": "põõnaga {term}",
+      "forms": {
+        "reference": {"word": "vormimantel", "gloss": "uniform coat"},
+        "russian": {"word": "sinel", "gloss": "military greatcoat", "source_word": "шинель", "source_gloss": "greatcoat", "source": "https://arhiiv.eki.ee/dict/ety/index.cgi?Q=sinel"}
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "words": ["kampsun", "pullover", "sviiter"],
+      "reason": "Published accounts differ on the route by which sviiter entered Estonian.",
+      "sources": ["https://doi.org/10.3176/hum.soc.sci.1956.2.03", "https://www.etera.ee/api/oai2/download/10498.pdf#page=174"]
+    },
+    {
+      "words": ["jutustus", "stoori", "pajatus"],
+      "reason": "The article Jutustus describes a specific literary genre. The alternatives describe a wider range of stories."
+    },
+    {
+      "words": ["sihtnumber", "postiindeks"],
+      "reason": "The borrowing evidence concerns a translation from Russian. The extension uses borrowed word forms.",
+      "sources": ["https://arhiiv.eki.ee/dict/ametnik/index.cgi?Q=postiindeks"]
+    }
+  ]
+}

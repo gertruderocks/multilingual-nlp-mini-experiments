@@ -1,0 +1,555 @@
+{
+  "snapshot": {
+    "date": "20261201",
+    "index_sha256": "606210b468f668ab6946e72cf813043c86e4a1fddbf100a66885703815c0dd04",
+    "xml_sha1": "e5e1718c2800888d98c9a84e5c00dd6b056a8e85"
+  },
+  "method": {
+    "name": "exact_word_bm25",
+    "k1": 1.2,
+    "b": 0.75,
+    "top_k": 10
+  },
+  "cohorts": {
+    "pilot": {
+      "indexed_leads": 102,
+      "added_documents": [
+        {
+          "page_id": 224559,
+          "revision_id": 7216624,
+          "title": "Grimm",
+          "offset": 111829341,
+          "lead_sha256": "4d30780ea4063d8521143f2d004c003dccd1f1acd24d0deb0d187f56fa1f785f",
+          "source": "exp09_target"
+        },
+        {
+          "page_id": 406573,
+          "revision_id": 4211942,
+          "title": "Jõuk",
+          "offset": 187427608,
+          "lead_sha256": "d582ddad85e69b664de6875def602d3a9941c6d6ce49c6a96377302fbf1a3669",
+          "source": "exp09_target"
+        },
+        {
+          "page_id": 519027,
+          "revision_id": 6481389,
+          "title": "Booking.com",
+          "offset": 236579104,
+          "lead_sha256": "0bb887a278a31e98b4095cec8b89ab895988d5187162fe3a45c5e7e35a8592a5",
+          "source": "exp09_target"
+        }
+      ],
+      "targets": [
+        {
+          "title": "Grimm",
+          "intent": "Find an overview of makeup used to give an actor a character's appearance.",
+          "frame": "näitleja {term}",
+          "sense_note": "The actor context narrows the general makeup terms to performance. Grimm can include specialized techniques.",
+          "forms": {
+            "reference": {
+              "word": "jumestus",
+              "gloss": "makeup"
+            },
+            "english": {
+              "word": "meik",
+              "gloss": "makeup",
+              "source_word": "make-up",
+              "source": "https://arhiiv.eki.ee/dict/vsl/index.cgi?Q=meik"
+            },
+            "russian": {
+              "word": "grimm",
+              "gloss": "stage or screen makeup",
+              "source_word": "грим",
+              "source": "https://sonaveeb.ee/search/unif/est/eki/grimm/1/est"
+            }
+          },
+          "page_id": 224559,
+          "revision_id": 7216624
+        },
+        {
+          "title": "Jõuk",
+          "intent": "Find an overview of a gang whose members act together.",
+          "frame": "kuritegelik {term}",
+          "sense_note": "Kuritegelik means criminal. The adjective narrows kamp and gäng to the gang sense.",
+          "forms": {
+            "reference": {
+              "word": "jõuk",
+              "gloss": "gang"
+            },
+            "english": {
+              "word": "gäng",
+              "gloss": "gang (informal)",
+              "source_word": "gang",
+              "source": "https://arhiiv.eki.ee/dict/vsl/index.cgi?Q=l%C3%A4ng"
+            },
+            "russian": {
+              "word": "kamp",
+              "gloss": "group or gang",
+              "source_word": "компания",
+              "source_gloss": "company or group",
+              "source": "https://arhiiv.eki.ee/dict/ety/index.cgi?Q=kamp"
+            }
+          },
+          "page_id": 406573,
+          "revision_id": 4211942
+        },
+        {
+          "title": "Booking.com",
+          "intent": "Find out whether Booking.com can be used to reserve a hotel room.",
+          "frame": "kas Booking.com-is saab hotellituba {term}",
+          "sense_note": "The article describes the reservation service. All three queries retain the service name.",
+          "forms": {
+            "reference": {
+              "word": "reserveerida",
+              "gloss": "to reserve"
+            },
+            "english": {
+              "word": "bukkida",
+              "gloss": "to book (colloquial)",
+              "lemma": "bukkima",
+              "source_word": "book up",
+              "source": "https://keeleabi.eki.ee/pdf/ks5_171.pdf"
+            },
+            "russian": {
+              "word": "broneerida",
+              "gloss": "to reserve",
+              "lemma": "broneerima",
+              "source_word": "бронировать",
+              "source_gloss": "to book or reserve",
+              "source": "https://keeleabi.eki.ee/pdf/ks5_171.pdf"
+            }
+          },
+          "page_id": 519027,
+          "revision_id": 6481389
+        }
+      ]
+    },
+    "extension": {
+      "indexed_leads": 125,
+      "added_documents": [
+        {
+          "page_id": 521,
+          "revision_id": 7246262,
+          "title": "Internet",
+          "offset": 1438958,
+          "lead_sha256": "243f8036be6979be6185370e4a242978ef2955d1c5497bcb8e990d077fa79f8e",
+          "source": "linked_lead",
+          "linked_from": "Ajaveeb"
+        },
+        {
+          "page_id": 4759,
+          "revision_id": 7147420,
+          "title": "Tuletorn",
+          "offset": 6066031,
+          "lead_sha256": "ef615117be97a03e98449ec9b79c9542def6baeab8756b7e1a4c5c6f443f3b24",
+          "source": "exp09_target"
+        },
+        {
+          "page_id": 6663,
+          "revision_id": 7162861,
+          "title": "Tarkvara",
+          "offset": 8659982,
+          "lead_sha256": "6211c6ae8f9980765f2c6814321753d0748f300d40b234db34d2faa68d432200",
+          "source": "linked_lead",
+          "linked_from": "E-kiri"
+        },
+        {
+          "page_id": 7841,
+          "revision_id": 7270257,
+          "title": "Orienteerumine",
+          "offset": 9862503,
+          "lead_sha256": "43dc957fd06c2e7bcb70af98d5567715779c773ae5d339f1cbdfd864f20b5fe1",
+          "source": "linked_lead",
+          "linked_from": "Tuletorn"
+        },
+        {
+          "page_id": 9598,
+          "revision_id": 7154987,
+          "title": "Arvuti",
+          "offset": 11481258,
+          "lead_sha256": "c3c664347671487e1dde27794954028f0b0feb43d102ac495f3851159020026b",
+          "source": "linked_lead",
+          "linked_from": "Sülearvuti"
+        },
+        {
+          "page_id": 15068,
+          "revision_id": 6905201,
+          "title": "Seminar",
+          "offset": 15598996,
+          "lead_sha256": "16623bb9fbf6e0ec4d804b59e8182e92546d561224d804b7dd6be2dcc1375e6e",
+          "source": "linked_lead",
+          "linked_from": "Veebiseminar"
+        },
+        {
+          "page_id": 21054,
+          "revision_id": 6606857,
+          "title": "Ajaveeb",
+          "offset": 19544801,
+          "lead_sha256": "453fc0d19150c7b71e2a9aac22e62f0034f951fc3a35c28fe6a0a6fdb85667b3",
+          "source": "exp09_target"
+        },
+        {
+          "page_id": 24257,
+          "revision_id": 7142794,
+          "title": "Veeb",
+          "offset": 21488409,
+          "lead_sha256": "5f4dd6da2babfebd9f15594c7e263e1266ae24cef675ff05df8583802f8cc846",
+          "source": "linked_lead",
+          "linked_from": "Veebiseminar"
+        },
+        {
+          "page_id": 36899,
+          "revision_id": 5818564,
+          "title": "Vangla",
+          "offset": 29353957,
+          "lead_sha256": "96e1d0e84a5b3d33f2821c198dd810ad1373f3281b003e560aafaad0a7b7fa44",
+          "source": "exp09_target"
+        },
+        {
+          "page_id": 44455,
+          "revision_id": 6000690,
+          "title": "Pilt",
+          "offset": 33789153,
+          "lead_sha256": "7e44bb4d0e78af2cad615b1b9f93e1716b064948c5fd8f88b64da2610e763bf7",
+          "source": "linked_lead",
+          "linked_from": "Piksel"
+        },
+        {
+          "page_id": 55134,
+          "revision_id": 6514253,
+          "title": "E-kiri",
+          "offset": 38795348,
+          "lead_sha256": "858b8d309252ccdd8d276fb42b4aeffc6e142dc4271f92a11395c2cfd85d0547",
+          "source": "exp09_target"
+        },
+        {
+          "page_id": 58033,
+          "revision_id": 6498075,
+          "title": "Maatriks",
+          "offset": 39863941,
+          "lead_sha256": "7494a40fb7c95f05a0367c9bdd82e87b22b3a03c221caed1736c5ca22e015d9d",
+          "source": "linked_lead",
+          "linked_from": "Piksel"
+        },
+        {
+          "page_id": 58047,
+          "revision_id": 6703942,
+          "title": "Kinnipidamiskoht",
+          "offset": 39863941,
+          "lead_sha256": "895017676011babb5519c5963042d7ded6db3d47abab5b1723d7c4559cac9a0e",
+          "source": "linked_lead",
+          "linked_from": "Vangla"
+        },
+        {
+          "page_id": 129571,
+          "revision_id": 7201243,
+          "title": "Sülearvuti",
+          "offset": 72515426,
+          "lead_sha256": "421339f2f297daf71a3a2a5c5d003170025fb23c15aa40202a30ff0d40af2211",
+          "source": "exp09_target"
+        },
+        {
+          "page_id": 164959,
+          "revision_id": 7205394,
+          "title": "Veebileht",
+          "offset": 87688068,
+          "lead_sha256": "eac49ee47beca45d9434a5e9894c11de069063861232eca94134a44a25fbe82f",
+          "source": "linked_lead",
+          "linked_from": "Ajaveeb"
+        },
+        {
+          "page_id": 193112,
+          "revision_id": 7176202,
+          "title": "Torn",
+          "offset": 99120029,
+          "lead_sha256": "1e09c77b3fd062e53e02765b2780c21c7bdcd4a08428013c73e9a5314c62118e",
+          "source": "linked_lead",
+          "linked_from": "Tuletorn"
+        },
+        {
+          "page_id": 227801,
+          "revision_id": 7030600,
+          "title": "Piksel",
+          "offset": 113070765,
+          "lead_sha256": "716bba1186d5976d54632cee47a130548b35056512b953359f68b8dc9ea0e031",
+          "source": "exp09_target"
+        },
+        {
+          "page_id": 228527,
+          "revision_id": 7139789,
+          "title": "Kõnekeel",
+          "offset": 113270310,
+          "lead_sha256": "478e60a0dc2f5de5291a50a349fdf31181176bce7f1e45f9cc908d3621281919",
+          "source": "linked_lead",
+          "linked_from": "E-kiri"
+        },
+        {
+          "page_id": 230718,
+          "revision_id": 6009730,
+          "title": "Mantel",
+          "offset": 114209926,
+          "lead_sha256": "5dd8687d35a46de06fb126c495bf98a1135a5ebbee76f0ded9412f0eb7305807",
+          "source": "linked_lead",
+          "linked_from": "Sinel"
+        },
+        {
+          "page_id": 259393,
+          "revision_id": 6715439,
+          "title": "Lauaarvuti",
+          "offset": 126323857,
+          "lead_sha256": "71e935d0eba5610eff5b572a4402a03823ccacd87827ba3994de9355d71e76c0",
+          "source": "linked_lead",
+          "linked_from": "Sülearvuti"
+        },
+        {
+          "page_id": 310925,
+          "revision_id": 6166599,
+          "title": "Munder",
+          "offset": 148816161,
+          "lead_sha256": "36ae6ba9c48d182de3d94d6136dd6e7e2f37934b750ff155140c97b324007ced",
+          "source": "exp09_target"
+        },
+        {
+          "page_id": 349676,
+          "revision_id": 6552073,
+          "title": "Ranits",
+          "offset": 162625234,
+          "lead_sha256": "fd479f357338f95a56d2a5202fa4b36cb7b0f70e27ae5e5a47cd77d8760156ce",
+          "source": "exp09_target"
+        },
+        {
+          "page_id": 371587,
+          "revision_id": 7109846,
+          "title": "Sõjaväelane",
+          "offset": 172396276,
+          "lead_sha256": "ab6788e41ba9cc7f1337c408180abc3393ace7233774d09f2628819bc0814bee",
+          "source": "linked_lead",
+          "linked_from": "Sinel"
+        },
+        {
+          "page_id": 552841,
+          "revision_id": 6388153,
+          "title": "Veebiseminar",
+          "offset": 250502737,
+          "lead_sha256": "aa0e84b646ca3bd6dd33ded33cda95292e1e3fb0f0b7da126604b7e0399194ae",
+          "source": "exp09_target"
+        },
+        {
+          "page_id": 594194,
+          "revision_id": 7200231,
+          "title": "Guantánamo lahe vangilaager",
+          "offset": 269508867,
+          "lead_sha256": "677dff1c7f5d12e41ae6b879073d7fab577c1955c2593e193d83cf23b745c09d",
+          "source": "linked_lead",
+          "linked_from": "Vangla"
+        },
+        {
+          "page_id": 679689,
+          "revision_id": 6740469,
+          "title": "Sinel",
+          "offset": 312847544,
+          "lead_sha256": "38fa7570a2cfd2425403333151e09eda8c23670d32df648922692771244ebeb8",
+          "source": "exp09_target"
+        }
+      ],
+      "targets": [
+        {
+          "title": "Ajaveeb",
+          "intent": "Find an explanation of a blog.",
+          "frame": "{term}",
+          "forms": {
+            "reference": {
+              "word": "ajaveeb",
+              "gloss": "blog"
+            },
+            "english": {
+              "word": "blogi",
+              "gloss": "blog",
+              "source_word": "blog",
+              "source": "https://arhiiv.eki.ee/dict/vsl/index.cgi?Q=blogi"
+            }
+          },
+          "page_id": 21054,
+          "revision_id": 6606857
+        },
+        {
+          "title": "E-kiri",
+          "intent": "Find an explanation of an email message.",
+          "frame": "saadetud {term}",
+          "sense_note": "Saadetud means sent and narrows the intended sense of meil to an email message.",
+          "forms": {
+            "reference": {
+              "word": "e-kiri",
+              "gloss": "email message"
+            },
+            "english": {
+              "word": "meil",
+              "gloss": "email message",
+              "source_word": "e-mail",
+              "source": "https://www.etera.ee/api/oai2/download/72726.pdf#page=23"
+            }
+          },
+          "page_id": 55134,
+          "revision_id": 6514253
+        },
+        {
+          "title": "Sülearvuti",
+          "intent": "Find an explanation of a laptop computer.",
+          "frame": "{term}",
+          "forms": {
+            "reference": {
+              "word": "sülearvuti",
+              "gloss": "laptop"
+            },
+            "english": {
+              "word": "läptop",
+              "gloss": "laptop (colloquial)",
+              "source_word": "laptop",
+              "source": "https://sonaveeb.ee/search/unif/est/eki/laptop/1/est"
+            }
+          },
+          "page_id": 129571,
+          "revision_id": 7201243
+        },
+        {
+          "title": "Piksel",
+          "intent": "Find a definition of a pixel.",
+          "frame": "{term}",
+          "forms": {
+            "reference": {
+              "word": "pildipunkt",
+              "gloss": "pixel"
+            },
+            "english": {
+              "word": "piksel",
+              "gloss": "pixel",
+              "source_word": "pixel",
+              "source": "https://eki.ee/teatmik/sulandsonad/"
+            }
+          },
+          "page_id": 227801,
+          "revision_id": 7030600
+        },
+        {
+          "title": "Veebiseminar",
+          "intent": "Find an explanation of a webinar.",
+          "frame": "{term}",
+          "forms": {
+            "reference": {
+              "word": "veebiseminar",
+              "gloss": "webinar"
+            },
+            "english": {
+              "word": "vebinar",
+              "gloss": "webinar",
+              "source_word": "webinar",
+              "source": "https://eki.ee/teatmik/sulandsonad/"
+            }
+          },
+          "page_id": 552841,
+          "revision_id": 6388153
+        },
+        {
+          "title": "Vangla",
+          "intent": "Find an explanation of a prison as an institution.",
+          "frame": "{term}",
+          "forms": {
+            "reference": {
+              "word": "vangla",
+              "gloss": "prison"
+            },
+            "russian": {
+              "word": "türm",
+              "gloss": "prison (informal)",
+              "source_word": "тюрьма",
+              "source_gloss": "prison",
+              "source": "https://arhiiv.eki.ee/dict/ety/index.cgi?Q=t%C3%BCrm"
+            }
+          },
+          "page_id": 36899,
+          "revision_id": 5818564
+        },
+        {
+          "title": "Tuletorn",
+          "intent": "Find an explanation of a lighthouse.",
+          "frame": "{term}",
+          "forms": {
+            "reference": {
+              "word": "tuletorn",
+              "gloss": "lighthouse"
+            },
+            "russian": {
+              "word": "majakas",
+              "gloss": "lighthouse or beacon",
+              "source_word": "маяк",
+              "source_gloss": "lighthouse or beacon",
+              "source": "https://arhiiv.eki.ee/dict/ety/index.cgi?Q=majakas"
+            }
+          },
+          "page_id": 4759,
+          "revision_id": 7147420
+        },
+        {
+          "title": "Munder",
+          "intent": "Find an explanation of a military uniform.",
+          "frame": "sõjaväe {term}",
+          "forms": {
+            "reference": {
+              "word": "vormiriietus",
+              "gloss": "uniform"
+            },
+            "russian": {
+              "word": "munder",
+              "gloss": "uniform",
+              "source_word": "мундир",
+              "source_gloss": "uniform",
+              "source": "https://arhiiv.eki.ee/dict/ety/index.cgi?Q=munder"
+            }
+          },
+          "page_id": 310925,
+          "revision_id": 6166599
+        },
+        {
+          "title": "Ranits",
+          "intent": "Find a description of a rigid school bag carried on the back.",
+          "frame": "jäik {term}",
+          "forms": {
+            "reference": {
+              "word": "koolikott",
+              "gloss": "school bag"
+            },
+            "russian": {
+              "word": "ranits",
+              "gloss": "rigid school backpack",
+              "source_word": "ранец",
+              "source_gloss": "satchel or knapsack",
+              "source": "https://arhiiv.eki.ee/dict/ety/index.cgi?Q=koolivorm"
+            }
+          },
+          "page_id": 349676,
+          "revision_id": 6552073
+        },
+        {
+          "title": "Sinel",
+          "intent": "Find a description of a uniform greatcoat with a strap across the back.",
+          "frame": "põõnaga {term}",
+          "forms": {
+            "reference": {
+              "word": "vormimantel",
+              "gloss": "uniform coat"
+            },
+            "russian": {
+              "word": "sinel",
+              "gloss": "military greatcoat",
+              "source_word": "шинель",
+              "source_gloss": "greatcoat",
+              "source": "https://arhiiv.eki.ee/dict/ety/index.cgi?Q=sinel"
+            }
+          },
+          "page_id": 679689,
+          "revision_id": 6740469
+        }
+      ]
+    }
+  }
+}
