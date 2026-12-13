@@ -4,7 +4,7 @@ I checked whether an exact-word search could find the same article when a reader
 
 ## How I tested wording changes
 
-I used Estonian queries and Estonian Wikipedia articles throughout. English and Russian identify the documented sources of the borrowed words. For each intent, I fixed the intended article, the surrounding query words, and the search settings. I used a reference wording and either one or two alternate words that fit the same intent. The source form shown for each alternative is the borrowing step documented by the cited source. A reference term can also have a borrowing history. [Case selection, glosses, and evidence](selection.json)
+I used Estonian queries and Estonian Wikipedia articles throughout. English and Russian identify the documented sources of the borrowed words. For each intent, I fixed the intended article, the surrounding query words, and the search settings. I used a reference wording and either one or two alternate words that fit the same intent. The tables show the source forms identified by the cited references. A reference term can also have a borrowing history. [Case selection, glosses, and evidence](selection.json)
 
 I ran three intents in the pilot and added ten distinct intents in the extension. A new intent tests another target and vocabulary gap. More phrasings of a pilot intent would still share the same target. The extension uses pairs so each new intent needs just one documented alternative that fits the context. I froze the paired queries and intended page revisions before scoring. [Protocol](PROTOCOL.md) · [Frozen fixture](fixture.json)
 
@@ -26,6 +26,8 @@ The index lacked *meik* and *gäng*. For the makeup query, *näitleja* (“actor
 
 The reference phrasing put all ten intended pages first. Seven alternate phrasings kept that rank, and three returned zero results. The three missing words were *läptop*, *vebinar*, and *türm*. The table gives the full Estonian queries, their English gloss, and the documented source of the word that changed. [Saved extension results](results.json)
 
+Fifteen of the 20 extension queries matched just one article opening. Two matched multiple openings, and three matched none. The test mainly shows whether the intended article enters the results.
+
 | English gloss in context | Estonian reference → alternative | Intended page rank | Documented source |
 | --- | --- | --- | --- |
 | blog | *ajaveeb* → *blogi* | 1 → 1 | English [*blog*](https://arhiiv.eki.ee/dict/vsl/index.cgi?Q=blogi) |
@@ -33,17 +35,17 @@ The reference phrasing put all ten intended pages first. Seven alternate phrasin
 | laptop | *sülearvuti* → *läptop* | 1 → unranked | English [*laptop*](https://sonaveeb.ee/search/unif/est/eki/laptop/1/est) |
 | pixel | *pildipunkt* → *piksel* | 1 → 1 | English [*pixel*](https://eki.ee/teatmik/sulandsonad/) |
 | webinar | *veebiseminar* → *vebinar* | 1 → unranked | English [*webinar*](https://eki.ee/teatmik/sulandsonad/) |
-| prison | *vangla* → *türm* | 1 → unranked | Russian [*тюрьма*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=t%C3%BCrm), “prison” |
+| prison | *vangla* → *türm* | 1 → unranked | Russian [*тюрьма*](https://sonaveeb.ee/search/unif/est/eki/t%C3%BCrm/1/est), “prison” |
 | lighthouse | *tuletorn* → *majakas* | 1 → 1 | Russian [*маяк*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=majakas), “lighthouse or beacon” |
 | military uniform | *sõjaväe vormiriietus* → *sõjaväe munder* | 1 → 1 | Russian [*мундир*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=munder), “uniform” |
 | rigid school backpack | *jäik koolikott* → *jäik ranits* | 1 → 1 | Russian [*ранец*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=koolivorm), “satchel or knapsack” |
 | uniform greatcoat with a back strap | *põõnaga vormimantel* → *põõnaga sinel* | 1 → 1 | Russian [*шинель*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=sinel), “greatcoat” |
 
-The *Ajaveeb* lead contained both *ajaveeb* and *blogi*, so either query found it. The webinar lead contains the Estonian reference term *veebiseminar* and the English spelling *webinar*. The adapted Estonian spelling *vebinar* was absent from all 125 indexed leads. These examples show which word forms can contribute a match. The borrowing groups cover different topics, so the results describe individual cases. A comparison by borrowing source would need matched topics and enough independently selected intents in each condition. [Pinned webinar article](https://et.wikipedia.org/w/index.php?oldid=6388153)
+The *Ajaveeb* lead contained both *ajaveeb* and *blogi*, so either query found it. The webinar lead contains the Estonian reference term *veebiseminar* and the English spelling *webinar*. The adapted Estonian spelling *vebinar* was absent from all 125 indexed leads. The English-derived examples in the extension cover digital terms. The Russian-derived examples cover topics such as navigation and uniforms. A comparison by borrowing source would need shared intents and enough independently selected cases. [Pinned webinar article](https://et.wikipedia.org/w/index.php?oldid=6388153)
 
 ## Use the findings in a release review
 
-I’d keep the misses and the working pairs in a regression set. For a proposed synonym rule, I’d check whether the missed pages move into the top ten and whether the working queries still find their intended pages. I’d also run fresh queries for other senses of the changed terms and judge the relevance of newly returned results. The Booking.com case belongs in the set because it shows why I’d log term matches alongside rank.
+In an employee training portal, someone might search for *vebinar* to find a guide indexed under *veebiseminar*. I’d turn that miss into a regression check for an alias that connects the two spellings. I’d check whether the guide reaches the top ten and whether the standard spelling still finds it. Before shipping, I’d run fresh queries with plausible competing pages and judge the relevance of newly returned results. The Booking.com case shows why I’d log term matches alongside rank.
 
 These cases come from two small collections of Wikipedia openings and constructed search queries. Their value is in tracing a failure to exact-word coverage and replaying the diagnosis. To estimate how often users encounter these problems, I’d sample queries from the actual product and judge results against the users’ intents.
 
