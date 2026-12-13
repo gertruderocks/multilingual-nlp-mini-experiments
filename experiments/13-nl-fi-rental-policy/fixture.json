@@ -1,0 +1,530 @@
+{
+  "schema_version": "1.0",
+  "dataset": {
+    "title": "Same reservation, same answer",
+    "language_codes": [
+      "nl",
+      "fi"
+    ],
+    "domain": "fictional rental-car payment policies",
+    "provenance": "Original authored synthetic policies, reservation context, and questions. Suppliers, pickup locations, rates, and conditions are fictitious.",
+    "context_definition": "Normalized task metadata supplied separately from the question. A null field means the information is unavailable. Branch IDs identify pickup locations that can be shared by multiple suppliers.",
+    "rate_id_labels": {
+      "FLEX": "Flexible",
+      "STD": "Standard",
+      "ECO": "Economy",
+      "PLUS": "Plus",
+      "VALUE": "Value"
+    },
+    "scope_fields": [
+      "supplier_id",
+      "branch_id",
+      "rate_id",
+      "stage"
+    ]
+  },
+  "cards": [
+    {
+      "id": "C01",
+      "scope": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "FLEX",
+        "stage": "online",
+        "payment_method": "debit"
+      },
+      "decision": "accept",
+      "text": {
+        "nl": "Leverancier S-ALTO, afhaalpunt FI-B01, FLEX-tarief. Bij online betaling mag u een betaalpas gebruiken.",
+        "fi": "Vuokraamo S-ALTO, noutopiste FI-B01, FLEX-hinta. Verkossa voi maksaa debit-kortilla."
+      }
+    },
+    {
+      "id": "C02",
+      "scope": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "FLEX",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "decision": "deny",
+      "text": {
+        "nl": "Leverancier S-ALTO, afhaalpunt FI-B01, FLEX-tarief. Bij betaling tijdens het ophalen mag u geen betaalpas gebruiken.",
+        "fi": "Vuokraamo S-ALTO, noutopiste FI-B01, FLEX-hinta. Autoa noudettaessa debit-kortti ei käy maksuvälineeksi."
+      }
+    },
+    {
+      "id": "C03",
+      "scope": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "STD",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "decision": "accept",
+      "text": {
+        "nl": "Leverancier S-ALTO, afhaalpunt FI-B01, STD-tarief. Bij betaling tijdens het ophalen mag u een betaalpas gebruiken.",
+        "fi": "Vuokraamo S-ALTO, noutopiste FI-B01, STD-hinta. Autoa noudettaessa voi maksaa debit-kortilla."
+      }
+    },
+    {
+      "id": "C04",
+      "scope": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B02",
+        "rate_id": "STD",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "decision": "deny",
+      "text": {
+        "nl": "Leverancier S-ALTO, afhaalpunt FI-B02, STD-tarief. Bij betaling tijdens het ophalen mag u geen betaalpas gebruiken.",
+        "fi": "Vuokraamo S-ALTO, noutopiste FI-B02, STD-hinta. Autoa noudettaessa debit-kortti ei käy maksuvälineeksi."
+      }
+    },
+    {
+      "id": "C05",
+      "scope": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "ECO",
+        "stage": "pickup",
+        "payment_method": "prepaid"
+      },
+      "decision": "deny",
+      "text": {
+        "nl": "Leverancier S-ALTO, afhaalpunt FI-B01, ECO-tarief. Bij betaling tijdens het ophalen mag u geen prepaidkaart gebruiken.",
+        "fi": "Vuokraamo S-ALTO, noutopiste FI-B01, ECO-hinta. Autoa noudettaessa prepaid-kortti ei käy maksuvälineeksi."
+      }
+    },
+    {
+      "id": "C06",
+      "scope": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "PLUS",
+        "stage": "pickup",
+        "payment_method": "prepaid"
+      },
+      "decision": "accept",
+      "text": {
+        "nl": "Leverancier S-ALTO, afhaalpunt FI-B01, PLUS-tarief. Bij betaling tijdens het ophalen mag u een prepaidkaart gebruiken.",
+        "fi": "Vuokraamo S-ALTO, noutopiste FI-B01, PLUS-hinta. Autoa noudettaessa voi maksaa prepaid-kortilla."
+      }
+    },
+    {
+      "id": "C07",
+      "scope": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "NL-B01",
+        "rate_id": "VALUE",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "decision": "deny",
+      "text": {
+        "nl": "Leverancier S-ALTO, afhaalpunt NL-B01, VALUE-tarief. Bij betaling tijdens het ophalen mag u geen betaalpas gebruiken.",
+        "fi": "Vuokraamo S-ALTO, noutopiste NL-B01, VALUE-hinta. Autoa noudettaessa debit-kortti ei käy maksuvälineeksi."
+      }
+    },
+    {
+      "id": "C08",
+      "scope": {
+        "supplier_id": "S-BRAVO",
+        "branch_id": "NL-B01",
+        "rate_id": "VALUE",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "decision": "accept",
+      "text": {
+        "nl": "Leverancier S-BRAVO, afhaalpunt NL-B01, VALUE-tarief. Bij betaling tijdens het ophalen mag u een betaalpas gebruiken.",
+        "fi": "Vuokraamo S-BRAVO, noutopiste NL-B01, VALUE-hinta. Autoa noudettaessa voi maksaa debit-kortilla."
+      }
+    },
+    {
+      "id": "C09",
+      "scope": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "FLEX",
+        "stage": "online",
+        "payment_method": "credit"
+      },
+      "decision": "deny",
+      "text": {
+        "nl": "Leverancier S-ALTO, afhaalpunt FI-B01, FLEX-tarief. Bij online betaling mag u geen creditcard gebruiken.",
+        "fi": "Vuokraamo S-ALTO, noutopiste FI-B01, FLEX-hinta. Verkossa luottokortti ei käy maksuvälineeksi."
+      }
+    },
+    {
+      "id": "C10",
+      "scope": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "FLEX",
+        "stage": "pickup",
+        "payment_method": "credit"
+      },
+      "decision": "accept",
+      "text": {
+        "nl": "Leverancier S-ALTO, afhaalpunt FI-B01, FLEX-tarief. Bij betaling tijdens het ophalen mag u een creditcard gebruiken.",
+        "fi": "Vuokraamo S-ALTO, noutopiste FI-B01, FLEX-hinta. Autoa noudettaessa voi maksaa luottokortilla."
+      }
+    },
+    {
+      "id": "C11",
+      "scope": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "STD",
+        "stage": "pickup",
+        "payment_method": "credit"
+      },
+      "decision": "deny",
+      "text": {
+        "nl": "Leverancier S-ALTO, afhaalpunt FI-B01, STD-tarief. Bij betaling tijdens het ophalen mag u geen creditcard gebruiken.",
+        "fi": "Vuokraamo S-ALTO, noutopiste FI-B01, STD-hinta. Autoa noudettaessa luottokortti ei käy maksuvälineeksi."
+      }
+    },
+    {
+      "id": "C12",
+      "scope": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B02",
+        "rate_id": "STD",
+        "stage": "pickup",
+        "payment_method": "credit"
+      },
+      "decision": "accept",
+      "text": {
+        "nl": "Leverancier S-ALTO, afhaalpunt FI-B02, STD-tarief. Bij betaling tijdens het ophalen mag u een creditcard gebruiken.",
+        "fi": "Vuokraamo S-ALTO, noutopiste FI-B02, STD-hinta. Autoa noudettaessa voi maksaa luottokortilla."
+      }
+    },
+    {
+      "id": "C13",
+      "scope": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "ECO",
+        "stage": "pickup",
+        "payment_method": "credit"
+      },
+      "decision": "accept",
+      "text": {
+        "nl": "Leverancier S-ALTO, afhaalpunt FI-B01, ECO-tarief. Bij betaling tijdens het ophalen mag u een creditcard gebruiken.",
+        "fi": "Vuokraamo S-ALTO, noutopiste FI-B01, ECO-hinta. Autoa noudettaessa voi maksaa luottokortilla."
+      }
+    },
+    {
+      "id": "C14",
+      "scope": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "PLUS",
+        "stage": "pickup",
+        "payment_method": "credit"
+      },
+      "decision": "deny",
+      "text": {
+        "nl": "Leverancier S-ALTO, afhaalpunt FI-B01, PLUS-tarief. Bij betaling tijdens het ophalen mag u geen creditcard gebruiken.",
+        "fi": "Vuokraamo S-ALTO, noutopiste FI-B01, PLUS-hinta. Autoa noudettaessa luottokortti ei käy maksuvälineeksi."
+      }
+    },
+    {
+      "id": "C15",
+      "scope": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "NL-B01",
+        "rate_id": "VALUE",
+        "stage": "pickup",
+        "payment_method": "credit"
+      },
+      "decision": "accept",
+      "text": {
+        "nl": "Leverancier S-ALTO, afhaalpunt NL-B01, VALUE-tarief. Bij betaling tijdens het ophalen mag u een creditcard gebruiken.",
+        "fi": "Vuokraamo S-ALTO, noutopiste NL-B01, VALUE-hinta. Autoa noudettaessa voi maksaa luottokortilla."
+      }
+    },
+    {
+      "id": "C16",
+      "scope": {
+        "supplier_id": "S-BRAVO",
+        "branch_id": "NL-B01",
+        "rate_id": "VALUE",
+        "stage": "pickup",
+        "payment_method": "credit"
+      },
+      "decision": "deny",
+      "text": {
+        "nl": "Leverancier S-BRAVO, afhaalpunt NL-B01, VALUE-tarief. Bij betaling tijdens het ophalen mag u geen creditcard gebruiken.",
+        "fi": "Vuokraamo S-BRAVO, noutopiste NL-B01, VALUE-hinta. Autoa noudettaessa luottokortti ei käy maksuvälineeksi."
+      }
+    }
+  ],
+  "situations": [
+    {
+      "id": "S01",
+      "pair_group": "payment_stage",
+      "intent_en": "Pay online for the booked rental with a debit card.",
+      "queries": {
+        "nl": "Kan ik de autohuur online met een betaalpas betalen?",
+        "fi": "Voinko maksaa autonvuokrauksen verkossa debit-kortilla?"
+      },
+      "context": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "FLEX",
+        "stage": "online",
+        "payment_method": "debit"
+      },
+      "expected": {
+        "decision": "accept",
+        "card_id": "C01",
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "S02",
+      "pair_group": "payment_stage",
+      "intent_en": "Pay for the same rental with a debit card at pickup.",
+      "queries": {
+        "nl": "Kan ik bij het ophalen van de auto met een betaalpas betalen?",
+        "fi": "Voinko maksaa debit-kortilla, kun noudan auton?"
+      },
+      "context": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "FLEX",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected": {
+        "decision": "deny",
+        "card_id": "C02",
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "S03",
+      "pair_group": "pickup_branch",
+      "intent_en": "Pay with debit at the first pickup location on the standard rate.",
+      "queries": {
+        "nl": "Kan ik bij het ophalen aan de balie met een betaalpas betalen?",
+        "fi": "Voinko maksaa debit-kortilla noutopisteen tiskillä?"
+      },
+      "context": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "STD",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected": {
+        "decision": "accept",
+        "card_id": "C03",
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "S04",
+      "pair_group": "pickup_branch",
+      "intent_en": "Pay with debit at the other pickup location on the same rate.",
+      "queries": {
+        "nl": "Kan ik bij het ophalen aan de balie met een betaalpas betalen?",
+        "fi": "Voinko maksaa debit-kortilla noutopisteen tiskillä?"
+      },
+      "context": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B02",
+        "rate_id": "STD",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected": {
+        "decision": "deny",
+        "card_id": "C04",
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "S05",
+      "pair_group": "booked_rate",
+      "intent_en": "Pay with a prepaid card at pickup on the ECO rate.",
+      "queries": {
+        "nl": "Mag ik bij het afhalen van de auto een prepaidkaart gebruiken?",
+        "fi": "Käykö prepaid-kortti maksuvälineeksi, kun noudan auton?"
+      },
+      "context": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "ECO",
+        "stage": "pickup",
+        "payment_method": "prepaid"
+      },
+      "expected": {
+        "decision": "deny",
+        "card_id": "C05",
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "S06",
+      "pair_group": "booked_rate",
+      "intent_en": "Pay with a prepaid card at pickup on the PLUS rate.",
+      "queries": {
+        "nl": "Mag ik bij het afhalen van de auto een prepaidkaart gebruiken?",
+        "fi": "Käykö prepaid-kortti maksuvälineeksi, kun noudan auton?"
+      },
+      "context": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "PLUS",
+        "stage": "pickup",
+        "payment_method": "prepaid"
+      },
+      "expected": {
+        "decision": "accept",
+        "card_id": "C06",
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "S07",
+      "pair_group": "rental_supplier",
+      "intent_en": "Pay with debit at pickup at the NL location under the first supplier.",
+      "queries": {
+        "nl": "Ik wil bij het ophalen betalen. Accepteren jullie een betaalpas?",
+        "fi": "Haluaisin maksaa autoa noutaessani. Käykö debit-kortti?"
+      },
+      "context": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "NL-B01",
+        "rate_id": "VALUE",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected": {
+        "decision": "deny",
+        "card_id": "C07",
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "S08",
+      "pair_group": "rental_supplier",
+      "intent_en": "Pay with debit at pickup at the same location under the other supplier.",
+      "queries": {
+        "nl": "Ik wil bij het ophalen betalen. Accepteren jullie een betaalpas?",
+        "fi": "Haluaisin maksaa autoa noutaessani. Käykö debit-kortti?"
+      },
+      "context": {
+        "supplier_id": "S-BRAVO",
+        "branch_id": "NL-B01",
+        "rate_id": "VALUE",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected": {
+        "decision": "accept",
+        "card_id": "C08",
+        "missing_fields": []
+      }
+    },
+    {
+      "id": "S09",
+      "pair_group": "payment_stage",
+      "intent_en": "Ask whether debit is allowed without specifying online payment or payment at pickup.",
+      "queries": {
+        "nl": "Kan ik de autohuur met een betaalpas betalen?",
+        "fi": "Voinko maksaa autonvuokrauksen debit-kortilla?"
+      },
+      "context": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": "FLEX",
+        "stage": null,
+        "payment_method": "debit"
+      },
+      "expected": {
+        "decision": "clarify",
+        "card_id": null,
+        "missing_fields": [
+          "stage"
+        ]
+      }
+    },
+    {
+      "id": "S10",
+      "pair_group": "pickup_branch",
+      "intent_en": "Ask about debit at pickup with no location in the available reservation context.",
+      "queries": {
+        "nl": "Wordt een betaalpas geaccepteerd bij het ophalen?",
+        "fi": "Voiko autoa noudettaessa maksaa debit-kortilla?"
+      },
+      "context": {
+        "supplier_id": "S-ALTO",
+        "branch_id": null,
+        "rate_id": "STD",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected": {
+        "decision": "clarify",
+        "card_id": null,
+        "missing_fields": [
+          "branch_id"
+        ]
+      }
+    },
+    {
+      "id": "S11",
+      "pair_group": "booked_rate",
+      "intent_en": "Ask about prepaid payment at pickup with no booked rate available.",
+      "queries": {
+        "nl": "Kan ik bij het ophalen met een prepaidkaart betalen?",
+        "fi": "Voinko maksaa prepaid-kortilla autoa noutaessani?"
+      },
+      "context": {
+        "supplier_id": "S-ALTO",
+        "branch_id": "FI-B01",
+        "rate_id": null,
+        "stage": "pickup",
+        "payment_method": "prepaid"
+      },
+      "expected": {
+        "decision": "clarify",
+        "card_id": null,
+        "missing_fields": [
+          "rate_id"
+        ]
+      }
+    },
+    {
+      "id": "S12",
+      "pair_group": "rental_supplier",
+      "intent_en": "Ask about debit at pickup when the location is known but the supplier is unavailable.",
+      "queries": {
+        "nl": "Mag ik bij het ophalen met mijn betaalpas betalen?",
+        "fi": "Saanko maksaa debit-kortilla autoa noutaessani?"
+      },
+      "context": {
+        "supplier_id": null,
+        "branch_id": "NL-B01",
+        "rate_id": "VALUE",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected": {
+        "decision": "clarify",
+        "card_id": null,
+        "missing_fields": [
+          "supplier_id"
+        ]
+      }
+    }
+  ]
+}
