@@ -1,26 +1,26 @@
-# Mini Experiment #2 · Query expansion for ambiguous Finnish words
+# Mini-experiment #2 · Query expansion for ambiguous Finnish words
 
-A Finnish search word can point to more than one dictionary entry. My baseline used PyOmorfi, a Finnish word-form analyzer, to choose a dictionary form when its readings agreed. When they gave competing forms, the search used the typed word. Some intended articles stayed unranked.
+A search for *Unionissa* (“in the union”) missed the Finnish Wikipedia page *Unioni*, which lists meanings of “union.” Adding the analyzer’s dictionary forms moved *Unioni* to second place. A chemistry article came first because it matched the added name *Union*. The first-pass relevance review labeled the chemistry article off-topic for this query. [Saved *Unionissa* results](results.json#L5581-L5624) · [Relevance labels](relevance-labels.csv#L28-L36)
 
-**Would searching several dictionary forms recover the intended page, and what else would that put in front of the reader?** I tested query expansion, a rule that keeps the typed word and searches candidate dictionary forms alongside it. Both rules used the same 576 Finnish Wikipedia articles, analyzer, and ranking settings. The change was limited to query terms. [Earlier search baseline](../01-fiwiki-retrieval/README.md) · [Comparison protocol](PROTOCOL.md)
+I tested whether searching several dictionary forms could recover intended pages and tracked what else appeared. The baseline used PyOmorfi, a Finnish word-form analyzer, to select a dictionary form when its readings agreed. When the readings gave competing forms, the baseline used the typed word. The candidate kept the typed word and added eligible dictionary forms. Both rules searched the same dictionary-form index of 576 Finnish Wikipedia articles and used the same analyzer and ranking settings. [Earlier search baseline](../01-fiwiki-retrieval/README.md) · [Comparison protocol](PROTOCOL.md)
 
 ## Results at a glance
 
-**Expansion brought all eight previously missed assigned pages and all four fresh targets into the top ten.** One of the eight is a word processor page assigned to a query that meant “deed.” In the eight earlier misses, a first-pass model review labeled 23 of the 46 new entries off-topic. It labeled 23 of 37 new entries off-topic for the fresh searches. A review of the change needs both the target ranks and the pages that appeared alongside them. [Saved rankings](results.json) · [Relevance totals](relevance-results.json)
+**Expansion brought all eight previously missed assigned pages and all four fresh targets into the top ten.** One of the eight is the *Teko* word processor page, assigned to a query that meant “deed.” The other seven earlier targets also recovered. A first-pass model review labeled 23 of 46 additions off-topic for the original queries and 23 of 37 for the fresh queries. With *Teko* excluded, it labeled 14 of 36 original additions off-topic. Each addition counts a query and page together. [Saved rankings](results.json) · [Relevance totals](relevance-results.json)
 
 ## One search, two rules
 
-To find the Finnish Wikipedia page *Unioni*, which lists meanings of “union,” I tested `Unionissa` (“in the union”). PyOmorfi suggested the name `Union` from the capitalized spelling and the common noun `unioni` from the lowercase one. The search matched terms without regard to capitalization, so the name entered the search as `union`.
+For `Unionissa`, PyOmorfi suggested the name `Union` from the capitalized spelling and the common noun `unioni` from the lowercase one. The search matched terms without regard to capitalization, so the name entered the search as `union`.
 
 ![The saved input was Unionissa. Searching for unionissa alone returned no pages. Searching for unionissa, union, or unioni returned nine. The International Union of Pure and Applied Chemistry came first, and the intended page Unioni came second.](unionissa-search-results.svg)
 
-The chemistry article matched `union`. The assigned page matched `unioni` and came second. A downstream assistant that takes only the first search result would receive the chemistry article for this query. [Saved Unionissa ranking and matching terms](results.json#L5581-L5624)
+The matching terms trace the first two results to different readings. An assistant that takes only the first result would receive the chemistry article for this query. [Saved *Unionissa* ranking and matching terms](results.json#L5581-L5624)
 
 <a name="from-20-articles-to-60-searches"></a>
 
 ## Original and new test searches
 
-The original test had three one-word searches for each of 20 assigned articles. It included an exact title, a different grammatical form, and a made-up word. I replayed all 60 searches, including the eight earlier misses, to check what expansion recovered and what it displaced. I also froze four fresh ambiguous queries for other articles already in the index. Each query had one page assigned in advance.
+The original test had three one-word searches for each of 20 assigned articles. It included an exact title, a different grammatical form, and a made-up word. I selected the eight misses after that run so I could diagnose them. I replayed all 60 searches to check what expansion recovered and what it displaced. I also froze four fresh ambiguous queries for other articles already in the index before scoring. The two groups let me examine difficult queries without assuming that they occur at the same rate in ordinary Finnish search.
 
 ## What I built
 
@@ -50,6 +50,8 @@ The recovered original targets landed at ranks 1 to 5. Excluding the *Teko* mism
 
 The 20 exact-title searches checked whether expansion pushed already findable pages out of the top ten. All 20 stayed in. *Lehti* (“leaf” or “publication”) moved from third to fourth. Expansion added the verb reading `lehtiä` (“to come into leaf”). The *Hangon Sanomat* article used the same spelling to mean “newspapers” and came first. [Comparison queries and rankings](results.json) · [Hangon Sanomat article revision](https://fi.wikipedia.org/w/index.php?oldid=15641952)
 
+The *Viesti* target (“message” or “relay”) stayed first and two pages entered the top ten. In all, two of the 52 replay queries outside the original misses changed their ordered top-ten lists. The topical review covered the original misses and fresh queries. The changes for *Viesti* and *Lehti* remain unjudged. [Saved query ranks and lists](results.json)
+
 The 20 made-up searches checked whether a spelling change of the same size as each paired Finnish inflection could also produce a match. PyOmorfi supplied no eligible additions for those strings, and both rules returned zero results. [Comparison queries and rankings](results.json)
 
 The fresh set used four articles already in the index and outside the original 20 targets. The search forms were attested in Finnish-FTB, a separate annotated Finnish corpus. Eleven eligible title–form pairs covered four titles. I used a fixed hash order to select one query per title and saved the set before scoring. All four queries had competing dictionary forms. [Saved fresh queries](fresh-queries.json)
@@ -63,18 +65,20 @@ The fresh set used four articles already in the index and outside the original 2
 
 ## Relevance of the top ten
 
-I used first-pass model labels for 101 query–page pairs from the two sets of rankings, based on the saved article revisions. The rubric judges a page against the topic of the assigned article, including meanings listed on a disambiguation page. For `Teossa`, the review used the assigned page’s software topic. The assessment below shows the effect of excluding that case. [Review rubric](PROTOCOL.md#relevance-review) · [Saved labels and rationales](relevance-labels.csv)
+I used first-pass model labels for 101 query–page pairs. I pooled the two top-ten lists for each original miss and fresh query and used one label for each query and page. The review packet excluded ranks and system labels. The rubric judges a page against the topic of the assigned article, including meanings listed on a disambiguation page. Five of the eight original targets list multiple meanings. For `Teossa`, the review used the assigned article’s software topic. These labels measure agreement with those assigned topics. [Review rubric](PROTOCOL.md#relevance-review) · [Saved labels and rationales](relevance-labels.csv)
 
 | Query group | Baseline relevant / returned | Expansion relevant / returned | Newly surfaced pages | Newly surfaced pages judged off-topic |
 | --- | ---: | ---: | ---: | ---: |
 | Original misses | 6 / 15 | 28 / 59 | 46 | 23 |
 | Fresh queries | 1 / 3 | 15 / 40 | 37 | 23 |
 
-The counts pool up to ten results per query. A page counts again if it appears for a different query. Nine of the 23 newly surfaced pages judged off-topic in the original set came from the `Teossa` search. With that case excluded, 14 of 36 newly surfaced pages were judged off-topic. Two pages left the top ten across the original eight searches, one relevant and one off-topic. No pairs were labeled unclear. [Per-query relevance totals](relevance-results.json)
+The counts pool up to ten results per query. A page counts again if it appears for a different query. Expansion increased the count and share of results labeled relevant in both groups, and it also surfaced off-topic pages. Nine of the 23 off-topic additions in the original set came from `Teossa`. Two pages left the top ten across the original eight searches, one labeled relevant and one off-topic. Every reviewed pair had a relevant or off-topic label. [Per-query relevance totals](relevance-results.json)
 
 For *yölläkin* (“at night too”), *Yö* (“night”) rose to rank 1. Only two of the ten returned pages were judged relevant to night as a time of day. An album and a Batman comic came second and third. Both matched the indexed term `yö`, and both were labeled off-topic. For *aikaani* (“my time”), a middle-distance runner’s biography matched `aika` in its account of race times and ranked above *Aika*. [Saved rankings](results.json) · [Labels and rationales](relevance-labels.csv)
 
-The results support testing expansion for ambiguous searches with poor matches. I would verify the intended sense of each recovered query before adding it to a regression set. I would also include queries with a known relevant first result, so the check can show when expansion displaces a page users need. Before a release decision, I would evaluate representative Finnish queries with reviewer-confirmed intent and relevance judgments for the first few results. Five of the eight earlier targets are disambiguation pages, and the first-pass labels here depend on the assigned topic.
+## Use the findings in a release review
+
+For a Finnish help center, I’d test whether expansion recovers intended pages and whether the first results still answer each query. I’d include queries with confirmed intent, especially ones that already return a relevant first result. For each change, I’d check the added and displaced pages, starting with cases like *Unionissa* where the first result changed meaning. I’d use representative queries and independent relevance judgments to make a release decision. The current first-pass review gives the team specific changes to inspect and cases to replay.
 
 ## Replay
 

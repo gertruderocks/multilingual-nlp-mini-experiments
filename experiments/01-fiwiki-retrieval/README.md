@@ -1,10 +1,10 @@
-# Mini Experiment #1 · Exact-word and dictionary-form search in Finnish
+# Mini-experiment #1 · Exact-word and dictionary-form search in Finnish
 
-A reader looking for the Finnish Wikipedia article *Ruoka* (“food”) might type *ruuassa* (“in the food”). An exact-word search misses the article because *ruuassa* is absent from its indexed text. A search that uses the dictionary form *ruoka* can find it.
+A search for *ruuassa* (“in the food”) missed the Finnish Wikipedia article *Ruoka* (“food”). When I indexed and searched dictionary forms, the same query found *Ruoka* in first place. The change also moved *Lehti* (“leaf” or “publication”) from first to third for a reader who typed the article’s exact title. [Saved results](retrieval/fiwiki-20261201-retrieval-results.json)
 
-**Can dictionary-form matching recover intended articles for Finnish queries while preserving the ranks of exact-title searches?** I built a repeatable check over 576 Finnish Wikipedia articles. I selected 20 attested inflected forms that were already absent from their target articles’ indexed text, so exact-word matching missed those targets by design. The same test included exact titles and made-up words to check what else changed.
+I tested whether dictionary-form matching could recover intended articles and preserve the ranks of searches that already worked. I held the 576 articles and the ranking settings fixed and changed which word forms search used in the index and the query. Each of the 20 target pages had three one-word queries. I used its exact title, an attested inflected form, and a made-up control. I selected inflected forms absent from their target articles’ indexed text, so the exact-word baseline missed those targets by design.
 
-**Dictionary-form matching put 12 of the 20 targets in the top ten and 11 in first place.** All 20 exact-title targets stayed in the top ten. Three moved down within that list. These two results matter for reviewing a search change. A check that records only top-ten hits would miss the drops in exact-title rank. [Saved results](retrieval/fiwiki-20261201-retrieval-results.json) · [All 20 inflected searches](QUERY-RESULTS.md)
+**Dictionary-form matching put 12 of the 20 inflected queries’ targets in the top ten and 11 in first place.** All 20 exact-title targets stayed in the top ten, and three moved down within that list. A release check that records only top-ten hits would miss the changes to these already working searches. [All 20 inflected searches](QUERY-RESULTS.md)
 
 ![Exact-word search for ruuassa returned no pages. Dictionary-form search looked for ruoka, returned 14 pages, and ranked the intended article Ruoka first.](ruuassa-search-results.svg)
 
@@ -60,7 +60,7 @@ The three searches for each article served different purposes.
 
 - **Exact title.** The title appears in the target article’s indexed text. This checks whether the change affects searches that already have an exact match.
 - **A different form of the title.** All 20 use the Finnish singular inessive, the grammatical case that expresses “in” in the opening example. I selected them because their exact spellings were absent from the corresponding indexed articles.
-- **A made-up word.** I checked that it was absent from the target’s indexed text. It takes the same number of character edits to get from the title as the real form. It checks whether a spelling change of similar size can bring back the target.
+- **A made-up word.** I checked that it was absent from the target’s indexed text. Its distance from the title in character edits matches the inflected query’s distance. This checks for accidental matches to an unsupported word form on the same fixture.
 
 Finnish-FTB supplied independently attested forms, and a Voikko-based check screened the made-up words. Both versions use the same saved set of test searches. [Finnish-FTB attestation source](https://github.com/UniversalDependencies/UD_Finnish-FTB/tree/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746)
 
@@ -89,12 +89,12 @@ Both configurations split queries and article text into tokens and match terms w
 
 [See all 20 inflected searches and their target ranks](QUERY-RESULTS.md).
 
-- **Why eight targets were missed.** In four cases PyOmorfi returned competing dictionary forms. In the other four, it returned a reading that contained more than one lemma. My rule kept the original word in both situations. [Per-query results](retrieval/fiwiki-20261201-retrieval-results.json)
-- **An exact-title trade-off.** One target moved up, three moved down, and 16 kept the same rank. For example, *Lehti* (“leaf” or “publication”) moved from first to third. All 20 stayed in the top 10. [Per-query results](retrieval/fiwiki-20261201-retrieval-results.json)
+- **Missing the assigned page and returning no results.** Exact-word search missed all 20 assigned pages for inflected queries. Eight searches returned zero results. Twelve returned other articles. Dictionary-form search kept eight targets unranked because the analyzer returned competing dictionary forms or a reading with more than one lemma. The rule kept the typed word in those cases. [Per-query results](retrieval/fiwiki-20261201-retrieval-results.json)
+- **Why an exact-title rank can change.** The *Lehti* query still used the token `lehti`, and that token still occurred once in its assigned article. It matched 28 articles after the collection was reindexed with dictionary forms, up from nine in the exact-word index. The page went from first to third. All three exact-title rank drops occurred on pages that list multiple meanings. Another title moved up to first, so both runs still had 15 first-place exact-title targets. [Saved *Lehti* ranks and matching counts](retrieval/fiwiki-20261201-retrieval-results.json#L1888-L1915) · [Exact-title totals](retrieval/fiwiki-20261201-retrieval-results.json#L52-L75)
 
-## Interpretation
+## Use the findings in a release review
 
-I would keep the inflected queries, exact titles, and made-up words in a regression check for later changes to Finnish keyword matching. The eight misses are cases to inspect when testing a different rule for ambiguous words. This run changed normalization in both the query and the index. Experiment #2 keeps the dictionary-form index fixed so I can test a change to the query rule alone. [Experiment #2](../02-fiwiki-query-expansion/README.md)
+For a Finnish help center, I’d check whether normalizing a query and rebuilding the index recovers an intended page when customers use an inflected product or feature name. I’d also check the first result for exact-name queries that already find the right page. The *Lehti* result shows why those checks belong together. A successful recovery and a rank drop can occur under the same rule. Experiment #2 uses a fixed dictionary-form index to test a query-only change for ambiguous words. [Experiment #2](../02-fiwiki-query-expansion/README.md)
 
 The measures describe the assigned pages for 20 selected titles and one grammatical case. Seven targets were disambiguation pages. An assigned page can represent a different meaning from the one in the source text. In *kädet sylissä*, the word means “in her lap.” The designated *Syli* page describes a traditional unit of length. Before making a release decision, I would test a broader set of Finnish queries with the intended meaning recorded and judge the results users see. [Treebank annotation for *sylissä*](fiwiki-20261201-independent-triplets.json#L523-L538) · [Syli article revision](https://fi.wikipedia.org/w/index.php?oldid=24329662)
 
