@@ -35,7 +35,7 @@ In studies 05–07 and 09, I started with 99 Estonian Wikipedia article leads. I
 | --- | --- | --- |
 | [05 · Surface-form and lemmatized search](experiments/05-etwiki-retrieval/README.md) | I compared surface-form and lemmatized BM25 for 12 Estonian inessive queries, forms that express meanings such as “in.” | Lemmatized BM25 put **11 of 12** targets in the first ten. Vabamorf proposed two distinct lemmas for *lörtsis*, so the search kept the typed form and missed *Lörts*. |
 | [06 · Query expansion for ambiguous words](experiments/06-etwiki-query-expansion/README.md) | On the same index, I expanded each query to include the typed form and eligible candidate lemmas. | Expansion put *Lörts* first after the original search missed it. Two of three fresh targets also ranked first. A first-pass review found 10 off-topic additions across the fresh searches. |
-| [07 · Short and long illative forms](experiments/07-etwiki-illatives/README.md) | I compared short and long illative variants, which express meanings such as “into.” | Both forms in all **five pairs** mapped to the same lemma and produced the same target rank. Surface-form BM25 found the intended page in one of ten searches. |
+| [07 · Regression checks for paired Estonian query forms](experiments/07-etwiki-illatives/README.md) | I compared short and long illative variants, which express meanings such as “into,” on a fixed article collection. | Both forms in all **five pairs** mapped to the same lemma and produced the same target rank. Four targets ranked first and one second. The fixture checks both pair agreement and the rank each query should reach. |
 | [09 · Wording changes in Estonian search](experiments/09-etwiki-wording/README.md) | I changed one word per query while keeping the intended article and the rest of the query fixed. | In ten new intents, seven alternative wordings kept the intended page first and **three returned zero results**. In the pilot, the Booking.com page stayed first even when the changed booking verb was absent from the index. |
 | [10 · Release review of an Estonian search alias](experiments/10-estonian-search-alias/README.md) | I tested a one-way alias for a webinar spelling and checked intended ranks and newly added results. | Two mock training guides rose from third to first. A spelling lookup gained an irrelevant registration guide even though the glossary stayed first, so the alias **failed the release check**. |
 
@@ -43,7 +43,7 @@ In 06.1, I tested whether adding a context word to an ambiguous query helps and 
 
 ## Comparative studies
 
-[08 · Finnish and Estonian tokenization](experiments/08-fi-et-tokenization/README.md) tested two tokenizers on 32 word pairs. For two Estonian words, both tokenizers returned two pieces and split them differently at the grammatical ending. The study shows why a review of tokenizer changes should record the pieces and where they begin as well as the counts.
+[08 · Finnish and Estonian tokenization](experiments/08-fi-et-tokenization/README.md) tested two tokenizers on 32 word pairs. Two Estonian forms had equal token counts and different suffix alignment. Four forms had overlapping offsets in one tokenizer, so the study kept their counts and left their alignment unclassified. The fixture gives a release reviewer a way to inspect token labels and offsets as well as counts.
 
 ## Next studies
 

@@ -2,43 +2,49 @@
 
 # Mini-experiment 08 · What token counts miss in Finnish and Estonian
 
-I tested a diagnostic question for search teams comparing tokenizers. **Can two subword tokenizers emit the same number of tokens for an inflected word form and still split it differently?** This happened on two Estonian examples in a sample of 32 Finnish and Estonian noun pairs. In both cases, the E5 tokenizer put the start of the case suffix at a token boundary. The FinBERT tokenizer kept it inside a token. [Saved results](results.json#L82-L96)
+When a search team upgrades an embedding model, a token count can stay the same even when the input to the model changes. I checked two pinned tokenizers on 32 Finnish and Estonian noun pairs. On two Estonian forms, both tokenizers emitted two tokens. One put the start of the case suffix at a token boundary, and the other put it inside a token. This gives a team a concrete regression check for token labels and character offsets alongside token counts. [Saved comparison](results.json#L82-L96)
 
 ## One word, two splits
 
-Subword tokenization can split a word into smaller units from the tokenizer’s vocabulary. For Estonian *juunis* (“in June”), the final *-s* is the inessive case suffix and expresses “in.” The tokenizer outputs below show where that suffix starts. In these token labels, `▁` marks a word start and `##` marks a continuation. The character spans index the normalized input. [Saved *juunis* tokens and character positions](results.json#L2029-L2120) · [Hugging Face tokenization algorithms](https://github.com/huggingface/transformers/blob/main/docs/source/en/tokenizer_summary.md)
+Subword tokenization can split a word into smaller units from the tokenizer’s vocabulary. In Estonian *juunis* (“in June”), *-s* is the inessive case suffix and starts at character offset 5. The spans below are zero-based, with the start included and the end excluded. In these outputs, `▁` marks the start of the isolated word and `##` marks a continuation. [Saved *juunis* tokens and character positions](results.json#L2029-L2120) · [Hugging Face tokenization algorithms](https://github.com/huggingface/transformers/blob/main/docs/source/en/tokenizer_summary.md)
 
 | Tokenizer | Token labels for *juunis* | Character spans [start, end) | Start of *-s* |
 | --- | --- | --- | --- |
 | Multilingual E5-small | `▁juuni` + `s` | [0, 5), [5, 6) | At a token boundary |
 | Cased FinBERT | `juu` + `##nis` | [0, 3), [3, 6) | Inside the second token |
 
+The same distinction appeared in *rannas* (“at the beach”). The E5 tokenizer split it as `▁ranna` + `s`. FinBERT split it as `rann` + `##as`. The Finnish form *ruuassa* (“in the food”) also took two tokens in each tokenizer, and in that case both put the start of *-ssa* inside the second token. [*Rannas* tokens](results.json#L2821-L2910) · [*Ruuassa* tokens](results.json#L628-L715)
+
 ## How I ran the check
 
 I froze 20 Finnish and 12 Estonian pairs from earlier search experiments. Each pair contains a **lemma**, or dictionary headword, and a singular inessive form attested in a treebank. I lowercased the word forms, applied Unicode NFC normalization, and supplied each form in isolation. [Finnish pairs](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json) · [Estonian pairs](../05-etwiki-retrieval/fixture.json)
 
-I ran the tokenizer components pinned in 04. Multilingual E5-small is an embedding model. FinBERT was trained on Finnish text and serves as the Finnish-trained comparison point for both samples. The diagnostic measures alignment between a token boundary and the written case suffix. A retrieval evaluation would separately measure whether a candidate search system returns relevant results. [E5 model card](https://huggingface.co/intfloat/multilingual-e5-small) · [FinBERT training and vocabulary](https://turkunlp.org/FinBERT/) · [Tokenizer revisions](../04-fiwiki-tokenization-dense/PROTOCOL.md#tokenization)
+I used the pinned Unigram tokenizer from multilingual E5-small and the pinned WordPiece tokenizer from cased FinBERT, a Finnish-trained model. Both received the same normalized strings with special tokens omitted. The two configurations differ in vocabulary, training data, and tokenization algorithm, so I measured each tokenizer as a complete component. Only the tokenizer files and their configurations were loaded. [E5 model card](https://huggingface.co/intfloat/multilingual-e5-small) · [FinBERT training and vocabulary](https://turkunlp.org/FinBERT/) · [Tokenizer revisions](../04-fiwiki-tokenization-dense/PROTOCOL.md#tokenization)
 
-I saved each token’s label and character offsets and compared the token count for each word form. For the inflected form, I checked whether the first character of the written case suffix falls at a token boundary or inside a token. Both tokenizers received the same 32 pairs. [Frozen inputs](fixture.json) · [Measurement protocol](PROTOCOL.md) · [Comparison code](compare.py)
+I saved the token count, labels, and character offsets for each word form. For the inflected form, I checked whether the first character of the written case suffix falls at a token boundary or inside a token. [Frozen inputs](fixture.json) · [Measurement protocol](PROTOCOL.md) · [Comparison code](compare.py)
 
 ## What I found
 
-I compared ending positions only when both tokenizers gave usable character spans for the same inflected word. Within those cases, I checked how often equal token counts hid a difference in where the ending began. [Saved comparison counts](results.json#L82-L96)
+I counted tokens for every form. I classified the suffix alignment only when the spans covered the whole inflected word in order, without overlaps or unknown tokens. The last column counts cases where the two tokenizers had equal counts and different suffix alignment. [Saved comparison counts](results.json#L82-L96) · [Offset checks](compare.py)
 
-| Language | Inflected words | Usable spans from both | Equal token counts with usable spans | Equal counts, different alignment at the ending |
-| --- | ---: | ---: | ---: | ---: |
-| Finnish | 20 | 17 | 2 | 0 |
-| Estonian | 12 | 11 | 5 | 2 |
+| Language | Inflected words | Equal token counts | Usable spans from both | Equal counts with usable spans | Different alignment among those equal counts |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Finnish | 20 | 2 | 17 | 2 | 0 of 2 |
+| Estonian | 12 | 6 | 11 | 5 | 2 of 5 |
 
-The two Estonian word forms were *juunis* and *rannas*. Four outputs from the E5 tokenizer had overlapping character spans. In those cases it emitted the separate `▁` marker with a span that overlapped the next token. I kept the token count and left the suffix alignment unclassified. [Saved *rannas* comparison](results.json#L2821-L2910) · [Example of overlapping spans](results.json#L2381-L2470)
+The Estonian form *struktuuris* (“in the structure”) shows why the two denominators differ. Each tokenizer produced three tokens, but the E5 tokenizer gave `▁` the span [0, 1) and `struktuur` the overlapping span [0, 9). I counted three tokens and marked its suffix alignment unavailable. The same overlap pattern made the alignment unavailable for three Finnish forms. Keeping those cases visible avoids treating an ambiguous offset map as evidence of a matching boundary. [Saved *struktuuris* offsets](results.json#L2381-L2470) · [Counts by tokenizer and language](results.json#L31-L96)
 
 Within each lemma and inessive pair, I also counted how often the inessive used more tokens. The E5 tokenizer used more in 13 of 20 Finnish pairs and 7 of 12 Estonian pairs. The FinBERT tokenizer used more in 4 of 20 Finnish pairs and 3 of 12 Estonian pairs. [Counts by tokenizer and language](results.json#L31-L81)
 
+## Related tokenizer evaluations
+
+MorphScore evaluates how well token boundaries align with morphological boundaries across languages. SampoNLP evaluates BPE tokenizers at different vocabulary sizes for Finnish, Estonian, and Hungarian. This study gives a search team a smaller check it can replay on specific tokenizer revisions. It records individual cases where token counts hide a change in segmentation or where the offsets leave the boundary unclassified. [MorphScore on GitHub](https://github.com/catherinearnett/morphscore) · [SampoNLP on GitHub](https://github.com/AragonerUA/SampoNLP) · [SampoNLP evaluation](https://aclanthology.org/2025.iwclul-1.8/)
+
 ## How I’d use the check in a release review
 
-I’d keep a small set of word-form pairs and their expected tokenizer outputs as a regression fixture. When comparing the current model and tokenizer with a candidate model and its tokenizer, I’d record token counts, labels, and offsets. If a search result changes, those records let a teammate check whether segmentation changed before investigating the rest of the search pipeline.
+I’d replay the pinned baseline in CI and run the same fixture against separately pinned candidate assets. For a candidate tokenizer, I’d report changes in token counts, token labels, offsets, and the number of inputs with usable offsets. I’d inspect count-preserving changes such as *juunis* and offset exceptions such as *struktuuris* before attributing a ranking change to segmentation. For features that depend on spans, I’d verify those spans against the query text users actually see.
 
-The 32 isolated word pairs came from earlier Wikipedia-title retrieval tests. They provide fixed cases for a component check.
+The Finnish and Estonian fixtures use different nouns selected for earlier Wikipedia-title retrieval tests. The sample includes examples inspected during feasibility work. These results establish behavior on the saved isolated forms. A separate evaluation would measure relevance and token budgets on representative queries and documents in both languages.
 
 ## Reproduce the comparison
 
