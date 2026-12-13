@@ -53,7 +53,5 @@ I’d like to test a narrower alias on fresh queries with independent relevance 
 
 ### Finnish follow-up ideas
 
-I can return to any of these as a separate mini-experiment.
-
 - **Retain compound lemmas.** On fresh compound searches, compare the original filter with one that keeps PyVoikko’s whole-word lemma and leaves the compound components out of the candidate terms. Hold the analyzer, index, and ranking method fixed. Check which targets move up and what else appears. [Compound audit in 03](experiments/03-finnish-analyzers/README.md#what-the-compound-audit-found)
 - **Reduce off-topic expansion.** Test whether giving less weight to added name readings helps when the reader means a common noun, as in the *Unionissa* example. Include searches where a name is the intended match to see what the change costs. [Worked example in 02](experiments/02-fiwiki-query-expansion/README.md#one-search-two-rules)
