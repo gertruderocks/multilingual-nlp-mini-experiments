@@ -1,10 +1,12 @@
-# Mini-experiment #4 protocol
+<a name="mini-experiment-4-protocol"></a>
+
+# Mini-experiment 04 protocol
 
 When a Finnish search word changes form, how often does the same article still reach the first ten results? Compare exact-word BM25, dictionary-form BM25, and a multilingual dense retriever on the same designated targets. Describe how two model tokenizers split the titles and their inflected forms.
 
 ## Fixed inputs
 
-Use the 576 article bodies and 20 designated target pages from experiment #1. Reuse its 60 queries and both sets of saved BM25 ranks. Each target has an exact-title query, an attested inessive query, and an edit-matched made-up word. Preserve the spelling and capitalization in the fixture. Verify the snapshot, extracted prose, query fixture, corpus manifest, and saved scores before the comparison. Use the original article prose as input to the dense model.
+Use the 576 article bodies and 20 designated target pages from experiment 01. Reuse its 60 queries and both sets of saved BM25 ranks. Each target has an exact-title query, an attested inessive query, and an edit-matched made-up word. Preserve the spelling and capitalization in the fixture. Verify the snapshot, extracted prose, query fixture, corpus manifest, and saved scores before the comparison. Use the original article prose as input to the dense model.
 
 - Snapshot is Finnish Wikipedia 20261201.
 - Query fixture SHA-256 is `c0b0239bb426eaf2dc4a7482aa2acb2a035cda4f46afffa0ae683f6a6f7dd211`.
@@ -14,7 +16,7 @@ Use the 576 article bodies and 20 designated target pages from experiment #1. Re
 
 ## Tokenization
 
-Compare the tokenizer from `intfloat/multilingual-e5-small` at revision `614241f622f53c4eeff9890bdc4f31cfecc418b3` and the cased FinBERT tokenizer from `TurkuNLP/bert-base-finnish-cased-v1` at revision `87b4eaac147499b3e54d2af200244b502501712c`. Tokenize the 20 titles and their 20 inessive forms in isolation. Save the pieces and counts with special tokens and model prompts omitted. Count how often the inflected form has more, fewer, or the same number of pieces as the title. Use the *Ruoka* and *Ruuassa* pair from experiment #1 as the worked example.
+Compare the tokenizer from `intfloat/multilingual-e5-small` at revision `614241f622f53c4eeff9890bdc4f31cfecc418b3` and the cased FinBERT tokenizer from `TurkuNLP/bert-base-finnish-cased-v1` at revision `87b4eaac147499b3e54d2af200244b502501712c`. Tokenize the 20 titles and their 20 inessive forms in isolation. Save the pieces and counts with special tokens and model prompts omitted. Count how often the inflected form has more, fewer, or the same number of pieces as the title. Use the *Ruoka* and *Ruuassa* pair from experiment 01 as the worked example.
 
 ## Dense retrieval
 

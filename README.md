@@ -19,17 +19,17 @@ A search for *ruuassa* (“in the food”) can miss an article that uses *ruoka*
 
 ### What the results show together
 
-The post-run comparison in #4 uses the same 20 inflected searches. Expanded BM25 from #2 put the target among the first ten results in **20 of 20 searches**. E5 did so in **19 of 20** and scored higher on **MRR@10** (0.842 versus 0.810), a measure that gives more credit to targets near the top. For *liikkeessä* (“in motion”), the original dictionary-form search left *Liike* unranked. Expansion moved it to fifth, and E5 put it 25th. [Post-run comparison](experiments/04-fiwiki-tokenization-dense/README.md#context-from-experiment-2)
+The post-run comparison in 04 uses the same 20 inflected searches. Expanded BM25 from 02 put the target among the first ten results in **20 of 20 searches**. E5 did so in **19 of 20** and scored higher on **MRR@10** (0.842 versus 0.810), a measure that gives more credit to targets near the top. For *liikkeessä* (“in motion”), the original dictionary-form search left *Liike* unranked. Expansion moved it to fifth, and E5 put it 25th. [Post-run comparison](experiments/04-fiwiki-tokenization-dense/README.md#context-from-experiment-2)
 
-These ranks track pages chosen in advance. Some target pages cover a different meaning from the source sentence, as with the word processor page *Teko*. Experiment #2 assessed the relevance of other returned pages with first-pass model labels. [What the ranks measure](experiments/04-fiwiki-tokenization-dense/README.md#what-the-ranks-measure) · [Relevance review](experiments/02-fiwiki-query-expansion/README.md#relevance-of-the-top-ten)
+These ranks track pages chosen in advance. Some target pages cover a different meaning from the source sentence, as with the word processor page *Teko*. Experiment 02 assessed the relevance of other returned pages with first-pass model labels. [What the ranks measure](experiments/04-fiwiki-tokenization-dense/README.md#what-the-ranks-measure) · [Relevance review](experiments/02-fiwiki-query-expansion/README.md#relevance-of-the-top-ten)
 
-In a follow-up to #4, I compared the usefulness of expanded BM25 and E5 results on 24 Finnish Calc help tasks. Among 17 tasks with a judged actionable answer, E5 put one first for 10 and expanded BM25 did so for seven. The follow-up also measures the cost of both systems and examines six tasks the collection could not answer. [Finnish help search follow-up](experiments/04-fiwiki-tokenization-dense/fi-help-search/README.md)
+In study 04.1, I compared expanded BM25 with a dense search setup that uses E5-small on 24 Finnish Calc help tasks. Among 17 tasks with a judged actionable answer, the E5-based setup put one first for 10 and expanded BM25 did so for seven. The study also measures the cost of both ranking methods and examines six tasks the collection could not answer. [04.1 · Finnish help search](experiments/04-fiwiki-tokenization-dense/fi-help-search/README.md)
 
 <a name="estonian-study"></a>
 
 ## Estonian studies
 
-In #5–#7 and #9, I started with 99 Estonian Wikipedia article leads. I used the Estonian Dependency Treebank for attested word forms in #5–#7 and documented wording alternatives for the matched queries in #9. In #10, I tested a search alias in a mock training portal and replayed a known miss on the #9 Wikipedia index. [Estonian Dependency Treebank](https://universaldependencies.org/treebanks/et_edt/index.html)
+In studies 05–07 and 09, I started with 99 Estonian Wikipedia article leads. I used the Estonian Dependency Treebank for attested word forms in 05–07 and documented wording alternatives for the matched queries in 09. In 10, I tested a search alias in a mock training portal and replayed a known miss on the 09 Wikipedia index. [Estonian Dependency Treebank](https://universaldependencies.org/treebanks/et_edt/index.html)
 
 | Experiment | What I tested | What I found |
 | --- | --- | --- |
@@ -47,11 +47,11 @@ In #5–#7 and #9, I started with 99 Estonian Wikipedia article leads. I used th
 
 ### Estonian follow-up
 
-I’d like to test a narrower alias on fresh queries with independent relevance judgments. Those cases would include both training tasks and searches for exact words or titles. [Release decision in #10](experiments/10-estonian-search-alias/README.md#release-decision)
+I’d like to test a narrower alias on fresh queries with independent relevance judgments. Those cases would include both training tasks and searches for exact words or titles. [Release decision in 10](experiments/10-estonian-search-alias/README.md#release-decision)
 
 ### Finnish follow-up ideas
 
 I can return to any of these as a separate mini-experiment.
 
-- **Keep full compound forms.** On fresh compound searches, compare the original filter with one that keeps PyVoikko’s full dictionary form and leaves out the parts. Hold the analyzer, index, and ranking method fixed. Check which targets move up and what else appears. [Compound audit in #3](experiments/03-finnish-analyzers/README.md#what-the-compound-audit-found)
-- **Reduce off-topic expansion.** Test whether giving less weight to added name readings helps when the reader means a common noun, as in the *Unionissa* example. Include searches where a name is the intended match to see what the change costs. [Worked example in #2](experiments/02-fiwiki-query-expansion/README.md#one-search-two-rules)
+- **Keep full compound forms.** On fresh compound searches, compare the original filter with one that keeps PyVoikko’s full dictionary form and leaves out the parts. Hold the analyzer, index, and ranking method fixed. Check which targets move up and what else appears. [Compound audit in 03](experiments/03-finnish-analyzers/README.md#what-the-compound-audit-found)
+- **Reduce off-topic expansion.** Test whether giving less weight to added name readings helps when the reader means a common noun, as in the *Unionissa* example. Include searches where a name is the intended match to see what the change costs. [Worked example in 02](experiments/02-fiwiki-query-expansion/README.md#one-search-two-rules)

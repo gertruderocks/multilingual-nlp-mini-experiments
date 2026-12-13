@@ -1,4 +1,6 @@
-# Mini-experiment #8 · What token counts miss in Finnish and Estonian
+<a name="mini-experiment-8--what-token-counts-miss-in-finnish-and-estonian"></a>
+
+# Mini-experiment 08 · What token counts miss in Finnish and Estonian
 
 I tested a diagnostic question for search teams comparing tokenizers. **Can two tokenizers give the same word the same number of pieces and still split it differently?** This happened on two Estonian words in a sample of 32 Finnish and Estonian noun pairs. In both cases, E5 put the start of the grammatical ending at a token boundary. FinBERT kept it inside a token. [Saved results](results.json#L82-L96)
 
@@ -15,7 +17,7 @@ A tokenizer breaks text into pieces a model can process. For Estonian *juunis* (
 
 I froze 20 Finnish and 12 Estonian pairs from earlier search experiments. Each pair contains a dictionary form and an attested singular **inessive**, a grammatical form that expresses “in” in this test. I lowercased both languages, applied Unicode NFC normalization, and supplied each word in isolation. [Finnish pairs](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json) · [Estonian pairs](../05-etwiki-retrieval/fixture.json)
 
-I reused the pinned E5 and FinBERT tokenizers from #4. E5 is a multilingual model, and FinBERT was trained on Finnish text. I included FinBERT as a Finnish-trained comparison point to exercise the same diagnostic on both samples. The position of the ending describes the split. Its effect on search would need to be measured against a task outcome such as relevance. [E5 model card](https://huggingface.co/intfloat/multilingual-e5-small) · [FinBERT training and vocabulary](https://turkunlp.org/FinBERT/) · [Tokenizer revisions](../04-fiwiki-tokenization-dense/PROTOCOL.md#tokenization)
+I reused the pinned E5 and FinBERT tokenizers from 04. E5 is a multilingual model, and FinBERT was trained on Finnish text. I included FinBERT as a Finnish-trained comparison point to exercise the same diagnostic on both samples. The position of the ending describes the split. Its effect on search would need to be measured against a task outcome such as relevance. [E5 model card](https://huggingface.co/intfloat/multilingual-e5-small) · [FinBERT training and vocabulary](https://turkunlp.org/FinBERT/) · [Tokenizer revisions](../04-fiwiki-tokenization-dense/PROTOCOL.md#tokenization)
 
 I saved each token’s label and character span and compared the number of pieces per word. For the inflected form, I checked whether the first character of the grammatical ending falls at a token boundary or inside a token. The comparison uses the same 32 pairs for both tokenizers. [Frozen inputs](fixture.json) · [Measurement protocol](PROTOCOL.md) · [Comparison code](compare.py)
 
@@ -40,7 +42,7 @@ The 32 isolated word pairs came from earlier Wikipedia-title retrieval tests. Th
 
 ## Reproduce the comparison
 
-Run this from the repository root with Bash and Python 3.12. The setup uses the pinned dependencies and tokenizer file checks from #4. The asset command fetches tokenizer files and configuration only. Each `cmp` is silent when the regenerated file matches the saved file byte for byte.
+Run this from the repository root with Bash and Python 3.12. The setup uses the pinned dependencies and tokenizer file checks from 04. The asset command fetches tokenizer files and configuration only. Each `cmp` is silent when the regenerated file matches the saved file byte for byte.
 
 ```sh
 (

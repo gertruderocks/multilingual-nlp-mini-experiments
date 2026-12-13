@@ -1,4 +1,6 @@
-# Finnish help search comparison protocol
+<a name="finnish-help-search-comparison-protocol"></a>
+
+# Study 04.1 protocol · Finnish help search
 
 This follow-up compares two search configurations on the same Finnish LibreOffice Calc help collection. The question is whether the added cost of dense retrieval buys more actionable help in the first five results after keyword search already expands Finnish word forms. The earlier Wikipedia test measured the rank of assigned articles. Here the assessment criterion is what a reader can do with a returned page.
 
@@ -10,8 +12,8 @@ This follow-up compares two search configurations on the same Finnish LibreOffic
 
 ## Search configurations
 
-- **Expanded BM25** uses the lemmatized index from #1 and the query alternatives rule from #2. Extend the single-word score to multiword searches by taking the largest score among each distinct surface token’s alternatives and summing those per-token scores. Only pages with a positive score are returned.
-- **Multilingual E5-small** uses the pinned checkpoint and CPU passage encoding from #4. Rank each article by its highest-scoring passage. E5 ranks the collection even when the query lacks an actionable match. Both systems use a stable article ID to break ties.
+- **Expanded BM25** uses the lemmatized index from 01 and the query alternatives rule from 02. Extend the single-word score to multiword searches by taking the largest score among each distinct surface token’s alternatives and summing those per-token scores. Only pages with a positive score are returned.
+- **Multilingual E5-small** uses the pinned checkpoint and CPU passage encoding from 04. Rank each article by its highest-scoring passage. E5 ranks the collection even when the query lacks an actionable match. Both systems use a stable article ID to break ties.
 
 ## Relevance review
 

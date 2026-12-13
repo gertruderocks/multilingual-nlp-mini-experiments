@@ -1,4 +1,6 @@
-# Mini-experiment #2 · Query expansion for ambiguous Finnish words
+<a name="mini-experiment-2--query-expansion-for-ambiguous-finnish-words"></a>
+
+# Mini-experiment 02 · Query expansion for ambiguous Finnish words
 
 A search for *Unionissa* (“in the union”) missed the Finnish Wikipedia page *Unioni*, which lists meanings of “union.” Adding the analyzer’s dictionary forms moved *Unioni* to second place. A chemistry article came first because it matched the added name *Union*. The first-pass relevance review labeled the chemistry article off-topic for this query. [Saved *Unionissa* results](results.json#L5581-L5624) · [Relevance labels](relevance-labels.csv#L28-L36)
 
@@ -28,7 +30,7 @@ The Python runner verifies that all 60 saved baseline ranks reproduce. It record
 
 ## How the comparison worked
 
-I reused the dictionary-form index from #1, built from the December 1, 2026 Finnish Wikipedia snapshot. I also kept PyOmorfi 1.0.1 and the settings for BM25, the keyword scoring method used to rank matches.
+I reused the dictionary-form index from 01, built from the December 1, 2026 Finnish Wikipedia snapshot. I also kept PyOmorfi 1.0.1 and the settings for BM25, the keyword scoring method used to rank matches.
 
 For *asemassa* (“in a position” in the source sentence), PyOmorfi suggested `asema` (“position”) as a dictionary form for the whole word. It also proposed a split into `ase` (“weapon”) and `massa` (“mass”). Expansion searched for `asemassa` and the whole form `asema`, leaving out both pieces. The designated *Asema* page, a list of meanings, moved from unranked to third. [Exact rules for choosing forms](PROTOCOL.md#comparison) · [Saved Asemassa ranks](results.json#L5704-L5764)
 
@@ -114,10 +116,10 @@ To inspect the relevance pool without ranks or system labels, use the command be
 
 ## Follow-up studies
 
-[Mini-experiment #3](../03-finnish-analyzers/README.md) compares how the search rule handled outputs from Voikko and Omorfi on 60 annotated Finnish words. It also uses the search words from experiment #1’s eight misses as diagnostic examples.
+[Mini-experiment 03](../03-finnish-analyzers/README.md) compares how the search rule handled outputs from Voikko and Omorfi on 60 annotated Finnish words. It also uses the search words from experiment 01’s eight misses as diagnostic examples.
 
-[Mini-experiment #4](../04-fiwiki-tokenization-dense/README.md) compares how tokenizers split Finnish titles and inflected queries, then tests dense retrieval on the same articles and queries as the original BM25 runs.
+[Mini-experiment 04](../04-fiwiki-tokenization-dense/README.md) compares how tokenizers split Finnish titles and inflected queries, then tests dense retrieval on the same articles and queries as the original BM25 runs.
 
 ## Next experiments
 
-I applied the retrieval comparison to Estonian in #5 and tested query expansion on ambiguous Estonian searches in #6. [Experiment #5](../05-etwiki-retrieval/README.md) · [Experiment #6](../06-etwiki-query-expansion/README.md) · [All Estonian studies](../../README.md#estonian-studies)
+I applied the retrieval comparison to Estonian in 05 and tested query expansion on ambiguous Estonian searches in 06. [Experiment 05](../05-etwiki-retrieval/README.md) · [Experiment 06](../06-etwiki-query-expansion/README.md) · [All Estonian studies](../../README.md#estonian-studies)

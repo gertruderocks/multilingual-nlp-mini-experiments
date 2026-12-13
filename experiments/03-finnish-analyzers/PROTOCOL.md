@@ -1,8 +1,10 @@
-# Mini-experiment #3 protocol
+<a name="mini-experiment-3-protocol"></a>
+
+# Mini-experiment 03 protocol
 
 When Voikko and Omorfi analyze the same written Finnish word, how often do their dictionary-form candidates include the lemma attested in a separate corpus? How often do their candidate sets agree?
 
-The eight Finnish searches missed in experiment #1 motivate the comparison. The fresh sample is the scored test. The eight old queries serve as diagnostics and appear separately.
+The eight Finnish searches missed in experiment 01 motivate the comparison. The fresh sample is the scored test. The eight old queries serve as diagnostics and appear separately.
 
 ## Data and selection
 
@@ -17,7 +19,7 @@ Use the test split of UD Finnish-FTB at revision `0eb47468cf2a4eb37c6f7ff35ec28c
 
 Pin PyVoikko 0.6 and PyOmorfi 1.0.1 with KFST 4.3.3 and immutables 0.21. Record the SHA-256 of each bundled analyzer model. For both tools, pass the NFC-normalized attested spelling and, if different, its casefolded spelling. Combine the candidates from these inputs, normalize them by NFC and case folding, require an alphabetic whole word, and deduplicate.
 
-Use the experiment #2 whole-word policy. In PyOmorfi, take the single lemma from a recognized reading with no derivation or style tag. In PyVoikko, take `BASEFORM` from readings that supply a whole-word form without a compound split. Keep the excluded readings in the per-item evidence. This compares the candidate sets available to that query policy, using the named Python packages and models.
+Use the experiment 02 whole-word policy. In PyOmorfi, take the single lemma from a recognized reading with no derivation or style tag. In PyVoikko, take `BASEFORM` from readings that supply a whole-word form without a compound split. Keep the excluded readings in the per-item evidence. This compares the candidate sets available to that query policy, using the named Python packages and models.
 
 ## Outcomes
 

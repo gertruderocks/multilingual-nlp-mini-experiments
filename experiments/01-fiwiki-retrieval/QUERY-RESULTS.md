@@ -25,7 +25,7 @@ The table shows the 20 searches that used a different form of the article title.
 | [Pahoinvointi](https://fi.wikipedia.org/w/index.php?oldid=22518706) (nausea) | `Pahoinvoinnissa` | `pahoinvointi` | Unranked | 1 |
 | [Lehti](https://fi.wikipedia.org/w/index.php?oldid=22197930) (leaf or periodical) | `Lehdessä` | `lehti` | Unranked | 3 |
 
-The Finnish-FTB example for *teossa* uses the common noun *teko* (“deed”). The target page documents the word processor that shares the title. [How experiment #2 handled this case](../02-fiwiki-query-expansion/README.md#relevance-of-the-top-ten)
+The Finnish-FTB example for *teossa* uses the common noun *teko* (“deed”). The target page documents the word processor that shares the title. [How experiment 02 handled this case](../02-fiwiki-query-expansion/README.md#relevance-of-the-top-ten)
 
 ## Exact-title and made-up searches
 

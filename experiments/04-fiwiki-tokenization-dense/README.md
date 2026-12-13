@@ -1,4 +1,6 @@
-# Mini-experiment #4 · Finnish tokenization and retrieval
+<a name="mini-experiment-4--finnish-tokenization-and-retrieval"></a>
+
+# Mini-experiment 04 · Finnish tokenization and retrieval
 
 A Finnish help search has to connect forms such as *ruuassa* (“in the food”) and *ruoka* (“food”). I tested whether multilingual E5-small could find intended Finnish Wikipedia articles when the search word changed form. I then checked whether adding a stronger keyword baseline changed which systems I’d take into a release evaluation.
 
@@ -16,7 +18,7 @@ I chose E5-small because its published retrieval results include Finnish and I c
 
 ## What I compared
 
-I reused the **576 article bodies, 20 designated pages, and 60 searches** from experiment #1. For each page, the fixed set contains an exact title, an inflected form, and a made-up word created by editing the title. The main comparison uses the 20 inflected searches. Those forms were chosen to be absent as exact words in their designated articles. [Original experiment](../01-fiwiki-retrieval/README.md) · [Fixed queries](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json) · [Saved BM25 results](../01-fiwiki-retrieval/retrieval/fiwiki-20261201-retrieval-results.json)
+I reused the **576 article bodies, 20 designated pages, and 60 searches** from experiment 01. For each page, the fixed set contains an exact title, an inflected form, and a made-up word created by editing the title. The main comparison uses the 20 inflected searches. Those forms were chosen to be absent as exact words in their designated articles. [Original experiment](../01-fiwiki-retrieval/README.md) · [Fixed queries](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json) · [Saved BM25 results](../01-fiwiki-retrieval/retrieval/fiwiki-20261201-retrieval-results.json)
 
 For E5, I cut the same article prose into 1,125 overlapping passages and gave each article the score of its best passage. The 190 articles split into multiple passages had more chances to match. The comparison covers each search setup’s full ranking method, including how it represents and scores the text. [Comparison protocol](PROTOCOL.md)
 
@@ -34,9 +36,11 @@ For the inflected searches, the primary metric, **MRR@10**, was **0.842** for E5
 
 E5 brought seven of the eight targets missed by dictionary-form BM25 into the first ten. It also moved three previously first-ranked pages down. [Per-query ranks](results.json)
 
-### Context from experiment #2
+<a name="context-from-experiment-2"></a>
 
-After the run, I matched the query, assigned page, and article revision for the same 20 inflected searches in experiment #2. That saved keyword run searched the typed word alongside eligible dictionary forms. I compared each pair’s contribution to MRR@10. E5 earned more credit for five queries, the same for ten, and less for five. [Saved expanded BM25 results](../02-fiwiki-query-expansion/results.json) · [How expanded BM25 worked](../02-fiwiki-query-expansion/README.md#how-the-comparison-worked)
+### Context from experiment 02
+
+After the run, I matched the query, assigned page, and article revision for the same 20 inflected searches in experiment 02. That saved keyword run searched the typed word alongside eligible dictionary forms. I compared each pair’s contribution to MRR@10. E5 earned more credit for five queries, the same for ten, and less for five. [Saved expanded BM25 results](../02-fiwiki-query-expansion/results.json) · [How expanded BM25 worked](../02-fiwiki-query-expansion/README.md#how-the-comparison-worked)
 
 | Inflected-search measure | Dense E5 | Expanded BM25 |
 | --- | ---: | ---: |
@@ -50,7 +54,7 @@ After the run, I matched the query, assigned page, and article revision for the 
 | *Liikkeessä* | *Liike* | Unranked | 5 | 25 | in motion |
 | *Unionissa* | *Unioni* | Unranked | 2 | 1 | in the union |
 
-For *Unionissa*, expanded BM25 put a chemistry article first. The first-pass review in #2 labeled that article off-topic for this query. E5 returned the assigned *Unioni* page first. For *Liikkeessä*, expanded BM25 put an article about motion in physics first. E5 put *Liite eli kliitti*, a linguistics article, first and the physics article third. The *Liike* target lists multiple meanings, so its rank is only one part of evaluating what the reader sees. [*Unionissa* in #2](../02-fiwiki-query-expansion/README.md#one-search-two-rules) · [*Liikkeessä* keyword results](../02-fiwiki-query-expansion/results.json#L5137-L5165) · [*Liikkeessä* E5 results](results.json#L3335-L3361) · [Corpus entry for the linguistics article](../01-fiwiki-retrieval/retrieval/fiwiki-20261201-retrieval-corpus.json#L503-L511)
+For *Unionissa*, expanded BM25 put a chemistry article first. The first-pass review in 02 labeled that article off-topic for this query. E5 returned the assigned *Unioni* page first. For *Liikkeessä*, expanded BM25 put an article about motion in physics first. E5 put *Liite eli kliitti*, a linguistics article, first and the physics article third. The *Liike* target lists multiple meanings, so its rank is only one part of evaluating what the reader sees. [*Unionissa* in 02](../02-fiwiki-query-expansion/README.md#one-search-two-rules) · [*Liikkeessä* keyword results](../02-fiwiki-query-expansion/results.json#L5137-L5165) · [*Liikkeessä* E5 results](results.json#L3335-L3361) · [Corpus entry for the linguistics article](../01-fiwiki-retrieval/retrieval/fiwiki-20261201-retrieval-corpus.json#L503-L511)
 
 ### What the ranks measure
 
@@ -105,13 +109,15 @@ On isolated words, the inflected form took more token positions in **12 of 20** 
 
 <a name="what-id-test-before-choosing-a-search-setup"></a>
 
-## Follow-up on Finnish help search
+<a name="follow-up-on-finnish-help-search"></a>
 
-I compared expanded BM25 and E5-small on 24 Finnish tasks and 40 LibreOffice Calc help articles. Among the 17 tasks with a judged actionable article, E5 put actionable instructions first for 10 and expanded BM25 did so for seven. Both returned pages on all six tasks outside the collection’s coverage. The follow-up covers the individual misses and how token caching changed local query latency. [Finnish help search follow-up](fi-help-search/README.md)
+## 04.1 · Finnish help search
+
+In study 04.1, I compared expanded BM25 and a dense search setup using E5-small on 24 Finnish tasks and 40 LibreOffice Calc help articles. Among the 17 tasks with a judged actionable article, the E5-based setup put actionable instructions first for 10 and expanded BM25 did so for seven. Both returned pages on all six tasks outside the collection’s coverage. The follow-up covers the individual misses and how token caching changed local query latency. [04.1 · Finnish help search](fi-help-search/README.md)
 
 ## Reproduce the comparison
 
-Set up the verified Wikipedia snapshot and original article bodies using [experiment #1’s replay](../01-fiwiki-retrieval/REPRODUCE.md). Then run the commands below from the repository root. The reference run used Python 3.12.3 on macOS with Apple silicon. The model download uses pinned Hugging Face revisions and checks the files against their recorded digests. Retrieval runs locally on CPU. The final command checks for a byte-for-byte match in the reference environment, including the runtime details recorded in the JSON.
+Set up the verified Wikipedia snapshot and original article bodies using [experiment 01’s replay](../01-fiwiki-retrieval/REPRODUCE.md). Then run the commands below from the repository root. The reference run used Python 3.12.3 on macOS with Apple silicon. The model download uses pinned Hugging Face revisions and checks the files against their recorded digests. Retrieval runs locally on CPU. The final command checks for a byte-for-byte match in the reference environment, including the runtime details recorded in the JSON.
 
 ```sh
 base=experiments/01-fiwiki-retrieval
@@ -129,6 +135,6 @@ cmp "$study/results.json" "$run_dir/results.json"
 
 ## Next experiment
 
-Mini-experiment #5 compares exact-word and dictionary-form search using Estonian Wikipedia articles and word forms from the Estonian Dependency Treebank. [Experiment #5](../05-etwiki-retrieval/README.md) · [All Estonian studies](../../README.md#estonian-studies)
+Mini-experiment 05 compares exact-word and dictionary-form search using Estonian Wikipedia articles and word forms from the Estonian Dependency Treebank. [Experiment 05](../05-etwiki-retrieval/README.md) · [All Estonian studies](../../README.md#estonian-studies)
 
-Experiment #8 reuses both tokenizers to compare token counts and splits in Finnish and Estonian. [Comparative tokenization study](../08-fi-et-tokenization/README.md)
+Experiment 08 reuses both tokenizers to compare token counts and splits in Finnish and Estonian. [Comparative tokenization study](../08-fi-et-tokenization/README.md)

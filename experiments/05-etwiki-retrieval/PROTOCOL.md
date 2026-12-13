@@ -1,4 +1,6 @@
-# Mini-experiment #5 protocol · Estonian word forms and search
+<a name="mini-experiment-5-protocol--estonian-word-forms-and-search"></a>
+
+# Mini-experiment 05 protocol · Estonian word forms and search
 
 I froze the article collection, sense decisions, and query set before scoring either search method. Candidate preparation and the analyzer check ran before the ranking test. [Sense decisions](sense-reviews.json) · [Frozen manifest](fixture.json)
 
@@ -37,6 +39,6 @@ The Estonian-EDT test split annotates the three example words as common nouns (`
 
 - **Exact-word search.** Index and search case-normalized original words.
 - **Dictionary-form search.** Use Vabamorf from EstNLTK 1.7.5 with `disambiguate=False`, `guess=False`, `propername=False`, and `compound=False`. Use the complete dictionary form when the analysis gives a single distinct alphabetic choice. Keep the original word when the analyzer gives several choices or none. Apply the same rule to the search word and the indexed text. Record how often the rule changes a word or keeps it because the analysis is missing or ambiguous. [EstNLTK](https://estnltk.github.io/estnltk)
-- **Scoring.** Use BM25 with the same settings as #1 (`k1=1.2`, `b=0.75`) and hold the article collection and extraction fixed. For a tied target, record its last tied position. Report target hits in the first ten and mean reciprocal rank at 10 separately for each query condition. Save the actual term used and the target’s rank for each method. [Existing BM25 scoring code](../01-fiwiki-retrieval/work/run_bm25_smoke_test.py)
+- **Scoring.** Use BM25 with the same settings as 01 (`k1=1.2`, `b=0.75`) and hold the article collection and extraction fixed. For a tied target, record its last tied position. Report target hits in the first ten and mean reciprocal rank at 10 separately for each query condition. Save the actual term used and the target’s rank for each method. [Existing BM25 scoring code](../01-fiwiki-retrieval/work/run_bm25_smoke_test.py)
 
 Report the rank of the designated article, including individual misses, and scope the findings to this collection. The Finnish and Estonian collections have different articles, queries, and analyzers. Compare search methods within each collection.

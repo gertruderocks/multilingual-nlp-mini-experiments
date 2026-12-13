@@ -1,4 +1,6 @@
-# Experiment #9 protocol · Wording changes in Estonian search
+<a name="experiment-9-protocol--wording-changes-in-estonian-search"></a>
+
+# Experiment 09 protocol · Wording changes in Estonian search
 
 ## Question
 
@@ -12,7 +14,7 @@ Read the word sources and the article leads before running search. Match the sen
 
 ## Build the collections
 
-Rebuild the 99 leads from Experiment #5 using the December 1, 2026 Estonian Wikipedia multistream dump and index. Add the three intended leads for the pilot. In a separate collection, add the extension targets and up to two eligible articles linked from each of those target leads, in link order. Skip redirects, unusable leads, pages already in the background, and targets from either cohort. Linked leads provide possible competing matches. They have no relevance judgments. [Earlier extraction and source checks](../05-etwiki-retrieval/PROTOCOL.md#sources)
+Rebuild the 99 leads from Experiment 05 using the December 1, 2026 Estonian Wikipedia multistream dump and index. Add the three intended leads for the pilot. In a separate collection, add the extension targets and up to two eligible articles linked from each of those target leads, in link order. Skip redirects, unusable leads, pages already in the background, and targets from either cohort. Linked leads provide possible competing matches. They have no relevance judgments. [Earlier extraction and source checks](../05-etwiki-retrieval/PROTOCOL.md#sources)
 
 ## Run the comparison
 

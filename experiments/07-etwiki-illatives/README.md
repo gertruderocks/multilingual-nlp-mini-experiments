@@ -1,4 +1,6 @@
-# Mini-experiment #7 · Do short and long Estonian forms find the same article?
+<a name="mini-experiment-7--do-short-and-long-estonian-forms-find-the-same-article"></a>
+
+# Mini-experiment 07 · Do short and long Estonian forms find the same article?
 
 A reader can type *perre* or *peresse* to express the same idea, “into the family.” I wanted to know whether Estonian search would return the same intended article for both forms. I tested five pairs on the opening text of 103 Estonian Wikipedia articles. Exact-word search found the intended article for one of the ten queries. **Dictionary-form search used the same term for both forms in all five pairs.** Each intended article reached the same top-ten rank for both forms. [Estonian Language Institute’s guide](https://teatmik.eki.ee/teatmik/luhike-sisseutlev/) · [Paired results](results.json#L32-L89)
 
@@ -8,7 +10,7 @@ Estonian has short and long forms of the **illative**, a grammatical case that c
 
 I screened the pinned Estonian Dependency Treebank train and test splits for singular common nouns attested in both forms. Six pairs had a matching nonredirect article title. I kept four after reading the two source sentences and the article opening for the same noun sense. For example, the *fookusse/fookusesse* sentences use “focus” to mean attention, while the matching article describes focus in optics. [Selection code](build_pairs.py) · [Sense decisions](sense-reviews.json)
 
-I added *perre/peresse* as a separate example from the Estonian Language Institute’s grammar guide. It gives both forms in the same example about bringing a dog into a family. The snapshot redirects *Pere* to *Perekond*, so I used *Perekond* as the intended article for both searches. I started with the 99 article openings from #5, added four target openings, and froze all five pairs before scoring. [Experiment #5](../05-etwiki-retrieval/README.md) · [Frozen pairs and source records](fixture.json) · [Protocol](PROTOCOL.md)
+I added *perre/peresse* as a separate example from the Estonian Language Institute’s grammar guide. It gives both forms in the same example about bringing a dog into a family. The snapshot redirects *Pere* to *Perekond*, so I used *Perekond* as the intended article for both searches. I started with the 99 article openings from 05, added four target openings, and froze all five pairs before scoring. [Experiment 05](../05-etwiki-retrieval/README.md) · [Frozen pairs and source records](fixture.json) · [Protocol](PROTOCOL.md)
 
 Both methods used the same article openings, ignored letter case, and used the same settings for BM25, a keyword scoring method.
 
@@ -75,4 +77,4 @@ I verified the replay on Apple silicon macOS with Python 3.12.3, cached source f
 
 ## Next steps
 
-Experiment #8 looks at how tokenizers split paired dictionary and inflected forms in Finnish and Estonian. It records what happens to the written form before a search model uses it. [Comparative tokenization study](../08-fi-et-tokenization/README.md)
+Experiment 08 looks at how tokenizers split paired dictionary and inflected forms in Finnish and Estonian. It records what happens to the written form before a search model uses it. [Comparative tokenization study](../08-fi-et-tokenization/README.md)

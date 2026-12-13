@@ -1,4 +1,6 @@
-# Mini-experiment #1 · Exact-word and dictionary-form search in Finnish
+<a name="mini-experiment-1--exact-word-and-dictionary-form-search-in-finnish"></a>
+
+# Mini-experiment 01 · Exact-word and dictionary-form search in Finnish
 
 A search for *ruuassa* (“in the food”) missed the Finnish Wikipedia article *Ruoka* (“food”). When I indexed and searched dictionary forms, the same query found *Ruoka* in first place. The change also moved *Lehti* (“leaf” or “publication”) from first to third for a reader who typed the article’s exact title. [Saved results](retrieval/fiwiki-20261201-retrieval-results.json)
 
@@ -94,7 +96,7 @@ Both configurations split queries and article text into tokens and match terms w
 
 ## Use the findings in a release review
 
-For a Finnish help center, I’d check whether normalizing a query and rebuilding the index recovers an intended page when customers use an inflected product or feature name. I’d also check the first result for exact-name queries that already find the right page. The *Lehti* result shows why those checks belong together. A successful recovery and a rank drop can occur under the same rule. Experiment #2 uses a fixed dictionary-form index to test a query-only change for ambiguous words. [Experiment #2](../02-fiwiki-query-expansion/README.md)
+For a Finnish help center, I’d check whether normalizing a query and rebuilding the index recovers an intended page when customers use an inflected product or feature name. I’d also check the first result for exact-name queries that already find the right page. The *Lehti* result shows why those checks belong together. A successful recovery and a rank drop can occur under the same rule. Experiment 02 uses a fixed dictionary-form index to test a query-only change for ambiguous words. [Experiment 02](../02-fiwiki-query-expansion/README.md)
 
 The measures describe the assigned pages for 20 selected titles and one grammatical case. Seven targets were disambiguation pages. An assigned page can represent a different meaning from the one in the source text. In *kädet sylissä*, the word means “in her lap.” The designated *Syli* page describes a traditional unit of length. Before making a release decision, I would test a broader set of Finnish queries with the intended meaning recorded and judge the results users see. [Treebank annotation for *sylissä*](fiwiki-20261201-independent-triplets.json#L523-L538) · [Syli article revision](https://fi.wikipedia.org/w/index.php?oldid=24329662)
 
@@ -112,10 +114,10 @@ I verified a byte-for-byte replay from a fresh checkout on macOS with Apple sili
 
 ## Next experiments
 
-- **#2 · Query expansion.** I revisited the eight missed searches using the same index. Adding `liike` alongside `liikkeessä`, for example, moved *Liike* from unranked to fifth. I also checked what else the expanded searches returned. [Experiment #2](../02-fiwiki-query-expansion/README.md) · [Saved rank for Liikkeessä](../02-fiwiki-query-expansion/results.json#L5157-L5165)
-- **#3 · Finnish word analyzers.** I compared which dictionary forms my search code kept from Voikko and Omorfi on 60 new Finnish words. [Experiment #3](../03-finnish-analyzers/README.md)
-- **#4 · Tokenization and retrieval.** I checked how two tokenizers split the title and search forms and compared an embedding-based search with the two original keyword runs on the same articles. [Experiment #4](../04-fiwiki-tokenization-dense/README.md)
-- **#5 · Exact-word and dictionary-form search in Estonian.** I built test cases and controls from Estonian sources to see which search failures recurred. [Experiment #5](../05-etwiki-retrieval/README.md) · [All Estonian studies](../../README.md#estonian-studies)
+- **02 · Query expansion.** I revisited the eight missed searches using the same index. Adding `liike` alongside `liikkeessä`, for example, moved *Liike* from unranked to fifth. I also checked what else the expanded searches returned. [Experiment 02](../02-fiwiki-query-expansion/README.md) · [Saved rank for Liikkeessä](../02-fiwiki-query-expansion/results.json#L5157-L5165)
+- **03 · Finnish word analyzers.** I compared which dictionary forms my search code kept from Voikko and Omorfi on 60 new Finnish words. [Experiment 03](../03-finnish-analyzers/README.md)
+- **04 · Tokenization and retrieval.** I checked how two tokenizers split the title and search forms and compared an embedding-based search with the two original keyword runs on the same articles. [Experiment 04](../04-fiwiki-tokenization-dense/README.md)
+- **05 · Exact-word and dictionary-form search in Estonian.** I built test cases and controls from Estonian sources to see which search failures recurred. [Experiment 05](../05-etwiki-retrieval/README.md) · [All Estonian studies](../../README.md#estonian-studies)
 
 ## About this work
 

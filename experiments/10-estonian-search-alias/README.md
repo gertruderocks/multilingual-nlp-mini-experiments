@@ -1,4 +1,4 @@
-# Mini-experiment #10 · Release review of an Estonian search alias
+# Mini-experiment 10 · Release review of an Estonian search alias
 
 In an Estonian training portal, employees might type *vebinar* (“webinar”) while help pages use *veebiseminar*. I tested a one-way search rule that lets *vebinar* match either spelling. Two intended guides moved from third to first in a mock portal. A spelling lookup gained an irrelevant registration guide, even though its glossary stayed first. That broke a release criterion I set before scoring, so I’d hold the blanket rule. [Estonian Language Institute examples](https://eki.ee/teatmik/sulandsonad/) · [Saved results](results.json)
 
@@ -85,4 +85,4 @@ This check uses the `exp09/extension-corpus.jsonl` file from the earlier Wikiped
 )
 ```
 
-I verified both outputs byte for byte on Apple silicon macOS with Python 3.12.3. The mock run used a fresh virtual environment, and the known-case run reused the verified #9 corpus.
+I verified both outputs byte for byte on Apple silicon macOS with Python 3.12.3. The mock run used a fresh virtual environment, and the known-case run reused the verified 09 corpus.

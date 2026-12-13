@@ -1,4 +1,6 @@
-# Mini-experiment #9 · When one word changes an Estonian search result
+<a name="mini-experiment-9--when-one-word-changes-an-estonian-search-result"></a>
+
+# Mini-experiment 09 · When one word changes an Estonian search result
 
 An exact-word search for *vangla* (“prison”) put the intended Estonian Wikipedia article first. I replaced it with *türm*, an Estonian word borrowed from Russian *тюрьма* (“prison”), and the search returned zero results. The index contained *vangla*, and *türm* was absent from all 125 article openings. [Estonian dictionary entry for *türm*](https://sonaveeb.ee/search/unif/est/eki/t%C3%BCrm/1/est) · [Saved results and term matches](results.json)
 
@@ -56,7 +58,7 @@ The *Ajaveeb* lead contained both *ajaveeb* and *blogi*, so either query found i
 
 In an employee training portal, someone might search for *vebinar* to find a guide indexed under *veebiseminar*. I’d turn that miss into a regression check for an alias that connects the two spellings. I’d check whether the guide reaches the top ten and whether the standard spelling still finds it. Before shipping, I’d run fresh queries with plausible competing pages and judge the relevance of newly returned results. The Booking.com case shows why I’d log term matches alongside rank.
 
-I tested that alias in a mock training portal in #10. The follow-up checked the first three results and recorded which pages the alias added. [Release review of an Estonian search alias](../10-estonian-search-alias/README.md)
+I tested that alias in a mock training portal in 10. The follow-up checked the first three results and recorded which pages the alias added. [Release review of an Estonian search alias](../10-estonian-search-alias/README.md)
 
 These cases come from two small collections of Wikipedia openings and constructed search queries. Their value is in tracing a failure to exact-word coverage and replaying the diagnosis. To estimate how often users encounter these problems, I’d sample queries from the actual product and judge results against the users’ intents.
 

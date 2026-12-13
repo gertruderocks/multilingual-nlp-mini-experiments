@@ -1,4 +1,6 @@
-# Mini-experiment #6 · Query expansion for ambiguous Estonian searches
+<a name="mini-experiment-6--query-expansion-for-ambiguous-estonian-searches"></a>
+
+# Mini-experiment 06 · Query expansion for ambiguous Estonian searches
 
 When a keyword search misses a page because the typed word has several possible dictionary forms, one fix is to search those forms too. I tested whether this **query expansion** recovered intended pages and what else it brought into the results. I changed the query rule on a fixed index of 99 Estonian Wikipedia article openings. A search for *lörtsis* (“in slush”) went from returning no pages to ranking *Lörts* first. [Saved *lörtsis* rankings and matched terms](results.json#L3096-L3173)
 
@@ -83,8 +85,10 @@ To recreate the review packet, use the directory printed above. Run `review.py` 
 - **Check which results expansion displaces.** Add ambiguous searches whose intended articles already rank in the top ten. Compare the pages that enter and leave to see whether expansion pushes useful results down.
 - **Test whether a short phrase helps.** On the same index, compare *aastasse* with a search that specifies the year as a unit of time. Check whether pages that explain the unit rank above pages that use *aasta* in dates.
 
-### Experiment #7 · Short and long word forms
+<a name="experiment-7--short-and-long-word-forms"></a>
+
+### Experiment 07 · Short and long word forms
 
 In this experiment, the baseline kept *lörtsis* because Vabamorf returned two dictionary forms. That choice raises a question about consistency. **Does search give the intended article the same rank when a reader uses either of two grammatical forms with the same meaning?**
 
-In #7, I compare pairs such as *perre* and *peresse* (“into the family”), using one index for both forms and one intended article per pair. I record the analyzer’s readings, the terms each search uses, and the article’s rank for each form. This lets me trace any difference in rank back to the query terms. [Short and long word forms experiment](../07-etwiki-illatives/README.md)
+In 07, I compare pairs such as *perre* and *peresse* (“into the family”), using one index for both forms and one intended article per pair. I record the analyzer’s readings, the terms each search uses, and the article’s rank for each form. This lets me trace any difference in rank back to the query terms. [Short and long word forms experiment](../07-etwiki-illatives/README.md)

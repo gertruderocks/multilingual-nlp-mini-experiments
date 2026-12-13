@@ -1,8 +1,10 @@
-# Replay the Finnish help search comparison
+<a name="replay-the-finnish-help-search-comparison"></a>
+
+# Replay study 04.1 · Finnish help search
 
 The published inputs are 24 authored tasks in [queries.json](queries.json) and a manifest of 40 help pages in [corpus-manifest.json](corpus-manifest.json). The article text comes from Finnish LibreOffice Calc 26.2 Help, credited to the LibreOffice Documentation Team and published by The Document Foundation under MPL-2.0. The build checks the exact HTML SHA-256 of each page. Retain the downloaded HTML for replay if the versioned site changes. [Calc help guide](https://help.libreoffice.org/26.2/fi/text/scalc/guide/main.html) · [Help license notice](https://help.libreoffice.org/26.2/fi/text/scalc/main0000.html) · [MPL-2.0](https://www.mozilla.org/en-US/MPL/2.0/)
 
-The reference run used Python 3.12.3 on macOS on Apple silicon. Set up the pinned model and environment from [experiment #4](../README.md#reproduce-the-comparison). This follow-up needs the packages and verified model assets from those instructions. It uses its own corpus.
+The reference run used Python 3.12.3 on macOS on Apple silicon. Set up the pinned model and environment from [experiment 04](../README.md#reproduce-the-comparison). This follow-up needs the packages and verified model assets from those instructions. It uses its own corpus.
 
 Run from the repository root. The output of the pool step includes the extracted source article text and is intended for local judging. The committed assessment pool records the ordered IDs.
 

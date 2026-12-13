@@ -1,4 +1,6 @@
-# Mini-experiment #3 · Comparing two Finnish word analyzers
+<a name="mini-experiment-3--comparing-two-finnish-word-analyzers"></a>
+
+# Mini-experiment 03 · Comparing two Finnish word analyzers
 
 When a Finnish search misses a compound word, the query filter is one place to check. I traced dictionary forms from two Finnish word analyzers, PyVoikko and PyOmorfi, through the filters that choose which forms to pass to search. The expected form came from the annotation for each word in its original sentence. [Test words](fresh-queries.json) · [Comparison code](compare.py)
 
@@ -23,7 +25,7 @@ Suppose someone types *koulupäivän* into a Finnish help center and the article
 
 The same trace gives a team a starting point when search supplies the source material for an AI answer, as in retrieval-augmented generation (RAG). [How RAG uses search](https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation)
 
-[Experiment #1](../01-fiwiki-retrieval/README.md) compared exact-word search with dictionary-form matching. Experiment #2 kept the article index fixed and changed which terms the search could try. This experiment looks at the preceding step in the pipeline, where the search code picks which dictionary forms to use.
+[Experiment 01](../01-fiwiki-retrieval/README.md) compared exact-word search with dictionary-form matching. Experiment 02 kept the article index fixed and changed which terms the search could try. This experiment looks at the preceding step in the pipeline, where the search code picks which dictionary forms to use.
 
 ## Voikko and Omorfi
 
@@ -36,7 +38,7 @@ I tested the Python packages PyVoikko 0.6 and PyOmorfi 1.0.1 and pinned the chec
 
 ## How I tested it
 
-I chose 60 inflected forms of singular common nouns from the Finnish-FTB test set, a collection of annotated Finnish sentences. The sample had 15 words in each of four grammatical cases. I gave both tools each word on its own and checked whether their accepted forms included the dictionary form annotated in the source sentence. Other candidates can be valid readings of the word in isolation. The test ends at query-term selection. I report the eight search words from experiment #1’s misses separately from the 60-word comparison.
+I chose 60 inflected forms of singular common nouns from the Finnish-FTB test set, a collection of annotated Finnish sentences. The sample had 15 words in each of four grammatical cases. I gave both tools each word on its own and checked whether their accepted forms included the dictionary form annotated in the source sentence. Other candidates can be valid readings of the word in isolation. The test ends at query-term selection. I report the eight search words from experiment 01’s misses separately from the 60-word comparison.
 
 Capitalization can change what the tools return, so I tried each word as written and in lowercase when that changed it. For one of the eight earlier searches, I tried *Unionissa* (“in the union”) and its lowercase form *unionissa*. The code kept eligible suggestions made up of letters and counted different capitalizations of the same form as one suggestion. A word could still have several distinct suggestions if they came from separate entries that passed the rule. I saved the entries the filter considered, including the ones it skipped. [Selection code](select_queries.py) · [Exact rules by analyzer](PROTOCOL.md#how-the-saved-run-applied-the-rules)
 
@@ -57,9 +59,11 @@ After the run, I used the saved output to check a simpler rule for PyVoikko. Kee
 
 That rule would keep the expected form for **57 of 60 words**, up from **40 of 60**. It would recover the expected form in all 13 cases where only PyOmorfi’s form passed, and in four cases where neither passed. The audit counts which expected forms the revised filter would pass on the saved output. Article ranks and result relevance need a separate test. [Compound audit](results.json#L178-L185)
 
-### An earlier ranking example from experiment #2
+<a name="an-earlier-ranking-example-from-experiment-2"></a>
 
-For *Unionissa*, both tools offered *unioni*. PyOmorfi also offered *Union* as a name. In experiment #2, the search used that extra form as lowercase *union*. It matched the English name of the International Union of Pure and Applied Chemistry, whose page ranked first. The intended article, *Unioni*, came second. [Saved ranking from experiment #2](../02-fiwiki-query-expansion/results.json#L5581-L5624) · [Analyzer outputs for Unionissa](results.json#L3623-L3694)
+### An earlier ranking example from experiment 02
+
+For *Unionissa*, both tools offered *unioni*. PyOmorfi also offered *Union* as a name. In experiment 02, the search used that extra form as lowercase *union*. It matched the English name of the International Union of Pure and Applied Chemistry, whose page ranked first. The intended article, *Unioni*, came second. [Saved ranking from experiment 02](../02-fiwiki-query-expansion/results.json#L5581-L5624) · [Analyzer outputs for Unionissa](results.json#L3623-L3694)
 
 ## Open question about compounds
 
@@ -67,7 +71,7 @@ Before changing the filter, I’d add *koulupäivän* as a regression case. I’
 
 ## Reproduce the comparison
 
-Set up the pinned Python environment from experiment #1 and run from the repository root. The replay uses the committed test words and earlier results, so it can run without the Wikipedia dump. [Python environment setup](../01-fiwiki-retrieval/REPRODUCE.md#1-set-up-the-environment)
+Set up the pinned Python environment from experiment 01 and run from the repository root. The replay uses the committed test words and earlier results, so it can run without the Wikipedia dump. [Python environment setup](../01-fiwiki-retrieval/REPRODUCE.md#1-set-up-the-environment)
 
 ```sh
 base=experiments/01-fiwiki-retrieval
@@ -87,4 +91,4 @@ cmp "$study/fresh-queries.json" "$run_dir/fresh-queries.json"
 
 ## Next experiments
 
-Experiment #4 compares Finnish tokenization and tests dense retrieval against the original BM25 runs. In #5, I used the Estonian analyzer Vabamorf for a dictionary-form search on Estonian Wikipedia. [Experiment #4](../04-fiwiki-tokenization-dense/README.md) · [Experiment #5](../05-etwiki-retrieval/README.md) · [All Estonian studies](../../README.md#estonian-studies)
+Experiment 04 compares Finnish tokenization and tests dense retrieval against the original BM25 runs. In 05, I used the Estonian analyzer Vabamorf for a dictionary-form search on Estonian Wikipedia. [Experiment 04](../04-fiwiki-tokenization-dense/README.md) · [Experiment 05](../05-etwiki-retrieval/README.md) · [All Estonian studies](../../README.md#estonian-studies)
