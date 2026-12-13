@@ -21,4 +21,6 @@ Index the mock page title and body together. Use the same exact-token BM25 and N
 2. Compare the two top-three lists and name added off-intent pages and displaced relevant pages. An off-intent page is any page outside the frozen acceptable set for the query.
 3. The candidate should put each adapted task target in the first three and keep each previously successful target in the first three. Canonical and out-of-scope queries should have identical results. The glossary and named archive should have zero newly added off-intent results in their first three.
 
+Require all four kinds of queries in the fixture. Verify that the alias fires for each adapted task and literal control before reporting the checks.
+
 The gate describes this fixture. A release decision for a real portal would use representative queries and new judgments.

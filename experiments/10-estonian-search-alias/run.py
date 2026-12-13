@@ -103,17 +103,20 @@ def mock(fixture: Path) -> dict:
             })
 
     adapted = [row for row in rows if row["group"] == "task" and row["label"] == "adapted"]
-    scope_checks = [
-        row for row in rows if row["label"] == "canonical" or row["group"] == "unchanged_control"
-    ]
+    canonical = [row for row in rows if row["group"] == "task" and row["label"] == "canonical"]
+    out_of_scope = [row for row in rows if row["group"] == "unchanged_control"]
     literal_controls = [row for row in rows if row["group"] == "alias_control"]
+    if not all((adapted, canonical, out_of_scope, literal_controls)):
+        raise ValueError("The fixture needs adapted tasks, canonical tasks, out-of-scope checks, and literal controls")
+    if any(not row["candidate"]["alias_applied"] for row in adapted + literal_controls):
+        raise ValueError("Each adapted task and literal control must trigger the candidate alias")
     checks = {
         "adapted_targets_in_top_three": all(in_top_results(row["candidate"], row["target"]) for row in adapted),
         "previous_target_hits_preserved": all(
             in_top_results(row["candidate"], row["target"]) or not in_top_results(row["baseline"], row["target"])
             for row in rows
         ),
-        "scope_checks_unchanged": all(row["baseline"] == row["candidate"] for row in scope_checks),
+        "scope_checks_unchanged": all(row["baseline"] == row["candidate"] for row in canonical + out_of_scope),
         "literal_controls_have_no_new_off_intent_results": all(not row["new_off_intent"] for row in literal_controls),
     }
     return {"method": METHOD, "indexed_pages": len(titles), "checks": checks, "rows": rows}
