@@ -2,7 +2,7 @@
 
 I build reproducible evaluations of multilingual search and support systems. The studies test how changes to word form, wording, keyboard layout, and booking context affect results in Finnish, Estonian, Russian, and Dutch. They include test inputs, scoring code, per-query results, and replay instructions.
 
-[Finnish studies](#finnish-studies) · [Estonian studies](#estonian-studies) · [Comparative studies](#comparative-studies) · [Russian studies](#russian-studies) · [Dutch and Finnish travel support](#dutch-and-finnish-travel-support) · [Next studies](#next-studies)
+[Finnish studies](#finnish-studies) · [Estonian studies](#estonian-studies) · [Comparative studies](#comparative-studies) · [Russian studies](#russian-studies) · [Dutch and Finnish travel support](#dutch-and-finnish-travel-support) · [Dutch hotel search](#dutch-hotel-search) · [Next studies](#next-studies)
 
 ## Finnish studies
 
@@ -58,6 +58,10 @@ In 12, I tested offering a correction while keeping the typed query and rankings
 In 13, I tested whether the same fictional rental reservation received the correct policy and decision in Dutch and Finnish. Both languages could agree on the wrong branch’s policy. Filtering by the supplied booking details improved paired correctness from two of eight to eight of eight complete reservations at the frozen ranking settings. [13 · Same reservation, same answer](experiments/13-nl-fi-rental-policy/README.md)
 
 In 13.1, the same verified reservation has two rules, one for the rental payment and one for the deposit. The localized-text check blocked eight answers from contradictory or incomplete text in the selected clause, yet two answers still used the wrong charge. A post-run audit separates purpose lookup from evidence wording and shows that the checker can accept an obsolete quote. [13.1 · Rental payment or deposit](experiments/13-nl-fi-rental-policy/clause-check/README.md)
+
+## Dutch hotel search
+
+In 14, I tested whether Dutch hotel search honors required and excluded amenities. Filtering by verified room or property data improved first-result eligibility from 16 of 20 to 20 of 20 supported requests with matches. The pilot distinguishes unknown inventory from confirmed absence and records clear Dutch paraphrases the grammar could not handle. [14 · Dutch hotel search with required and excluded amenities](experiments/14-nl-amenity-search/README.md)
 
 ## Next studies
 

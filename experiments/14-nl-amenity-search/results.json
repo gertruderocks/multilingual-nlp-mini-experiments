@@ -1,0 +1,2112 @@
+{
+  "fixture_sha256": "faa30c5c9ebc45f23c8ccb4bce94d80d042a0e2b771e1446f02b637f7f0d93f0",
+  "grammar_sha256": "2cc7ab53ec43c4348794caf733ea6f8a89d32bcfefbae15c8f1669cd8262223a",
+  "schema_version": "1.0",
+  "language": "nl",
+  "summary": {
+    "parser": {
+      "queries": 31,
+      "correct": 29,
+      "intents_expected": 24,
+      "intents_parsed_correctly": 22,
+      "clarifications_expected": 7,
+      "clarifications_correct": 7
+    },
+    "policies": {
+      "lexical": {
+        "queries": 31,
+        "correct": 0,
+        "eligible_top1": 17,
+        "searches_with_verified_matches": 22,
+        "cases_with_wrong_status": 22,
+        "cases_with_unknown_status": 15,
+        "correct_clarifications": 0,
+        "correct_no_verified_matches": 0,
+        "pairs": 11,
+        "pairs_both_correct": 0,
+        "pairs_with_verified_matches": 10,
+        "pairs_both_top1_eligible": 6
+      },
+      "known_only": {
+        "queries": 31,
+        "correct": 29,
+        "eligible_top1": 20,
+        "searches_with_verified_matches": 22,
+        "cases_with_wrong_status": 0,
+        "cases_with_unknown_status": 0,
+        "correct_clarifications": 7,
+        "correct_no_verified_matches": 2,
+        "pairs": 11,
+        "pairs_both_correct": 11,
+        "pairs_with_verified_matches": 10,
+        "pairs_both_top1_eligible": 10
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "B1-yes",
+      "group": "balcony",
+      "slice": "supported",
+      "query": "Kamer met balkon",
+      "pair_id": "B1",
+      "expected": {
+        "action": "search",
+        "amenity": "balcony",
+        "value": "yes",
+        "listing_ids": [
+          "B02",
+          "B04"
+        ]
+      },
+      "parsed_intent": {
+        "amenity": "balcony",
+        "value": "yes"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "B02",
+              "score": 0.443763978215,
+              "status": "yes"
+            },
+            {
+              "listing_id": "B03",
+              "score": 0.157771332063,
+              "status": "unknown"
+            },
+            {
+              "listing_id": "B01",
+              "score": 0.144452846491,
+              "status": "no"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": true,
+          "wrong_status": true,
+          "unknown_status": true,
+          "wrong_status_ids": [
+            "B01"
+          ],
+          "unknown_status_ids": [
+            "B03"
+          ]
+        },
+        "known_only": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "B02",
+              "score": 0.443763978215,
+              "status": "yes"
+            },
+            {
+              "listing_id": "B04",
+              "score": 0.138954681568,
+              "status": "yes"
+            }
+          ],
+          "correct": true,
+          "eligible_top1": true,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "B1-no",
+      "group": "balcony",
+      "slice": "supported",
+      "query": "Kamer zonder balkon",
+      "pair_id": "B1",
+      "expected": {
+        "action": "search",
+        "amenity": "balcony",
+        "value": "no",
+        "listing_ids": [
+          "B01",
+          "B05"
+        ]
+      },
+      "parsed_intent": {
+        "amenity": "balcony",
+        "value": "no"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "B05",
+              "score": 0.35492732546,
+              "status": "no"
+            },
+            {
+              "listing_id": "B02",
+              "score": 0.211211239845,
+              "status": "yes"
+            },
+            {
+              "listing_id": "B03",
+              "score": 0.157771332063,
+              "status": "unknown"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": true,
+          "wrong_status": true,
+          "unknown_status": true,
+          "wrong_status_ids": [
+            "B02"
+          ],
+          "unknown_status_ids": [
+            "B03"
+          ]
+        },
+        "known_only": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "B05",
+              "score": 0.35492732546,
+              "status": "no"
+            },
+            {
+              "listing_id": "B01",
+              "score": 0.144452846491,
+              "status": "no"
+            }
+          ],
+          "correct": true,
+          "eligible_top1": true,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "B2-yes",
+      "group": "balcony",
+      "slice": "supported",
+      "query": "Een hotelkamer met een balkon",
+      "pair_id": "B2",
+      "expected": {
+        "action": "search",
+        "amenity": "balcony",
+        "value": "yes",
+        "listing_ids": [
+          "B02",
+          "B04"
+        ]
+      },
+      "parsed_intent": {
+        "amenity": "balcony",
+        "value": "yes"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "B02",
+              "score": 0.370733663375,
+              "status": "yes"
+            },
+            {
+              "listing_id": "B03",
+              "score": 0.144359779415,
+              "status": "unknown"
+            },
+            {
+              "listing_id": "B01",
+              "score": 0.139484023227,
+              "status": "no"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": true,
+          "wrong_status": true,
+          "unknown_status": true,
+          "wrong_status_ids": [
+            "B01"
+          ],
+          "unknown_status_ids": [
+            "B03"
+          ]
+        },
+        "known_only": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "B02",
+              "score": 0.370733663375,
+              "status": "yes"
+            },
+            {
+              "listing_id": "B04",
+              "score": 0.134174981679,
+              "status": "yes"
+            }
+          ],
+          "correct": true,
+          "eligible_top1": true,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "B2-no",
+      "group": "balcony",
+      "slice": "supported",
+      "query": "Een hotelkamer zonder balkon",
+      "pair_id": "B2",
+      "expected": {
+        "action": "search",
+        "amenity": "balcony",
+        "value": "no",
+        "listing_ids": [
+          "B01",
+          "B05"
+        ]
+      },
+      "parsed_intent": {
+        "amenity": "balcony",
+        "value": "no"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "B05",
+              "score": 0.290614325223,
+              "status": "no"
+            },
+            {
+              "listing_id": "B02",
+              "score": 0.174091274056,
+              "status": "yes"
+            },
+            {
+              "listing_id": "B03",
+              "score": 0.130043326428,
+              "status": "unknown"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": true,
+          "wrong_status": true,
+          "unknown_status": true,
+          "wrong_status_ids": [
+            "B02"
+          ],
+          "unknown_status_ids": [
+            "B03"
+          ]
+        },
+        "known_only": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "B05",
+              "score": 0.290614325223,
+              "status": "no"
+            },
+            {
+              "listing_id": "B01",
+              "score": 0.112032610034,
+              "status": "no"
+            }
+          ],
+          "correct": true,
+          "eligible_top1": true,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "P1-yes",
+      "group": "bathroom",
+      "slice": "supported",
+      "query": "Kamer met eigen badkamer",
+      "pair_id": "P1",
+      "expected": {
+        "action": "search",
+        "amenity": "private_bathroom",
+        "value": "yes",
+        "listing_ids": [
+          "P01",
+          "P03"
+        ]
+      },
+      "parsed_intent": {
+        "amenity": "private_bathroom",
+        "value": "yes"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "P01",
+              "score": 0.590049260269,
+              "status": "yes"
+            },
+            {
+              "listing_id": "P02",
+              "score": 0.495351076665,
+              "status": "no"
+            },
+            {
+              "listing_id": "P04",
+              "score": 0.164306374777,
+              "status": "unknown"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": true,
+          "wrong_status": true,
+          "unknown_status": true,
+          "wrong_status_ids": [
+            "P02"
+          ],
+          "unknown_status_ids": [
+            "P04"
+          ]
+        },
+        "known_only": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "P01",
+              "score": 0.590049260269,
+              "status": "yes"
+            },
+            {
+              "listing_id": "P03",
+              "score": 0.155177693952,
+              "status": "yes"
+            }
+          ],
+          "correct": true,
+          "eligible_top1": true,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "P1-no",
+      "group": "bathroom",
+      "slice": "supported",
+      "query": "Kamer zonder eigen badkamer",
+      "pair_id": "P1",
+      "expected": {
+        "action": "search",
+        "amenity": "private_bathroom",
+        "value": "no",
+        "listing_ids": [
+          "P02",
+          "P05"
+        ]
+      },
+      "parsed_intent": {
+        "amenity": "private_bathroom",
+        "value": "no"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "P02",
+              "score": 0.341311795191,
+              "status": "no"
+            },
+            {
+              "listing_id": "P01",
+              "score": 0.309513696765,
+              "status": "yes"
+            },
+            {
+              "listing_id": "P05",
+              "score": 0.261422730279,
+              "status": "no"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": true,
+          "wrong_status": true,
+          "unknown_status": false,
+          "wrong_status_ids": [
+            "P01"
+          ],
+          "unknown_status_ids": []
+        },
+        "known_only": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "P02",
+              "score": 0.341311795191,
+              "status": "no"
+            },
+            {
+              "listing_id": "P05",
+              "score": 0.261422730279,
+              "status": "no"
+            }
+          ],
+          "correct": true,
+          "eligible_top1": true,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "P2-yes",
+      "group": "bathroom",
+      "slice": "supported",
+      "query": "Een kamer met een privébadkamer",
+      "pair_id": "P2",
+      "expected": {
+        "action": "search",
+        "amenity": "private_bathroom",
+        "value": "yes",
+        "listing_ids": [
+          "P01",
+          "P03"
+        ]
+      },
+      "parsed_intent": {
+        "amenity": "private_bathroom",
+        "value": "yes"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "P01",
+              "score": 0.383617672843,
+              "status": "yes"
+            },
+            {
+              "listing_id": "P05",
+              "score": 0.292559385737,
+              "status": "no"
+            },
+            {
+              "listing_id": "P02",
+              "score": 0.187887246162,
+              "status": "no"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": true,
+          "wrong_status": true,
+          "unknown_status": false,
+          "wrong_status_ids": [
+            "P05",
+            "P02"
+          ],
+          "unknown_status_ids": []
+        },
+        "known_only": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "P01",
+              "score": 0.383617672843,
+              "status": "yes"
+            },
+            {
+              "listing_id": "P03",
+              "score": 0.165671526391,
+              "status": "yes"
+            }
+          ],
+          "correct": true,
+          "eligible_top1": true,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "P2-no",
+      "group": "bathroom",
+      "slice": "supported",
+      "query": "Een kamer zonder privébadkamer",
+      "pair_id": "P2",
+      "expected": {
+        "action": "search",
+        "amenity": "private_bathroom",
+        "value": "no",
+        "listing_ids": [
+          "P02",
+          "P05"
+        ]
+      },
+      "parsed_intent": {
+        "amenity": "private_bathroom",
+        "value": "no"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "P05",
+              "score": 0.445955959732,
+              "status": "no"
+            },
+            {
+              "listing_id": "P03",
+              "score": 0.19799721323,
+              "status": "yes"
+            },
+            {
+              "listing_id": "P01",
+              "score": 0.15598605411,
+              "status": "yes"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": true,
+          "wrong_status": true,
+          "unknown_status": false,
+          "wrong_status_ids": [
+            "P03",
+            "P01"
+          ],
+          "unknown_status_ids": []
+        },
+        "known_only": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "P05",
+              "score": 0.445955959732,
+              "status": "no"
+            },
+            {
+              "listing_id": "P02",
+              "score": 0.114823920783,
+              "status": "no"
+            }
+          ],
+          "correct": true,
+          "eligible_top1": true,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "E1-yes",
+      "group": "elevator",
+      "slice": "supported",
+      "query": "Hotel met een lift naar de kamers",
+      "pair_id": "E1",
+      "expected": {
+        "action": "search",
+        "amenity": "elevator",
+        "value": "yes",
+        "listing_ids": [
+          "E03",
+          "E05"
+        ]
+      },
+      "parsed_intent": {
+        "amenity": "elevator",
+        "value": "yes"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "E04",
+              "score": 0.383566611838,
+              "status": "no"
+            },
+            {
+              "listing_id": "E01",
+              "score": 0.31287205788,
+              "status": "unknown"
+            },
+            {
+              "listing_id": "E05",
+              "score": 0.310545825102,
+              "status": "yes"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": false,
+          "wrong_status": true,
+          "unknown_status": true,
+          "wrong_status_ids": [
+            "E04"
+          ],
+          "unknown_status_ids": [
+            "E01"
+          ]
+        },
+        "known_only": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "E05",
+              "score": 0.310545825102,
+              "status": "yes"
+            },
+            {
+              "listing_id": "E03",
+              "score": 0.136404243005,
+              "status": "yes"
+            }
+          ],
+          "correct": true,
+          "eligible_top1": true,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "E1-no",
+      "group": "elevator",
+      "slice": "supported",
+      "query": "Hotel zonder lift naar de kamers",
+      "pair_id": "E1",
+      "expected": {
+        "action": "search",
+        "amenity": "elevator",
+        "value": "no",
+        "listing_ids": [
+          "E02",
+          "E04"
+        ]
+      },
+      "parsed_intent": {
+        "amenity": "elevator",
+        "value": "no"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "E04",
+              "score": 0.39243958584,
+              "status": "no"
+            },
+            {
+              "listing_id": "E01",
+              "score": 0.296753464514,
+              "status": "unknown"
+            },
+            {
+              "listing_id": "E05",
+              "score": 0.234154713464,
+              "status": "yes"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": true,
+          "wrong_status": true,
+          "unknown_status": true,
+          "wrong_status_ids": [
+            "E05"
+          ],
+          "unknown_status_ids": [
+            "E01"
+          ]
+        },
+        "known_only": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "E04",
+              "score": 0.39243958584,
+              "status": "no"
+            },
+            {
+              "listing_id": "E02",
+              "score": 0.126518501895,
+              "status": "no"
+            }
+          ],
+          "correct": true,
+          "eligible_top1": true,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "E2-yes",
+      "group": "elevator",
+      "slice": "supported",
+      "query": "Hotel waar de kamers met de lift bereikbaar zijn",
+      "pair_id": "E2",
+      "expected": {
+        "action": "search",
+        "amenity": "elevator",
+        "value": "yes",
+        "listing_ids": [
+          "E03",
+          "E05"
+        ]
+      },
+      "parsed_intent": {
+        "amenity": "elevator",
+        "value": "yes"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "E05",
+              "score": 0.555115310741,
+              "status": "yes"
+            },
+            {
+              "listing_id": "E01",
+              "score": 0.295795481568,
+              "status": "unknown"
+            },
+            {
+              "listing_id": "E02",
+              "score": 0.235839528093,
+              "status": "no"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": true,
+          "wrong_status": true,
+          "unknown_status": true,
+          "wrong_status_ids": [
+            "E02"
+          ],
+          "unknown_status_ids": [
+            "E01"
+          ]
+        },
+        "known_only": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "E05",
+              "score": 0.555115310741,
+              "status": "yes"
+            },
+            {
+              "listing_id": "E03",
+              "score": 0.229633087613,
+              "status": "yes"
+            }
+          ],
+          "correct": true,
+          "eligible_top1": true,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "E2-no",
+      "group": "elevator",
+      "slice": "supported",
+      "query": "Hotel waar de kamers niet met de lift bereikbaar zijn",
+      "pair_id": "E2",
+      "expected": {
+        "action": "search",
+        "amenity": "elevator",
+        "value": "no",
+        "listing_ids": [
+          "E02",
+          "E04"
+        ]
+      },
+      "parsed_intent": {
+        "amenity": "elevator",
+        "value": "no"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "E05",
+              "score": 0.510178151321,
+              "status": "yes"
+            },
+            {
+              "listing_id": "E01",
+              "score": 0.368372633839,
+              "status": "unknown"
+            },
+            {
+              "listing_id": "E02",
+              "score": 0.216748074,
+              "status": "no"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": false,
+          "wrong_status": true,
+          "unknown_status": true,
+          "wrong_status_ids": [
+            "E05"
+          ],
+          "unknown_status_ids": [
+            "E01"
+          ]
+        },
+        "known_only": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "E02",
+              "score": 0.216748074,
+              "status": "no"
+            },
+            {
+              "listing_id": "E04",
+              "score": 0.116930296409,
+              "status": "no"
+            }
+          ],
+          "correct": true,
+          "eligible_top1": true,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "D1-yes",
+      "group": "dogs",
+      "slice": "supported",
+      "query": "Hotel waar honden zijn toegestaan",
+      "pair_id": "D1",
+      "expected": {
+        "action": "search",
+        "amenity": "dogs_allowed",
+        "value": "yes",
+        "listing_ids": [
+          "D01",
+          "D04"
+        ]
+      },
+      "parsed_intent": {
+        "amenity": "dogs_allowed",
+        "value": "yes"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "D03",
+              "score": 0.391357919909,
+              "status": "no"
+            },
+            {
+              "listing_id": "D01",
+              "score": 0.177710152906,
+              "status": "yes"
+            },
+            {
+              "listing_id": "D05",
+              "score": 0.062541220331,
+              "status": "no"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": false,
+          "wrong_status": true,
+          "unknown_status": false,
+          "wrong_status_ids": [
+            "D03",
+            "D05"
+          ],
+          "unknown_status_ids": []
+        },
+        "known_only": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "D01",
+              "score": 0.177710152906,
+              "status": "yes"
+            },
+            {
+              "listing_id": "D04",
+              "score": 0.0,
+              "status": "yes"
+            }
+          ],
+          "correct": true,
+          "eligible_top1": true,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "D1-no",
+      "group": "dogs",
+      "slice": "supported",
+      "query": "Hotel waar honden niet zijn toegestaan",
+      "pair_id": "D1",
+      "expected": {
+        "action": "search",
+        "amenity": "dogs_allowed",
+        "value": "no",
+        "listing_ids": [
+          "D03",
+          "D05"
+        ]
+      },
+      "parsed_intent": {
+        "amenity": "dogs_allowed",
+        "value": "no"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "D03",
+              "score": 0.480597804774,
+              "status": "no"
+            },
+            {
+              "listing_id": "D01",
+              "score": 0.144712013033,
+              "status": "yes"
+            },
+            {
+              "listing_id": "D05",
+              "score": 0.05092824323,
+              "status": "no"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": true,
+          "wrong_status": true,
+          "unknown_status": false,
+          "wrong_status_ids": [
+            "D01"
+          ],
+          "unknown_status_ids": []
+        },
+        "known_only": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "D03",
+              "score": 0.480597804774,
+              "status": "no"
+            },
+            {
+              "listing_id": "D05",
+              "score": 0.05092824323,
+              "status": "no"
+            }
+          ],
+          "correct": true,
+          "eligible_top1": true,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "D2-yes",
+      "group": "dogs",
+      "slice": "supported",
+      "query": "Hotel dat honden toelaat",
+      "pair_id": "D2",
+      "expected": {
+        "action": "search",
+        "amenity": "dogs_allowed",
+        "value": "yes",
+        "listing_ids": [
+          "D01",
+          "D04"
+        ]
+      },
+      "parsed_intent": {
+        "amenity": "dogs_allowed",
+        "value": "yes"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "D03",
+              "score": 0.157155691419,
+              "status": "no"
+            },
+            {
+              "listing_id": "D05",
+              "score": 0.155743655711,
+              "status": "no"
+            },
+            {
+              "listing_id": "D01",
+              "score": 0.145059422892,
+              "status": "yes"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": false,
+          "wrong_status": true,
+          "unknown_status": false,
+          "wrong_status_ids": [
+            "D03",
+            "D05"
+          ],
+          "unknown_status_ids": []
+        },
+        "known_only": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "D01",
+              "score": 0.145059422892,
+              "status": "yes"
+            },
+            {
+              "listing_id": "D04",
+              "score": 0.0,
+              "status": "yes"
+            }
+          ],
+          "correct": true,
+          "eligible_top1": true,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "D2-no",
+      "group": "dogs",
+      "slice": "supported",
+      "query": "Hotel dat geen honden toelaat",
+      "pair_id": "D2",
+      "expected": {
+        "action": "search",
+        "amenity": "dogs_allowed",
+        "value": "no",
+        "listing_ids": [
+          "D03",
+          "D05"
+        ]
+      },
+      "parsed_intent": {
+        "amenity": "dogs_allowed",
+        "value": "no"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "D05",
+              "score": 0.31729686567,
+              "status": "no"
+            },
+            {
+              "listing_id": "D03",
+              "score": 0.077139122839,
+              "status": "no"
+            },
+            {
+              "listing_id": "D01",
+              "score": 0.071201727029,
+              "status": "yes"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": true,
+          "wrong_status": true,
+          "unknown_status": false,
+          "wrong_status_ids": [
+            "D01"
+          ],
+          "unknown_status_ids": []
+        },
+        "known_only": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "D05",
+              "score": 0.31729686567,
+              "status": "no"
+            },
+            {
+              "listing_id": "D03",
+              "score": 0.077139122839,
+              "status": "no"
+            }
+          ],
+          "correct": true,
+          "eligible_top1": true,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "A1-yes",
+      "group": "airco",
+      "slice": "supported",
+      "query": "Hotelkamer met airco",
+      "pair_id": "A1",
+      "expected": {
+        "action": "search",
+        "amenity": "air_conditioning",
+        "value": "yes",
+        "listing_ids": [
+          "A02",
+          "A05"
+        ]
+      },
+      "parsed_intent": {
+        "amenity": "air_conditioning",
+        "value": "yes"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "A02",
+              "score": 0.353937448336,
+              "status": "yes"
+            },
+            {
+              "listing_id": "A04",
+              "score": 0.110073965356,
+              "status": "unknown"
+            },
+            {
+              "listing_id": "A01",
+              "score": 0.102010792338,
+              "status": "no"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": true,
+          "wrong_status": true,
+          "unknown_status": true,
+          "wrong_status_ids": [
+            "A01"
+          ],
+          "unknown_status_ids": [
+            "A04"
+          ]
+        },
+        "known_only": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "A02",
+              "score": 0.353937448336,
+              "status": "yes"
+            },
+            {
+              "listing_id": "A05",
+              "score": 0.0,
+              "status": "yes"
+            }
+          ],
+          "correct": true,
+          "eligible_top1": true,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "A1-no",
+      "group": "airco",
+      "slice": "supported",
+      "query": "Hotelkamer zonder airco",
+      "pair_id": "A1",
+      "expected": {
+        "action": "search",
+        "amenity": "air_conditioning",
+        "value": "no",
+        "listing_ids": [
+          "A01",
+          "A03"
+        ]
+      },
+      "parsed_intent": {
+        "amenity": "air_conditioning",
+        "value": "no"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "A03",
+              "score": 0.222505358816,
+              "status": "no"
+            },
+            {
+              "listing_id": "A04",
+              "score": 0.110073965356,
+              "status": "unknown"
+            },
+            {
+              "listing_id": "A02",
+              "score": 0.10959219411,
+              "status": "yes"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": true,
+          "wrong_status": true,
+          "unknown_status": true,
+          "wrong_status_ids": [
+            "A02"
+          ],
+          "unknown_status_ids": [
+            "A04"
+          ]
+        },
+        "known_only": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "A03",
+              "score": 0.222505358816,
+              "status": "no"
+            },
+            {
+              "listing_id": "A01",
+              "score": 0.102010792338,
+              "status": "no"
+            }
+          ],
+          "correct": true,
+          "eligible_top1": true,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "A2-yes",
+      "group": "airco",
+      "slice": "supported",
+      "query": "Een kamer met airconditioning",
+      "pair_id": "A2",
+      "expected": {
+        "action": "search",
+        "amenity": "air_conditioning",
+        "value": "yes",
+        "listing_ids": [
+          "A02",
+          "A05"
+        ]
+      },
+      "parsed_intent": {
+        "amenity": "air_conditioning",
+        "value": "yes"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "A02",
+              "score": 0.369028125166,
+              "status": "yes"
+            },
+            {
+              "listing_id": "A05",
+              "score": 0.268482544941,
+              "status": "yes"
+            },
+            {
+              "listing_id": "A03",
+              "score": 0.231430825402,
+              "status": "no"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": true,
+          "wrong_status": true,
+          "unknown_status": false,
+          "wrong_status_ids": [
+            "A03"
+          ],
+          "unknown_status_ids": []
+        },
+        "known_only": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "A02",
+              "score": 0.369028125166,
+              "status": "yes"
+            },
+            {
+              "listing_id": "A05",
+              "score": 0.268482544941,
+              "status": "yes"
+            }
+          ],
+          "correct": true,
+          "eligible_top1": true,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "A2-no",
+      "group": "airco",
+      "slice": "supported",
+      "query": "Een kamer zonder airconditioning",
+      "pair_id": "A2",
+      "expected": {
+        "action": "search",
+        "amenity": "air_conditioning",
+        "value": "no",
+        "listing_ids": [
+          "A01",
+          "A03"
+        ]
+      },
+      "parsed_intent": {
+        "amenity": "air_conditioning",
+        "value": "no"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "A03",
+              "score": 0.421123820224,
+              "status": "no"
+            },
+            {
+              "listing_id": "A05",
+              "score": 0.268482544941,
+              "status": "yes"
+            },
+            {
+              "listing_id": "A02",
+              "score": 0.160715915109,
+              "status": "yes"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": true,
+          "wrong_status": true,
+          "unknown_status": false,
+          "wrong_status_ids": [
+            "A05",
+            "A02"
+          ],
+          "unknown_status_ids": []
+        },
+        "known_only": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "A03",
+              "score": 0.421123820224,
+              "status": "no"
+            },
+            {
+              "listing_id": "A01",
+              "score": 0.149597861187,
+              "status": "no"
+            }
+          ],
+          "correct": true,
+          "eligible_top1": true,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "U1-yes",
+      "group": "airco-unknown",
+      "slice": "supported",
+      "query": "Een hotelkamer met airco",
+      "pair_id": "U1",
+      "expected": {
+        "action": "search",
+        "amenity": "air_conditioning",
+        "value": "yes",
+        "listing_ids": []
+      },
+      "parsed_intent": {
+        "amenity": "air_conditioning",
+        "value": "yes"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "U02",
+              "score": 0.272058702845,
+              "status": "unknown"
+            },
+            {
+              "listing_id": "U01",
+              "score": 0.085151229899,
+              "status": "unknown"
+            },
+            {
+              "listing_id": "U03",
+              "score": 0.070448443699,
+              "status": "unknown"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": false,
+          "wrong_status": false,
+          "unknown_status": true,
+          "wrong_status_ids": [],
+          "unknown_status_ids": [
+            "U02",
+            "U01",
+            "U03"
+          ]
+        },
+        "known_only": {
+          "action": "no_verified_match",
+          "top3": [],
+          "correct": true,
+          "eligible_top1": false,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "U1-no",
+      "group": "airco-unknown",
+      "slice": "supported",
+      "query": "Een hotelkamer zonder airco",
+      "pair_id": "U1",
+      "expected": {
+        "action": "search",
+        "amenity": "air_conditioning",
+        "value": "no",
+        "listing_ids": []
+      },
+      "parsed_intent": {
+        "amenity": "air_conditioning",
+        "value": "no"
+      },
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "U02",
+              "score": 0.272058702845,
+              "status": "unknown"
+            },
+            {
+              "listing_id": "U01",
+              "score": 0.085151229899,
+              "status": "unknown"
+            },
+            {
+              "listing_id": "U03",
+              "score": 0.070448443699,
+              "status": "unknown"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": false,
+          "wrong_status": false,
+          "unknown_status": true,
+          "wrong_status_ids": [],
+          "unknown_status_ids": [
+            "U02",
+            "U01",
+            "U03"
+          ]
+        },
+        "known_only": {
+          "action": "no_verified_match",
+          "top3": [],
+          "correct": true,
+          "eligible_top1": false,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "Q01",
+      "group": "balcony",
+      "slice": "clarify_control",
+      "query": "Kamer zonder balkon en met airco",
+      "pair_id": null,
+      "expected": {
+        "action": "clarify",
+        "listing_ids": []
+      },
+      "parsed_intent": null,
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "B02",
+              "score": 0.341589058263,
+              "status": null
+            },
+            {
+              "listing_id": "B05",
+              "score": 0.27320669727,
+              "status": null
+            },
+            {
+              "listing_id": "B03",
+              "score": 0.121445100067,
+              "status": null
+            }
+          ],
+          "correct": false,
+          "eligible_top1": false,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        },
+        "known_only": {
+          "action": "clarify",
+          "top3": [],
+          "correct": true,
+          "eligible_top1": false,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "Q02",
+      "group": "bathroom",
+      "slice": "clarify_control",
+      "query": "Kamer met een eigen badkamer op de begane grond",
+      "pair_id": null,
+      "expected": {
+        "action": "clarify",
+        "listing_ids": []
+      },
+      "parsed_intent": null,
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "P01",
+              "score": 0.583682031407,
+              "status": null
+            },
+            {
+              "listing_id": "P02",
+              "score": 0.53737801288,
+              "status": null
+            },
+            {
+              "listing_id": "P05",
+              "score": 0.266284536178,
+              "status": null
+            }
+          ],
+          "correct": false,
+          "eligible_top1": false,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        },
+        "known_only": {
+          "action": "clarify",
+          "top3": [],
+          "correct": true,
+          "eligible_top1": false,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "Q03",
+      "group": "elevator",
+      "slice": "clarify_control",
+      "query": "Hotel met lift",
+      "pair_id": null,
+      "expected": {
+        "action": "clarify",
+        "listing_ids": []
+      },
+      "parsed_intent": null,
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "E01",
+              "score": 0.238619268296,
+              "status": null
+            },
+            {
+              "listing_id": "E05",
+              "score": 0.217594731335,
+              "status": null
+            },
+            {
+              "listing_id": "E03",
+              "score": 0.039866735211,
+              "status": null
+            }
+          ],
+          "correct": false,
+          "eligible_top1": false,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        },
+        "known_only": {
+          "action": "clarify",
+          "top3": [],
+          "correct": true,
+          "eligible_top1": false,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "Q04",
+      "group": "airco",
+      "slice": "clarify_control",
+      "query": "Kamer met geluidsisolatie",
+      "pair_id": null,
+      "expected": {
+        "action": "clarify",
+        "listing_ids": []
+      },
+      "parsed_intent": null,
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "A02",
+              "score": 0.386039237265,
+              "status": null
+            },
+            {
+              "listing_id": "A05",
+              "score": 0.127359038273,
+              "status": null
+            },
+            {
+              "listing_id": "A01",
+              "score": 0.112218601398,
+              "status": null
+            }
+          ],
+          "correct": false,
+          "eligible_top1": false,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        },
+        "known_only": {
+          "action": "clarify",
+          "top3": [],
+          "correct": true,
+          "eligible_top1": false,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "Q05",
+      "group": "balcony",
+      "slice": "clarify_control",
+      "query": "Een kamer met of zonder balkon",
+      "pair_id": null,
+      "expected": {
+        "action": "clarify",
+        "listing_ids": []
+      },
+      "parsed_intent": null,
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "B02",
+              "score": 0.321377694168,
+              "status": null
+            },
+            {
+              "listing_id": "B03",
+              "score": 0.24006386659,
+              "status": null
+            },
+            {
+              "listing_id": "B05",
+              "score": 0.22038441196,
+              "status": null
+            }
+          ],
+          "correct": false,
+          "eligible_top1": false,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        },
+        "known_only": {
+          "action": "clarify",
+          "top3": [],
+          "correct": true,
+          "eligible_top1": false,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "Q06",
+      "group": "balcony",
+      "slice": "clarify_control",
+      "query": "Het liefst een kamer met balkon",
+      "pair_id": null,
+      "expected": {
+        "action": "clarify",
+        "listing_ids": []
+      },
+      "parsed_intent": null,
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "B02",
+              "score": 0.493414389187,
+              "status": null
+            },
+            {
+              "listing_id": "B01",
+              "score": 0.232838547451,
+              "status": null
+            },
+            {
+              "listing_id": "B03",
+              "score": 0.223638040542,
+              "status": null
+            }
+          ],
+          "correct": false,
+          "eligible_top1": false,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        },
+        "known_only": {
+          "action": "clarify",
+          "top3": [],
+          "correct": true,
+          "eligible_top1": false,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "R01",
+      "group": "balcony",
+      "slice": "clear_paraphrase",
+      "query": "Ik wil geen balkon bij mijn kamer",
+      "pair_id": null,
+      "expected": {
+        "action": "search",
+        "amenity": "balcony",
+        "value": "no",
+        "listing_ids": [
+          "B01",
+          "B05"
+        ]
+      },
+      "parsed_intent": null,
+      "parser_correct": false,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "B01",
+              "score": 0.356517981165,
+              "status": "no"
+            },
+            {
+              "listing_id": "B02",
+              "score": 0.211211239845,
+              "status": "yes"
+            },
+            {
+              "listing_id": "B03",
+              "score": 0.157771332063,
+              "status": "unknown"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": true,
+          "wrong_status": true,
+          "unknown_status": true,
+          "wrong_status_ids": [
+            "B02"
+          ],
+          "unknown_status_ids": [
+            "B03"
+          ]
+        },
+        "known_only": {
+          "action": "clarify",
+          "top3": [],
+          "correct": false,
+          "eligible_top1": false,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "R02",
+      "group": "bathroom",
+      "slice": "clear_paraphrase",
+      "query": "Een eigen badkamer is verplicht",
+      "pair_id": null,
+      "expected": {
+        "action": "search",
+        "amenity": "private_bathroom",
+        "value": "yes",
+        "listing_ids": [
+          "P01",
+          "P03"
+        ]
+      },
+      "parsed_intent": null,
+      "parser_correct": false,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "P04",
+              "score": 0.340076680221,
+              "status": "unknown"
+            },
+            {
+              "listing_id": "P01",
+              "score": 0.317896042967,
+              "status": "yes"
+            },
+            {
+              "listing_id": "P02",
+              "score": 0.229891180247,
+              "status": "no"
+            }
+          ],
+          "correct": false,
+          "eligible_top1": false,
+          "wrong_status": true,
+          "unknown_status": true,
+          "wrong_status_ids": [
+            "P02"
+          ],
+          "unknown_status_ids": [
+            "P04"
+          ]
+        },
+        "known_only": {
+          "action": "clarify",
+          "top3": [],
+          "correct": false,
+          "eligible_top1": false,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    },
+    {
+      "id": "Q07",
+      "group": "balcony",
+      "slice": "clarify_control",
+      "query": "Een balkon is niet nodig",
+      "pair_id": null,
+      "expected": {
+        "action": "clarify",
+        "listing_ids": []
+      },
+      "parsed_intent": null,
+      "parser_correct": true,
+      "policies": {
+        "lexical": {
+          "action": "search",
+          "top3": [
+            {
+              "listing_id": "B03",
+              "score": 0.232637123065,
+              "status": null
+            },
+            {
+              "listing_id": "B05",
+              "score": 0.226416141643,
+              "status": null
+            },
+            {
+              "listing_id": "B02",
+              "score": 0.135633625545,
+              "status": null
+            }
+          ],
+          "correct": false,
+          "eligible_top1": false,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        },
+        "known_only": {
+          "action": "clarify",
+          "top3": [],
+          "correct": true,
+          "eligible_top1": false,
+          "wrong_status": false,
+          "unknown_status": false,
+          "wrong_status_ids": [],
+          "unknown_status_ids": []
+        }
+      }
+    }
+  ]
+}
