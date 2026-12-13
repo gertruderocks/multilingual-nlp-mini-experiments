@@ -40,3 +40,14 @@ jobs:
           output="$RUNNER_TEMP/dutch-finnish-policy-audit-results.json"
           python -B audit.py --fixture fixture.json --output "$output"
           cmp audit-results.json "$output"
+      - name: Run clause and localized evidence regression checks
+        env:
+          PYTHONPATH: "."
+        run: python -B -m unittest discover -s clause-check -v
+      - name: Replay the frozen clause check
+        env:
+          PYTHONPATH: "."
+        run: |
+          output="$RUNNER_TEMP/dutch-finnish-clause-results.json"
+          python -B clause-check/evaluate_clauses.py --fixture clause-check/fixture.json --output "$output"
+          cmp clause-check/results.json "$output"

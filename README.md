@@ -57,6 +57,8 @@ In 12, I tested offering a correction while keeping the typed query and rankings
 
 In 13, I tested whether the same fictional rental reservation received the correct policy and decision in Dutch and Finnish. Both languages could agree on the wrong branch’s policy. Filtering by the supplied booking details improved paired correctness from two of eight to eight of eight complete reservations at the frozen ranking settings. [13 · Same reservation, same answer](experiments/13-nl-fi-rental-policy/README.md)
 
+In 13.1, the same verified reservation has two rules, one for the rental payment and one for the deposit. A localized-text check blocked all eight answers with contradictory or incomplete wording and still allowed two from the wrong charge. [13.1 · Rental payment or deposit](experiments/13-nl-fi-rental-policy/clause-check/README.md)
+
 ## Next studies
 
 ### Russian queries and Finnish help

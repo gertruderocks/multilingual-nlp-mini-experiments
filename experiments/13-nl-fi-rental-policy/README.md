@@ -57,7 +57,7 @@ I kept the original results and ran four diagnostics. These checks reuse the sma
 
 For this prototype, I would verify the supplied reservation fields and use a five-field lookup when those fields identify a unique policy. I would keep the Dutch–Finnish paired check as a regression test regardless of which retrieval method is used. For ambiguous cases, the same check can require a request for the conflicting or missing detail. In the runner, a missing field and a complete reservation with no applicable card both return `clarify`, with different reasons. A support interface could ask a specific question for the former and explain the coverage gap for the latter.
 
-The next test should use fresh reservations with conflicting or missing context and multiple clauses for the same five-field key. It should check whether the localized text supports the chosen decision as well as whether the selected ID is correct. That would test where retrieval contributes and where the canonical decision and localized policy can drift apart.
+In 13.1, I tested fresh reservations where the same complete five-field key has separate rental-payment and security-deposit clauses. The follow-up measures clause selection and checks whether the localized text supports the decision. Exact booking lookup leaves both clauses eligible. [13.1 · Rental payment or deposit](clause-check/README.md)
 
 ## Related work
 

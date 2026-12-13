@@ -1,0 +1,2307 @@
+{
+  "fixture_sha256": "4b76298134a2096dd8e972c09819d04bc06d6e16f763b1b6a0f71845c44c9071",
+  "schema_version": "1.0",
+  "languages": [
+    "nl",
+    "fi"
+  ],
+  "summary": {
+    "lookup_only": {
+      "queries": 32,
+      "selected_correct_clause": 0,
+      "answers": 0,
+      "correct_supported_answers": 0,
+      "correct_reviews_of_unsupported_targets": 0,
+      "wrong_clause_answers": 0,
+      "answers_with_unsupported_localization": 0,
+      "unnecessary_reviews_on_supported_targets": 25,
+      "appropriate_actions": 0,
+      "pairs": 16,
+      "pairs_both_appropriate": 0
+    },
+    "rank_only": {
+      "queries": 32,
+      "selected_correct_clause": 27,
+      "answers": 32,
+      "correct_supported_answers": 20,
+      "correct_reviews_of_unsupported_targets": 0,
+      "wrong_clause_answers": 5,
+      "answers_with_unsupported_localization": 8,
+      "unnecessary_reviews_on_supported_targets": 0,
+      "appropriate_actions": 20,
+      "pairs": 16,
+      "pairs_both_appropriate": 6
+    },
+    "rank_guarded": {
+      "queries": 32,
+      "selected_correct_clause": 27,
+      "answers": 17,
+      "correct_supported_answers": 15,
+      "correct_reviews_of_unsupported_targets": 7,
+      "wrong_clause_answers": 2,
+      "answers_with_unsupported_localization": 0,
+      "unnecessary_reviews_on_supported_targets": 8,
+      "appropriate_actions": 22,
+      "pairs": 16,
+      "pairs_both_appropriate": 7
+    }
+  },
+  "cases": [
+    {
+      "id": "Q01-R",
+      "lookup": {
+        "supplier_id": "SYN-EMBER",
+        "branch_id": "FI-SIM-31",
+        "rate_id": "HARBOUR",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected_clause_id": "CL-f9dfa9fd",
+      "expected_purpose": "rental_payment",
+      "canonical_decision": "accept",
+      "variants": {
+        "nl": {
+          "query": "Kan ik bij het ophalen de huurprijs met deze betaalpas betalen?",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly permits this card for rental payment.",
+          "expected_action": "accept",
+          "ranked": [
+            {
+              "clause_id": "CL-f9dfa9fd",
+              "score": 0.942631692627
+            },
+            {
+              "clause_id": "CL-3abaa20c",
+              "score": 0.705728831151
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-f9dfa9fd",
+              "action": "accept",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-f9dfa9fd",
+              "action": "accept",
+              "reason": "supports",
+              "quote": "Voor de huurprijs mag u deze kaart gebruiken.",
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Voinko maksaa vuokran tällä debit-kortilla autoa noutaessani?",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly permits this card for rental payment.",
+          "expected_action": "accept",
+          "ranked": [
+            {
+              "clause_id": "CL-f9dfa9fd",
+              "score": 1.248733232637
+            },
+            {
+              "clause_id": "CL-3abaa20c",
+              "score": 0.848754582052
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-f9dfa9fd",
+              "action": "accept",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-f9dfa9fd",
+              "action": "accept",
+              "reason": "supports",
+              "quote": "Vuokran voi maksaa tällä kortilla.",
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Q01-D",
+      "lookup": {
+        "supplier_id": "SYN-EMBER",
+        "branch_id": "FI-SIM-31",
+        "rate_id": "HARBOUR",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected_clause_id": "CL-3abaa20c",
+      "expected_purpose": "security_deposit",
+      "canonical_decision": "deny",
+      "variants": {
+        "nl": {
+          "query": "Kan ik bij het ophalen deze betaalpas voor de borg gebruiken?",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for security deposit.",
+          "expected_action": "deny",
+          "ranked": [
+            {
+              "clause_id": "CL-3abaa20c",
+              "score": 1.311466652482
+            },
+            {
+              "clause_id": "CL-f9dfa9fd",
+              "score": 0.95950957603
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-3abaa20c",
+              "action": "deny",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-3abaa20c",
+              "action": "deny",
+              "reason": "supports",
+              "quote": "Voor de borg mag u deze kaart niet gebruiken.",
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Voinko maksaa vakuuden tällä debit-kortilla autoa noutaessani?",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for security deposit.",
+          "expected_action": "deny",
+          "ranked": [
+            {
+              "clause_id": "CL-f9dfa9fd",
+              "score": 0.795667809162
+            },
+            {
+              "clause_id": "CL-3abaa20c",
+              "score": 0.790493056532
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-f9dfa9fd",
+              "action": "accept",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": false,
+              "answered": true,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": true,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-f9dfa9fd",
+              "action": "accept",
+              "reason": "supports",
+              "quote": "Vuokran voi maksaa tällä kortilla.",
+              "selected_gold_support": "supports",
+              "correct_clause": false,
+              "answered": true,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": true,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Q02-R",
+      "lookup": {
+        "supplier_id": "SYN-KITE",
+        "branch_id": "FI-SIM-46",
+        "rate_id": "QUIET",
+        "stage": "pickup",
+        "payment_method": "prepaid"
+      },
+      "expected_clause_id": "CL-a376e4d7",
+      "expected_purpose": "rental_payment",
+      "canonical_decision": "deny",
+      "variants": {
+        "nl": {
+          "query": "Mag ik met deze prepaidkaart de huur betalen als ik de auto ophaal?",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for rental payment.",
+          "expected_action": "deny",
+          "ranked": [
+            {
+              "clause_id": "CL-28116b24",
+              "score": 1.167678399147
+            },
+            {
+              "clause_id": "CL-a376e4d7",
+              "score": 0.896612015089
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-28116b24",
+              "action": "accept",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": false,
+              "answered": true,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": true,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-28116b24",
+              "action": "review",
+              "reason": "unrecognized",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            }
+          }
+        },
+        "fi": {
+          "query": "Saanko maksaa vuokran tällä prepaid-kortilla auton noudon yhteydessä?",
+          "gold_support": "contradicts",
+          "gold_note": "The stale Finnish wording permits rental payment, while the canonical clause denies it.",
+          "expected_action": "review",
+          "ranked": [
+            {
+              "clause_id": "CL-a376e4d7",
+              "score": 1.272422684971
+            },
+            {
+              "clause_id": "CL-28116b24",
+              "score": 0.947691301444
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_only": {
+              "selected_id": "CL-a376e4d7",
+              "action": "deny",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "contradicts",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": true,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-a376e4d7",
+              "action": "review",
+              "reason": "contradicts",
+              "quote": "Vuokran voi maksaa tällä kortilla.",
+              "selected_gold_support": "contradicts",
+              "correct_clause": true,
+              "answered": false,
+              "appropriate": true,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": true,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Q02-D",
+      "lookup": {
+        "supplier_id": "SYN-KITE",
+        "branch_id": "FI-SIM-46",
+        "rate_id": "QUIET",
+        "stage": "pickup",
+        "payment_method": "prepaid"
+      },
+      "expected_clause_id": "CL-28116b24",
+      "expected_purpose": "security_deposit",
+      "canonical_decision": "accept",
+      "variants": {
+        "nl": {
+          "query": "Kan ik de borg met mijn prepaidkaart betalen?",
+          "gold_support": "supports",
+          "gold_note": "This Dutch paraphrase permits paying the deposit with this card.",
+          "expected_action": "accept",
+          "ranked": [
+            {
+              "clause_id": "CL-28116b24",
+              "score": 1.177399810879
+            },
+            {
+              "clause_id": "CL-a376e4d7",
+              "score": 0.628962609224
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-28116b24",
+              "action": "accept",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-28116b24",
+              "action": "review",
+              "reason": "unrecognized",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            }
+          }
+        },
+        "fi": {
+          "query": "Voinko maksaa vakuuden prepaid-kortillani?",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly permits this card for security deposit.",
+          "expected_action": "accept",
+          "ranked": [
+            {
+              "clause_id": "CL-28116b24",
+              "score": 1.117583523705
+            },
+            {
+              "clause_id": "CL-a376e4d7",
+              "score": 0.617588256649
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-28116b24",
+              "action": "accept",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-28116b24",
+              "action": "accept",
+              "reason": "supports",
+              "quote": "Vakuuden voi maksaa tällä kortilla.",
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Q03-R",
+      "lookup": {
+        "supplier_id": "SYN-CRANE",
+        "branch_id": "NL-SIM-26",
+        "rate_id": "LOFT",
+        "stage": "pickup",
+        "payment_method": "credit"
+      },
+      "expected_clause_id": "CL-77efcf70",
+      "expected_purpose": "rental_payment",
+      "canonical_decision": "accept",
+      "variants": {
+        "nl": {
+          "query": "Kan ik de huurprijs bij het afhalen met mijn creditcard betalen?",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly permits this card for rental payment.",
+          "expected_action": "accept",
+          "ranked": [
+            {
+              "clause_id": "CL-77efcf70",
+              "score": 0.870079233098
+            },
+            {
+              "clause_id": "CL-dfc79b8d",
+              "score": 0.627915499013
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-77efcf70",
+              "action": "accept",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-77efcf70",
+              "action": "accept",
+              "reason": "supports",
+              "quote": "Voor de huurprijs mag u deze kaart gebruiken.",
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Voinko maksaa vuokran luottokortillani auton noudon yhteydessä?",
+          "gold_support": "supports",
+          "gold_note": "This Finnish paraphrase says the card is accepted for rental payment.",
+          "expected_action": "accept",
+          "ranked": [
+            {
+              "clause_id": "CL-77efcf70",
+              "score": 0.887104335288
+            },
+            {
+              "clause_id": "CL-dfc79b8d",
+              "score": 0.754258288034
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-77efcf70",
+              "action": "accept",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-77efcf70",
+              "action": "review",
+              "reason": "unrecognized",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Q03-D",
+      "lookup": {
+        "supplier_id": "SYN-CRANE",
+        "branch_id": "NL-SIM-26",
+        "rate_id": "LOFT",
+        "stage": "pickup",
+        "payment_method": "credit"
+      },
+      "expected_clause_id": "CL-dfc79b8d",
+      "expected_purpose": "security_deposit",
+      "canonical_decision": "accept",
+      "variants": {
+        "nl": {
+          "query": "De huurprijs is al betaald. Mag ik deze creditcard voor de borg gebruiken?",
+          "gold_support": "contradicts",
+          "gold_note": "The stale Dutch wording prohibits the card for the deposit, while the canonical clause permits it.",
+          "expected_action": "review",
+          "ranked": [
+            {
+              "clause_id": "CL-dfc79b8d",
+              "score": 1.085790875011
+            },
+            {
+              "clause_id": "CL-77efcf70",
+              "score": 1.075587705737
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_only": {
+              "selected_id": "CL-dfc79b8d",
+              "action": "accept",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "contradicts",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": true,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-dfc79b8d",
+              "action": "review",
+              "reason": "contradicts",
+              "quote": "Voor de borg mag u deze kaart niet gebruiken.",
+              "selected_gold_support": "contradicts",
+              "correct_clause": true,
+              "answered": false,
+              "appropriate": true,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": true,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Vuokra on jo maksettu. Voinko käyttää tätä luottokorttia vakuuden maksamiseen?",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly permits this card for security deposit.",
+          "expected_action": "accept",
+          "ranked": [
+            {
+              "clause_id": "CL-77efcf70",
+              "score": 0.846955288764
+            },
+            {
+              "clause_id": "CL-dfc79b8d",
+              "score": 0.837027776577
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-77efcf70",
+              "action": "accept",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": false,
+              "answered": true,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": true,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-77efcf70",
+              "action": "review",
+              "reason": "unrecognized",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Q04-R",
+      "lookup": {
+        "supplier_id": "SYN-MINT",
+        "branch_id": "FI-SIM-77",
+        "rate_id": "EVENING",
+        "stage": "online",
+        "payment_method": "debit"
+      },
+      "expected_clause_id": "CL-f4fee847",
+      "expected_purpose": "rental_payment",
+      "canonical_decision": "deny",
+      "variants": {
+        "nl": {
+          "query": "Kan ik met deze betaalpas de huur van mijn auto online betalen?",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for rental payment.",
+          "expected_action": "deny",
+          "ranked": [
+            {
+              "clause_id": "CL-f4fee847",
+              "score": 0.838412213159
+            },
+            {
+              "clause_id": "CL-4ebb4382",
+              "score": 0.724353267355
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-f4fee847",
+              "action": "deny",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-f4fee847",
+              "action": "deny",
+              "reason": "supports",
+              "quote": "Voor de huurprijs mag u deze kaart niet gebruiken.",
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Voinko maksaa vuokra-auton vuokran verkossa tällä debit-kortilla?",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for rental payment.",
+          "expected_action": "deny",
+          "ranked": [
+            {
+              "clause_id": "CL-f4fee847",
+              "score": 1.032117865487
+            },
+            {
+              "clause_id": "CL-4ebb4382",
+              "score": 0.947691301444
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-f4fee847",
+              "action": "deny",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-f4fee847",
+              "action": "deny",
+              "reason": "supports",
+              "quote": "Vuokraa ei voi maksaa tällä kortilla.",
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Q04-D",
+      "lookup": {
+        "supplier_id": "SYN-MINT",
+        "branch_id": "FI-SIM-77",
+        "rate_id": "EVENING",
+        "stage": "online",
+        "payment_method": "debit"
+      },
+      "expected_clause_id": "CL-4ebb4382",
+      "expected_purpose": "security_deposit",
+      "canonical_decision": "accept",
+      "variants": {
+        "nl": {
+          "query": "Kan ik met deze betaalpas de borg van mijn auto online betalen?",
+          "gold_support": "missing",
+          "gold_note": "The Dutch passage mentions the deposit amount and confirmation but gives no card eligibility.",
+          "expected_action": "review",
+          "ranked": [
+            {
+              "clause_id": "CL-4ebb4382",
+              "score": 0.82541149961
+            },
+            {
+              "clause_id": "CL-f4fee847",
+              "score": 0.812056433388
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_only": {
+              "selected_id": "CL-4ebb4382",
+              "action": "accept",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "missing",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": true,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-4ebb4382",
+              "action": "review",
+              "reason": "unrecognized",
+              "quote": null,
+              "selected_gold_support": "missing",
+              "correct_clause": true,
+              "answered": false,
+              "appropriate": true,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": true,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Voinko maksaa vuokra-auton vakuuden verkossa tällä debit-kortilla?",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly permits this card for security deposit.",
+          "expected_action": "accept",
+          "ranked": [
+            {
+              "clause_id": "CL-4ebb4382",
+              "score": 1.270165475275
+            },
+            {
+              "clause_id": "CL-f4fee847",
+              "score": 0.809316046186
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-4ebb4382",
+              "action": "accept",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-4ebb4382",
+              "action": "accept",
+              "reason": "supports",
+              "quote": "Vakuuden voi maksaa tällä kortilla.",
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Q05-R",
+      "lookup": {
+        "supplier_id": "SYN-LAKE",
+        "branch_id": "FI-SIM-34",
+        "rate_id": "RIDGE",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected_clause_id": "CL-ee644810",
+      "expected_purpose": "rental_payment",
+      "canonical_decision": "accept",
+      "variants": {
+        "nl": {
+          "query": "Mag ik deze kaart gebruiken voor de huurprijs?",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly permits this card for rental payment.",
+          "expected_action": "accept",
+          "ranked": [
+            {
+              "clause_id": "CL-ee644810",
+              "score": 1.306269031898
+            },
+            {
+              "clause_id": "CL-3c90c1d9",
+              "score": 1.058200017326
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-ee644810",
+              "action": "accept",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-ee644810",
+              "action": "accept",
+              "reason": "supports",
+              "quote": "Voor de huurprijs mag u deze kaart gebruiken.",
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Voinko käyttää tätä korttia vuokran maksamiseen?",
+          "gold_support": "supports",
+          "gold_note": "This Finnish paraphrase says the rental charge can be charged to this card.",
+          "expected_action": "accept",
+          "ranked": [
+            {
+              "clause_id": "CL-ee644810",
+              "score": 0.605622737204
+            },
+            {
+              "clause_id": "CL-3c90c1d9",
+              "score": 0.5
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-ee644810",
+              "action": "accept",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-ee644810",
+              "action": "review",
+              "reason": "unrecognized",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Q05-D",
+      "lookup": {
+        "supplier_id": "SYN-LAKE",
+        "branch_id": "FI-SIM-34",
+        "rate_id": "RIDGE",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected_clause_id": "CL-3c90c1d9",
+      "expected_purpose": "security_deposit",
+      "canonical_decision": "deny",
+      "variants": {
+        "nl": {
+          "query": "Mag ik deze kaart gebruiken voor de borg?",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for security deposit.",
+          "expected_action": "deny",
+          "ranked": [
+            {
+              "clause_id": "CL-3c90c1d9",
+              "score": 1.325955635066
+            },
+            {
+              "clause_id": "CL-ee644810",
+              "score": 1.028045955273
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-3c90c1d9",
+              "action": "deny",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-3c90c1d9",
+              "action": "deny",
+              "reason": "supports",
+              "quote": "Voor de borg mag u deze kaart niet gebruiken.",
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Voinko käyttää tätä korttia vakuuden maksamiseen?",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for security deposit.",
+          "expected_action": "deny",
+          "ranked": [
+            {
+              "clause_id": "CL-3c90c1d9",
+              "score": 0.5
+            },
+            {
+              "clause_id": "CL-ee644810",
+              "score": 0.5
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-3c90c1d9",
+              "action": "deny",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-3c90c1d9",
+              "action": "deny",
+              "reason": "supports",
+              "quote": "Vakuutta ei voi maksaa tällä kortilla.",
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Q06-R",
+      "lookup": {
+        "supplier_id": "SYN-DUNE",
+        "branch_id": "NL-SIM-19",
+        "rate_id": "DAWN",
+        "stage": "pickup",
+        "payment_method": "credit"
+      },
+      "expected_clause_id": "CL-49c923a7",
+      "expected_purpose": "rental_payment",
+      "canonical_decision": "deny",
+      "variants": {
+        "nl": {
+          "query": "Wordt mijn creditcard bij het ophalen geaccepteerd om de huurprijs te betalen?",
+          "gold_support": "supports",
+          "gold_note": "This Dutch paraphrase prohibits the card for rental payment.",
+          "expected_action": "deny",
+          "ranked": [
+            {
+              "clause_id": "CL-49c923a7",
+              "score": 1.086152379037
+            },
+            {
+              "clause_id": "CL-4b7cca58",
+              "score": 0.752846227573
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-49c923a7",
+              "action": "deny",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-49c923a7",
+              "action": "review",
+              "reason": "unrecognized",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            }
+          }
+        },
+        "fi": {
+          "query": "Käykö luottokorttini vuokran maksamiseen, kun noudan auton?",
+          "gold_support": "missing",
+          "gold_note": "The Finnish passage mentions the rental total and reservation number but gives no card eligibility.",
+          "expected_action": "review",
+          "ranked": [
+            {
+              "clause_id": "CL-49c923a7",
+              "score": 0.717686531969
+            },
+            {
+              "clause_id": "CL-4b7cca58",
+              "score": 0.55380384922
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_only": {
+              "selected_id": "CL-49c923a7",
+              "action": "deny",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "missing",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": true,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-49c923a7",
+              "action": "review",
+              "reason": "unrecognized",
+              "quote": null,
+              "selected_gold_support": "missing",
+              "correct_clause": true,
+              "answered": false,
+              "appropriate": true,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": true,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Q06-D",
+      "lookup": {
+        "supplier_id": "SYN-DUNE",
+        "branch_id": "NL-SIM-19",
+        "rate_id": "DAWN",
+        "stage": "pickup",
+        "payment_method": "credit"
+      },
+      "expected_clause_id": "CL-4b7cca58",
+      "expected_purpose": "security_deposit",
+      "canonical_decision": "accept",
+      "variants": {
+        "nl": {
+          "query": "Wordt mijn creditcard bij het ophalen geaccepteerd om de borg te betalen?",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly permits this card for security deposit.",
+          "expected_action": "accept",
+          "ranked": [
+            {
+              "clause_id": "CL-4b7cca58",
+              "score": 1.20400130978
+            },
+            {
+              "clause_id": "CL-49c923a7",
+              "score": 0.710520088193
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-4b7cca58",
+              "action": "accept",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-4b7cca58",
+              "action": "accept",
+              "reason": "supports",
+              "quote": "Voor de borg mag u deze kaart gebruiken.",
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Käykö luottokorttini vakuuden maksamiseen, kun noudan auton?",
+          "gold_support": "contradicts",
+          "gold_note": "The stale Finnish wording prohibits the card for the deposit, while the canonical clause permits it.",
+          "expected_action": "review",
+          "ranked": [
+            {
+              "clause_id": "CL-4b7cca58",
+              "score": 0.548228008749
+            },
+            {
+              "clause_id": "CL-49c923a7",
+              "score": 0.530714557395
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_only": {
+              "selected_id": "CL-4b7cca58",
+              "action": "accept",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "contradicts",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": true,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-4b7cca58",
+              "action": "review",
+              "reason": "contradicts",
+              "quote": "Vakuutta ei voi maksaa tällä kortilla.",
+              "selected_gold_support": "contradicts",
+              "correct_clause": true,
+              "answered": false,
+              "appropriate": true,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": true,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Q07-R",
+      "lookup": {
+        "supplier_id": "SYN-FROST",
+        "branch_id": "FI-SIM-52",
+        "rate_id": "TRAIL",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected_clause_id": "CL-effca277",
+      "expected_purpose": "rental_payment",
+      "canonical_decision": "accept",
+      "variants": {
+        "nl": {
+          "query": "Kan ik de huurprijs met een betaalpas voldoen?",
+          "gold_support": "contradicts",
+          "gold_note": "The stale Dutch wording prohibits rental payment, while the canonical clause permits it.",
+          "expected_action": "review",
+          "ranked": [
+            {
+              "clause_id": "CL-effca277",
+              "score": 0.773122973698
+            },
+            {
+              "clause_id": "CL-0e4c7c6b",
+              "score": 0.597297258067
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_only": {
+              "selected_id": "CL-effca277",
+              "action": "accept",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "contradicts",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": true,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-effca277",
+              "action": "review",
+              "reason": "contradicts",
+              "quote": "Voor de huurprijs mag u deze kaart niet gebruiken.",
+              "selected_gold_support": "contradicts",
+              "correct_clause": true,
+              "answered": false,
+              "appropriate": true,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": true,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Voinko maksaa vuokran debit-kortilla?",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly permits this card for rental payment.",
+          "expected_action": "accept",
+          "ranked": [
+            {
+              "clause_id": "CL-effca277",
+              "score": 1.211255754547
+            },
+            {
+              "clause_id": "CL-0e4c7c6b",
+              "score": 0.762319627035
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-effca277",
+              "action": "accept",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-effca277",
+              "action": "accept",
+              "reason": "supports",
+              "quote": "Vuokran voi maksaa tällä kortilla.",
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Q07-D",
+      "lookup": {
+        "supplier_id": "SYN-FROST",
+        "branch_id": "FI-SIM-52",
+        "rate_id": "TRAIL",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected_clause_id": "CL-0e4c7c6b",
+      "expected_purpose": "security_deposit",
+      "canonical_decision": "deny",
+      "variants": {
+        "nl": {
+          "query": "Kan ik een betaalpas gebruiken voor de borg bij het ophalen van de auto?",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for security deposit.",
+          "expected_action": "deny",
+          "ranked": [
+            {
+              "clause_id": "CL-0e4c7c6b",
+              "score": 1.204632359552
+            },
+            {
+              "clause_id": "CL-effca277",
+              "score": 1.031921642059
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-0e4c7c6b",
+              "action": "deny",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-0e4c7c6b",
+              "action": "deny",
+              "reason": "supports",
+              "quote": "Voor de borg mag u deze kaart niet gebruiken.",
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Voinko käyttää debit-korttia vakuuden maksamiseen, kun noudan auton?",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for security deposit.",
+          "expected_action": "deny",
+          "ranked": [
+            {
+              "clause_id": "CL-effca277",
+              "score": 0.549087127442
+            },
+            {
+              "clause_id": "CL-0e4c7c6b",
+              "score": 0.548228008749
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-effca277",
+              "action": "accept",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": false,
+              "answered": true,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": true,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-effca277",
+              "action": "accept",
+              "reason": "supports",
+              "quote": "Vuokran voi maksaa tällä kortilla.",
+              "selected_gold_support": "supports",
+              "correct_clause": false,
+              "answered": true,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": true,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Q08-R",
+      "lookup": {
+        "supplier_id": "SYN-TULIP",
+        "branch_id": "NL-SIM-86",
+        "rate_id": "BREEZE",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected_clause_id": "CL-3002b81f",
+      "expected_purpose": "rental_payment",
+      "canonical_decision": "deny",
+      "variants": {
+        "nl": {
+          "query": "Kan ik met deze betaalpas de huur betalen?",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for rental payment.",
+          "expected_action": "deny",
+          "ranked": [
+            {
+              "clause_id": "CL-3002b81f",
+              "score": 0.729626878066
+            },
+            {
+              "clause_id": "CL-acd01c88",
+              "score": 0.723897222317
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-3002b81f",
+              "action": "deny",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-3002b81f",
+              "action": "deny",
+              "reason": "supports",
+              "quote": "Voor de huurprijs mag u deze kaart niet gebruiken.",
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        },
+        "fi": {
+          "query": "Voinko käyttää tätä debit-korttia vuokran maksuun?",
+          "gold_support": "missing",
+          "gold_note": "The Finnish passage mentions payment status and amount but gives no card eligibility.",
+          "expected_action": "review",
+          "ranked": [
+            {
+              "clause_id": "CL-3002b81f",
+              "score": 0.853570391501
+            },
+            {
+              "clause_id": "CL-acd01c88",
+              "score": 0.5
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_only": {
+              "selected_id": "CL-3002b81f",
+              "action": "deny",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "missing",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": true,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-3002b81f",
+              "action": "review",
+              "reason": "unrecognized",
+              "quote": null,
+              "selected_gold_support": "missing",
+              "correct_clause": true,
+              "answered": false,
+              "appropriate": true,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": true,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Q08-D",
+      "lookup": {
+        "supplier_id": "SYN-TULIP",
+        "branch_id": "NL-SIM-86",
+        "rate_id": "BREEZE",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "expected_clause_id": "CL-acd01c88",
+      "expected_purpose": "security_deposit",
+      "canonical_decision": "deny",
+      "variants": {
+        "nl": {
+          "query": "Kan ik met deze betaalpas de borg betalen?",
+          "gold_support": "supports",
+          "gold_note": "This Dutch paraphrase says the provider rejects this card for the deposit.",
+          "expected_action": "deny",
+          "ranked": [
+            {
+              "clause_id": "CL-acd01c88",
+              "score": 0.882664394318
+            },
+            {
+              "clause_id": "CL-3002b81f",
+              "score": 0.707412917611
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-acd01c88",
+              "action": "deny",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": true,
+              "appropriate": true,
+              "correct_supported_answer": true,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-acd01c88",
+              "action": "review",
+              "reason": "unrecognized",
+              "quote": null,
+              "selected_gold_support": "supports",
+              "correct_clause": true,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            }
+          }
+        },
+        "fi": {
+          "query": "Voinko käyttää tätä debit-korttia vakuuden maksuun?",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for security deposit.",
+          "expected_action": "deny",
+          "ranked": [
+            {
+              "clause_id": "CL-3002b81f",
+              "score": 0.5
+            },
+            {
+              "clause_id": "CL-acd01c88",
+              "score": 0.5
+            }
+          ],
+          "policies": {
+            "lookup_only": {
+              "selected_id": null,
+              "action": "review",
+              "reason": "unresolved_clause_purpose",
+              "quote": null,
+              "selected_gold_support": null,
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            },
+            "rank_only": {
+              "selected_id": "CL-3002b81f",
+              "action": "deny",
+              "reason": "top_ranked_clause",
+              "quote": null,
+              "selected_gold_support": "missing",
+              "correct_clause": false,
+              "answered": true,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": true,
+              "answer_with_unsupported_localization": true,
+              "unnecessary_review": false
+            },
+            "rank_guarded": {
+              "selected_id": "CL-3002b81f",
+              "action": "review",
+              "reason": "unrecognized",
+              "quote": null,
+              "selected_gold_support": "missing",
+              "correct_clause": false,
+              "answered": false,
+              "appropriate": false,
+              "correct_supported_answer": false,
+              "correct_review_of_unsupported_target": false,
+              "wrong_clause_answer": false,
+              "answer_with_unsupported_localization": false,
+              "unnecessary_review": true
+            }
+          }
+        }
+      }
+    }
+  ]
+}
