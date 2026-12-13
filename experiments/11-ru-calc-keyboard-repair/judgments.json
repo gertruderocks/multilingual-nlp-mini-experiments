@@ -1,0 +1,597 @@
+[
+  {
+    "case_id": "M01",
+    "labels": [
+      {
+        "doc_id": "csv_formula",
+        "grade": 1,
+        "rationale": "Shows File > Open and the Text CSV filter, but only says to accept Text Import and omits how to set the file's delimiter."
+      },
+      {
+        "doc_id": "csv_files",
+        "grade": 2,
+        "rationale": "Shows how to open the CSV, enable filter settings, select or enter its delimiter in Text Import, and confirm."
+      },
+      {
+        "doc_id": "dbase_files",
+        "grade": 0,
+        "rationale": "Shows how to import a .dbf database file through the dBASE dialog."
+      }
+    ]
+  },
+  {
+    "case_id": "M02",
+    "labels": [
+      {
+        "doc_id": "csv_files",
+        "grade": 1,
+        "rationale": "Gives the Save As and Text CSV steps, but its procedure loses formulas and omits the setting that preserves formula text."
+      },
+      {
+        "doc_id": "dbase_files",
+        "grade": 0,
+        "rationale": "Covers dBASE export and says formulas are lost in that format."
+      },
+      {
+        "doc_id": "formula_copy",
+        "grade": 0,
+        "rationale": "Explains copying formulas between cells without covering CSV export."
+      },
+      {
+        "doc_id": "csv_formula",
+        "grade": 2,
+        "rationale": "Shows how to enable formula display, save as Text CSV, then choose the encoding and delimiters."
+      }
+    ]
+  },
+  {
+    "case_id": "M03",
+    "labels": [
+      {
+        "doc_id": "csv_files",
+        "grade": 0,
+        "rationale": "Uses the Text CSV filter for delimited text files and does not identify the Calc HTML filter."
+      },
+      {
+        "doc_id": "dbase_files",
+        "grade": 0,
+        "rationale": "Gives the procedure for opening .dbf database files."
+      },
+      {
+        "doc_id": "csv_formula",
+        "grade": 0,
+        "rationale": "Uses the Text CSV filter and discusses formula handling in CSV."
+      },
+      {
+        "doc_id": "html_doc",
+        "grade": 2,
+        "rationale": "Directs the reader to File > Open and the HTML Document (LibreOffice Calc) file type for an existing HTML spreadsheet."
+      }
+    ]
+  },
+  {
+    "case_id": "M04",
+    "labels": [
+      {
+        "doc_id": "csv_files",
+        "grade": 0,
+        "rationale": "Describes opening delimited CSV text and does not cover .dbf files."
+      },
+      {
+        "doc_id": "csv_formula",
+        "grade": 0,
+        "rationale": "Describes importing Text CSV and handling any formulas in that format."
+      },
+      {
+        "doc_id": "html_doc",
+        "grade": 0,
+        "rationale": "Describes opening HTML spreadsheets through the Calc HTML filter."
+      },
+      {
+        "doc_id": "dbase_files",
+        "grade": 2,
+        "rationale": "Shows how to open the .dbf, confirm the dBASE import dialog, and get a new Calc spreadsheet."
+      }
+    ]
+  },
+  {
+    "case_id": "M05",
+    "labels": [
+      {
+        "doc_id": "calc_series",
+        "grade": 2,
+        "rationale": "Explains dragging the bottom-right fill handle to extend a pattern, with an A1 example and guidance for numeric sequences."
+      },
+      {
+        "doc_id": "print_title_row",
+        "grade": 0,
+        "rationale": "Uses a drag from A1 to A2 to select rows for printing, without explaining the fill handle."
+      },
+      {
+        "doc_id": "calc_date",
+        "grade": 0,
+        "rationale": "Uses A1 for a birth date in a calculation and enters each later formula manually."
+      },
+      {
+        "doc_id": "formula_value",
+        "grade": 0,
+        "rationale": "Explains how to switch between formula text and results in the sheet display."
+      }
+    ]
+  },
+  {
+    "case_id": "M06",
+    "labels": [
+      {
+        "doc_id": "dbase_files",
+        "grade": 0,
+        "rationale": "Covers importing dBASE files and provides no pivot table refresh instructions."
+      },
+      {
+        "doc_id": "printranges",
+        "grade": 0,
+        "rationale": "Mentions Excel in its printing and PDF export rules without covering pivot tables."
+      },
+      {
+        "doc_id": "datapilot_updatetable",
+        "grade": 2,
+        "rationale": "Gives Data > Pivot Table > Refresh for changed source data and explicitly applies it to Excel imports."
+      }
+    ]
+  },
+  {
+    "case_id": "M07",
+    "labels": [
+      {
+        "doc_id": "print_landscape",
+        "grade": 1,
+        "rationale": "Shows how to adjust printable cells in Page Break view and identifies the Print Ranges menu, but does not explain how defined ranges control PDF export."
+      },
+      {
+        "doc_id": "print_details",
+        "grade": 0,
+        "rationale": "Controls whether sheet elements such as gridlines, headings, or comments print and gives no way to specify a cell range."
+      },
+      {
+        "doc_id": "printranges",
+        "grade": 2,
+        "rationale": "Says cells outside the print range are excluded from PDF and shows how to select cells and define the range."
+      }
+    ]
+  },
+  {
+    "case_id": "M08",
+    "labels": [
+      {
+        "doc_id": "formula_value",
+        "grade": 0,
+        "rationale": "Shows the formula display setting without addressing copying or how references move."
+      },
+      {
+        "doc_id": "csv_formula",
+        "grade": 0,
+        "rationale": "Exports formula text to CSV without covering formula copying into other cells."
+      },
+      {
+        "doc_id": "cellcopy",
+        "grade": 0,
+        "rationale": "Explains which visible or hidden cells are copied and gives no procedure for copying formulas or adjusting references."
+      },
+      {
+        "doc_id": "formula_copy",
+        "grade": 2,
+        "rationale": "Shows copy and paste into a new cell and dragging to fill adjacent cells, explaining that formulas adjust automatically when filled."
+      }
+    ]
+  },
+  {
+    "case_id": "R01",
+    "labels": [
+      {
+        "doc_id": "row_height",
+        "grade": 0,
+        "rationale": "Explains resizing rows and columns, with no command to keep a row visible during scrolling."
+      },
+      {
+        "doc_id": "line_fix",
+        "grade": 2,
+        "rationale": "Says to select the row below the desired frozen area and choose View > Freeze Rows and Columns, so selecting row 2 pins the top row."
+      },
+      {
+        "doc_id": "database_filter",
+        "grade": 0,
+        "rationale": "Shows how to filter data by selected values and does not address freezing rows."
+      }
+    ]
+  },
+  {
+    "case_id": "R02",
+    "labels": [
+      {
+        "doc_id": "filters",
+        "grade": 1,
+        "rationale": "Identifies AutoFilter as the feature for selecting rows with equal values, but gives no steps to enable it or apply a drop-down value."
+      },
+      {
+        "doc_id": "autofilter",
+        "grade": 2,
+        "rationale": "Explains selecting the columns, enabling AutoFilter, and choosing a value from the header arrow to display matching rows."
+      },
+      {
+        "doc_id": "database_filter",
+        "grade": 2,
+        "rationale": "Gives the range selection, Data > AutoFilter command, and steps to open a column arrow and select a filter value."
+      }
+    ]
+  },
+  {
+    "case_id": "R03",
+    "labels": [
+      {
+        "doc_id": "datapilot_filtertable",
+        "grade": 0,
+        "rationale": "Explains filtering and showing or hiding pivot table items, with no date grouping procedure."
+      },
+      {
+        "doc_id": "datapilot_tipps",
+        "grade": 0,
+        "rationale": "Explains pivot table output ranges and layout options, with no steps for grouping dates."
+      },
+      {
+        "doc_id": "datapilot_grouping",
+        "grade": 1,
+        "rationale": "Explains selecting pivot cells and opening the date Grouping dialog, but omits choosing and applying the time periods."
+      }
+    ]
+  },
+  {
+    "case_id": "R04",
+    "labels": [
+      {
+        "doc_id": "text_numbers",
+        "grade": 0,
+        "rationale": "Explains entering numbers as text and gives no calculation precision setting."
+      },
+      {
+        "doc_id": "rounding_numbers",
+        "grade": 2,
+        "rationale": "Gives the Calc calculation options path and tells the reader to enable Precision as Shown and click OK."
+      },
+      {
+        "doc_id": "integer_leading_zero",
+        "grade": 0,
+        "rationale": "Explains preserving leading zeros and converting text to numbers, with no setting for calculating with rounded values."
+      },
+      {
+        "doc_id": "calc_series",
+        "grade": 0,
+        "rationale": "Explains generating data series with AutoFill and does not address calculation precision."
+      }
+    ]
+  },
+  {
+    "case_id": "R05",
+    "labels": [
+      {
+        "doc_id": "cellcopy",
+        "grade": 2,
+        "rationale": "Explains that copying filtered cells excludes hidden cells and gives the Edit > Selection commands for manually hidden rows and columns."
+      },
+      {
+        "doc_id": "autofilter",
+        "grade": 0,
+        "rationale": "Shows how to filter rows and sum visible values, with no instructions to copy visible cells."
+      },
+      {
+        "doc_id": "formula_copy",
+        "grade": 0,
+        "rationale": "Shows how to copy formulas, with no instructions to exclude hidden rows or columns."
+      },
+      {
+        "doc_id": "cell_protect",
+        "grade": 0,
+        "rationale": "Explains cell protection and print visibility, with no procedure for copying visible cells."
+      }
+    ]
+  },
+  {
+    "case_id": "R06",
+    "labels": [
+      {
+        "doc_id": "cellcopy",
+        "grade": 0,
+        "rationale": "Explains copying visible selections and does not address sheet protection."
+      },
+      {
+        "doc_id": "cell_protect",
+        "grade": 1,
+        "rationale": "Identifies the Protect Sheet command and the password requirement for removal, but only gives the procedure for enabling protection."
+      },
+      {
+        "doc_id": "cell_unprotect",
+        "grade": 2,
+        "rationale": "Tells the reader to select the sheet, uncheck Protect Sheet through the Tools menu, and supply the password if prompted."
+      },
+      {
+        "doc_id": "database_filter",
+        "grade": 0,
+        "rationale": "Explains applying and removing data filters, with no steps for disabling protection."
+      }
+    ]
+  },
+  {
+    "case_id": "R07",
+    "labels": [
+      {
+        "doc_id": "rounding_numbers",
+        "grade": 0,
+        "rationale": "Explains decimal display and calculation precision, with no elapsed time formula."
+      },
+      {
+        "doc_id": "calc_timevalues",
+        "grade": 2,
+        "rationale": "Provides a formula with start and end cell assignments that adds one day when the end clock time precedes the start, and gives a working overnight example."
+      },
+      {
+        "doc_id": "cellcopy",
+        "grade": 0,
+        "rationale": "Explains copying visible cells and provides no time calculation."
+      }
+    ]
+  },
+  {
+    "case_id": "R08",
+    "labels": [
+      {
+        "doc_id": "calc_date",
+        "grade": 0,
+        "rationale": "Addresses date and time arithmetic and general number formatting, with no leading-zero method."
+      },
+      {
+        "doc_id": "html_doc",
+        "grade": 0,
+        "rationale": "Addresses HTML import and export, with no steps for entering or displaying leading zeros in Calc."
+      },
+      {
+        "doc_id": "currency_format",
+        "grade": 0,
+        "rationale": "Explains currency symbols and separators, with no method for displaying leading zeros."
+      },
+      {
+        "doc_id": "integer_leading_zero",
+        "grade": 2,
+        "rationale": "Gives both apostrophe-prefixed text entry and a custom number-format example with steps for preserving visible leading zeros."
+      }
+    ]
+  },
+  {
+    "case_id": "C01",
+    "labels": [
+      {
+        "doc_id": "csv_formula",
+        "grade": 2,
+        "rationale": "Gives File > Open with the Text CSV import filter and File > Save As with encoding and field and text delimiter settings."
+      },
+      {
+        "doc_id": "csv_files",
+        "grade": 2,
+        "rationale": "Gives Calc's complete CSV opening and saving workflow, including import filter settings and delimiter selection."
+      }
+    ]
+  },
+  {
+    "case_id": "C02",
+    "labels": [
+      {
+        "doc_id": "dbase_files",
+        "grade": 2,
+        "rationale": "Shows how to open a .dbf in Calc and use Save As with the dBASE file type to export the current sheet."
+      }
+    ]
+  },
+  {
+    "case_id": "C03",
+    "labels": [
+      {
+        "doc_id": "currency_format",
+        "grade": 0,
+        "rationale": "Explains currency formats and locale settings without an HTML import or export procedure."
+      },
+      {
+        "doc_id": "html_doc",
+        "grade": 2,
+        "rationale": "Gives File > Open and File > Save As with the HTML Document (LibreOffice Calc) file type."
+      },
+      {
+        "doc_id": "rounding_numbers",
+        "grade": 0,
+        "rationale": "Explains decimal rounding and calculation precision without any HTML file operations."
+      }
+    ]
+  },
+  {
+    "case_id": "C04",
+    "labels": [
+      {
+        "doc_id": "print_landscape",
+        "grade": 1,
+        "rationale": "Explains that printing respects defined print ranges and shows the print dialog, but gives no PDF output step."
+      },
+      {
+        "doc_id": "line_fix",
+        "grade": 0,
+        "rationale": "Covers frozen panes and briefly points to repeating a printed row, which does not isolate a PDF export to the print area."
+      },
+      {
+        "doc_id": "printranges",
+        "grade": 1,
+        "rationale": "Shows how to define and verify the area and explains that PDF export respects it, but omits how to start and complete the export."
+      }
+    ]
+  },
+  {
+    "case_id": "C05",
+    "labels": [
+      {
+        "doc_id": "database_filter",
+        "grade": 0,
+        "rationale": "Filtering changes which records appear and provides no way to keep the top row visible while scrolling."
+      },
+      {
+        "doc_id": "line_fix",
+        "grade": 2,
+        "rationale": "Instructs the reader to select the row below the desired boundary and use View > Freeze Rows and Columns."
+      },
+      {
+        "doc_id": "dbase_files",
+        "grade": 0,
+        "rationale": "Discusses the first row as dBASE metadata and provides no scroll or freeze controls."
+      }
+    ]
+  },
+  {
+    "case_id": "C06",
+    "labels": [
+      {
+        "doc_id": "cellcopy",
+        "grade": 0,
+        "rationale": "Covers choosing visible cells for copying without explaining how to copy and paste a formula by keyboard."
+      },
+      {
+        "doc_id": "formula_copy",
+        "grade": 2,
+        "rationale": "Tells the reader to select the source formula cell, press Ctrl+C, select the destination, and press Ctrl+V."
+      },
+      {
+        "doc_id": "formula_value",
+        "grade": 0,
+        "rationale": "Shows how to toggle display between formulas and their values, without a copying procedure."
+      }
+    ]
+  },
+  {
+    "case_id": "C07",
+    "labels": [
+      {
+        "doc_id": "calc_date",
+        "grade": 2,
+        "rationale": "Subtracts the birth date in A1 from the current date and time and gives formatting and formulas for elapsed days, hours, minutes, and seconds."
+      },
+      {
+        "doc_id": "print_title_row",
+        "grade": 0,
+        "rationale": "Uses A1 as part of a print-header range and gives no date arithmetic."
+      },
+      {
+        "doc_id": "formula_value",
+        "grade": 0,
+        "rationale": "Explains how to display formulas or results, with no age or date calculation."
+      }
+    ]
+  },
+  {
+    "case_id": "C08",
+    "labels": [
+      {
+        "doc_id": "database_sort",
+        "grade": 2,
+        "rationale": "Explains how selection controls the sorted range, then gives Data > Sort, sorting options, and confirmation."
+      },
+      {
+        "doc_id": "database_define",
+        "grade": 1,
+        "rationale": "Shows how to set up a sortable database range, but gives no steps to execute the sort."
+      },
+      {
+        "doc_id": "dbase_files",
+        "grade": 0,
+        "rationale": "Describes opening and saving dBASE files with no procedure for sorting worksheet rows."
+      }
+    ]
+  },
+  {
+    "case_id": "U01",
+    "labels": [
+      {
+        "doc_id": "integer_leading_zero",
+        "grade": 0,
+        "rationale": "Explains leading-zero number formats and a regular expression for conversion. The literal bvgjhn is absent."
+      },
+      {
+        "doc_id": "dbase_files",
+        "grade": 0,
+        "rationale": "Explains how to import and export dBASE files. The literal bvgjhn is absent."
+      },
+      {
+        "doc_id": "format_value_userdef",
+        "grade": 0,
+        "rationale": "Shows custom numeric format codes for displaying millions. The literal bvgjhn is absent."
+      },
+      {
+        "doc_id": "cellstyle_minusvalue",
+        "grade": 0,
+        "rationale": "Shows the RED and YELLOW format codes for negative numbers. The literal bvgjhn is absent."
+      }
+    ]
+  },
+  {
+    "case_id": "U02",
+    "labels": [
+      {
+        "doc_id": "datapilot_updatetable",
+        "grade": 0,
+        "rationale": "Explains how to refresh an imported Excel pivot table. It gives no VBA macro instructions."
+      },
+      {
+        "doc_id": "printranges",
+        "grade": 0,
+        "rationale": "Discusses printing and PDF export for Excel-format sheets. It gives no VBA macro instructions."
+      },
+      {
+        "doc_id": "validity",
+        "grade": 0,
+        "rationale": "Shows how to assign a macro to a cell-validation error. It gives no instructions for opening, running, or debugging an Excel VBA macro."
+      }
+    ]
+  },
+  {
+    "case_id": "U03",
+    "labels": [
+      {
+        "doc_id": "cell_protect",
+        "grade": 0,
+        "rationale": "Covers Calc sheet and structure passwords and passwords for saved OpenDocument files. It gives no PDF password steps."
+      },
+      {
+        "doc_id": "cell_unprotect",
+        "grade": 0,
+        "rationale": "Explains entering an existing password to remove Calc sheet or document-structure protection."
+      },
+      {
+        "doc_id": "printranges",
+        "grade": 0,
+        "rationale": "Explains which cells or sheets are included in a PDF export. It gives no PDF password settings or steps."
+      }
+    ]
+  },
+  {
+    "case_id": "U04",
+    "labels": [
+      {
+        "doc_id": "html_doc",
+        "grade": 0,
+        "rationale": "Describes saving and opening Calc sheets in HTML. The literal XJ204 is absent."
+      },
+      {
+        "doc_id": "datapilot_updatetable",
+        "grade": 0,
+        "rationale": "Describes refreshing pivot tables. The literal XJ204 is absent."
+      },
+      {
+        "doc_id": "rounding_numbers",
+        "grade": 0,
+        "rationale": "Describes display precision and calculation with rounded values. The literal XJ204 is absent."
+      }
+    ]
+  }
+]

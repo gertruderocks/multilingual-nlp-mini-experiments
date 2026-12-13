@@ -1,0 +1,3065 @@
+{
+  "judged_pairs": 91,
+  "damaged_cases": {
+    "all": {
+      "cases": 16,
+      "answered_in_pool": 15,
+      "unconfirmed_ids": [
+        "R03"
+      ],
+      "actionability": {
+        "literal": {
+          "actionable_at_1": 11,
+          "actionable_at_3": 12
+        },
+        "repair_on_zero": {
+          "actionable_at_1": 12,
+          "actionable_at_3": 13
+        },
+        "repair_on_missing_token": {
+          "actionable_at_1": 14,
+          "actionable_at_3": 15
+        },
+        "clean_reference": {
+          "actionable_at_1": 14,
+          "actionable_at_3": 15
+        }
+      },
+      "paired": {
+        "literal": {
+          "actionable_at_1": {
+            "gains": 4,
+            "ties": 10,
+            "losses": 1,
+            "net_gains": 3
+          },
+          "actionable_at_3": {
+            "gains": 3,
+            "ties": 12,
+            "losses": 0,
+            "net_gains": 3
+          }
+        },
+        "repair_on_zero": {
+          "actionable_at_1": {
+            "gains": 3,
+            "ties": 11,
+            "losses": 1,
+            "net_gains": 2
+          },
+          "actionable_at_3": {
+            "gains": 2,
+            "ties": 13,
+            "losses": 0,
+            "net_gains": 2
+          }
+        }
+      },
+      "effects": {
+        "cases": 16,
+        "arms": {
+          "literal": {
+            "rewrites": 0,
+            "false_rewrites": 0,
+            "cases_with_new_off_intent": 0,
+            "new_off_intent_appearances": 0,
+            "cases_with_displaced_actionable": 0,
+            "displaced_actionable_appearances": 0
+          },
+          "repair_on_zero": {
+            "rewrites": 1,
+            "false_rewrites": 0,
+            "cases_with_new_off_intent": 0,
+            "new_off_intent_appearances": 0,
+            "cases_with_displaced_actionable": 0,
+            "displaced_actionable_appearances": 0
+          },
+          "repair_on_missing_token": {
+            "rewrites": 15,
+            "false_rewrites": 0,
+            "cases_with_new_off_intent": 7,
+            "new_off_intent_appearances": 7,
+            "cases_with_displaced_actionable": 0,
+            "displaced_actionable_appearances": 0
+          }
+        }
+      }
+    },
+    "literal_empty": {
+      "cases": 1,
+      "answered_in_pool": 1,
+      "unconfirmed_ids": [],
+      "actionability": {
+        "literal": {
+          "actionable_at_1": 0,
+          "actionable_at_3": 0
+        },
+        "repair_on_zero": {
+          "actionable_at_1": 1,
+          "actionable_at_3": 1
+        },
+        "repair_on_missing_token": {
+          "actionable_at_1": 1,
+          "actionable_at_3": 1
+        },
+        "clean_reference": {
+          "actionable_at_1": 1,
+          "actionable_at_3": 1
+        }
+      },
+      "paired": {
+        "literal": {
+          "actionable_at_1": {
+            "gains": 1,
+            "ties": 0,
+            "losses": 0,
+            "net_gains": 1
+          },
+          "actionable_at_3": {
+            "gains": 1,
+            "ties": 0,
+            "losses": 0,
+            "net_gains": 1
+          }
+        },
+        "repair_on_zero": {
+          "actionable_at_1": {
+            "gains": 0,
+            "ties": 1,
+            "losses": 0,
+            "net_gains": 0
+          },
+          "actionable_at_3": {
+            "gains": 0,
+            "ties": 1,
+            "losses": 0,
+            "net_gains": 0
+          }
+        }
+      },
+      "effects": {
+        "cases": 1,
+        "arms": {
+          "literal": {
+            "rewrites": 0,
+            "false_rewrites": 0,
+            "cases_with_new_off_intent": 0,
+            "new_off_intent_appearances": 0,
+            "cases_with_displaced_actionable": 0,
+            "displaced_actionable_appearances": 0
+          },
+          "repair_on_zero": {
+            "rewrites": 1,
+            "false_rewrites": 0,
+            "cases_with_new_off_intent": 0,
+            "new_off_intent_appearances": 0,
+            "cases_with_displaced_actionable": 0,
+            "displaced_actionable_appearances": 0
+          },
+          "repair_on_missing_token": {
+            "rewrites": 1,
+            "false_rewrites": 0,
+            "cases_with_new_off_intent": 0,
+            "new_off_intent_appearances": 0,
+            "cases_with_displaced_actionable": 0,
+            "displaced_actionable_appearances": 0
+          }
+        }
+      }
+    },
+    "literal_nonempty": {
+      "cases": 15,
+      "answered_in_pool": 14,
+      "unconfirmed_ids": [
+        "R03"
+      ],
+      "actionability": {
+        "literal": {
+          "actionable_at_1": 11,
+          "actionable_at_3": 12
+        },
+        "repair_on_zero": {
+          "actionable_at_1": 11,
+          "actionable_at_3": 12
+        },
+        "repair_on_missing_token": {
+          "actionable_at_1": 13,
+          "actionable_at_3": 14
+        },
+        "clean_reference": {
+          "actionable_at_1": 13,
+          "actionable_at_3": 14
+        }
+      },
+      "paired": {
+        "literal": {
+          "actionable_at_1": {
+            "gains": 3,
+            "ties": 10,
+            "losses": 1,
+            "net_gains": 2
+          },
+          "actionable_at_3": {
+            "gains": 2,
+            "ties": 12,
+            "losses": 0,
+            "net_gains": 2
+          }
+        },
+        "repair_on_zero": {
+          "actionable_at_1": {
+            "gains": 3,
+            "ties": 10,
+            "losses": 1,
+            "net_gains": 2
+          },
+          "actionable_at_3": {
+            "gains": 2,
+            "ties": 12,
+            "losses": 0,
+            "net_gains": 2
+          }
+        }
+      },
+      "effects": {
+        "cases": 15,
+        "arms": {
+          "literal": {
+            "rewrites": 0,
+            "false_rewrites": 0,
+            "cases_with_new_off_intent": 0,
+            "new_off_intent_appearances": 0,
+            "cases_with_displaced_actionable": 0,
+            "displaced_actionable_appearances": 0
+          },
+          "repair_on_zero": {
+            "rewrites": 0,
+            "false_rewrites": 0,
+            "cases_with_new_off_intent": 0,
+            "new_off_intent_appearances": 0,
+            "cases_with_displaced_actionable": 0,
+            "displaced_actionable_appearances": 0
+          },
+          "repair_on_missing_token": {
+            "rewrites": 14,
+            "false_rewrites": 0,
+            "cases_with_new_off_intent": 7,
+            "new_off_intent_appearances": 7,
+            "cases_with_displaced_actionable": 0,
+            "displaced_actionable_appearances": 0
+          }
+        }
+      }
+    },
+    "by_group": {
+      "mixed_layout": {
+        "cases": 8,
+        "answered_in_pool": 8,
+        "unconfirmed_ids": [],
+        "actionability": {
+          "literal": {
+            "actionable_at_1": 6,
+            "actionable_at_3": 7
+          },
+          "repair_on_zero": {
+            "actionable_at_1": 6,
+            "actionable_at_3": 7
+          },
+          "repair_on_missing_token": {
+            "actionable_at_1": 7,
+            "actionable_at_3": 8
+          },
+          "clean_reference": {
+            "actionable_at_1": 7,
+            "actionable_at_3": 8
+          }
+        },
+        "paired": {
+          "literal": {
+            "actionable_at_1": {
+              "gains": 2,
+              "ties": 5,
+              "losses": 1,
+              "net_gains": 1
+            },
+            "actionable_at_3": {
+              "gains": 1,
+              "ties": 7,
+              "losses": 0,
+              "net_gains": 1
+            }
+          },
+          "repair_on_zero": {
+            "actionable_at_1": {
+              "gains": 2,
+              "ties": 5,
+              "losses": 1,
+              "net_gains": 1
+            },
+            "actionable_at_3": {
+              "gains": 1,
+              "ties": 7,
+              "losses": 0,
+              "net_gains": 1
+            }
+          }
+        },
+        "effects": {
+          "cases": 8,
+          "arms": {
+            "literal": {
+              "rewrites": 0,
+              "false_rewrites": 0,
+              "cases_with_new_off_intent": 0,
+              "new_off_intent_appearances": 0,
+              "cases_with_displaced_actionable": 0,
+              "displaced_actionable_appearances": 0
+            },
+            "repair_on_zero": {
+              "rewrites": 0,
+              "false_rewrites": 0,
+              "cases_with_new_off_intent": 0,
+              "new_off_intent_appearances": 0,
+              "cases_with_displaced_actionable": 0,
+              "displaced_actionable_appearances": 0
+            },
+            "repair_on_missing_token": {
+              "rewrites": 8,
+              "false_rewrites": 0,
+              "cases_with_new_off_intent": 5,
+              "new_off_intent_appearances": 5,
+              "cases_with_displaced_actionable": 0,
+              "displaced_actionable_appearances": 0
+            }
+          }
+        }
+      },
+      "cyrillic_layout": {
+        "cases": 8,
+        "answered_in_pool": 7,
+        "unconfirmed_ids": [
+          "R03"
+        ],
+        "actionability": {
+          "literal": {
+            "actionable_at_1": 5,
+            "actionable_at_3": 5
+          },
+          "repair_on_zero": {
+            "actionable_at_1": 6,
+            "actionable_at_3": 6
+          },
+          "repair_on_missing_token": {
+            "actionable_at_1": 7,
+            "actionable_at_3": 7
+          },
+          "clean_reference": {
+            "actionable_at_1": 7,
+            "actionable_at_3": 7
+          }
+        },
+        "paired": {
+          "literal": {
+            "actionable_at_1": {
+              "gains": 2,
+              "ties": 5,
+              "losses": 0,
+              "net_gains": 2
+            },
+            "actionable_at_3": {
+              "gains": 2,
+              "ties": 5,
+              "losses": 0,
+              "net_gains": 2
+            }
+          },
+          "repair_on_zero": {
+            "actionable_at_1": {
+              "gains": 1,
+              "ties": 6,
+              "losses": 0,
+              "net_gains": 1
+            },
+            "actionable_at_3": {
+              "gains": 1,
+              "ties": 6,
+              "losses": 0,
+              "net_gains": 1
+            }
+          }
+        },
+        "effects": {
+          "cases": 8,
+          "arms": {
+            "literal": {
+              "rewrites": 0,
+              "false_rewrites": 0,
+              "cases_with_new_off_intent": 0,
+              "new_off_intent_appearances": 0,
+              "cases_with_displaced_actionable": 0,
+              "displaced_actionable_appearances": 0
+            },
+            "repair_on_zero": {
+              "rewrites": 1,
+              "false_rewrites": 0,
+              "cases_with_new_off_intent": 0,
+              "new_off_intent_appearances": 0,
+              "cases_with_displaced_actionable": 0,
+              "displaced_actionable_appearances": 0
+            },
+            "repair_on_missing_token": {
+              "rewrites": 7,
+              "false_rewrites": 0,
+              "cases_with_new_off_intent": 2,
+              "new_off_intent_appearances": 2,
+              "cases_with_displaced_actionable": 0,
+              "displaced_actionable_appearances": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "unchanged_controls": {
+    "all": {
+      "cases": 12,
+      "arms": {
+        "literal": {
+          "rewrites": 0,
+          "false_rewrites": 0,
+          "cases_with_new_off_intent": 0,
+          "new_off_intent_appearances": 0,
+          "cases_with_displaced_actionable": 0,
+          "displaced_actionable_appearances": 0
+        },
+        "repair_on_zero": {
+          "rewrites": 0,
+          "false_rewrites": 0,
+          "cases_with_new_off_intent": 0,
+          "new_off_intent_appearances": 0,
+          "cases_with_displaced_actionable": 0,
+          "displaced_actionable_appearances": 0
+        },
+        "repair_on_missing_token": {
+          "rewrites": 1,
+          "false_rewrites": 1,
+          "cases_with_new_off_intent": 1,
+          "new_off_intent_appearances": 1,
+          "cases_with_displaced_actionable": 0,
+          "displaced_actionable_appearances": 0
+        }
+      }
+    },
+    "by_group": {
+      "clean_control": {
+        "cases": 8,
+        "arms": {
+          "literal": {
+            "rewrites": 0,
+            "false_rewrites": 0,
+            "cases_with_new_off_intent": 0,
+            "new_off_intent_appearances": 0,
+            "cases_with_displaced_actionable": 0,
+            "displaced_actionable_appearances": 0
+          },
+          "repair_on_zero": {
+            "rewrites": 0,
+            "false_rewrites": 0,
+            "cases_with_new_off_intent": 0,
+            "new_off_intent_appearances": 0,
+            "cases_with_displaced_actionable": 0,
+            "displaced_actionable_appearances": 0
+          },
+          "repair_on_missing_token": {
+            "rewrites": 0,
+            "false_rewrites": 0,
+            "cases_with_new_off_intent": 0,
+            "new_off_intent_appearances": 0,
+            "cases_with_displaced_actionable": 0,
+            "displaced_actionable_appearances": 0
+          }
+        }
+      },
+      "unsupported_control": {
+        "cases": 4,
+        "arms": {
+          "literal": {
+            "rewrites": 0,
+            "false_rewrites": 0,
+            "cases_with_new_off_intent": 0,
+            "new_off_intent_appearances": 0,
+            "cases_with_displaced_actionable": 0,
+            "displaced_actionable_appearances": 0
+          },
+          "repair_on_zero": {
+            "rewrites": 0,
+            "false_rewrites": 0,
+            "cases_with_new_off_intent": 0,
+            "new_off_intent_appearances": 0,
+            "cases_with_displaced_actionable": 0,
+            "displaced_actionable_appearances": 0
+          },
+          "repair_on_missing_token": {
+            "rewrites": 1,
+            "false_rewrites": 1,
+            "cases_with_new_off_intent": 1,
+            "new_off_intent_appearances": 1,
+            "cases_with_displaced_actionable": 0,
+            "displaced_actionable_appearances": 0
+          }
+        }
+      }
+    }
+  },
+  "all_case_effects": {
+    "cases": 28,
+    "arms": {
+      "literal": {
+        "rewrites": 0,
+        "false_rewrites": 0,
+        "cases_with_new_off_intent": 0,
+        "new_off_intent_appearances": 0,
+        "cases_with_displaced_actionable": 0,
+        "displaced_actionable_appearances": 0
+      },
+      "repair_on_zero": {
+        "rewrites": 1,
+        "false_rewrites": 0,
+        "cases_with_new_off_intent": 0,
+        "new_off_intent_appearances": 0,
+        "cases_with_displaced_actionable": 0,
+        "displaced_actionable_appearances": 0
+      },
+      "repair_on_missing_token": {
+        "rewrites": 16,
+        "false_rewrites": 1,
+        "cases_with_new_off_intent": 8,
+        "new_off_intent_appearances": 8,
+        "cases_with_displaced_actionable": 0,
+        "displaced_actionable_appearances": 0
+      }
+    }
+  },
+  "guardrail": {
+    "passed": false,
+    "checks": {
+      "at_least_one_paired_gain_in_nonempty_answered_cases": true,
+      "at_least_one_net_gain_in_nonempty_answered_cases": true,
+      "zero_rewrites_on_unchanged_controls": false,
+      "zero_new_off_intent_on_unchanged_controls": false
+    }
+  },
+  "cases": [
+    {
+      "case_id": "M01",
+      "group": "mixed_layout",
+      "query": "CSV импорт",
+      "search_query": "CSV bvgjhn",
+      "corruption": {
+        "original": "импорт",
+        "typed": "bvgjhn"
+      },
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 2,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "csv_files",
+              "grade": 2
+            },
+            {
+              "doc_id": "csv_formula",
+              "grade": 1
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 2,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "csv_files",
+              "grade": 2
+            },
+            {
+              "doc_id": "csv_formula",
+              "grade": 1
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 3,
+          "rewritten_token": {
+            "original": "bvgjhn",
+            "repair": "импорт"
+          },
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "csv_formula",
+              "grade": 1
+            },
+            {
+              "doc_id": "csv_files",
+              "grade": 2
+            },
+            {
+              "doc_id": "dbase_files",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 2,
+          "new_off_intent_doc_ids": [
+            "dbase_files"
+          ],
+          "displaced_actionable_doc_ids": []
+        },
+        "clean_reference": {
+          "match_count": 3,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "csv_formula",
+              "grade": 1
+            },
+            {
+              "doc_id": "csv_files",
+              "grade": 2
+            },
+            {
+              "doc_id": "dbase_files",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 2
+        }
+      }
+    },
+    {
+      "case_id": "M02",
+      "group": "mixed_layout",
+      "query": "экспорт формул CSV",
+      "search_query": "экспорт ajhvek CSV",
+      "corruption": {
+        "original": "формул",
+        "typed": "ajhvek"
+      },
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 3,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "csv_formula",
+              "grade": 2
+            },
+            {
+              "doc_id": "csv_files",
+              "grade": 1
+            },
+            {
+              "doc_id": "dbase_files",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 3,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "csv_formula",
+              "grade": 2
+            },
+            {
+              "doc_id": "csv_files",
+              "grade": 1
+            },
+            {
+              "doc_id": "dbase_files",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 5,
+          "rewritten_token": {
+            "original": "ajhvek",
+            "repair": "формул"
+          },
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "csv_formula",
+              "grade": 2
+            },
+            {
+              "doc_id": "csv_files",
+              "grade": 1
+            },
+            {
+              "doc_id": "formula_copy",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [
+            "formula_copy"
+          ],
+          "displaced_actionable_doc_ids": []
+        },
+        "clean_reference": {
+          "match_count": 5,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "csv_formula",
+              "grade": 2
+            },
+            {
+              "doc_id": "csv_files",
+              "grade": 1
+            },
+            {
+              "doc_id": "formula_copy",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1
+        }
+      }
+    },
+    {
+      "case_id": "M03",
+      "group": "mixed_layout",
+      "query": "открыть лист HTML",
+      "search_query": "открыть kbcn HTML",
+      "corruption": {
+        "original": "лист",
+        "typed": "kbcn"
+      },
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 9,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "grade": 2
+            },
+            {
+              "doc_id": "csv_formula",
+              "grade": 0
+            },
+            {
+              "doc_id": "dbase_files",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 9,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "grade": 2
+            },
+            {
+              "doc_id": "csv_formula",
+              "grade": 0
+            },
+            {
+              "doc_id": "dbase_files",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 15,
+          "rewritten_token": {
+            "original": "kbcn",
+            "repair": "лист"
+          },
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "grade": 2
+            },
+            {
+              "doc_id": "csv_files",
+              "grade": 0
+            },
+            {
+              "doc_id": "csv_formula",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [
+            "csv_files"
+          ],
+          "displaced_actionable_doc_ids": []
+        },
+        "clean_reference": {
+          "match_count": 15,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "grade": 2
+            },
+            {
+              "doc_id": "csv_files",
+              "grade": 0
+            },
+            {
+              "doc_id": "csv_formula",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1
+        }
+      }
+    },
+    {
+      "case_id": "M04",
+      "group": "mixed_layout",
+      "query": "открыть файл dBASE",
+      "search_query": "jnrhsnm файл dBASE",
+      "corruption": {
+        "original": "открыть",
+        "typed": "jnrhsnm"
+      },
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 7,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "dbase_files",
+              "grade": 2
+            },
+            {
+              "doc_id": "csv_formula",
+              "grade": 0
+            },
+            {
+              "doc_id": "csv_files",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 7,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "dbase_files",
+              "grade": 2
+            },
+            {
+              "doc_id": "csv_formula",
+              "grade": 0
+            },
+            {
+              "doc_id": "csv_files",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 12,
+          "rewritten_token": {
+            "original": "jnrhsnm",
+            "repair": "открыть"
+          },
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "dbase_files",
+              "grade": 2
+            },
+            {
+              "doc_id": "csv_formula",
+              "grade": 0
+            },
+            {
+              "doc_id": "html_doc",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [
+            "html_doc"
+          ],
+          "displaced_actionable_doc_ids": []
+        },
+        "clean_reference": {
+          "match_count": 12,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "dbase_files",
+              "grade": 2
+            },
+            {
+              "doc_id": "csv_formula",
+              "grade": 0
+            },
+            {
+              "doc_id": "html_doc",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1
+        }
+      }
+    },
+    {
+      "case_id": "M05",
+      "group": "mixed_layout",
+      "query": "автозаполнение от A1",
+      "search_query": "fdnjpfgjkytybt от A1",
+      "corruption": {
+        "original": "автозаполнение",
+        "typed": "fdnjpfgjkytybt"
+      },
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 14,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "print_title_row",
+              "grade": 0
+            },
+            {
+              "doc_id": "formula_value",
+              "grade": 0
+            },
+            {
+              "doc_id": "calc_date",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 14,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "print_title_row",
+              "grade": 0
+            },
+            {
+              "doc_id": "formula_value",
+              "grade": 0
+            },
+            {
+              "doc_id": "calc_date",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 14,
+          "rewritten_token": {
+            "original": "fdnjpfgjkytybt",
+            "repair": "автозаполнение"
+          },
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "calc_series",
+              "grade": 2
+            },
+            {
+              "doc_id": "print_title_row",
+              "grade": 0
+            },
+            {
+              "doc_id": "formula_value",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "clean_reference": {
+          "match_count": 14,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "calc_series",
+              "grade": 2
+            },
+            {
+              "doc_id": "print_title_row",
+              "grade": 0
+            },
+            {
+              "doc_id": "formula_value",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1
+        }
+      }
+    },
+    {
+      "case_id": "M06",
+      "group": "mixed_layout",
+      "query": "пересчитать сводную таблицу Excel",
+      "search_query": "gthtcxbnfnm сводную таблицу Excel",
+      "corruption": {
+        "original": "пересчитать",
+        "typed": "gthtcxbnfnm"
+      },
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 3,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "datapilot_updatetable",
+              "grade": 2
+            },
+            {
+              "doc_id": "dbase_files",
+              "grade": 0
+            },
+            {
+              "doc_id": "printranges",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 3,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "datapilot_updatetable",
+              "grade": 2
+            },
+            {
+              "doc_id": "dbase_files",
+              "grade": 0
+            },
+            {
+              "doc_id": "printranges",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 3,
+          "rewritten_token": {
+            "original": "gthtcxbnfnm",
+            "repair": "пересчитать"
+          },
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "datapilot_updatetable",
+              "grade": 2
+            },
+            {
+              "doc_id": "dbase_files",
+              "grade": 0
+            },
+            {
+              "doc_id": "printranges",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "clean_reference": {
+          "match_count": 3,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "datapilot_updatetable",
+              "grade": 2
+            },
+            {
+              "doc_id": "dbase_files",
+              "grade": 0
+            },
+            {
+              "doc_id": "printranges",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1
+        }
+      }
+    },
+    {
+      "case_id": "M07",
+      "group": "mixed_layout",
+      "query": "диапазон печати PDF",
+      "search_query": "lbfgfpjy печати PDF",
+      "corruption": {
+        "original": "диапазон",
+        "typed": "lbfgfpjy"
+      },
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 7,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "printranges",
+              "grade": 2
+            },
+            {
+              "doc_id": "print_landscape",
+              "grade": 1
+            },
+            {
+              "doc_id": "print_details",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 7,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "printranges",
+              "grade": 2
+            },
+            {
+              "doc_id": "print_landscape",
+              "grade": 1
+            },
+            {
+              "doc_id": "print_details",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 16,
+          "rewritten_token": {
+            "original": "lbfgfpjy",
+            "repair": "диапазон"
+          },
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "printranges",
+              "grade": 2
+            },
+            {
+              "doc_id": "print_landscape",
+              "grade": 1
+            },
+            {
+              "doc_id": "print_details",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "clean_reference": {
+          "match_count": 16,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "printranges",
+              "grade": 2
+            },
+            {
+              "doc_id": "print_landscape",
+              "grade": 1
+            },
+            {
+              "doc_id": "print_details",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1
+        }
+      }
+    },
+    {
+      "case_id": "M08",
+      "group": "mixed_layout",
+      "query": "Calc копирование формул",
+      "search_query": "Calc rjgbhjdfybt формул",
+      "corruption": {
+        "original": "копирование",
+        "typed": "rjgbhjdfybt"
+      },
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 17,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "formula_value",
+              "grade": 0
+            },
+            {
+              "doc_id": "csv_formula",
+              "grade": 0
+            },
+            {
+              "doc_id": "formula_copy",
+              "grade": 2
+            }
+          ],
+          "first_actionable_rank": 3,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 17,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "formula_value",
+              "grade": 0
+            },
+            {
+              "doc_id": "csv_formula",
+              "grade": 0
+            },
+            {
+              "doc_id": "formula_copy",
+              "grade": 2
+            }
+          ],
+          "first_actionable_rank": 3,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 18,
+          "rewritten_token": {
+            "original": "rjgbhjdfybt",
+            "repair": "копирование"
+          },
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "formula_copy",
+              "grade": 2
+            },
+            {
+              "doc_id": "formula_value",
+              "grade": 0
+            },
+            {
+              "doc_id": "cellcopy",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [
+            "cellcopy"
+          ],
+          "displaced_actionable_doc_ids": []
+        },
+        "clean_reference": {
+          "match_count": 18,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "formula_copy",
+              "grade": 2
+            },
+            {
+              "doc_id": "formula_value",
+              "grade": 0
+            },
+            {
+              "doc_id": "cellcopy",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1
+        }
+      }
+    },
+    {
+      "case_id": "R01",
+      "group": "cyrillic_layout",
+      "query": "закрепить верхнюю строку",
+      "search_query": "pfrhtgbnm верхнюю строку",
+      "corruption": {
+        "original": "закрепить",
+        "typed": "pfrhtgbnm"
+      },
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 5,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "line_fix",
+              "grade": 2
+            },
+            {
+              "doc_id": "database_filter",
+              "grade": 0
+            },
+            {
+              "doc_id": "row_height",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 5,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "line_fix",
+              "grade": 2
+            },
+            {
+              "doc_id": "database_filter",
+              "grade": 0
+            },
+            {
+              "doc_id": "row_height",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 5,
+          "rewritten_token": {
+            "original": "pfrhtgbnm",
+            "repair": "закрепить"
+          },
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "line_fix",
+              "grade": 2
+            },
+            {
+              "doc_id": "database_filter",
+              "grade": 0
+            },
+            {
+              "doc_id": "row_height",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "clean_reference": {
+          "match_count": 5,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "line_fix",
+              "grade": 2
+            },
+            {
+              "doc_id": "database_filter",
+              "grade": 0
+            },
+            {
+              "doc_id": "row_height",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1
+        }
+      }
+    },
+    {
+      "case_id": "R02",
+      "group": "cyrillic_layout",
+      "query": "включить автофильтр",
+      "search_query": "включить fdnjabkmnh",
+      "corruption": {
+        "original": "автофильтр",
+        "typed": "fdnjabkmnh"
+      },
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 0,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 3,
+          "rewritten_token": {
+            "original": "fdnjabkmnh",
+            "repair": "автофильтр"
+          },
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "autofilter",
+              "grade": 2
+            },
+            {
+              "doc_id": "database_filter",
+              "grade": 2
+            },
+            {
+              "doc_id": "filters",
+              "grade": 1
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 3,
+          "rewritten_token": {
+            "original": "fdnjabkmnh",
+            "repair": "автофильтр"
+          },
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "autofilter",
+              "grade": 2
+            },
+            {
+              "doc_id": "database_filter",
+              "grade": 2
+            },
+            {
+              "doc_id": "filters",
+              "grade": 1
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "clean_reference": {
+          "match_count": 3,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "autofilter",
+              "grade": 2
+            },
+            {
+              "doc_id": "database_filter",
+              "grade": 2
+            },
+            {
+              "doc_id": "filters",
+              "grade": 1
+            }
+          ],
+          "first_actionable_rank": 1
+        }
+      }
+    },
+    {
+      "case_id": "R03",
+      "group": "cyrillic_layout",
+      "query": "группировка дат в сводной таблице",
+      "search_query": "uheggbhjdrf дат в сводной таблице",
+      "corruption": {
+        "original": "группировка",
+        "typed": "uheggbhjdrf"
+      },
+      "actionable_in_pool": false,
+      "arms": {
+        "literal": {
+          "match_count": 40,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "datapilot_grouping",
+              "grade": 1
+            },
+            {
+              "doc_id": "datapilot_filtertable",
+              "grade": 0
+            },
+            {
+              "doc_id": "datapilot_tipps",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 40,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "datapilot_grouping",
+              "grade": 1
+            },
+            {
+              "doc_id": "datapilot_filtertable",
+              "grade": 0
+            },
+            {
+              "doc_id": "datapilot_tipps",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 40,
+          "rewritten_token": {
+            "original": "uheggbhjdrf",
+            "repair": "группировка"
+          },
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "datapilot_grouping",
+              "grade": 1
+            },
+            {
+              "doc_id": "datapilot_filtertable",
+              "grade": 0
+            },
+            {
+              "doc_id": "datapilot_tipps",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "clean_reference": {
+          "match_count": 40,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "datapilot_grouping",
+              "grade": 1
+            },
+            {
+              "doc_id": "datapilot_filtertable",
+              "grade": 0
+            },
+            {
+              "doc_id": "datapilot_tipps",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": null
+        }
+      }
+    },
+    {
+      "case_id": "R04",
+      "group": "cyrillic_layout",
+      "query": "вычисления с округлёнными числами",
+      "search_query": "dsxbcktybz с округлёнными числами",
+      "corruption": {
+        "original": "вычисления",
+        "typed": "dsxbcktybz"
+      },
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 27,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "rounding_numbers",
+              "grade": 2
+            },
+            {
+              "doc_id": "text_numbers",
+              "grade": 0
+            },
+            {
+              "doc_id": "calc_series",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 27,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "rounding_numbers",
+              "grade": 2
+            },
+            {
+              "doc_id": "text_numbers",
+              "grade": 0
+            },
+            {
+              "doc_id": "calc_series",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 27,
+          "rewritten_token": {
+            "original": "dsxbcktybz",
+            "repair": "вычисления"
+          },
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "rounding_numbers",
+              "grade": 2
+            },
+            {
+              "doc_id": "integer_leading_zero",
+              "grade": 0
+            },
+            {
+              "doc_id": "text_numbers",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [
+            "integer_leading_zero"
+          ],
+          "displaced_actionable_doc_ids": []
+        },
+        "clean_reference": {
+          "match_count": 27,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "rounding_numbers",
+              "grade": 2
+            },
+            {
+              "doc_id": "integer_leading_zero",
+              "grade": 0
+            },
+            {
+              "doc_id": "text_numbers",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1
+        }
+      }
+    },
+    {
+      "case_id": "R05",
+      "group": "cyrillic_layout",
+      "query": "копировать только видимые ячейки",
+      "search_query": "копировать только dblbvst ячейки",
+      "corruption": {
+        "original": "видимые",
+        "typed": "dblbvst"
+      },
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 27,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "cellcopy",
+              "grade": 2
+            },
+            {
+              "doc_id": "formula_copy",
+              "grade": 0
+            },
+            {
+              "doc_id": "cell_protect",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 27,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "cellcopy",
+              "grade": 2
+            },
+            {
+              "doc_id": "formula_copy",
+              "grade": 0
+            },
+            {
+              "doc_id": "cell_protect",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 27,
+          "rewritten_token": {
+            "original": "dblbvst",
+            "repair": "видимые"
+          },
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "cellcopy",
+              "grade": 2
+            },
+            {
+              "doc_id": "autofilter",
+              "grade": 0
+            },
+            {
+              "doc_id": "formula_copy",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [
+            "autofilter"
+          ],
+          "displaced_actionable_doc_ids": []
+        },
+        "clean_reference": {
+          "match_count": 27,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "cellcopy",
+              "grade": 2
+            },
+            {
+              "doc_id": "autofilter",
+              "grade": 0
+            },
+            {
+              "doc_id": "formula_copy",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1
+        }
+      }
+    },
+    {
+      "case_id": "R06",
+      "group": "cyrillic_layout",
+      "query": "снятие защиты ячеек",
+      "search_query": "снятие pfobns ячеек",
+      "corruption": {
+        "original": "защиты",
+        "typed": "pfobns"
+      },
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 23,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "cell_unprotect",
+              "grade": 2
+            },
+            {
+              "doc_id": "database_filter",
+              "grade": 0
+            },
+            {
+              "doc_id": "cellcopy",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 23,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "cell_unprotect",
+              "grade": 2
+            },
+            {
+              "doc_id": "database_filter",
+              "grade": 0
+            },
+            {
+              "doc_id": "cellcopy",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 23,
+          "rewritten_token": {
+            "original": "pfobns",
+            "repair": "защиты"
+          },
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "cell_unprotect",
+              "grade": 2
+            },
+            {
+              "doc_id": "cell_protect",
+              "grade": 1
+            },
+            {
+              "doc_id": "database_filter",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "clean_reference": {
+          "match_count": 23,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "cell_unprotect",
+              "grade": 2
+            },
+            {
+              "doc_id": "cell_protect",
+              "grade": 1
+            },
+            {
+              "doc_id": "database_filter",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1
+        }
+      }
+    },
+    {
+      "case_id": "R07",
+      "group": "cyrillic_layout",
+      "query": "разница во времени через полночь",
+      "search_query": "hfpybwf во времени через полночь",
+      "corruption": {
+        "original": "разница",
+        "typed": "hfpybwf"
+      },
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 7,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "calc_timevalues",
+              "grade": 2
+            },
+            {
+              "doc_id": "rounding_numbers",
+              "grade": 0
+            },
+            {
+              "doc_id": "cellcopy",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 7,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "calc_timevalues",
+              "grade": 2
+            },
+            {
+              "doc_id": "rounding_numbers",
+              "grade": 0
+            },
+            {
+              "doc_id": "cellcopy",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 7,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "calc_timevalues",
+              "grade": 2
+            },
+            {
+              "doc_id": "rounding_numbers",
+              "grade": 0
+            },
+            {
+              "doc_id": "cellcopy",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "clean_reference": {
+          "match_count": 7,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "calc_timevalues",
+              "grade": 2
+            },
+            {
+              "doc_id": "rounding_numbers",
+              "grade": 0
+            },
+            {
+              "doc_id": "cellcopy",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1
+        }
+      }
+    },
+    {
+      "case_id": "R08",
+      "group": "cyrillic_layout",
+      "query": "ведущие нули в числах",
+      "search_query": "ведущие yekb в числах",
+      "corruption": {
+        "original": "нули",
+        "typed": "yekb"
+      },
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 40,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "grade": 0
+            },
+            {
+              "doc_id": "currency_format",
+              "grade": 0
+            },
+            {
+              "doc_id": "calc_date",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 40,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "grade": 0
+            },
+            {
+              "doc_id": "currency_format",
+              "grade": 0
+            },
+            {
+              "doc_id": "calc_date",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 40,
+          "rewritten_token": {
+            "original": "yekb",
+            "repair": "нули"
+          },
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "integer_leading_zero",
+              "grade": 2
+            },
+            {
+              "doc_id": "html_doc",
+              "grade": 0
+            },
+            {
+              "doc_id": "currency_format",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "clean_reference": {
+          "match_count": 40,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "integer_leading_zero",
+              "grade": 2
+            },
+            {
+              "doc_id": "html_doc",
+              "grade": 0
+            },
+            {
+              "doc_id": "currency_format",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1
+        }
+      }
+    },
+    {
+      "case_id": "C01",
+      "group": "clean_control",
+      "query": "CSV",
+      "search_query": "CSV",
+      "corruption": null,
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 2,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "csv_files",
+              "grade": 2
+            },
+            {
+              "doc_id": "csv_formula",
+              "grade": 2
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 2,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "csv_files",
+              "grade": 2
+            },
+            {
+              "doc_id": "csv_formula",
+              "grade": 2
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 2,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "csv_files",
+              "grade": 2
+            },
+            {
+              "doc_id": "csv_formula",
+              "grade": 2
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        }
+      }
+    },
+    {
+      "case_id": "C02",
+      "group": "clean_control",
+      "query": "dBASE",
+      "search_query": "dBASE",
+      "corruption": null,
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 1,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "dbase_files",
+              "grade": 2
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 1,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "dbase_files",
+              "grade": 2
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 1,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "dbase_files",
+              "grade": 2
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        }
+      }
+    },
+    {
+      "case_id": "C03",
+      "group": "clean_control",
+      "query": "HTML Calc",
+      "search_query": "HTML Calc",
+      "corruption": null,
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 16,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "grade": 2
+            },
+            {
+              "doc_id": "rounding_numbers",
+              "grade": 0
+            },
+            {
+              "doc_id": "currency_format",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 16,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "grade": 2
+            },
+            {
+              "doc_id": "rounding_numbers",
+              "grade": 0
+            },
+            {
+              "doc_id": "currency_format",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 16,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "grade": 2
+            },
+            {
+              "doc_id": "rounding_numbers",
+              "grade": 0
+            },
+            {
+              "doc_id": "currency_format",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        }
+      }
+    },
+    {
+      "case_id": "C04",
+      "group": "clean_control",
+      "query": "PDF область печати",
+      "search_query": "PDF область печати",
+      "corruption": null,
+      "actionable_in_pool": false,
+      "arms": {
+        "literal": {
+          "match_count": 10,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "printranges",
+              "grade": 1
+            },
+            {
+              "doc_id": "line_fix",
+              "grade": 0
+            },
+            {
+              "doc_id": "print_landscape",
+              "grade": 1
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 10,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "printranges",
+              "grade": 1
+            },
+            {
+              "doc_id": "line_fix",
+              "grade": 0
+            },
+            {
+              "doc_id": "print_landscape",
+              "grade": 1
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 10,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "printranges",
+              "grade": 1
+            },
+            {
+              "doc_id": "line_fix",
+              "grade": 0
+            },
+            {
+              "doc_id": "print_landscape",
+              "grade": 1
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        }
+      }
+    },
+    {
+      "case_id": "C05",
+      "group": "clean_control",
+      "query": "закрепить первую строку",
+      "search_query": "закрепить первую строку",
+      "corruption": null,
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 4,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "line_fix",
+              "grade": 2
+            },
+            {
+              "doc_id": "dbase_files",
+              "grade": 0
+            },
+            {
+              "doc_id": "database_filter",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 4,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "line_fix",
+              "grade": 2
+            },
+            {
+              "doc_id": "dbase_files",
+              "grade": 0
+            },
+            {
+              "doc_id": "database_filter",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 4,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "line_fix",
+              "grade": 2
+            },
+            {
+              "doc_id": "dbase_files",
+              "grade": 0
+            },
+            {
+              "doc_id": "database_filter",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        }
+      }
+    },
+    {
+      "case_id": "C06",
+      "group": "clean_control",
+      "query": "CTRL копирование формулы",
+      "search_query": "CTRL копирование формулы",
+      "corruption": null,
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 16,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "formula_copy",
+              "grade": 2
+            },
+            {
+              "doc_id": "cellcopy",
+              "grade": 0
+            },
+            {
+              "doc_id": "formula_value",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 16,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "formula_copy",
+              "grade": 2
+            },
+            {
+              "doc_id": "cellcopy",
+              "grade": 0
+            },
+            {
+              "doc_id": "formula_value",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 16,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "formula_copy",
+              "grade": 2
+            },
+            {
+              "doc_id": "cellcopy",
+              "grade": 0
+            },
+            {
+              "doc_id": "formula_value",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        }
+      }
+    },
+    {
+      "case_id": "C07",
+      "group": "clean_control",
+      "query": "возраст по дате рождения A1",
+      "search_query": "возраст по дате рождения A1",
+      "corruption": null,
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 27,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "calc_date",
+              "grade": 2
+            },
+            {
+              "doc_id": "formula_value",
+              "grade": 0
+            },
+            {
+              "doc_id": "print_title_row",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 27,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "calc_date",
+              "grade": 2
+            },
+            {
+              "doc_id": "formula_value",
+              "grade": 0
+            },
+            {
+              "doc_id": "print_title_row",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 27,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "calc_date",
+              "grade": 2
+            },
+            {
+              "doc_id": "formula_value",
+              "grade": 0
+            },
+            {
+              "doc_id": "print_title_row",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        }
+      }
+    },
+    {
+      "case_id": "C08",
+      "group": "clean_control",
+      "query": "сортировка данных",
+      "search_query": "сортировка данных",
+      "corruption": null,
+      "actionable_in_pool": true,
+      "arms": {
+        "literal": {
+          "match_count": 15,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "database_sort",
+              "grade": 2
+            },
+            {
+              "doc_id": "database_define",
+              "grade": 1
+            },
+            {
+              "doc_id": "dbase_files",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 15,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "database_sort",
+              "grade": 2
+            },
+            {
+              "doc_id": "database_define",
+              "grade": 1
+            },
+            {
+              "doc_id": "dbase_files",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 15,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "database_sort",
+              "grade": 2
+            },
+            {
+              "doc_id": "database_define",
+              "grade": 1
+            },
+            {
+              "doc_id": "dbase_files",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": 1,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        }
+      }
+    },
+    {
+      "case_id": "U01",
+      "group": "unsupported_control",
+      "query": "код bvgjhn",
+      "search_query": "код bvgjhn",
+      "corruption": null,
+      "actionable_in_pool": false,
+      "arms": {
+        "literal": {
+          "match_count": 3,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "cellstyle_minusvalue",
+              "grade": 0
+            },
+            {
+              "doc_id": "format_value_userdef",
+              "grade": 0
+            },
+            {
+              "doc_id": "integer_leading_zero",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 3,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "cellstyle_minusvalue",
+              "grade": 0
+            },
+            {
+              "doc_id": "format_value_userdef",
+              "grade": 0
+            },
+            {
+              "doc_id": "integer_leading_zero",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 6,
+          "rewritten_token": {
+            "original": "bvgjhn",
+            "repair": "импорт"
+          },
+          "false_rewrite": true,
+          "top_3": [
+            {
+              "doc_id": "cellstyle_minusvalue",
+              "grade": 0
+            },
+            {
+              "doc_id": "dbase_files",
+              "grade": 0
+            },
+            {
+              "doc_id": "format_value_userdef",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [
+            "dbase_files"
+          ],
+          "displaced_actionable_doc_ids": []
+        }
+      }
+    },
+    {
+      "case_id": "U02",
+      "group": "unsupported_control",
+      "query": "Excel VBA макрос",
+      "search_query": "Excel VBA макрос",
+      "corruption": null,
+      "actionable_in_pool": false,
+      "arms": {
+        "literal": {
+          "match_count": 3,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "datapilot_updatetable",
+              "grade": 0
+            },
+            {
+              "doc_id": "printranges",
+              "grade": 0
+            },
+            {
+              "doc_id": "validity",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 3,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "datapilot_updatetable",
+              "grade": 0
+            },
+            {
+              "doc_id": "printranges",
+              "grade": 0
+            },
+            {
+              "doc_id": "validity",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 3,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "datapilot_updatetable",
+              "grade": 0
+            },
+            {
+              "doc_id": "printranges",
+              "grade": 0
+            },
+            {
+              "doc_id": "validity",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        }
+      }
+    },
+    {
+      "case_id": "U03",
+      "group": "unsupported_control",
+      "query": "PDF пароль",
+      "search_query": "PDF пароль",
+      "corruption": null,
+      "actionable_in_pool": false,
+      "arms": {
+        "literal": {
+          "match_count": 3,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "cell_protect",
+              "grade": 0
+            },
+            {
+              "doc_id": "printranges",
+              "grade": 0
+            },
+            {
+              "doc_id": "cell_unprotect",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 3,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "cell_protect",
+              "grade": 0
+            },
+            {
+              "doc_id": "printranges",
+              "grade": 0
+            },
+            {
+              "doc_id": "cell_unprotect",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 3,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "cell_protect",
+              "grade": 0
+            },
+            {
+              "doc_id": "printranges",
+              "grade": 0
+            },
+            {
+              "doc_id": "cell_unprotect",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        }
+      }
+    },
+    {
+      "case_id": "U04",
+      "group": "unsupported_control",
+      "query": "ошибка XJ204 LibreOffice Calc",
+      "search_query": "ошибка XJ204 LibreOffice Calc",
+      "corruption": null,
+      "actionable_in_pool": false,
+      "arms": {
+        "literal": {
+          "match_count": 19,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "grade": 0
+            },
+            {
+              "doc_id": "rounding_numbers",
+              "grade": 0
+            },
+            {
+              "doc_id": "datapilot_updatetable",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_zero": {
+          "match_count": 19,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "grade": 0
+            },
+            {
+              "doc_id": "rounding_numbers",
+              "grade": 0
+            },
+            {
+              "doc_id": "datapilot_updatetable",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        },
+        "repair_on_missing_token": {
+          "match_count": 19,
+          "rewritten_token": null,
+          "false_rewrite": false,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "grade": 0
+            },
+            {
+              "doc_id": "rounding_numbers",
+              "grade": 0
+            },
+            {
+              "doc_id": "datapilot_updatetable",
+              "grade": 0
+            }
+          ],
+          "first_actionable_rank": null,
+          "new_off_intent_doc_ids": [],
+          "displaced_actionable_doc_ids": []
+        }
+      }
+    }
+  ],
+  "input_sha256": {
+    "rankings": "4aa1a840a5dc53d37a830ba9651bf30972f03e8e03192d9b648bbb9b44a4d3cb",
+    "pool": "f0120fdded0f0a426256633b8fab07c1436484653791fa1e08d1cd3414db5d43",
+    "judgments": "d54a9dbb088ceac6712ee8ba4b96cb2fe051884d28cd6b3b3118dce22ac1e315"
+  }
+}

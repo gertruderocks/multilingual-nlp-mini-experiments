@@ -1,0 +1,37 @@
+{
+  "case_ids": [
+    "M01",
+    "M04",
+    "R01",
+    "R07",
+    "C04",
+    "U01"
+  ],
+  "rechecked_pairs": 20,
+  "agreement_before_adjudication": 19,
+  "disagreements": [
+    {
+      "case_id": "M01",
+      "doc_id": "csv_formula",
+      "primary_grade": 1,
+      "second_grade": 2,
+      "final_grade": 1,
+      "rationale": "The article opens an import dialog and asks the reader to accept its settings. It describes possible delimiters but gives no import step to apply the delimiter in the file. Importing a delimited file as specified in this case needs that information when the default differs."
+    }
+  ],
+  "alternate_grade_sensitivity": {
+    "change": {
+      "case_id": "M01",
+      "doc_id": "csv_formula",
+      "grade": 2
+    },
+    "first_actionable_result_counts": {
+      "literal": 11,
+      "repair_on_zero": 12,
+      "repair_on_missing_token": 15,
+      "clean_reference": 15
+    },
+    "actionable_at_3_counts_unchanged": true,
+    "guardrail_unchanged": true
+  }
+}

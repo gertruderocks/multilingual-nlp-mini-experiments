@@ -1,8 +1,8 @@
 # Multilingual NLP mini-experiments
 
-I build small, reproducible evaluations of multilingual search and other NLP tasks. I publish the test inputs, scoring code, individual results, and replay instructions so readers can see where a method helped and where it failed. The series covers Finnish and Estonian search and compares how tokenizers split words in both languages.
+I build small, reproducible evaluations of multilingual search and other NLP tasks. I publish the test inputs, scoring code, individual results, and replay instructions so readers can see where a method helped and where it failed. The series covers Finnish, Estonian, and Russian search and compares how tokenizers split Finnish and Estonian words.
 
-[Finnish studies](#finnish-studies) · [Estonian studies](#estonian-studies) · [Comparative studies](#comparative-studies) · [Next studies](#next-studies)
+[Finnish studies](#finnish-studies) · [Estonian studies](#estonian-studies) · [Comparative studies](#comparative-studies) · [Russian studies](#russian-studies) · [Next studies](#next-studies)
 
 ## Finnish studies
 
@@ -44,6 +44,10 @@ In 06.1, I tested whether adding a context word to an ambiguous query helps and 
 ## Comparative studies
 
 [08 · Finnish and Estonian tokenization](experiments/08-fi-et-tokenization/README.md) tested two tokenizers on 32 word pairs. Two Estonian forms had equal token counts and different suffix alignment. Four forms had overlapping offsets in one tokenizer, so the study kept their counts and left their alignment unclassified. The fixture gives a release reviewer a way to inspect token labels and offsets as well as counts.
+
+## Russian studies
+
+In 11, I compared two triggers for repairing Russian text typed on a US keyboard layout in Calc help search. Checking for a missing query word recovered two tasks that an empty-results-only rule missed. The broader rule also rewrote an intentional code and failed the release check. [11 · Russian keyboard-layout errors in help search](experiments/11-ru-calc-keyboard-repair/README.md)
 
 ## Next studies
 

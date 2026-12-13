@@ -1,0 +1,4594 @@
+{
+  "input_sha256": {
+    "corpus": "d3df1e472f45c6784ca0968984c90608e6e5a8a07fc351ee5b4ac548ce6f1588",
+    "queries": "1ff69d88276916cea154864b096d28e8b53045970267950fbcf0cf13479b93f0"
+  },
+  "documents": 40,
+  "bm25": {
+    "k1": 1.2,
+    "b": 0.75,
+    "top_k": 3
+  },
+  "protected_tokens": [
+    "a1",
+    "calc",
+    "csv",
+    "ctrl",
+    "dbase",
+    "excel",
+    "html",
+    "libreoffice",
+    "pdf",
+    "vba"
+  ],
+  "rows": [
+    {
+      "case_id": "M01",
+      "group": "mixed_layout",
+      "query": "CSV импорт",
+      "search_query": "CSV bvgjhn",
+      "tokens": [
+        "csv",
+        "bvgjhn"
+      ],
+      "corruption": {
+        "original": "импорт",
+        "typed": "bvgjhn"
+      },
+      "term_evidence": [
+        {
+          "term": "csv",
+          "document_frequency": 2,
+          "protected": true,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "bvgjhn",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": "импорт",
+          "mapped_document_frequency": 3
+        }
+      ],
+      "candidates": [
+        {
+          "original": "bvgjhn",
+          "repair": "импорт",
+          "replacement_document_frequency": 3
+        }
+      ],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "csv",
+            "bvgjhn"
+          ],
+          "match_count": 2,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "csv_files",
+              "score": 4.765053454348439,
+              "matched_terms": [
+                "csv"
+              ]
+            },
+            {
+              "doc_id": "csv_formula",
+              "score": 4.460363186600628,
+              "matched_terms": [
+                "csv"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "csv",
+            "bvgjhn"
+          ],
+          "match_count": 2,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "csv_files",
+              "score": 4.765053454348439,
+              "matched_terms": [
+                "csv"
+              ]
+            },
+            {
+              "doc_id": "csv_formula",
+              "score": 4.460363186600628,
+              "matched_terms": [
+                "csv"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "csv",
+            "импорт"
+          ],
+          "match_count": 3,
+          "rewritten_token": {
+            "original": "bvgjhn",
+            "repair": "импорт"
+          },
+          "top_3": [
+            {
+              "doc_id": "csv_formula",
+              "score": 8.054494380754875,
+              "matched_terms": [
+                "csv",
+                "импорт"
+              ]
+            },
+            {
+              "doc_id": "csv_files",
+              "score": 7.444857294993984,
+              "matched_terms": [
+                "csv",
+                "импорт"
+              ]
+            },
+            {
+              "doc_id": "dbase_files",
+              "score": 3.8699472695343826,
+              "matched_terms": [
+                "импорт"
+              ]
+            }
+          ]
+        },
+        "clean_reference": {
+          "tokens": [
+            "csv",
+            "импорт"
+          ],
+          "match_count": 3,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "csv_formula",
+              "score": 8.054494380754875,
+              "matched_terms": [
+                "csv",
+                "импорт"
+              ]
+            },
+            {
+              "doc_id": "csv_files",
+              "score": 7.444857294993984,
+              "matched_terms": [
+                "csv",
+                "импорт"
+              ]
+            },
+            {
+              "doc_id": "dbase_files",
+              "score": 3.8699472695343826,
+              "matched_terms": [
+                "импорт"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "M02",
+      "group": "mixed_layout",
+      "query": "экспорт формул CSV",
+      "search_query": "экспорт ajhvek CSV",
+      "tokens": [
+        "экспорт",
+        "ajhvek",
+        "csv"
+      ],
+      "corruption": {
+        "original": "формул",
+        "typed": "ajhvek"
+      },
+      "term_evidence": [
+        {
+          "term": "экспорт",
+          "document_frequency": 3,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "ajhvek",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": "формул",
+          "mapped_document_frequency": 3
+        },
+        {
+          "term": "csv",
+          "document_frequency": 2,
+          "protected": true,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [
+        {
+          "original": "ajhvek",
+          "repair": "формул",
+          "replacement_document_frequency": 3
+        }
+      ],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "экспорт",
+            "ajhvek",
+            "csv"
+          ],
+          "match_count": 3,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "csv_formula",
+              "score": 8.054494380754875,
+              "matched_terms": [
+                "экспорт",
+                "csv"
+              ]
+            },
+            {
+              "doc_id": "csv_files",
+              "score": 6.545650239341654,
+              "matched_terms": [
+                "экспорт",
+                "csv"
+              ]
+            },
+            {
+              "doc_id": "dbase_files",
+              "score": 2.08566081076511,
+              "matched_terms": [
+                "экспорт"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "экспорт",
+            "ajhvek",
+            "csv"
+          ],
+          "match_count": 3,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "csv_formula",
+              "score": 8.054494380754875,
+              "matched_terms": [
+                "экспорт",
+                "csv"
+              ]
+            },
+            {
+              "doc_id": "csv_files",
+              "score": 6.545650239341654,
+              "matched_terms": [
+                "экспорт",
+                "csv"
+              ]
+            },
+            {
+              "doc_id": "dbase_files",
+              "score": 2.08566081076511,
+              "matched_terms": [
+                "экспорт"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "экспорт",
+            "формул",
+            "csv"
+          ],
+          "match_count": 5,
+          "rewritten_token": {
+            "original": "ajhvek",
+            "repair": "формул"
+          },
+          "top_3": [
+            {
+              "doc_id": "csv_formula",
+              "score": 11.131510955493706,
+              "matched_terms": [
+                "экспорт",
+                "формул",
+                "csv"
+              ]
+            },
+            {
+              "doc_id": "csv_files",
+              "score": 6.545650239341654,
+              "matched_terms": [
+                "экспорт",
+                "csv"
+              ]
+            },
+            {
+              "doc_id": "formula_copy",
+              "score": 3.9491979446753422,
+              "matched_terms": [
+                "формул"
+              ]
+            }
+          ]
+        },
+        "clean_reference": {
+          "tokens": [
+            "экспорт",
+            "формул",
+            "csv"
+          ],
+          "match_count": 5,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "csv_formula",
+              "score": 11.131510955493706,
+              "matched_terms": [
+                "экспорт",
+                "формул",
+                "csv"
+              ]
+            },
+            {
+              "doc_id": "csv_files",
+              "score": 6.545650239341654,
+              "matched_terms": [
+                "экспорт",
+                "csv"
+              ]
+            },
+            {
+              "doc_id": "formula_copy",
+              "score": 3.9491979446753422,
+              "matched_terms": [
+                "формул"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "M03",
+      "group": "mixed_layout",
+      "query": "открыть лист HTML",
+      "search_query": "открыть kbcn HTML",
+      "tokens": [
+        "открыть",
+        "kbcn",
+        "html"
+      ],
+      "corruption": {
+        "original": "лист",
+        "typed": "kbcn"
+      },
+      "term_evidence": [
+        {
+          "term": "открыть",
+          "document_frequency": 9,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "kbcn",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": "лист",
+          "mapped_document_frequency": 8
+        },
+        {
+          "term": "html",
+          "document_frequency": 1,
+          "protected": true,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [
+        {
+          "original": "kbcn",
+          "repair": "лист",
+          "replacement_document_frequency": 8
+        }
+      ],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "открыть",
+            "kbcn",
+            "html"
+          ],
+          "match_count": 9,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "score": 8.131870738614474,
+              "matched_terms": [
+                "открыть",
+                "html"
+              ]
+            },
+            {
+              "doc_id": "csv_formula",
+              "score": 1.8284476537108745,
+              "matched_terms": [
+                "открыть"
+              ]
+            },
+            {
+              "doc_id": "dbase_files",
+              "score": 1.789361522784243,
+              "matched_terms": [
+                "открыть"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "открыть",
+            "kbcn",
+            "html"
+          ],
+          "match_count": 9,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "score": 8.131870738614474,
+              "matched_terms": [
+                "открыть",
+                "html"
+              ]
+            },
+            {
+              "doc_id": "csv_formula",
+              "score": 1.8284476537108745,
+              "matched_terms": [
+                "открыть"
+              ]
+            },
+            {
+              "doc_id": "dbase_files",
+              "score": 1.789361522784243,
+              "matched_terms": [
+                "открыть"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "открыть",
+            "лист",
+            "html"
+          ],
+          "match_count": 15,
+          "rewritten_token": {
+            "original": "kbcn",
+            "repair": "лист"
+          },
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "score": 8.131870738614474,
+              "matched_terms": [
+                "открыть",
+                "html"
+              ]
+            },
+            {
+              "doc_id": "csv_files",
+              "score": 3.652780580047045,
+              "matched_terms": [
+                "открыть",
+                "лист"
+              ]
+            },
+            {
+              "doc_id": "csv_formula",
+              "score": 3.202770408849026,
+              "matched_terms": [
+                "открыть",
+                "лист"
+              ]
+            }
+          ]
+        },
+        "clean_reference": {
+          "tokens": [
+            "открыть",
+            "лист",
+            "html"
+          ],
+          "match_count": 15,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "score": 8.131870738614474,
+              "matched_terms": [
+                "открыть",
+                "html"
+              ]
+            },
+            {
+              "doc_id": "csv_files",
+              "score": 3.652780580047045,
+              "matched_terms": [
+                "открыть",
+                "лист"
+              ]
+            },
+            {
+              "doc_id": "csv_formula",
+              "score": 3.202770408849026,
+              "matched_terms": [
+                "открыть",
+                "лист"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "M04",
+      "group": "mixed_layout",
+      "query": "открыть файл dBASE",
+      "search_query": "jnrhsnm файл dBASE",
+      "tokens": [
+        "jnrhsnm",
+        "файл",
+        "dbase"
+      ],
+      "corruption": {
+        "original": "открыть",
+        "typed": "jnrhsnm"
+      },
+      "term_evidence": [
+        {
+          "term": "jnrhsnm",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": "открыть",
+          "mapped_document_frequency": 9
+        },
+        {
+          "term": "файл",
+          "document_frequency": 7,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "dbase",
+          "document_frequency": 1,
+          "protected": true,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [
+        {
+          "original": "jnrhsnm",
+          "repair": "открыть",
+          "replacement_document_frequency": 9
+        }
+      ],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "jnrhsnm",
+            "файл",
+            "dbase"
+          ],
+          "match_count": 7,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "dbase_files",
+              "score": 9.841688525166733,
+              "matched_terms": [
+                "файл",
+                "dbase"
+              ]
+            },
+            {
+              "doc_id": "csv_formula",
+              "score": 2.708587364945623,
+              "matched_terms": [
+                "файл"
+              ]
+            },
+            {
+              "doc_id": "csv_files",
+              "score": 2.6540082508384155,
+              "matched_terms": [
+                "файл"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "jnrhsnm",
+            "файл",
+            "dbase"
+          ],
+          "match_count": 7,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "dbase_files",
+              "score": 9.841688525166733,
+              "matched_terms": [
+                "файл",
+                "dbase"
+              ]
+            },
+            {
+              "doc_id": "csv_formula",
+              "score": 2.708587364945623,
+              "matched_terms": [
+                "файл"
+              ]
+            },
+            {
+              "doc_id": "csv_files",
+              "score": 2.6540082508384155,
+              "matched_terms": [
+                "файл"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "открыть",
+            "файл",
+            "dbase"
+          ],
+          "match_count": 12,
+          "rewritten_token": {
+            "original": "jnrhsnm",
+            "repair": "открыть"
+          },
+          "top_3": [
+            {
+              "doc_id": "dbase_files",
+              "score": 11.631050047950975,
+              "matched_terms": [
+                "открыть",
+                "файл",
+                "dbase"
+              ]
+            },
+            {
+              "doc_id": "csv_formula",
+              "score": 4.537035018656498,
+              "matched_terms": [
+                "открыть",
+                "файл"
+              ]
+            },
+            {
+              "doc_id": "html_doc",
+              "score": 4.398566373376305,
+              "matched_terms": [
+                "открыть",
+                "файл"
+              ]
+            }
+          ]
+        },
+        "clean_reference": {
+          "tokens": [
+            "открыть",
+            "файл",
+            "dbase"
+          ],
+          "match_count": 12,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "dbase_files",
+              "score": 11.631050047950975,
+              "matched_terms": [
+                "открыть",
+                "файл",
+                "dbase"
+              ]
+            },
+            {
+              "doc_id": "csv_formula",
+              "score": 4.537035018656498,
+              "matched_terms": [
+                "открыть",
+                "файл"
+              ]
+            },
+            {
+              "doc_id": "html_doc",
+              "score": 4.398566373376305,
+              "matched_terms": [
+                "открыть",
+                "файл"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "M05",
+      "group": "mixed_layout",
+      "query": "автозаполнение от A1",
+      "search_query": "fdnjpfgjkytybt от A1",
+      "tokens": [
+        "fdnjpfgjkytybt",
+        "от",
+        "a1"
+      ],
+      "corruption": {
+        "original": "автозаполнение",
+        "typed": "fdnjpfgjkytybt"
+      },
+      "term_evidence": [
+        {
+          "term": "fdnjpfgjkytybt",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": "автозаполнение",
+          "mapped_document_frequency": 1
+        },
+        {
+          "term": "от",
+          "document_frequency": 10,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "a1",
+          "document_frequency": 5,
+          "protected": true,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [
+        {
+          "original": "fdnjpfgjkytybt",
+          "repair": "автозаполнение",
+          "replacement_document_frequency": 1
+        }
+      ],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "fdnjpfgjkytybt",
+            "от",
+            "a1"
+          ],
+          "match_count": 14,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "print_title_row",
+              "score": 3.2803558541571123,
+              "matched_terms": [
+                "от",
+                "a1"
+              ]
+            },
+            {
+              "doc_id": "formula_value",
+              "score": 2.8566446861979036,
+              "matched_terms": [
+                "a1"
+              ]
+            },
+            {
+              "doc_id": "calc_date",
+              "score": 2.392402042613665,
+              "matched_terms": [
+                "a1"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "fdnjpfgjkytybt",
+            "от",
+            "a1"
+          ],
+          "match_count": 14,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "print_title_row",
+              "score": 3.2803558541571123,
+              "matched_terms": [
+                "от",
+                "a1"
+              ]
+            },
+            {
+              "doc_id": "formula_value",
+              "score": 2.8566446861979036,
+              "matched_terms": [
+                "a1"
+              ]
+            },
+            {
+              "doc_id": "calc_date",
+              "score": 2.392402042613665,
+              "matched_terms": [
+                "a1"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "автозаполнение",
+            "от",
+            "a1"
+          ],
+          "match_count": 14,
+          "rewritten_token": {
+            "original": "fdnjpfgjkytybt",
+            "repair": "автозаполнение"
+          },
+          "top_3": [
+            {
+              "doc_id": "calc_series",
+              "score": 4.254405926403391,
+              "matched_terms": [
+                "автозаполнение",
+                "a1"
+              ]
+            },
+            {
+              "doc_id": "print_title_row",
+              "score": 3.2803558541571123,
+              "matched_terms": [
+                "от",
+                "a1"
+              ]
+            },
+            {
+              "doc_id": "formula_value",
+              "score": 2.8566446861979036,
+              "matched_terms": [
+                "a1"
+              ]
+            }
+          ]
+        },
+        "clean_reference": {
+          "tokens": [
+            "автозаполнение",
+            "от",
+            "a1"
+          ],
+          "match_count": 14,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "calc_series",
+              "score": 4.254405926403391,
+              "matched_terms": [
+                "автозаполнение",
+                "a1"
+              ]
+            },
+            {
+              "doc_id": "print_title_row",
+              "score": 3.2803558541571123,
+              "matched_terms": [
+                "от",
+                "a1"
+              ]
+            },
+            {
+              "doc_id": "formula_value",
+              "score": 2.8566446861979036,
+              "matched_terms": [
+                "a1"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "M06",
+      "group": "mixed_layout",
+      "query": "пересчитать сводную таблицу Excel",
+      "search_query": "gthtcxbnfnm сводную таблицу Excel",
+      "tokens": [
+        "gthtcxbnfnm",
+        "сводную",
+        "таблицу",
+        "excel"
+      ],
+      "corruption": {
+        "original": "пересчитать",
+        "typed": "gthtcxbnfnm"
+      },
+      "term_evidence": [
+        {
+          "term": "gthtcxbnfnm",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": "пересчитать",
+          "mapped_document_frequency": 1
+        },
+        {
+          "term": "сводную",
+          "document_frequency": 1,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "таблицу",
+          "document_frequency": 2,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "excel",
+          "document_frequency": 2,
+          "protected": true,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [
+        {
+          "original": "gthtcxbnfnm",
+          "repair": "пересчитать",
+          "replacement_document_frequency": 1
+        }
+      ],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "gthtcxbnfnm",
+            "сводную",
+            "таблицу",
+            "excel"
+          ],
+          "match_count": 3,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "datapilot_updatetable",
+              "score": 13.125844017891332,
+              "matched_terms": [
+                "сводную",
+                "таблицу",
+                "excel"
+              ]
+            },
+            {
+              "doc_id": "dbase_files",
+              "score": 4.017233184411569,
+              "matched_terms": [
+                "таблицу"
+              ]
+            },
+            {
+              "doc_id": "printranges",
+              "score": 3.882715960959028,
+              "matched_terms": [
+                "excel"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "gthtcxbnfnm",
+            "сводную",
+            "таблицу",
+            "excel"
+          ],
+          "match_count": 3,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "datapilot_updatetable",
+              "score": 13.125844017891332,
+              "matched_terms": [
+                "сводную",
+                "таблицу",
+                "excel"
+              ]
+            },
+            {
+              "doc_id": "dbase_files",
+              "score": 4.017233184411569,
+              "matched_terms": [
+                "таблицу"
+              ]
+            },
+            {
+              "doc_id": "printranges",
+              "score": 3.882715960959028,
+              "matched_terms": [
+                "excel"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "пересчитать",
+            "сводную",
+            "таблицу",
+            "excel"
+          ],
+          "match_count": 3,
+          "rewritten_token": {
+            "original": "gthtcxbnfnm",
+            "repair": "пересчитать"
+          },
+          "top_3": [
+            {
+              "doc_id": "datapilot_updatetable",
+              "score": 18.003223247512125,
+              "matched_terms": [
+                "пересчитать",
+                "сводную",
+                "таблицу",
+                "excel"
+              ]
+            },
+            {
+              "doc_id": "dbase_files",
+              "score": 4.017233184411569,
+              "matched_terms": [
+                "таблицу"
+              ]
+            },
+            {
+              "doc_id": "printranges",
+              "score": 3.882715960959028,
+              "matched_terms": [
+                "excel"
+              ]
+            }
+          ]
+        },
+        "clean_reference": {
+          "tokens": [
+            "пересчитать",
+            "сводную",
+            "таблицу",
+            "excel"
+          ],
+          "match_count": 3,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "datapilot_updatetable",
+              "score": 18.003223247512125,
+              "matched_terms": [
+                "пересчитать",
+                "сводную",
+                "таблицу",
+                "excel"
+              ]
+            },
+            {
+              "doc_id": "dbase_files",
+              "score": 4.017233184411569,
+              "matched_terms": [
+                "таблицу"
+              ]
+            },
+            {
+              "doc_id": "printranges",
+              "score": 3.882715960959028,
+              "matched_terms": [
+                "excel"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "M07",
+      "group": "mixed_layout",
+      "query": "диапазон печати PDF",
+      "search_query": "lbfgfpjy печати PDF",
+      "tokens": [
+        "lbfgfpjy",
+        "печати",
+        "pdf"
+      ],
+      "corruption": {
+        "original": "диапазон",
+        "typed": "lbfgfpjy"
+      },
+      "term_evidence": [
+        {
+          "term": "lbfgfpjy",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": "диапазон",
+          "mapped_document_frequency": 11
+        },
+        {
+          "term": "печати",
+          "document_frequency": 7,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "pdf",
+          "document_frequency": 1,
+          "protected": true,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [
+        {
+          "original": "lbfgfpjy",
+          "repair": "диапазон",
+          "replacement_document_frequency": 11
+        }
+      ],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "lbfgfpjy",
+            "печати",
+            "pdf"
+          ],
+          "match_count": 7,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "printranges",
+              "score": 7.325269091733642,
+              "matched_terms": [
+                "печати",
+                "pdf"
+              ]
+            },
+            {
+              "doc_id": "print_landscape",
+              "score": 3.1085031288986347,
+              "matched_terms": [
+                "печати"
+              ]
+            },
+            {
+              "doc_id": "print_details",
+              "score": 3.0249213596980433,
+              "matched_terms": [
+                "печати"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "lbfgfpjy",
+            "печати",
+            "pdf"
+          ],
+          "match_count": 7,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "printranges",
+              "score": 7.325269091733642,
+              "matched_terms": [
+                "печати",
+                "pdf"
+              ]
+            },
+            {
+              "doc_id": "print_landscape",
+              "score": 3.1085031288986347,
+              "matched_terms": [
+                "печати"
+              ]
+            },
+            {
+              "doc_id": "print_details",
+              "score": 3.0249213596980433,
+              "matched_terms": [
+                "печати"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "диапазон",
+            "печати",
+            "pdf"
+          ],
+          "match_count": 16,
+          "rewritten_token": {
+            "original": "lbfgfpjy",
+            "repair": "диапазон"
+          },
+          "top_3": [
+            {
+              "doc_id": "printranges",
+              "score": 9.66561412957665,
+              "matched_terms": [
+                "диапазон",
+                "печати",
+                "pdf"
+              ]
+            },
+            {
+              "doc_id": "print_landscape",
+              "score": 4.654631223044471,
+              "matched_terms": [
+                "диапазон",
+                "печати"
+              ]
+            },
+            {
+              "doc_id": "print_details",
+              "score": 3.0249213596980433,
+              "matched_terms": [
+                "печати"
+              ]
+            }
+          ]
+        },
+        "clean_reference": {
+          "tokens": [
+            "диапазон",
+            "печати",
+            "pdf"
+          ],
+          "match_count": 16,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "printranges",
+              "score": 9.66561412957665,
+              "matched_terms": [
+                "диапазон",
+                "печати",
+                "pdf"
+              ]
+            },
+            {
+              "doc_id": "print_landscape",
+              "score": 4.654631223044471,
+              "matched_terms": [
+                "диапазон",
+                "печати"
+              ]
+            },
+            {
+              "doc_id": "print_details",
+              "score": 3.0249213596980433,
+              "matched_terms": [
+                "печати"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "M08",
+      "group": "mixed_layout",
+      "query": "Calc копирование формул",
+      "search_query": "Calc rjgbhjdfybt формул",
+      "tokens": [
+        "calc",
+        "rjgbhjdfybt",
+        "формул"
+      ],
+      "corruption": {
+        "original": "копирование",
+        "typed": "rjgbhjdfybt"
+      },
+      "term_evidence": [
+        {
+          "term": "calc",
+          "document_frequency": 16,
+          "protected": true,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "rjgbhjdfybt",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": "копирование",
+          "mapped_document_frequency": 2
+        },
+        {
+          "term": "формул",
+          "document_frequency": 3,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [
+        {
+          "original": "rjgbhjdfybt",
+          "repair": "копирование",
+          "replacement_document_frequency": 2
+        }
+      ],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "calc",
+            "rjgbhjdfybt",
+            "формул"
+          ],
+          "match_count": 17,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "formula_value",
+              "score": 4.793754321981294,
+              "matched_terms": [
+                "calc",
+                "формул"
+              ]
+            },
+            {
+              "doc_id": "csv_formula",
+              "score": 4.215152989204784,
+              "matched_terms": [
+                "calc",
+                "формул"
+              ]
+            },
+            {
+              "doc_id": "formula_copy",
+              "score": 3.9491979446753422,
+              "matched_terms": [
+                "формул"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "calc",
+            "rjgbhjdfybt",
+            "формул"
+          ],
+          "match_count": 17,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "formula_value",
+              "score": 4.793754321981294,
+              "matched_terms": [
+                "calc",
+                "формул"
+              ]
+            },
+            {
+              "doc_id": "csv_formula",
+              "score": 4.215152989204784,
+              "matched_terms": [
+                "calc",
+                "формул"
+              ]
+            },
+            {
+              "doc_id": "formula_copy",
+              "score": 3.9491979446753422,
+              "matched_terms": [
+                "формул"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "calc",
+            "копирование",
+            "формул"
+          ],
+          "match_count": 18,
+          "rewritten_token": {
+            "original": "rjgbhjdfybt",
+            "repair": "копирование"
+          },
+          "top_3": [
+            {
+              "doc_id": "formula_copy",
+              "score": 6.862250995653815,
+              "matched_terms": [
+                "копирование",
+                "формул"
+              ]
+            },
+            {
+              "doc_id": "formula_value",
+              "score": 4.793754321981294,
+              "matched_terms": [
+                "calc",
+                "формул"
+              ]
+            },
+            {
+              "doc_id": "cellcopy",
+              "score": 4.58091456939831,
+              "matched_terms": [
+                "копирование"
+              ]
+            }
+          ]
+        },
+        "clean_reference": {
+          "tokens": [
+            "calc",
+            "копирование",
+            "формул"
+          ],
+          "match_count": 18,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "formula_copy",
+              "score": 6.862250995653815,
+              "matched_terms": [
+                "копирование",
+                "формул"
+              ]
+            },
+            {
+              "doc_id": "formula_value",
+              "score": 4.793754321981294,
+              "matched_terms": [
+                "calc",
+                "формул"
+              ]
+            },
+            {
+              "doc_id": "cellcopy",
+              "score": 4.58091456939831,
+              "matched_terms": [
+                "копирование"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "R01",
+      "group": "cyrillic_layout",
+      "query": "закрепить верхнюю строку",
+      "search_query": "pfrhtgbnm верхнюю строку",
+      "tokens": [
+        "pfrhtgbnm",
+        "верхнюю",
+        "строку"
+      ],
+      "corruption": {
+        "original": "закрепить",
+        "typed": "pfrhtgbnm"
+      },
+      "term_evidence": [
+        {
+          "term": "pfrhtgbnm",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": "закрепить",
+          "mapped_document_frequency": 1
+        },
+        {
+          "term": "верхнюю",
+          "document_frequency": 1,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "строку",
+          "document_frequency": 4,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [
+        {
+          "original": "pfrhtgbnm",
+          "repair": "закрепить",
+          "replacement_document_frequency": 1
+        }
+      ],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "pfrhtgbnm",
+            "верхнюю",
+            "строку"
+          ],
+          "match_count": 5,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "line_fix",
+              "score": 3.2258168231100357,
+              "matched_terms": [
+                "строку"
+              ]
+            },
+            {
+              "doc_id": "database_filter",
+              "score": 2.981403614554898,
+              "matched_terms": [
+                "строку"
+              ]
+            },
+            {
+              "doc_id": "row_height",
+              "score": 2.5678849196815903,
+              "matched_terms": [
+                "строку"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "pfrhtgbnm",
+            "верхнюю",
+            "строку"
+          ],
+          "match_count": 5,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "line_fix",
+              "score": 3.2258168231100357,
+              "matched_terms": [
+                "строку"
+              ]
+            },
+            {
+              "doc_id": "database_filter",
+              "score": 2.981403614554898,
+              "matched_terms": [
+                "строку"
+              ]
+            },
+            {
+              "doc_id": "row_height",
+              "score": 2.5678849196815903,
+              "matched_terms": [
+                "строку"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "закрепить",
+            "верхнюю",
+            "строку"
+          ],
+          "match_count": 5,
+          "rewritten_token": {
+            "original": "pfrhtgbnm",
+            "repair": "закрепить"
+          },
+          "top_3": [
+            {
+              "doc_id": "line_fix",
+              "score": 8.055585016230136,
+              "matched_terms": [
+                "закрепить",
+                "строку"
+              ]
+            },
+            {
+              "doc_id": "database_filter",
+              "score": 2.981403614554898,
+              "matched_terms": [
+                "строку"
+              ]
+            },
+            {
+              "doc_id": "row_height",
+              "score": 2.5678849196815903,
+              "matched_terms": [
+                "строку"
+              ]
+            }
+          ]
+        },
+        "clean_reference": {
+          "tokens": [
+            "закрепить",
+            "верхнюю",
+            "строку"
+          ],
+          "match_count": 5,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "line_fix",
+              "score": 8.055585016230136,
+              "matched_terms": [
+                "закрепить",
+                "строку"
+              ]
+            },
+            {
+              "doc_id": "database_filter",
+              "score": 2.981403614554898,
+              "matched_terms": [
+                "строку"
+              ]
+            },
+            {
+              "doc_id": "row_height",
+              "score": 2.5678849196815903,
+              "matched_terms": [
+                "строку"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "R02",
+      "group": "cyrillic_layout",
+      "query": "включить автофильтр",
+      "search_query": "включить fdnjabkmnh",
+      "tokens": [
+        "включить",
+        "fdnjabkmnh"
+      ],
+      "corruption": {
+        "original": "автофильтр",
+        "typed": "fdnjabkmnh"
+      },
+      "term_evidence": [
+        {
+          "term": "включить",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "fdnjabkmnh",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": "автофильтр",
+          "mapped_document_frequency": 3
+        }
+      ],
+      "candidates": [
+        {
+          "original": "fdnjabkmnh",
+          "repair": "автофильтр",
+          "replacement_document_frequency": 3
+        }
+      ],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "включить",
+            "fdnjabkmnh"
+          ],
+          "match_count": 0,
+          "rewritten_token": null,
+          "top_3": []
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "включить",
+            "автофильтр"
+          ],
+          "match_count": 3,
+          "rewritten_token": {
+            "original": "fdnjabkmnh",
+            "repair": "автофильтр"
+          },
+          "top_3": [
+            {
+              "doc_id": "autofilter",
+              "score": 4.350408871393179,
+              "matched_terms": [
+                "автофильтр"
+              ]
+            },
+            {
+              "doc_id": "database_filter",
+              "score": 4.116312817217894,
+              "matched_terms": [
+                "автофильтр"
+              ]
+            },
+            {
+              "doc_id": "filters",
+              "score": 2.400454119549046,
+              "matched_terms": [
+                "автофильтр"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "включить",
+            "автофильтр"
+          ],
+          "match_count": 3,
+          "rewritten_token": {
+            "original": "fdnjabkmnh",
+            "repair": "автофильтр"
+          },
+          "top_3": [
+            {
+              "doc_id": "autofilter",
+              "score": 4.350408871393179,
+              "matched_terms": [
+                "автофильтр"
+              ]
+            },
+            {
+              "doc_id": "database_filter",
+              "score": 4.116312817217894,
+              "matched_terms": [
+                "автофильтр"
+              ]
+            },
+            {
+              "doc_id": "filters",
+              "score": 2.400454119549046,
+              "matched_terms": [
+                "автофильтр"
+              ]
+            }
+          ]
+        },
+        "clean_reference": {
+          "tokens": [
+            "включить",
+            "автофильтр"
+          ],
+          "match_count": 3,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "autofilter",
+              "score": 4.350408871393179,
+              "matched_terms": [
+                "автофильтр"
+              ]
+            },
+            {
+              "doc_id": "database_filter",
+              "score": 4.116312817217894,
+              "matched_terms": [
+                "автофильтр"
+              ]
+            },
+            {
+              "doc_id": "filters",
+              "score": 2.400454119549046,
+              "matched_terms": [
+                "автофильтр"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "R03",
+      "group": "cyrillic_layout",
+      "query": "группировка дат в сводной таблице",
+      "search_query": "uheggbhjdrf дат в сводной таблице",
+      "tokens": [
+        "uheggbhjdrf",
+        "дат",
+        "в",
+        "сводной",
+        "таблице"
+      ],
+      "corruption": {
+        "original": "группировка",
+        "typed": "uheggbhjdrf"
+      },
+      "term_evidence": [
+        {
+          "term": "uheggbhjdrf",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": "группировка",
+          "mapped_document_frequency": 1
+        },
+        {
+          "term": "дат",
+          "document_frequency": 2,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "в",
+          "document_frequency": 40,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "сводной",
+          "document_frequency": 4,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "таблице",
+          "document_frequency": 6,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [
+        {
+          "original": "uheggbhjdrf",
+          "repair": "группировка",
+          "replacement_document_frequency": 1
+        }
+      ],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "uheggbhjdrf",
+            "дат",
+            "в",
+            "сводной",
+            "таблице"
+          ],
+          "match_count": 40,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "datapilot_grouping",
+              "score": 9.808076981855809,
+              "matched_terms": [
+                "дат",
+                "в",
+                "сводной",
+                "таблице"
+              ]
+            },
+            {
+              "doc_id": "datapilot_filtertable",
+              "score": 5.5240306477518235,
+              "matched_terms": [
+                "в",
+                "сводной",
+                "таблице"
+              ]
+            },
+            {
+              "doc_id": "datapilot_tipps",
+              "score": 3.8341229592219825,
+              "matched_terms": [
+                "в",
+                "сводной"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "uheggbhjdrf",
+            "дат",
+            "в",
+            "сводной",
+            "таблице"
+          ],
+          "match_count": 40,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "datapilot_grouping",
+              "score": 9.808076981855809,
+              "matched_terms": [
+                "дат",
+                "в",
+                "сводной",
+                "таблице"
+              ]
+            },
+            {
+              "doc_id": "datapilot_filtertable",
+              "score": 5.5240306477518235,
+              "matched_terms": [
+                "в",
+                "сводной",
+                "таблице"
+              ]
+            },
+            {
+              "doc_id": "datapilot_tipps",
+              "score": 3.8341229592219825,
+              "matched_terms": [
+                "в",
+                "сводной"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "группировка",
+            "дат",
+            "в",
+            "сводной",
+            "таблице"
+          ],
+          "match_count": 40,
+          "rewritten_token": {
+            "original": "uheggbhjdrf",
+            "repair": "группировка"
+          },
+          "top_3": [
+            {
+              "doc_id": "datapilot_grouping",
+              "score": 15.007238736221456,
+              "matched_terms": [
+                "группировка",
+                "дат",
+                "в",
+                "сводной",
+                "таблице"
+              ]
+            },
+            {
+              "doc_id": "datapilot_filtertable",
+              "score": 5.5240306477518235,
+              "matched_terms": [
+                "в",
+                "сводной",
+                "таблице"
+              ]
+            },
+            {
+              "doc_id": "datapilot_tipps",
+              "score": 3.8341229592219825,
+              "matched_terms": [
+                "в",
+                "сводной"
+              ]
+            }
+          ]
+        },
+        "clean_reference": {
+          "tokens": [
+            "группировка",
+            "дат",
+            "в",
+            "сводной",
+            "таблице"
+          ],
+          "match_count": 40,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "datapilot_grouping",
+              "score": 15.007238736221456,
+              "matched_terms": [
+                "группировка",
+                "дат",
+                "в",
+                "сводной",
+                "таблице"
+              ]
+            },
+            {
+              "doc_id": "datapilot_filtertable",
+              "score": 5.5240306477518235,
+              "matched_terms": [
+                "в",
+                "сводной",
+                "таблице"
+              ]
+            },
+            {
+              "doc_id": "datapilot_tipps",
+              "score": 3.8341229592219825,
+              "matched_terms": [
+                "в",
+                "сводной"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "R04",
+      "group": "cyrillic_layout",
+      "query": "вычисления с округлёнными числами",
+      "search_query": "dsxbcktybz с округлёнными числами",
+      "tokens": [
+        "dsxbcktybz",
+        "с",
+        "округлёнными",
+        "числами"
+      ],
+      "corruption": {
+        "original": "вычисления",
+        "typed": "dsxbcktybz"
+      },
+      "term_evidence": [
+        {
+          "term": "dsxbcktybz",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": "вычисления",
+          "mapped_document_frequency": 5
+        },
+        {
+          "term": "с",
+          "document_frequency": 27,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "округлёнными",
+          "document_frequency": 1,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "числами",
+          "document_frequency": 4,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [
+        {
+          "original": "dsxbcktybz",
+          "repair": "вычисления",
+          "replacement_document_frequency": 5
+        }
+      ],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "dsxbcktybz",
+            "с",
+            "округлёнными",
+            "числами"
+          ],
+          "match_count": 27,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "rounding_numbers",
+              "score": 6.535548290698076,
+              "matched_terms": [
+                "с",
+                "округлёнными",
+                "числами"
+              ]
+            },
+            {
+              "doc_id": "text_numbers",
+              "score": 3.500214702717637,
+              "matched_terms": [
+                "с",
+                "числами"
+              ]
+            },
+            {
+              "doc_id": "calc_series",
+              "score": 2.9124321727643236,
+              "matched_terms": [
+                "с",
+                "числами"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "dsxbcktybz",
+            "с",
+            "округлёнными",
+            "числами"
+          ],
+          "match_count": 27,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "rounding_numbers",
+              "score": 6.535548290698076,
+              "matched_terms": [
+                "с",
+                "округлёнными",
+                "числами"
+              ]
+            },
+            {
+              "doc_id": "text_numbers",
+              "score": 3.500214702717637,
+              "matched_terms": [
+                "с",
+                "числами"
+              ]
+            },
+            {
+              "doc_id": "calc_series",
+              "score": 2.9124321727643236,
+              "matched_terms": [
+                "с",
+                "числами"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "вычисления",
+            "с",
+            "округлёнными",
+            "числами"
+          ],
+          "match_count": 27,
+          "rewritten_token": {
+            "original": "dsxbcktybz",
+            "repair": "вычисления"
+          },
+          "top_3": [
+            {
+              "doc_id": "rounding_numbers",
+              "score": 9.48991864730126,
+              "matched_terms": [
+                "вычисления",
+                "с",
+                "округлёнными",
+                "числами"
+              ]
+            },
+            {
+              "doc_id": "integer_leading_zero",
+              "score": 4.8818924474071235,
+              "matched_terms": [
+                "вычисления",
+                "с",
+                "числами"
+              ]
+            },
+            {
+              "doc_id": "text_numbers",
+              "score": 3.500214702717637,
+              "matched_terms": [
+                "с",
+                "числами"
+              ]
+            }
+          ]
+        },
+        "clean_reference": {
+          "tokens": [
+            "вычисления",
+            "с",
+            "округлёнными",
+            "числами"
+          ],
+          "match_count": 27,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "rounding_numbers",
+              "score": 9.48991864730126,
+              "matched_terms": [
+                "вычисления",
+                "с",
+                "округлёнными",
+                "числами"
+              ]
+            },
+            {
+              "doc_id": "integer_leading_zero",
+              "score": 4.8818924474071235,
+              "matched_terms": [
+                "вычисления",
+                "с",
+                "числами"
+              ]
+            },
+            {
+              "doc_id": "text_numbers",
+              "score": 3.500214702717637,
+              "matched_terms": [
+                "с",
+                "числами"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "R05",
+      "group": "cyrillic_layout",
+      "query": "копировать только видимые ячейки",
+      "search_query": "копировать только dblbvst ячейки",
+      "tokens": [
+        "копировать",
+        "только",
+        "dblbvst",
+        "ячейки"
+      ],
+      "corruption": {
+        "original": "видимые",
+        "typed": "dblbvst"
+      },
+      "term_evidence": [
+        {
+          "term": "копировать",
+          "document_frequency": 2,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "только",
+          "document_frequency": 18,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "dblbvst",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": "видимые",
+          "mapped_document_frequency": 2
+        },
+        {
+          "term": "ячейки",
+          "document_frequency": 23,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [
+        {
+          "original": "dblbvst",
+          "repair": "видимые",
+          "replacement_document_frequency": 2
+        }
+      ],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "копировать",
+            "только",
+            "dblbvst",
+            "ячейки"
+          ],
+          "match_count": 27,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "cellcopy",
+              "score": 5.527904185199056,
+              "matched_terms": [
+                "копировать",
+                "только",
+                "ячейки"
+              ]
+            },
+            {
+              "doc_id": "formula_copy",
+              "score": 3.69983626197528,
+              "matched_terms": [
+                "копировать",
+                "ячейки"
+              ]
+            },
+            {
+              "doc_id": "cell_protect",
+              "score": 2.345202131227742,
+              "matched_terms": [
+                "только",
+                "ячейки"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "копировать",
+            "только",
+            "dblbvst",
+            "ячейки"
+          ],
+          "match_count": 27,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "cellcopy",
+              "score": 5.527904185199056,
+              "matched_terms": [
+                "копировать",
+                "только",
+                "ячейки"
+              ]
+            },
+            {
+              "doc_id": "formula_copy",
+              "score": 3.69983626197528,
+              "matched_terms": [
+                "копировать",
+                "ячейки"
+              ]
+            },
+            {
+              "doc_id": "cell_protect",
+              "score": 2.345202131227742,
+              "matched_terms": [
+                "только",
+                "ячейки"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "копировать",
+            "только",
+            "видимые",
+            "ячейки"
+          ],
+          "match_count": 27,
+          "rewritten_token": {
+            "original": "dblbvst",
+            "repair": "видимые"
+          },
+          "top_3": [
+            {
+              "doc_id": "cellcopy",
+              "score": 10.421549981677725,
+              "matched_terms": [
+                "копировать",
+                "только",
+                "видимые",
+                "ячейки"
+              ]
+            },
+            {
+              "doc_id": "autofilter",
+              "score": 4.3538572714124255,
+              "matched_terms": [
+                "только",
+                "видимые",
+                "ячейки"
+              ]
+            },
+            {
+              "doc_id": "formula_copy",
+              "score": 3.69983626197528,
+              "matched_terms": [
+                "копировать",
+                "ячейки"
+              ]
+            }
+          ]
+        },
+        "clean_reference": {
+          "tokens": [
+            "копировать",
+            "только",
+            "видимые",
+            "ячейки"
+          ],
+          "match_count": 27,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "cellcopy",
+              "score": 10.421549981677725,
+              "matched_terms": [
+                "копировать",
+                "только",
+                "видимые",
+                "ячейки"
+              ]
+            },
+            {
+              "doc_id": "autofilter",
+              "score": 4.3538572714124255,
+              "matched_terms": [
+                "только",
+                "видимые",
+                "ячейки"
+              ]
+            },
+            {
+              "doc_id": "formula_copy",
+              "score": 3.69983626197528,
+              "matched_terms": [
+                "копировать",
+                "ячейки"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "R06",
+      "group": "cyrillic_layout",
+      "query": "снятие защиты ячеек",
+      "search_query": "снятие pfobns ячеек",
+      "tokens": [
+        "снятие",
+        "pfobns",
+        "ячеек"
+      ],
+      "corruption": {
+        "original": "защиты",
+        "typed": "pfobns"
+      },
+      "term_evidence": [
+        {
+          "term": "снятие",
+          "document_frequency": 1,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "pfobns",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": "защиты",
+          "mapped_document_frequency": 2
+        },
+        {
+          "term": "ячеек",
+          "document_frequency": 23,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [
+        {
+          "original": "pfobns",
+          "repair": "защиты",
+          "replacement_document_frequency": 2
+        }
+      ],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "снятие",
+            "pfobns",
+            "ячеек"
+          ],
+          "match_count": 23,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "cell_unprotect",
+              "score": 5.397874099484441,
+              "matched_terms": [
+                "снятие",
+                "ячеек"
+              ]
+            },
+            {
+              "doc_id": "database_filter",
+              "score": 1.0740013398017738,
+              "matched_terms": [
+                "ячеек"
+              ]
+            },
+            {
+              "doc_id": "cellcopy",
+              "score": 0.9736827182135672,
+              "matched_terms": [
+                "ячеек"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "снятие",
+            "pfobns",
+            "ячеек"
+          ],
+          "match_count": 23,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "cell_unprotect",
+              "score": 5.397874099484441,
+              "matched_terms": [
+                "снятие",
+                "ячеек"
+              ]
+            },
+            {
+              "doc_id": "database_filter",
+              "score": 1.0740013398017738,
+              "matched_terms": [
+                "ячеек"
+              ]
+            },
+            {
+              "doc_id": "cellcopy",
+              "score": 0.9736827182135672,
+              "matched_terms": [
+                "ячеек"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "снятие",
+            "защиты",
+            "ячеек"
+          ],
+          "match_count": 23,
+          "rewritten_token": {
+            "original": "pfobns",
+            "repair": "защиты"
+          },
+          "top_3": [
+            {
+              "doc_id": "cell_unprotect",
+              "score": 10.07877058143268,
+              "matched_terms": [
+                "снятие",
+                "защиты",
+                "ячеек"
+              ]
+            },
+            {
+              "doc_id": "cell_protect",
+              "score": 5.9627234937967915,
+              "matched_terms": [
+                "защиты",
+                "ячеек"
+              ]
+            },
+            {
+              "doc_id": "database_filter",
+              "score": 1.0740013398017738,
+              "matched_terms": [
+                "ячеек"
+              ]
+            }
+          ]
+        },
+        "clean_reference": {
+          "tokens": [
+            "снятие",
+            "защиты",
+            "ячеек"
+          ],
+          "match_count": 23,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "cell_unprotect",
+              "score": 10.07877058143268,
+              "matched_terms": [
+                "снятие",
+                "защиты",
+                "ячеек"
+              ]
+            },
+            {
+              "doc_id": "cell_protect",
+              "score": 5.9627234937967915,
+              "matched_terms": [
+                "защиты",
+                "ячеек"
+              ]
+            },
+            {
+              "doc_id": "database_filter",
+              "score": 1.0740013398017738,
+              "matched_terms": [
+                "ячеек"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "R07",
+      "group": "cyrillic_layout",
+      "query": "разница во времени через полночь",
+      "search_query": "hfpybwf во времени через полночь",
+      "tokens": [
+        "hfpybwf",
+        "во",
+        "времени",
+        "через",
+        "полночь"
+      ],
+      "corruption": {
+        "original": "разница",
+        "typed": "hfpybwf"
+      },
+      "term_evidence": [
+        {
+          "term": "hfpybwf",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": "разница",
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "во",
+          "document_frequency": 3,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "времени",
+          "document_frequency": 4,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "через",
+          "document_frequency": 1,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "полночь",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "hfpybwf",
+            "во",
+            "времени",
+            "через",
+            "полночь"
+          ],
+          "match_count": 7,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "calc_timevalues",
+              "score": 7.930813172520519,
+              "matched_terms": [
+                "во",
+                "времени"
+              ]
+            },
+            {
+              "doc_id": "rounding_numbers",
+              "score": 3.619103288998195,
+              "matched_terms": [
+                "во"
+              ]
+            },
+            {
+              "doc_id": "cellcopy",
+              "score": 3.5847661992122064,
+              "matched_terms": [
+                "через"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "hfpybwf",
+            "во",
+            "времени",
+            "через",
+            "полночь"
+          ],
+          "match_count": 7,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "calc_timevalues",
+              "score": 7.930813172520519,
+              "matched_terms": [
+                "во",
+                "времени"
+              ]
+            },
+            {
+              "doc_id": "rounding_numbers",
+              "score": 3.619103288998195,
+              "matched_terms": [
+                "во"
+              ]
+            },
+            {
+              "doc_id": "cellcopy",
+              "score": 3.5847661992122064,
+              "matched_terms": [
+                "через"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "hfpybwf",
+            "во",
+            "времени",
+            "через",
+            "полночь"
+          ],
+          "match_count": 7,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "calc_timevalues",
+              "score": 7.930813172520519,
+              "matched_terms": [
+                "во",
+                "времени"
+              ]
+            },
+            {
+              "doc_id": "rounding_numbers",
+              "score": 3.619103288998195,
+              "matched_terms": [
+                "во"
+              ]
+            },
+            {
+              "doc_id": "cellcopy",
+              "score": 3.5847661992122064,
+              "matched_terms": [
+                "через"
+              ]
+            }
+          ]
+        },
+        "clean_reference": {
+          "tokens": [
+            "разница",
+            "во",
+            "времени",
+            "через",
+            "полночь"
+          ],
+          "match_count": 7,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "calc_timevalues",
+              "score": 7.930813172520519,
+              "matched_terms": [
+                "во",
+                "времени"
+              ]
+            },
+            {
+              "doc_id": "rounding_numbers",
+              "score": 3.619103288998195,
+              "matched_terms": [
+                "во"
+              ]
+            },
+            {
+              "doc_id": "cellcopy",
+              "score": 3.5847661992122064,
+              "matched_terms": [
+                "через"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "R08",
+      "group": "cyrillic_layout",
+      "query": "ведущие нули в числах",
+      "search_query": "ведущие yekb в числах",
+      "tokens": [
+        "ведущие",
+        "yekb",
+        "в",
+        "числах"
+      ],
+      "corruption": {
+        "original": "нули",
+        "typed": "yekb"
+      },
+      "term_evidence": [
+        {
+          "term": "ведущие",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "yekb",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": "нули",
+          "mapped_document_frequency": 1
+        },
+        {
+          "term": "в",
+          "document_frequency": 40,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "числах",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [
+        {
+          "original": "yekb",
+          "repair": "нули",
+          "replacement_document_frequency": 1
+        }
+      ],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "ведущие",
+            "yekb",
+            "в",
+            "числах"
+          ],
+          "match_count": 40,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "score": 0.025166517511899723,
+              "matched_terms": [
+                "в"
+              ]
+            },
+            {
+              "doc_id": "currency_format",
+              "score": 0.02480965676834225,
+              "matched_terms": [
+                "в"
+              ]
+            },
+            {
+              "doc_id": "calc_date",
+              "score": 0.02467159233195771,
+              "matched_terms": [
+                "в"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "ведущие",
+            "yekb",
+            "в",
+            "числах"
+          ],
+          "match_count": 40,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "score": 0.025166517511899723,
+              "matched_terms": [
+                "в"
+              ]
+            },
+            {
+              "doc_id": "currency_format",
+              "score": 0.02480965676834225,
+              "matched_terms": [
+                "в"
+              ]
+            },
+            {
+              "doc_id": "calc_date",
+              "score": 0.02467159233195771,
+              "matched_terms": [
+                "в"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "ведущие",
+            "нули",
+            "в",
+            "числах"
+          ],
+          "match_count": 40,
+          "rewritten_token": {
+            "original": "yekb",
+            "repair": "нули"
+          },
+          "top_3": [
+            {
+              "doc_id": "integer_leading_zero",
+              "score": 3.298569925099453,
+              "matched_terms": [
+                "нули",
+                "в"
+              ]
+            },
+            {
+              "doc_id": "html_doc",
+              "score": 0.025166517511899723,
+              "matched_terms": [
+                "в"
+              ]
+            },
+            {
+              "doc_id": "currency_format",
+              "score": 0.02480965676834225,
+              "matched_terms": [
+                "в"
+              ]
+            }
+          ]
+        },
+        "clean_reference": {
+          "tokens": [
+            "ведущие",
+            "нули",
+            "в",
+            "числах"
+          ],
+          "match_count": 40,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "integer_leading_zero",
+              "score": 3.298569925099453,
+              "matched_terms": [
+                "нули",
+                "в"
+              ]
+            },
+            {
+              "doc_id": "html_doc",
+              "score": 0.025166517511899723,
+              "matched_terms": [
+                "в"
+              ]
+            },
+            {
+              "doc_id": "currency_format",
+              "score": 0.02480965676834225,
+              "matched_terms": [
+                "в"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "C01",
+      "group": "clean_control",
+      "query": "CSV",
+      "search_query": "CSV",
+      "tokens": [
+        "csv"
+      ],
+      "corruption": null,
+      "term_evidence": [
+        {
+          "term": "csv",
+          "document_frequency": 2,
+          "protected": true,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "csv"
+          ],
+          "match_count": 2,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "csv_files",
+              "score": 4.765053454348439,
+              "matched_terms": [
+                "csv"
+              ]
+            },
+            {
+              "doc_id": "csv_formula",
+              "score": 4.460363186600628,
+              "matched_terms": [
+                "csv"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "csv"
+          ],
+          "match_count": 2,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "csv_files",
+              "score": 4.765053454348439,
+              "matched_terms": [
+                "csv"
+              ]
+            },
+            {
+              "doc_id": "csv_formula",
+              "score": 4.460363186600628,
+              "matched_terms": [
+                "csv"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "csv"
+          ],
+          "match_count": 2,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "csv_files",
+              "score": 4.765053454348439,
+              "matched_terms": [
+                "csv"
+              ]
+            },
+            {
+              "doc_id": "csv_formula",
+              "score": 4.460363186600628,
+              "matched_terms": [
+                "csv"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "C02",
+      "group": "clean_control",
+      "query": "dBASE",
+      "search_query": "dBASE",
+      "tokens": [
+        "dbase"
+      ],
+      "corruption": null,
+      "term_evidence": [
+        {
+          "term": "dbase",
+          "document_frequency": 1,
+          "protected": true,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "dbase"
+          ],
+          "match_count": 1,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "dbase_files",
+              "score": 6.578055413648944,
+              "matched_terms": [
+                "dbase"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "dbase"
+          ],
+          "match_count": 1,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "dbase_files",
+              "score": 6.578055413648944,
+              "matched_terms": [
+                "dbase"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "dbase"
+          ],
+          "match_count": 1,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "dbase_files",
+              "score": 6.578055413648944,
+              "matched_terms": [
+                "dbase"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "C03",
+      "group": "clean_control",
+      "query": "HTML Calc",
+      "search_query": "HTML Calc",
+      "tokens": [
+        "html",
+        "calc"
+      ],
+      "corruption": null,
+      "term_evidence": [
+        {
+          "term": "html",
+          "document_frequency": 1,
+          "protected": true,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "calc",
+          "document_frequency": 16,
+          "protected": true,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "html",
+            "calc"
+          ],
+          "match_count": 16,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "score": 7.8705511742450085,
+              "matched_terms": [
+                "html",
+                "calc"
+              ]
+            },
+            {
+              "doc_id": "rounding_numbers",
+              "score": 1.5049420211935307,
+              "matched_terms": [
+                "calc"
+              ]
+            },
+            {
+              "doc_id": "currency_format",
+              "score": 1.4571629690350933,
+              "matched_terms": [
+                "calc"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "html",
+            "calc"
+          ],
+          "match_count": 16,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "score": 7.8705511742450085,
+              "matched_terms": [
+                "html",
+                "calc"
+              ]
+            },
+            {
+              "doc_id": "rounding_numbers",
+              "score": 1.5049420211935307,
+              "matched_terms": [
+                "calc"
+              ]
+            },
+            {
+              "doc_id": "currency_format",
+              "score": 1.4571629690350933,
+              "matched_terms": [
+                "calc"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "html",
+            "calc"
+          ],
+          "match_count": 16,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "score": 7.8705511742450085,
+              "matched_terms": [
+                "html",
+                "calc"
+              ]
+            },
+            {
+              "doc_id": "rounding_numbers",
+              "score": 1.5049420211935307,
+              "matched_terms": [
+                "calc"
+              ]
+            },
+            {
+              "doc_id": "currency_format",
+              "score": 1.4571629690350933,
+              "matched_terms": [
+                "calc"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "C04",
+      "group": "clean_control",
+      "query": "PDF область печати",
+      "search_query": "PDF область печати",
+      "tokens": [
+        "pdf",
+        "область",
+        "печати"
+      ],
+      "corruption": null,
+      "term_evidence": [
+        {
+          "term": "pdf",
+          "document_frequency": 1,
+          "protected": true,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "область",
+          "document_frequency": 5,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "печати",
+          "document_frequency": 7,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "pdf",
+            "область",
+            "печати"
+          ],
+          "match_count": 10,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "printranges",
+              "score": 8.929450277691434,
+              "matched_terms": [
+                "pdf",
+                "область",
+                "печати"
+              ]
+            },
+            {
+              "doc_id": "line_fix",
+              "score": 5.381626189695606,
+              "matched_terms": [
+                "область",
+                "печати"
+              ]
+            },
+            {
+              "doc_id": "print_landscape",
+              "score": 3.1085031288986347,
+              "matched_terms": [
+                "печати"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "pdf",
+            "область",
+            "печати"
+          ],
+          "match_count": 10,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "printranges",
+              "score": 8.929450277691434,
+              "matched_terms": [
+                "pdf",
+                "область",
+                "печати"
+              ]
+            },
+            {
+              "doc_id": "line_fix",
+              "score": 5.381626189695606,
+              "matched_terms": [
+                "область",
+                "печати"
+              ]
+            },
+            {
+              "doc_id": "print_landscape",
+              "score": 3.1085031288986347,
+              "matched_terms": [
+                "печати"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "pdf",
+            "область",
+            "печати"
+          ],
+          "match_count": 10,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "printranges",
+              "score": 8.929450277691434,
+              "matched_terms": [
+                "pdf",
+                "область",
+                "печати"
+              ]
+            },
+            {
+              "doc_id": "line_fix",
+              "score": 5.381626189695606,
+              "matched_terms": [
+                "область",
+                "печати"
+              ]
+            },
+            {
+              "doc_id": "print_landscape",
+              "score": 3.1085031288986347,
+              "matched_terms": [
+                "печати"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "C05",
+      "group": "clean_control",
+      "query": "закрепить первую строку",
+      "search_query": "закрепить первую строку",
+      "tokens": [
+        "закрепить",
+        "первую",
+        "строку"
+      ],
+      "corruption": null,
+      "term_evidence": [
+        {
+          "term": "закрепить",
+          "document_frequency": 1,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "первую",
+          "document_frequency": 1,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "строку",
+          "document_frequency": 4,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "закрепить",
+            "первую",
+            "строку"
+          ],
+          "match_count": 4,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "line_fix",
+              "score": 8.055585016230136,
+              "matched_terms": [
+                "закрепить",
+                "строку"
+              ]
+            },
+            {
+              "doc_id": "dbase_files",
+              "score": 4.676447878221202,
+              "matched_terms": [
+                "первую",
+                "строку"
+              ]
+            },
+            {
+              "doc_id": "database_filter",
+              "score": 2.981403614554898,
+              "matched_terms": [
+                "строку"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "закрепить",
+            "первую",
+            "строку"
+          ],
+          "match_count": 4,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "line_fix",
+              "score": 8.055585016230136,
+              "matched_terms": [
+                "закрепить",
+                "строку"
+              ]
+            },
+            {
+              "doc_id": "dbase_files",
+              "score": 4.676447878221202,
+              "matched_terms": [
+                "первую",
+                "строку"
+              ]
+            },
+            {
+              "doc_id": "database_filter",
+              "score": 2.981403614554898,
+              "matched_terms": [
+                "строку"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "закрепить",
+            "первую",
+            "строку"
+          ],
+          "match_count": 4,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "line_fix",
+              "score": 8.055585016230136,
+              "matched_terms": [
+                "закрепить",
+                "строку"
+              ]
+            },
+            {
+              "doc_id": "dbase_files",
+              "score": 4.676447878221202,
+              "matched_terms": [
+                "первую",
+                "строку"
+              ]
+            },
+            {
+              "doc_id": "database_filter",
+              "score": 2.981403614554898,
+              "matched_terms": [
+                "строку"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "C06",
+      "group": "clean_control",
+      "query": "CTRL копирование формулы",
+      "search_query": "CTRL копирование формулы",
+      "tokens": [
+        "ctrl",
+        "копирование",
+        "формулы"
+      ],
+      "corruption": null,
+      "term_evidence": [
+        {
+          "term": "ctrl",
+          "document_frequency": 4,
+          "protected": true,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "копирование",
+          "document_frequency": 2,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "формулы",
+          "document_frequency": 12,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "ctrl",
+            "копирование",
+            "формулы"
+          ],
+          "match_count": 16,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "formula_copy",
+              "score": 7.695937223304156,
+              "matched_terms": [
+                "ctrl",
+                "копирование",
+                "формулы"
+              ]
+            },
+            {
+              "doc_id": "cellcopy",
+              "score": 4.58091456939831,
+              "matched_terms": [
+                "копирование"
+              ]
+            },
+            {
+              "doc_id": "formula_value",
+              "score": 2.2988507843920716,
+              "matched_terms": [
+                "формулы"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "ctrl",
+            "копирование",
+            "формулы"
+          ],
+          "match_count": 16,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "formula_copy",
+              "score": 7.695937223304156,
+              "matched_terms": [
+                "ctrl",
+                "копирование",
+                "формулы"
+              ]
+            },
+            {
+              "doc_id": "cellcopy",
+              "score": 4.58091456939831,
+              "matched_terms": [
+                "копирование"
+              ]
+            },
+            {
+              "doc_id": "formula_value",
+              "score": 2.2988507843920716,
+              "matched_terms": [
+                "формулы"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "ctrl",
+            "копирование",
+            "формулы"
+          ],
+          "match_count": 16,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "formula_copy",
+              "score": 7.695937223304156,
+              "matched_terms": [
+                "ctrl",
+                "копирование",
+                "формулы"
+              ]
+            },
+            {
+              "doc_id": "cellcopy",
+              "score": 4.58091456939831,
+              "matched_terms": [
+                "копирование"
+              ]
+            },
+            {
+              "doc_id": "formula_value",
+              "score": 2.2988507843920716,
+              "matched_terms": [
+                "формулы"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "C07",
+      "group": "clean_control",
+      "query": "возраст по дате рождения A1",
+      "search_query": "возраст по дате рождения A1",
+      "tokens": [
+        "возраст",
+        "по",
+        "дате",
+        "рождения",
+        "a1"
+      ],
+      "corruption": null,
+      "term_evidence": [
+        {
+          "term": "возраст",
+          "document_frequency": 1,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "по",
+          "document_frequency": 24,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "дате",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "рождения",
+          "document_frequency": 1,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "a1",
+          "document_frequency": 5,
+          "protected": true,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "возраст",
+            "по",
+            "дате",
+            "рождения",
+            "a1"
+          ],
+          "match_count": 27,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "calc_date",
+              "score": 9.033137018483117,
+              "matched_terms": [
+                "возраст",
+                "рождения",
+                "a1"
+              ]
+            },
+            {
+              "doc_id": "formula_value",
+              "score": 2.8566446861979036,
+              "matched_terms": [
+                "a1"
+              ]
+            },
+            {
+              "doc_id": "print_title_row",
+              "score": 2.649579883213664,
+              "matched_terms": [
+                "по",
+                "a1"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "возраст",
+            "по",
+            "дате",
+            "рождения",
+            "a1"
+          ],
+          "match_count": 27,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "calc_date",
+              "score": 9.033137018483117,
+              "matched_terms": [
+                "возраст",
+                "рождения",
+                "a1"
+              ]
+            },
+            {
+              "doc_id": "formula_value",
+              "score": 2.8566446861979036,
+              "matched_terms": [
+                "a1"
+              ]
+            },
+            {
+              "doc_id": "print_title_row",
+              "score": 2.649579883213664,
+              "matched_terms": [
+                "по",
+                "a1"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "возраст",
+            "по",
+            "дате",
+            "рождения",
+            "a1"
+          ],
+          "match_count": 27,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "calc_date",
+              "score": 9.033137018483117,
+              "matched_terms": [
+                "возраст",
+                "рождения",
+                "a1"
+              ]
+            },
+            {
+              "doc_id": "formula_value",
+              "score": 2.8566446861979036,
+              "matched_terms": [
+                "a1"
+              ]
+            },
+            {
+              "doc_id": "print_title_row",
+              "score": 2.649579883213664,
+              "matched_terms": [
+                "по",
+                "a1"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "C08",
+      "group": "clean_control",
+      "query": "сортировка данных",
+      "search_query": "сортировка данных",
+      "tokens": [
+        "сортировка",
+        "данных"
+      ],
+      "corruption": null,
+      "term_evidence": [
+        {
+          "term": "сортировка",
+          "document_frequency": 1,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "данных",
+          "document_frequency": 15,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "сортировка",
+            "данных"
+          ],
+          "match_count": 15,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "database_sort",
+              "score": 6.418325146353632,
+              "matched_terms": [
+                "сортировка",
+                "данных"
+              ]
+            },
+            {
+              "doc_id": "database_define",
+              "score": 1.9898817036892846,
+              "matched_terms": [
+                "данных"
+              ]
+            },
+            {
+              "doc_id": "dbase_files",
+              "score": 1.845518439982814,
+              "matched_terms": [
+                "данных"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "сортировка",
+            "данных"
+          ],
+          "match_count": 15,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "database_sort",
+              "score": 6.418325146353632,
+              "matched_terms": [
+                "сортировка",
+                "данных"
+              ]
+            },
+            {
+              "doc_id": "database_define",
+              "score": 1.9898817036892846,
+              "matched_terms": [
+                "данных"
+              ]
+            },
+            {
+              "doc_id": "dbase_files",
+              "score": 1.845518439982814,
+              "matched_terms": [
+                "данных"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "сортировка",
+            "данных"
+          ],
+          "match_count": 15,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "database_sort",
+              "score": 6.418325146353632,
+              "matched_terms": [
+                "сортировка",
+                "данных"
+              ]
+            },
+            {
+              "doc_id": "database_define",
+              "score": 1.9898817036892846,
+              "matched_terms": [
+                "данных"
+              ]
+            },
+            {
+              "doc_id": "dbase_files",
+              "score": 1.845518439982814,
+              "matched_terms": [
+                "данных"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "U01",
+      "group": "unsupported_control",
+      "query": "код bvgjhn",
+      "search_query": "код bvgjhn",
+      "tokens": [
+        "код",
+        "bvgjhn"
+      ],
+      "corruption": null,
+      "term_evidence": [
+        {
+          "term": "код",
+          "document_frequency": 3,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "bvgjhn",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": "импорт",
+          "mapped_document_frequency": 3
+        }
+      ],
+      "candidates": [
+        {
+          "original": "bvgjhn",
+          "repair": "импорт",
+          "replacement_document_frequency": 3
+        }
+      ],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "код",
+            "bvgjhn"
+          ],
+          "match_count": 3,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "cellstyle_minusvalue",
+              "score": 4.435730801541121,
+              "matched_terms": [
+                "код"
+              ]
+            },
+            {
+              "doc_id": "format_value_userdef",
+              "score": 3.7145366858650086,
+              "matched_terms": [
+                "код"
+              ]
+            },
+            {
+              "doc_id": "integer_leading_zero",
+              "score": 2.4360356822491784,
+              "matched_terms": [
+                "код"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "код",
+            "bvgjhn"
+          ],
+          "match_count": 3,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "cellstyle_minusvalue",
+              "score": 4.435730801541121,
+              "matched_terms": [
+                "код"
+              ]
+            },
+            {
+              "doc_id": "format_value_userdef",
+              "score": 3.7145366858650086,
+              "matched_terms": [
+                "код"
+              ]
+            },
+            {
+              "doc_id": "integer_leading_zero",
+              "score": 2.4360356822491784,
+              "matched_terms": [
+                "код"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "код",
+            "импорт"
+          ],
+          "match_count": 6,
+          "rewritten_token": {
+            "original": "bvgjhn",
+            "repair": "импорт"
+          },
+          "top_3": [
+            {
+              "doc_id": "cellstyle_minusvalue",
+              "score": 4.435730801541121,
+              "matched_terms": [
+                "код"
+              ]
+            },
+            {
+              "doc_id": "dbase_files",
+              "score": 3.8699472695343826,
+              "matched_terms": [
+                "импорт"
+              ]
+            },
+            {
+              "doc_id": "format_value_userdef",
+              "score": 3.7145366858650086,
+              "matched_terms": [
+                "код"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "U02",
+      "group": "unsupported_control",
+      "query": "Excel VBA макрос",
+      "search_query": "Excel VBA макрос",
+      "tokens": [
+        "excel",
+        "vba",
+        "макрос"
+      ],
+      "corruption": null,
+      "term_evidence": [
+        {
+          "term": "excel",
+          "document_frequency": 2,
+          "protected": true,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "vba",
+          "document_frequency": 0,
+          "protected": true,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "макрос",
+          "document_frequency": 1,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "excel",
+            "vba",
+            "макрос"
+          ],
+          "match_count": 3,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "datapilot_updatetable",
+              "score": 4.124232394135269,
+              "matched_terms": [
+                "excel"
+              ]
+            },
+            {
+              "doc_id": "printranges",
+              "score": 3.882715960959028,
+              "matched_terms": [
+                "excel"
+              ]
+            },
+            {
+              "doc_id": "validity",
+              "score": 3.4933268514468905,
+              "matched_terms": [
+                "макрос"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "excel",
+            "vba",
+            "макрос"
+          ],
+          "match_count": 3,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "datapilot_updatetable",
+              "score": 4.124232394135269,
+              "matched_terms": [
+                "excel"
+              ]
+            },
+            {
+              "doc_id": "printranges",
+              "score": 3.882715960959028,
+              "matched_terms": [
+                "excel"
+              ]
+            },
+            {
+              "doc_id": "validity",
+              "score": 3.4933268514468905,
+              "matched_terms": [
+                "макрос"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "excel",
+            "vba",
+            "макрос"
+          ],
+          "match_count": 3,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "datapilot_updatetable",
+              "score": 4.124232394135269,
+              "matched_terms": [
+                "excel"
+              ]
+            },
+            {
+              "doc_id": "printranges",
+              "score": 3.882715960959028,
+              "matched_terms": [
+                "excel"
+              ]
+            },
+            {
+              "doc_id": "validity",
+              "score": 3.4933268514468905,
+              "matched_terms": [
+                "макрос"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "U03",
+      "group": "unsupported_control",
+      "query": "PDF пароль",
+      "search_query": "PDF пароль",
+      "tokens": [
+        "pdf",
+        "пароль"
+      ],
+      "corruption": null,
+      "term_evidence": [
+        {
+          "term": "pdf",
+          "document_frequency": 1,
+          "protected": true,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "пароль",
+          "document_frequency": 2,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "pdf",
+            "пароль"
+          ],
+          "match_count": 3,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "cell_protect",
+              "score": 4.350131000952876,
+              "matched_terms": [
+                "пароль"
+              ]
+            },
+            {
+              "doc_id": "printranges",
+              "score": 3.8764121928372663,
+              "matched_terms": [
+                "pdf"
+              ]
+            },
+            {
+              "doc_id": "cell_unprotect",
+              "score": 3.776818091131578,
+              "matched_terms": [
+                "пароль"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "pdf",
+            "пароль"
+          ],
+          "match_count": 3,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "cell_protect",
+              "score": 4.350131000952876,
+              "matched_terms": [
+                "пароль"
+              ]
+            },
+            {
+              "doc_id": "printranges",
+              "score": 3.8764121928372663,
+              "matched_terms": [
+                "pdf"
+              ]
+            },
+            {
+              "doc_id": "cell_unprotect",
+              "score": 3.776818091131578,
+              "matched_terms": [
+                "пароль"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "pdf",
+            "пароль"
+          ],
+          "match_count": 3,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "cell_protect",
+              "score": 4.350131000952876,
+              "matched_terms": [
+                "пароль"
+              ]
+            },
+            {
+              "doc_id": "printranges",
+              "score": 3.8764121928372663,
+              "matched_terms": [
+                "pdf"
+              ]
+            },
+            {
+              "doc_id": "cell_unprotect",
+              "score": 3.776818091131578,
+              "matched_terms": [
+                "пароль"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "U04",
+      "group": "unsupported_control",
+      "query": "ошибка XJ204 LibreOffice Calc",
+      "search_query": "ошибка XJ204 LibreOffice Calc",
+      "tokens": [
+        "ошибка",
+        "xj204",
+        "libreoffice",
+        "calc"
+      ],
+      "corruption": null,
+      "term_evidence": [
+        {
+          "term": "ошибка",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "xj204",
+          "document_frequency": 0,
+          "protected": false,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "libreoffice",
+          "document_frequency": 19,
+          "protected": true,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        },
+        {
+          "term": "calc",
+          "document_frequency": 16,
+          "protected": true,
+          "mapped_form": null,
+          "mapped_document_frequency": 0
+        }
+      ],
+      "candidates": [],
+      "arms": {
+        "literal": {
+          "tokens": [
+            "ошибка",
+            "xj204",
+            "libreoffice",
+            "calc"
+          ],
+          "match_count": 19,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "score": 3.2214896394594974,
+              "matched_terms": [
+                "libreoffice",
+                "calc"
+              ]
+            },
+            {
+              "doc_id": "rounding_numbers",
+              "score": 2.733677182219945,
+              "matched_terms": [
+                "libreoffice",
+                "calc"
+              ]
+            },
+            {
+              "doc_id": "datapilot_updatetable",
+              "score": 2.654061820085167,
+              "matched_terms": [
+                "libreoffice",
+                "calc"
+              ]
+            }
+          ]
+        },
+        "repair_on_zero": {
+          "tokens": [
+            "ошибка",
+            "xj204",
+            "libreoffice",
+            "calc"
+          ],
+          "match_count": 19,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "score": 3.2214896394594974,
+              "matched_terms": [
+                "libreoffice",
+                "calc"
+              ]
+            },
+            {
+              "doc_id": "rounding_numbers",
+              "score": 2.733677182219945,
+              "matched_terms": [
+                "libreoffice",
+                "calc"
+              ]
+            },
+            {
+              "doc_id": "datapilot_updatetable",
+              "score": 2.654061820085167,
+              "matched_terms": [
+                "libreoffice",
+                "calc"
+              ]
+            }
+          ]
+        },
+        "repair_on_missing_token": {
+          "tokens": [
+            "ошибка",
+            "xj204",
+            "libreoffice",
+            "calc"
+          ],
+          "match_count": 19,
+          "rewritten_token": null,
+          "top_3": [
+            {
+              "doc_id": "html_doc",
+              "score": 3.2214896394594974,
+              "matched_terms": [
+                "libreoffice",
+                "calc"
+              ]
+            },
+            {
+              "doc_id": "rounding_numbers",
+              "score": 2.733677182219945,
+              "matched_terms": [
+                "libreoffice",
+                "calc"
+              ]
+            },
+            {
+              "doc_id": "datapilot_updatetable",
+              "score": 2.654061820085167,
+              "matched_terms": [
+                "libreoffice",
+                "calc"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

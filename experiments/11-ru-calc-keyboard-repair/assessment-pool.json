@@ -1,0 +1,233 @@
+[
+  {
+    "case_id": "M01",
+    "doc_ids": [
+      "csv_formula",
+      "csv_files",
+      "dbase_files"
+    ]
+  },
+  {
+    "case_id": "M02",
+    "doc_ids": [
+      "csv_files",
+      "dbase_files",
+      "formula_copy",
+      "csv_formula"
+    ]
+  },
+  {
+    "case_id": "M03",
+    "doc_ids": [
+      "csv_files",
+      "dbase_files",
+      "csv_formula",
+      "html_doc"
+    ]
+  },
+  {
+    "case_id": "M04",
+    "doc_ids": [
+      "csv_files",
+      "csv_formula",
+      "html_doc",
+      "dbase_files"
+    ]
+  },
+  {
+    "case_id": "M05",
+    "doc_ids": [
+      "calc_series",
+      "print_title_row",
+      "calc_date",
+      "formula_value"
+    ]
+  },
+  {
+    "case_id": "M06",
+    "doc_ids": [
+      "dbase_files",
+      "printranges",
+      "datapilot_updatetable"
+    ]
+  },
+  {
+    "case_id": "M07",
+    "doc_ids": [
+      "print_landscape",
+      "print_details",
+      "printranges"
+    ]
+  },
+  {
+    "case_id": "M08",
+    "doc_ids": [
+      "formula_value",
+      "csv_formula",
+      "cellcopy",
+      "formula_copy"
+    ]
+  },
+  {
+    "case_id": "R01",
+    "doc_ids": [
+      "row_height",
+      "line_fix",
+      "database_filter"
+    ]
+  },
+  {
+    "case_id": "R02",
+    "doc_ids": [
+      "filters",
+      "autofilter",
+      "database_filter"
+    ]
+  },
+  {
+    "case_id": "R03",
+    "doc_ids": [
+      "datapilot_filtertable",
+      "datapilot_tipps",
+      "datapilot_grouping"
+    ]
+  },
+  {
+    "case_id": "R04",
+    "doc_ids": [
+      "text_numbers",
+      "rounding_numbers",
+      "integer_leading_zero",
+      "calc_series"
+    ]
+  },
+  {
+    "case_id": "R05",
+    "doc_ids": [
+      "cellcopy",
+      "autofilter",
+      "formula_copy",
+      "cell_protect"
+    ]
+  },
+  {
+    "case_id": "R06",
+    "doc_ids": [
+      "cellcopy",
+      "cell_protect",
+      "cell_unprotect",
+      "database_filter"
+    ]
+  },
+  {
+    "case_id": "R07",
+    "doc_ids": [
+      "rounding_numbers",
+      "calc_timevalues",
+      "cellcopy"
+    ]
+  },
+  {
+    "case_id": "R08",
+    "doc_ids": [
+      "calc_date",
+      "html_doc",
+      "currency_format",
+      "integer_leading_zero"
+    ]
+  },
+  {
+    "case_id": "C01",
+    "doc_ids": [
+      "csv_formula",
+      "csv_files"
+    ]
+  },
+  {
+    "case_id": "C02",
+    "doc_ids": [
+      "dbase_files"
+    ]
+  },
+  {
+    "case_id": "C03",
+    "doc_ids": [
+      "currency_format",
+      "html_doc",
+      "rounding_numbers"
+    ]
+  },
+  {
+    "case_id": "C04",
+    "doc_ids": [
+      "print_landscape",
+      "line_fix",
+      "printranges"
+    ]
+  },
+  {
+    "case_id": "C05",
+    "doc_ids": [
+      "database_filter",
+      "line_fix",
+      "dbase_files"
+    ]
+  },
+  {
+    "case_id": "C06",
+    "doc_ids": [
+      "cellcopy",
+      "formula_copy",
+      "formula_value"
+    ]
+  },
+  {
+    "case_id": "C07",
+    "doc_ids": [
+      "calc_date",
+      "print_title_row",
+      "formula_value"
+    ]
+  },
+  {
+    "case_id": "C08",
+    "doc_ids": [
+      "database_sort",
+      "database_define",
+      "dbase_files"
+    ]
+  },
+  {
+    "case_id": "U01",
+    "doc_ids": [
+      "integer_leading_zero",
+      "dbase_files",
+      "format_value_userdef",
+      "cellstyle_minusvalue"
+    ]
+  },
+  {
+    "case_id": "U02",
+    "doc_ids": [
+      "datapilot_updatetable",
+      "printranges",
+      "validity"
+    ]
+  },
+  {
+    "case_id": "U03",
+    "doc_ids": [
+      "cell_protect",
+      "cell_unprotect",
+      "printranges"
+    ]
+  },
+  {
+    "case_id": "U04",
+    "doc_ids": [
+      "html_doc",
+      "datapilot_updatetable",
+      "rounding_numbers"
+    ]
+  }
+]
