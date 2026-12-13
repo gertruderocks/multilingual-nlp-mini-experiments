@@ -51,7 +51,7 @@
       "sense_note": "Saadetud means sent and narrows the intended sense of meil to an email message.",
       "forms": {
         "reference": {"word": "e-kiri", "gloss": "email message"},
-        "english": {"word": "meil", "gloss": "email message", "source_word": "e-mail", "source": "https://www.etera.ee/api/oai2/download/72726.pdf#page=23"}
+        "english": {"word": "meil", "gloss": "email message", "source_word": "e-mail", "source": "https://eki.ee/teatmik/tsitaatsonade-kirjutamine/"}
       }
     },
     {

@@ -1,0 +1,594 @@
+{
+  "pilot": {
+    "indexed_leads": 102,
+    "intents": 3,
+    "rows": [
+      {
+        "title": "Grimm",
+        "page_id": 224559,
+        "condition": "reference",
+        "query": "näitleja jumestus",
+        "terms": {
+          "jumestus": {
+            "lead_count": 1,
+            "target_occurrences": 1
+          },
+          "näitleja": {
+            "lead_count": 1,
+            "target_occurrences": 0
+          }
+        },
+        "matching_leads": 2,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "Grimm",
+        "page_id": 224559,
+        "condition": "english",
+        "query": "näitleja meik",
+        "terms": {
+          "meik": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          },
+          "näitleja": {
+            "lead_count": 1,
+            "target_occurrences": 0
+          }
+        },
+        "matching_leads": 1,
+        "target_rank_first": null,
+        "target_rank_last": null,
+        "reciprocal_rank_at_10": 0.0
+      },
+      {
+        "title": "Grimm",
+        "page_id": 224559,
+        "condition": "russian",
+        "query": "näitleja grimm",
+        "terms": {
+          "grimm": {
+            "lead_count": 1,
+            "target_occurrences": 3
+          },
+          "näitleja": {
+            "lead_count": 1,
+            "target_occurrences": 0
+          }
+        },
+        "matching_leads": 2,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "Jõuk",
+        "page_id": 406573,
+        "condition": "reference",
+        "query": "kuritegelik jõuk",
+        "terms": {
+          "jõuk": {
+            "lead_count": 1,
+            "target_occurrences": 2
+          },
+          "kuritegelik": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          }
+        },
+        "matching_leads": 1,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "Jõuk",
+        "page_id": 406573,
+        "condition": "english",
+        "query": "kuritegelik gäng",
+        "terms": {
+          "gäng": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          },
+          "kuritegelik": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          }
+        },
+        "matching_leads": 0,
+        "target_rank_first": null,
+        "target_rank_last": null,
+        "reciprocal_rank_at_10": 0.0
+      },
+      {
+        "title": "Jõuk",
+        "page_id": 406573,
+        "condition": "russian",
+        "query": "kuritegelik kamp",
+        "terms": {
+          "kamp": {
+            "lead_count": 1,
+            "target_occurrences": 1
+          },
+          "kuritegelik": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          }
+        },
+        "matching_leads": 1,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "Booking.com",
+        "page_id": 519027,
+        "condition": "reference",
+        "query": "kas Booking.com-is saab hotellituba reserveerida",
+        "terms": {
+          "booking": {
+            "lead_count": 1,
+            "target_occurrences": 3
+          },
+          "com-is": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          },
+          "hotellituba": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          },
+          "kas": {
+            "lead_count": 3,
+            "target_occurrences": 0
+          },
+          "reserveerida": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          },
+          "saab": {
+            "lead_count": 6,
+            "target_occurrences": 1
+          }
+        },
+        "matching_leads": 9,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "Booking.com",
+        "page_id": 519027,
+        "condition": "english",
+        "query": "kas Booking.com-is saab hotellituba bukkida",
+        "terms": {
+          "booking": {
+            "lead_count": 1,
+            "target_occurrences": 3
+          },
+          "bukkida": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          },
+          "com-is": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          },
+          "hotellituba": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          },
+          "kas": {
+            "lead_count": 3,
+            "target_occurrences": 0
+          },
+          "saab": {
+            "lead_count": 6,
+            "target_occurrences": 1
+          }
+        },
+        "matching_leads": 9,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "Booking.com",
+        "page_id": 519027,
+        "condition": "russian",
+        "query": "kas Booking.com-is saab hotellituba broneerida",
+        "terms": {
+          "booking": {
+            "lead_count": 1,
+            "target_occurrences": 3
+          },
+          "broneerida": {
+            "lead_count": 1,
+            "target_occurrences": 1
+          },
+          "com-is": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          },
+          "hotellituba": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          },
+          "kas": {
+            "lead_count": 3,
+            "target_occurrences": 0
+          },
+          "saab": {
+            "lead_count": 6,
+            "target_occurrences": 1
+          }
+        },
+        "matching_leads": 9,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      }
+    ]
+  },
+  "extension": {
+    "indexed_leads": 125,
+    "intents": 10,
+    "rows": [
+      {
+        "title": "Ajaveeb",
+        "page_id": 21054,
+        "condition": "reference",
+        "query": "ajaveeb",
+        "terms": {
+          "ajaveeb": {
+            "lead_count": 1,
+            "target_occurrences": 1
+          }
+        },
+        "matching_leads": 1,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "Ajaveeb",
+        "page_id": 21054,
+        "condition": "english",
+        "query": "blogi",
+        "terms": {
+          "blogi": {
+            "lead_count": 1,
+            "target_occurrences": 1
+          }
+        },
+        "matching_leads": 1,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "E-kiri",
+        "page_id": 55134,
+        "condition": "reference",
+        "query": "saadetud e-kiri",
+        "terms": {
+          "e-kiri": {
+            "lead_count": 1,
+            "target_occurrences": 1
+          },
+          "saadetud": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          }
+        },
+        "matching_leads": 1,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "E-kiri",
+        "page_id": 55134,
+        "condition": "english",
+        "query": "saadetud meil",
+        "terms": {
+          "meil": {
+            "lead_count": 1,
+            "target_occurrences": 1
+          },
+          "saadetud": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          }
+        },
+        "matching_leads": 1,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "Sülearvuti",
+        "page_id": 129571,
+        "condition": "reference",
+        "query": "sülearvuti",
+        "terms": {
+          "sülearvuti": {
+            "lead_count": 1,
+            "target_occurrences": 4
+          }
+        },
+        "matching_leads": 1,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "Sülearvuti",
+        "page_id": 129571,
+        "condition": "english",
+        "query": "läptop",
+        "terms": {
+          "läptop": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          }
+        },
+        "matching_leads": 0,
+        "target_rank_first": null,
+        "target_rank_last": null,
+        "reciprocal_rank_at_10": 0.0
+      },
+      {
+        "title": "Piksel",
+        "page_id": 227801,
+        "condition": "reference",
+        "query": "pildipunkt",
+        "terms": {
+          "pildipunkt": {
+            "lead_count": 1,
+            "target_occurrences": 1
+          }
+        },
+        "matching_leads": 1,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "Piksel",
+        "page_id": 227801,
+        "condition": "english",
+        "query": "piksel",
+        "terms": {
+          "piksel": {
+            "lead_count": 1,
+            "target_occurrences": 3
+          }
+        },
+        "matching_leads": 1,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "Veebiseminar",
+        "page_id": 552841,
+        "condition": "reference",
+        "query": "veebiseminar",
+        "terms": {
+          "veebiseminar": {
+            "lead_count": 1,
+            "target_occurrences": 1
+          }
+        },
+        "matching_leads": 1,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "Veebiseminar",
+        "page_id": 552841,
+        "condition": "english",
+        "query": "vebinar",
+        "terms": {
+          "vebinar": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          }
+        },
+        "matching_leads": 0,
+        "target_rank_first": null,
+        "target_rank_last": null,
+        "reciprocal_rank_at_10": 0.0
+      },
+      {
+        "title": "Vangla",
+        "page_id": 36899,
+        "condition": "reference",
+        "query": "vangla",
+        "terms": {
+          "vangla": {
+            "lead_count": 3,
+            "target_occurrences": 6
+          }
+        },
+        "matching_leads": 3,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "Vangla",
+        "page_id": 36899,
+        "condition": "russian",
+        "query": "türm",
+        "terms": {
+          "türm": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          }
+        },
+        "matching_leads": 0,
+        "target_rank_first": null,
+        "target_rank_last": null,
+        "reciprocal_rank_at_10": 0.0
+      },
+      {
+        "title": "Tuletorn",
+        "page_id": 4759,
+        "condition": "reference",
+        "query": "tuletorn",
+        "terms": {
+          "tuletorn": {
+            "lead_count": 1,
+            "target_occurrences": 1
+          }
+        },
+        "matching_leads": 1,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "Tuletorn",
+        "page_id": 4759,
+        "condition": "russian",
+        "query": "majakas",
+        "terms": {
+          "majakas": {
+            "lead_count": 1,
+            "target_occurrences": 1
+          }
+        },
+        "matching_leads": 1,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "Munder",
+        "page_id": 310925,
+        "condition": "reference",
+        "query": "sõjaväe vormiriietus",
+        "terms": {
+          "sõjaväe": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          },
+          "vormiriietus": {
+            "lead_count": 1,
+            "target_occurrences": 1
+          }
+        },
+        "matching_leads": 1,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "Munder",
+        "page_id": 310925,
+        "condition": "russian",
+        "query": "sõjaväe munder",
+        "terms": {
+          "munder": {
+            "lead_count": 1,
+            "target_occurrences": 1
+          },
+          "sõjaväe": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          }
+        },
+        "matching_leads": 1,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "Ranits",
+        "page_id": 349676,
+        "condition": "reference",
+        "query": "jäik koolikott",
+        "terms": {
+          "jäik": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          },
+          "koolikott": {
+            "lead_count": 1,
+            "target_occurrences": 1
+          }
+        },
+        "matching_leads": 1,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "Ranits",
+        "page_id": 349676,
+        "condition": "russian",
+        "query": "jäik ranits",
+        "terms": {
+          "jäik": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          },
+          "ranits": {
+            "lead_count": 1,
+            "target_occurrences": 1
+          }
+        },
+        "matching_leads": 1,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "Sinel",
+        "page_id": 679689,
+        "condition": "reference",
+        "query": "põõnaga vormimantel",
+        "terms": {
+          "põõnaga": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          },
+          "vormimantel": {
+            "lead_count": 1,
+            "target_occurrences": 1
+          }
+        },
+        "matching_leads": 1,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      },
+      {
+        "title": "Sinel",
+        "page_id": 679689,
+        "condition": "russian",
+        "query": "põõnaga sinel",
+        "terms": {
+          "põõnaga": {
+            "lead_count": 0,
+            "target_occurrences": 0
+          },
+          "sinel": {
+            "lead_count": 2,
+            "target_occurrences": 1
+          }
+        },
+        "matching_leads": 2,
+        "target_rank_first": 1,
+        "target_rank_last": 1,
+        "reciprocal_rank_at_10": 1.0
+      }
+    ]
+  }
+}
