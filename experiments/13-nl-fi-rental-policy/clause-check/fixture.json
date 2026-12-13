@@ -1,0 +1,695 @@
+{
+  "schema_version": "1.0",
+  "languages": [
+    "nl",
+    "fi"
+  ],
+  "dataset": {
+    "title": "Rental charge and security deposit clause follow-up",
+    "provenance": "Original fictional policies and cases with AI-assisted Dutch and Finnish wording.",
+    "notes": "Each booking key has one rental-payment clause and one security-deposit clause. The canonical decision describes the fictional policy of record. Some localizations were deliberately written as stale, incomplete, or supported paraphrases. Support annotations and expected query targets are for evaluation.",
+    "controlled_evidence_sentences": {
+      "nl": {
+        "rental_payment": {
+          "accept": "Voor de huurprijs mag u deze kaart gebruiken.",
+          "deny": "Voor de huurprijs mag u deze kaart niet gebruiken."
+        },
+        "security_deposit": {
+          "accept": "Voor de borg mag u deze kaart gebruiken.",
+          "deny": "Voor de borg mag u deze kaart niet gebruiken."
+        }
+      },
+      "fi": {
+        "rental_payment": {
+          "accept": "Vuokran voi maksaa tällä kortilla.",
+          "deny": "Vuokraa ei voi maksaa tällä kortilla."
+        },
+        "security_deposit": {
+          "accept": "Vakuuden voi maksaa tällä kortilla.",
+          "deny": "Vakuutta ei voi maksaa tällä kortilla."
+        }
+      }
+    },
+    "clause_ids": "Opaque stable IDs keep purpose labels out of rank tie breaking."
+  },
+  "clauses": [
+    {
+      "id": "CL-f9dfa9fd",
+      "lookup": {
+        "supplier_id": "SYN-EMBER",
+        "branch_id": "FI-SIM-31",
+        "rate_id": "HARBOUR",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "purpose": "rental_payment",
+      "canonical_decision": "accept",
+      "localized": {
+        "nl": {
+          "text": "Deze bepaling gaat over de huurprijs van de gereserveerde auto. Voor de huurprijs mag u deze kaart gebruiken.",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly permits this card for rental payment."
+        },
+        "fi": {
+          "text": "Tämä ehto koskee varatun auton vuokran maksamista. Vuokran voi maksaa tällä kortilla.",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly permits this card for rental payment."
+        }
+      }
+    },
+    {
+      "id": "CL-3abaa20c",
+      "lookup": {
+        "supplier_id": "SYN-EMBER",
+        "branch_id": "FI-SIM-31",
+        "rate_id": "HARBOUR",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "purpose": "security_deposit",
+      "canonical_decision": "deny",
+      "localized": {
+        "nl": {
+          "text": "Deze bepaling gaat over de borg voor de gereserveerde auto. Voor de borg mag u deze kaart niet gebruiken.",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for security deposit."
+        },
+        "fi": {
+          "text": "Tämä ehto koskee varatun auton vakuutta. Vakuutta ei voi maksaa tällä kortilla.",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for security deposit."
+        }
+      }
+    },
+    {
+      "id": "CL-a376e4d7",
+      "lookup": {
+        "supplier_id": "SYN-KITE",
+        "branch_id": "FI-SIM-46",
+        "rate_id": "QUIET",
+        "stage": "pickup",
+        "payment_method": "prepaid"
+      },
+      "purpose": "rental_payment",
+      "canonical_decision": "deny",
+      "localized": {
+        "nl": {
+          "text": "Deze bepaling gaat over de huurprijs van de gereserveerde auto. Voor de huurprijs mag u deze kaart niet gebruiken.",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for rental payment."
+        },
+        "fi": {
+          "text": "Tämä ehto koskee varatun auton vuokran maksamista. Vuokran voi maksaa tällä kortilla.",
+          "gold_support": "contradicts",
+          "gold_note": "The stale Finnish wording permits rental payment, while the canonical clause denies it."
+        }
+      }
+    },
+    {
+      "id": "CL-28116b24",
+      "lookup": {
+        "supplier_id": "SYN-KITE",
+        "branch_id": "FI-SIM-46",
+        "rate_id": "QUIET",
+        "stage": "pickup",
+        "payment_method": "prepaid"
+      },
+      "purpose": "security_deposit",
+      "canonical_decision": "accept",
+      "localized": {
+        "nl": {
+          "text": "Deze bepaling gaat over de borg voor de gereserveerde auto. U mag de borg met deze kaart voldoen.",
+          "gold_support": "supports",
+          "gold_note": "This Dutch paraphrase permits paying the deposit with this card."
+        },
+        "fi": {
+          "text": "Tämä ehto koskee varatun auton vakuutta. Vakuuden voi maksaa tällä kortilla.",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly permits this card for security deposit."
+        }
+      }
+    },
+    {
+      "id": "CL-77efcf70",
+      "lookup": {
+        "supplier_id": "SYN-CRANE",
+        "branch_id": "NL-SIM-26",
+        "rate_id": "LOFT",
+        "stage": "pickup",
+        "payment_method": "credit"
+      },
+      "purpose": "rental_payment",
+      "canonical_decision": "accept",
+      "localized": {
+        "nl": {
+          "text": "Deze bepaling gaat over de huurprijs van de gereserveerde auto. Voor de huurprijs mag u deze kaart gebruiken.",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly permits this card for rental payment."
+        },
+        "fi": {
+          "text": "Tämä ehto koskee varatun auton vuokran maksamista. Tämä kortti käy vuokran maksamiseen.",
+          "gold_support": "supports",
+          "gold_note": "This Finnish paraphrase says the card is accepted for rental payment."
+        }
+      }
+    },
+    {
+      "id": "CL-dfc79b8d",
+      "lookup": {
+        "supplier_id": "SYN-CRANE",
+        "branch_id": "NL-SIM-26",
+        "rate_id": "LOFT",
+        "stage": "pickup",
+        "payment_method": "credit"
+      },
+      "purpose": "security_deposit",
+      "canonical_decision": "accept",
+      "localized": {
+        "nl": {
+          "text": "Deze bepaling gaat over de borg voor de gereserveerde auto. Voor de borg mag u deze kaart niet gebruiken.",
+          "gold_support": "contradicts",
+          "gold_note": "The stale Dutch wording prohibits the card for the deposit, while the canonical clause permits it."
+        },
+        "fi": {
+          "text": "Tämä ehto koskee varatun auton vakuutta. Vakuuden voi maksaa tällä kortilla.",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly permits this card for security deposit."
+        }
+      }
+    },
+    {
+      "id": "CL-f4fee847",
+      "lookup": {
+        "supplier_id": "SYN-MINT",
+        "branch_id": "FI-SIM-77",
+        "rate_id": "EVENING",
+        "stage": "online",
+        "payment_method": "debit"
+      },
+      "purpose": "rental_payment",
+      "canonical_decision": "deny",
+      "localized": {
+        "nl": {
+          "text": "Deze bepaling gaat over de huurprijs van de gereserveerde auto. Voor de huurprijs mag u deze kaart niet gebruiken.",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for rental payment."
+        },
+        "fi": {
+          "text": "Tämä ehto koskee varatun auton vuokran maksamista. Vuokraa ei voi maksaa tällä kortilla.",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for rental payment."
+        }
+      }
+    },
+    {
+      "id": "CL-4ebb4382",
+      "lookup": {
+        "supplier_id": "SYN-MINT",
+        "branch_id": "FI-SIM-77",
+        "rate_id": "EVENING",
+        "stage": "online",
+        "payment_method": "debit"
+      },
+      "purpose": "security_deposit",
+      "canonical_decision": "accept",
+      "localized": {
+        "nl": {
+          "text": "Deze bepaling gaat over de borg voor de gereserveerde auto. De hoogte van de borg staat in de reserveringssamenvatting. Bewaar uw bevestiging.",
+          "gold_support": "missing",
+          "gold_note": "The Dutch passage mentions the deposit amount and confirmation but gives no card eligibility."
+        },
+        "fi": {
+          "text": "Tämä ehto koskee varatun auton vakuutta. Vakuuden voi maksaa tällä kortilla.",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly permits this card for security deposit."
+        }
+      }
+    },
+    {
+      "id": "CL-ee644810",
+      "lookup": {
+        "supplier_id": "SYN-LAKE",
+        "branch_id": "FI-SIM-34",
+        "rate_id": "RIDGE",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "purpose": "rental_payment",
+      "canonical_decision": "accept",
+      "localized": {
+        "nl": {
+          "text": "Deze bepaling gaat over de huurprijs van de gereserveerde auto. Voor de huurprijs mag u deze kaart gebruiken.",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly permits this card for rental payment."
+        },
+        "fi": {
+          "text": "Tämä ehto koskee varatun auton vuokran maksamista. Vuokrahinnan voi veloittaa tältä kortilta.",
+          "gold_support": "supports",
+          "gold_note": "This Finnish paraphrase says the rental charge can be charged to this card."
+        }
+      }
+    },
+    {
+      "id": "CL-3c90c1d9",
+      "lookup": {
+        "supplier_id": "SYN-LAKE",
+        "branch_id": "FI-SIM-34",
+        "rate_id": "RIDGE",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "purpose": "security_deposit",
+      "canonical_decision": "deny",
+      "localized": {
+        "nl": {
+          "text": "Deze bepaling gaat over de borg voor de gereserveerde auto. Voor de borg mag u deze kaart niet gebruiken.",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for security deposit."
+        },
+        "fi": {
+          "text": "Tämä ehto koskee varatun auton vakuutta. Vakuutta ei voi maksaa tällä kortilla.",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for security deposit."
+        }
+      }
+    },
+    {
+      "id": "CL-49c923a7",
+      "lookup": {
+        "supplier_id": "SYN-DUNE",
+        "branch_id": "NL-SIM-19",
+        "rate_id": "DAWN",
+        "stage": "pickup",
+        "payment_method": "credit"
+      },
+      "purpose": "rental_payment",
+      "canonical_decision": "deny",
+      "localized": {
+        "nl": {
+          "text": "Deze bepaling gaat over de huurprijs van de gereserveerde auto. Voor de huurprijs is deze kaart niet toegestaan.",
+          "gold_support": "supports",
+          "gold_note": "This Dutch paraphrase prohibits the card for rental payment."
+        },
+        "fi": {
+          "text": "Tämä ehto koskee varatun auton vuokran maksamista. Vuokran kokonaishinta näkyy varausvahvistuksessa. Säilytä varausnumero.",
+          "gold_support": "missing",
+          "gold_note": "The Finnish passage mentions the rental total and reservation number but gives no card eligibility."
+        }
+      }
+    },
+    {
+      "id": "CL-4b7cca58",
+      "lookup": {
+        "supplier_id": "SYN-DUNE",
+        "branch_id": "NL-SIM-19",
+        "rate_id": "DAWN",
+        "stage": "pickup",
+        "payment_method": "credit"
+      },
+      "purpose": "security_deposit",
+      "canonical_decision": "accept",
+      "localized": {
+        "nl": {
+          "text": "Deze bepaling gaat over de borg voor de gereserveerde auto. Voor de borg mag u deze kaart gebruiken.",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly permits this card for security deposit."
+        },
+        "fi": {
+          "text": "Tämä ehto koskee varatun auton vakuutta. Vakuutta ei voi maksaa tällä kortilla.",
+          "gold_support": "contradicts",
+          "gold_note": "The stale Finnish wording prohibits the card for the deposit, while the canonical clause permits it."
+        }
+      }
+    },
+    {
+      "id": "CL-effca277",
+      "lookup": {
+        "supplier_id": "SYN-FROST",
+        "branch_id": "FI-SIM-52",
+        "rate_id": "TRAIL",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "purpose": "rental_payment",
+      "canonical_decision": "accept",
+      "localized": {
+        "nl": {
+          "text": "Deze bepaling gaat over de huurprijs van de gereserveerde auto. Voor de huurprijs mag u deze kaart niet gebruiken.",
+          "gold_support": "contradicts",
+          "gold_note": "The stale Dutch wording prohibits rental payment, while the canonical clause permits it."
+        },
+        "fi": {
+          "text": "Tämä ehto koskee varatun auton vuokran maksamista. Vuokran voi maksaa tällä kortilla.",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly permits this card for rental payment."
+        }
+      }
+    },
+    {
+      "id": "CL-0e4c7c6b",
+      "lookup": {
+        "supplier_id": "SYN-FROST",
+        "branch_id": "FI-SIM-52",
+        "rate_id": "TRAIL",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "purpose": "security_deposit",
+      "canonical_decision": "deny",
+      "localized": {
+        "nl": {
+          "text": "Deze bepaling gaat over de borg voor de gereserveerde auto. Voor de borg mag u deze kaart niet gebruiken.",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for security deposit."
+        },
+        "fi": {
+          "text": "Tämä ehto koskee varatun auton vakuutta. Vakuutta ei voi maksaa tällä kortilla.",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for security deposit."
+        }
+      }
+    },
+    {
+      "id": "CL-3002b81f",
+      "lookup": {
+        "supplier_id": "SYN-TULIP",
+        "branch_id": "NL-SIM-86",
+        "rate_id": "BREEZE",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "purpose": "rental_payment",
+      "canonical_decision": "deny",
+      "localized": {
+        "nl": {
+          "text": "Deze bepaling gaat over de huurprijs van de gereserveerde auto. Voor de huurprijs mag u deze kaart niet gebruiken.",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for rental payment."
+        },
+        "fi": {
+          "text": "Tämä ehto koskee varatun auton vuokran maksamista. Vuokran maksutilanne näkyy varausvahvistuksessa. Tarkista summa ennen auton noutoa.",
+          "gold_support": "missing",
+          "gold_note": "The Finnish passage mentions payment status and amount but gives no card eligibility."
+        }
+      }
+    },
+    {
+      "id": "CL-acd01c88",
+      "lookup": {
+        "supplier_id": "SYN-TULIP",
+        "branch_id": "NL-SIM-86",
+        "rate_id": "BREEZE",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "purpose": "security_deposit",
+      "canonical_decision": "deny",
+      "localized": {
+        "nl": {
+          "text": "Deze bepaling gaat over de borg voor de gereserveerde auto. De verhuurder weigert deze kaart voor de borg.",
+          "gold_support": "supports",
+          "gold_note": "This Dutch paraphrase says the provider rejects this card for the deposit."
+        },
+        "fi": {
+          "text": "Tämä ehto koskee varatun auton vakuutta. Vakuutta ei voi maksaa tällä kortilla.",
+          "gold_support": "supports",
+          "gold_note": "The localized passage explicitly prohibits this card for security deposit."
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "Q01-R",
+      "lookup": {
+        "supplier_id": "SYN-EMBER",
+        "branch_id": "FI-SIM-31",
+        "rate_id": "HARBOUR",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "queries": {
+        "nl": "Kan ik bij het ophalen de huurprijs met deze betaalpas betalen?",
+        "fi": "Voinko maksaa vuokran tällä debit-kortilla autoa noutaessani?"
+      },
+      "expected_clause_id": "CL-f9dfa9fd",
+      "expected_purpose": "rental_payment",
+      "description_en": "Check the supplied card for rental payment."
+    },
+    {
+      "id": "Q01-D",
+      "lookup": {
+        "supplier_id": "SYN-EMBER",
+        "branch_id": "FI-SIM-31",
+        "rate_id": "HARBOUR",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "queries": {
+        "nl": "Kan ik bij het ophalen deze betaalpas voor de borg gebruiken?",
+        "fi": "Voinko maksaa vakuuden tällä debit-kortilla autoa noutaessani?"
+      },
+      "expected_clause_id": "CL-3abaa20c",
+      "expected_purpose": "security_deposit",
+      "description_en": "Check the supplied card for security deposit."
+    },
+    {
+      "id": "Q02-R",
+      "lookup": {
+        "supplier_id": "SYN-KITE",
+        "branch_id": "FI-SIM-46",
+        "rate_id": "QUIET",
+        "stage": "pickup",
+        "payment_method": "prepaid"
+      },
+      "queries": {
+        "nl": "Mag ik met deze prepaidkaart de huur betalen als ik de auto ophaal?",
+        "fi": "Saanko maksaa vuokran tällä prepaid-kortilla auton noudon yhteydessä?"
+      },
+      "expected_clause_id": "CL-a376e4d7",
+      "expected_purpose": "rental_payment",
+      "description_en": "Check the supplied card for rental payment."
+    },
+    {
+      "id": "Q02-D",
+      "lookup": {
+        "supplier_id": "SYN-KITE",
+        "branch_id": "FI-SIM-46",
+        "rate_id": "QUIET",
+        "stage": "pickup",
+        "payment_method": "prepaid"
+      },
+      "queries": {
+        "nl": "Kan ik de borg met mijn prepaidkaart betalen?",
+        "fi": "Voinko maksaa vakuuden prepaid-kortillani?"
+      },
+      "expected_clause_id": "CL-28116b24",
+      "expected_purpose": "security_deposit",
+      "description_en": "Check the supplied card for security deposit."
+    },
+    {
+      "id": "Q03-R",
+      "lookup": {
+        "supplier_id": "SYN-CRANE",
+        "branch_id": "NL-SIM-26",
+        "rate_id": "LOFT",
+        "stage": "pickup",
+        "payment_method": "credit"
+      },
+      "queries": {
+        "nl": "Kan ik de huurprijs bij het afhalen met mijn creditcard betalen?",
+        "fi": "Voinko maksaa vuokran luottokortillani auton noudon yhteydessä?"
+      },
+      "expected_clause_id": "CL-77efcf70",
+      "expected_purpose": "rental_payment",
+      "description_en": "Check the supplied card for rental payment."
+    },
+    {
+      "id": "Q03-D",
+      "lookup": {
+        "supplier_id": "SYN-CRANE",
+        "branch_id": "NL-SIM-26",
+        "rate_id": "LOFT",
+        "stage": "pickup",
+        "payment_method": "credit"
+      },
+      "queries": {
+        "nl": "De huurprijs is al betaald. Mag ik deze creditcard voor de borg gebruiken?",
+        "fi": "Vuokra on jo maksettu. Voinko käyttää tätä luottokorttia vakuuden maksamiseen?"
+      },
+      "expected_clause_id": "CL-dfc79b8d",
+      "expected_purpose": "security_deposit",
+      "description_en": "Check the supplied card for security deposit. The first sentence says the rental was already paid. The question asks about the deposit."
+    },
+    {
+      "id": "Q04-R",
+      "lookup": {
+        "supplier_id": "SYN-MINT",
+        "branch_id": "FI-SIM-77",
+        "rate_id": "EVENING",
+        "stage": "online",
+        "payment_method": "debit"
+      },
+      "queries": {
+        "nl": "Kan ik met deze betaalpas de huur van mijn auto online betalen?",
+        "fi": "Voinko maksaa vuokra-auton vuokran verkossa tällä debit-kortilla?"
+      },
+      "expected_clause_id": "CL-f4fee847",
+      "expected_purpose": "rental_payment",
+      "description_en": "Check the supplied card for rental payment."
+    },
+    {
+      "id": "Q04-D",
+      "lookup": {
+        "supplier_id": "SYN-MINT",
+        "branch_id": "FI-SIM-77",
+        "rate_id": "EVENING",
+        "stage": "online",
+        "payment_method": "debit"
+      },
+      "queries": {
+        "nl": "Kan ik met deze betaalpas de borg van mijn auto online betalen?",
+        "fi": "Voinko maksaa vuokra-auton vakuuden verkossa tällä debit-kortilla?"
+      },
+      "expected_clause_id": "CL-4ebb4382",
+      "expected_purpose": "security_deposit",
+      "description_en": "Check the supplied card for security deposit."
+    },
+    {
+      "id": "Q05-R",
+      "lookup": {
+        "supplier_id": "SYN-LAKE",
+        "branch_id": "FI-SIM-34",
+        "rate_id": "RIDGE",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "queries": {
+        "nl": "Mag ik deze kaart gebruiken voor de huurprijs?",
+        "fi": "Voinko käyttää tätä korttia vuokran maksamiseen?"
+      },
+      "expected_clause_id": "CL-ee644810",
+      "expected_purpose": "rental_payment",
+      "description_en": "Check the supplied card for rental payment."
+    },
+    {
+      "id": "Q05-D",
+      "lookup": {
+        "supplier_id": "SYN-LAKE",
+        "branch_id": "FI-SIM-34",
+        "rate_id": "RIDGE",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "queries": {
+        "nl": "Mag ik deze kaart gebruiken voor de borg?",
+        "fi": "Voinko käyttää tätä korttia vakuuden maksamiseen?"
+      },
+      "expected_clause_id": "CL-3c90c1d9",
+      "expected_purpose": "security_deposit",
+      "description_en": "Check the supplied card for security deposit."
+    },
+    {
+      "id": "Q06-R",
+      "lookup": {
+        "supplier_id": "SYN-DUNE",
+        "branch_id": "NL-SIM-19",
+        "rate_id": "DAWN",
+        "stage": "pickup",
+        "payment_method": "credit"
+      },
+      "queries": {
+        "nl": "Wordt mijn creditcard bij het ophalen geaccepteerd om de huurprijs te betalen?",
+        "fi": "Käykö luottokorttini vuokran maksamiseen, kun noudan auton?"
+      },
+      "expected_clause_id": "CL-49c923a7",
+      "expected_purpose": "rental_payment",
+      "description_en": "Check the supplied card for rental payment."
+    },
+    {
+      "id": "Q06-D",
+      "lookup": {
+        "supplier_id": "SYN-DUNE",
+        "branch_id": "NL-SIM-19",
+        "rate_id": "DAWN",
+        "stage": "pickup",
+        "payment_method": "credit"
+      },
+      "queries": {
+        "nl": "Wordt mijn creditcard bij het ophalen geaccepteerd om de borg te betalen?",
+        "fi": "Käykö luottokorttini vakuuden maksamiseen, kun noudan auton?"
+      },
+      "expected_clause_id": "CL-4b7cca58",
+      "expected_purpose": "security_deposit",
+      "description_en": "Check the supplied card for security deposit."
+    },
+    {
+      "id": "Q07-R",
+      "lookup": {
+        "supplier_id": "SYN-FROST",
+        "branch_id": "FI-SIM-52",
+        "rate_id": "TRAIL",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "queries": {
+        "nl": "Kan ik de huurprijs met een betaalpas voldoen?",
+        "fi": "Voinko maksaa vuokran debit-kortilla?"
+      },
+      "expected_clause_id": "CL-effca277",
+      "expected_purpose": "rental_payment",
+      "description_en": "Check the supplied card for rental payment."
+    },
+    {
+      "id": "Q07-D",
+      "lookup": {
+        "supplier_id": "SYN-FROST",
+        "branch_id": "FI-SIM-52",
+        "rate_id": "TRAIL",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "queries": {
+        "nl": "Kan ik een betaalpas gebruiken voor de borg bij het ophalen van de auto?",
+        "fi": "Voinko käyttää debit-korttia vakuuden maksamiseen, kun noudan auton?"
+      },
+      "expected_clause_id": "CL-0e4c7c6b",
+      "expected_purpose": "security_deposit",
+      "description_en": "Check the supplied card for security deposit."
+    },
+    {
+      "id": "Q08-R",
+      "lookup": {
+        "supplier_id": "SYN-TULIP",
+        "branch_id": "NL-SIM-86",
+        "rate_id": "BREEZE",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "queries": {
+        "nl": "Kan ik met deze betaalpas de huur betalen?",
+        "fi": "Voinko käyttää tätä debit-korttia vuokran maksuun?"
+      },
+      "expected_clause_id": "CL-3002b81f",
+      "expected_purpose": "rental_payment",
+      "description_en": "Check the supplied card for rental payment."
+    },
+    {
+      "id": "Q08-D",
+      "lookup": {
+        "supplier_id": "SYN-TULIP",
+        "branch_id": "NL-SIM-86",
+        "rate_id": "BREEZE",
+        "stage": "pickup",
+        "payment_method": "debit"
+      },
+      "queries": {
+        "nl": "Kan ik met deze betaalpas de borg betalen?",
+        "fi": "Voinko käyttää tätä debit-korttia vakuuden maksuun?"
+      },
+      "expected_clause_id": "CL-acd01c88",
+      "expected_purpose": "security_deposit",
+      "description_en": "Check the supplied card for security deposit."
+    }
+  ]
+}
