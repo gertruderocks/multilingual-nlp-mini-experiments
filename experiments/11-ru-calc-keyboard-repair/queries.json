@@ -1,0 +1,308 @@
+{
+  "protected_tokens": [
+    "CSV",
+    "PDF",
+    "HTML",
+    "dBASE",
+    "A1",
+    "Calc",
+    "LibreOffice",
+    "Excel",
+    "CTRL",
+    "VBA"
+  ],
+  "cases": [
+    {
+      "id": "M01",
+      "group": "mixed_layout",
+      "query": "CSV импорт",
+      "gloss": "Import a CSV file.",
+      "intent": "Find steps to open and import a plain delimited CSV file into Calc.",
+      "corrupt_token": "импорт",
+      "source_hints": [
+        "csv_files",
+        "csv_formula"
+      ]
+    },
+    {
+      "id": "M02",
+      "group": "mixed_layout",
+      "query": "экспорт формул CSV",
+      "gloss": "Export formulas to CSV.",
+      "intent": "Save the formulas themselves in a CSV file instead of saving only their calculated values.",
+      "corrupt_token": "формул",
+      "source_hints": [
+        "csv_formula"
+      ]
+    },
+    {
+      "id": "M03",
+      "group": "mixed_layout",
+      "query": "открыть лист HTML",
+      "gloss": "Open a worksheet in HTML format.",
+      "intent": "Open an existing spreadsheet saved as an HTML document in Calc.",
+      "corrupt_token": "лист",
+      "source_hints": [
+        "html_doc"
+      ]
+    },
+    {
+      "id": "M04",
+      "group": "mixed_layout",
+      "query": "открыть файл dBASE",
+      "gloss": "Open a dBASE file.",
+      "intent": "Open a dBASE database file as a spreadsheet in Calc.",
+      "corrupt_token": "открыть",
+      "source_hints": [
+        "dbase_files"
+      ]
+    },
+    {
+      "id": "M05",
+      "group": "mixed_layout",
+      "query": "автозаполнение от A1",
+      "gloss": "Autofill starting at A1.",
+      "intent": "Continue a pattern in adjacent cells starting at A1 with the fill handle.",
+      "corrupt_token": "автозаполнение",
+      "source_hints": [
+        "calc_series"
+      ]
+    },
+    {
+      "id": "M06",
+      "group": "mixed_layout",
+      "query": "пересчитать сводную таблицу Excel",
+      "gloss": "Refresh an Excel pivot table.",
+      "intent": "Recompute a pivot table imported from Excel after the source values change.",
+      "corrupt_token": "пересчитать",
+      "source_hints": [
+        "datapilot_updatetable"
+      ]
+    },
+    {
+      "id": "M07",
+      "group": "mixed_layout",
+      "query": "диапазон печати PDF",
+      "gloss": "Set a print range for PDF.",
+      "intent": "Control which cells appear in the exported PDF by specifying the print range.",
+      "corrupt_token": "диапазон",
+      "source_hints": [
+        "printranges"
+      ]
+    },
+    {
+      "id": "M08",
+      "group": "mixed_layout",
+      "query": "Calc копирование формул",
+      "gloss": "Copy formulas in Calc.",
+      "intent": "Copy a formula into new cells and understand automatic reference adjustment.",
+      "corrupt_token": "копирование",
+      "source_hints": [
+        "formula_copy"
+      ]
+    },
+    {
+      "id": "R01",
+      "group": "cyrillic_layout",
+      "query": "закрепить верхнюю строку",
+      "gloss": "Freeze the top row.",
+      "intent": "Pin the top row so it remains visible when scrolling.",
+      "corrupt_token": "закрепить",
+      "source_hints": [
+        "line_fix"
+      ]
+    },
+    {
+      "id": "R02",
+      "group": "cyrillic_layout",
+      "query": "включить автофильтр",
+      "gloss": "Turn on AutoFilter.",
+      "intent": "Enable the column drop-down to display only rows with a selected value.",
+      "corrupt_token": "автофильтр",
+      "source_hints": [
+        "autofilter",
+        "database_filter"
+      ]
+    },
+    {
+      "id": "R03",
+      "group": "cyrillic_layout",
+      "query": "группировка дат в сводной таблице",
+      "gloss": "Group dates in a pivot table.",
+      "intent": "Group date values in a pivot table into periods.",
+      "corrupt_token": "группировка",
+      "source_hints": [
+        "datapilot_grouping"
+      ]
+    },
+    {
+      "id": "R04",
+      "group": "cyrillic_layout",
+      "query": "вычисления с округлёнными числами",
+      "gloss": "Calculate using rounded numbers.",
+      "intent": "Set Calc to calculate using the values shown after rounding.",
+      "corrupt_token": "вычисления",
+      "source_hints": [
+        "rounding_numbers"
+      ]
+    },
+    {
+      "id": "R05",
+      "group": "cyrillic_layout",
+      "query": "копировать только видимые ячейки",
+      "gloss": "Copy visible cells only.",
+      "intent": "Copy visible cells while excluding hidden rows or columns.",
+      "corrupt_token": "видимые",
+      "source_hints": [
+        "cellcopy"
+      ]
+    },
+    {
+      "id": "R06",
+      "group": "cyrillic_layout",
+      "query": "снятие защиты ячеек",
+      "gloss": "Unprotect cells.",
+      "intent": "Turn off existing sheet protection so its protected cells can be edited.",
+      "corrupt_token": "защиты",
+      "source_hints": [
+        "cell_unprotect",
+        "cell_protect"
+      ]
+    },
+    {
+      "id": "R07",
+      "group": "cyrillic_layout",
+      "query": "разница во времени через полночь",
+      "gloss": "Find the elapsed time across midnight.",
+      "intent": "Calculate a positive elapsed time when an interval crosses midnight.",
+      "corrupt_token": "разница",
+      "source_hints": [
+        "calc_timevalues"
+      ]
+    },
+    {
+      "id": "R08",
+      "group": "cyrillic_layout",
+      "query": "ведущие нули в числах",
+      "gloss": "Keep leading zeros in numbers.",
+      "intent": "Enter values such as 0042 and keep the leading zeros visible.",
+      "corrupt_token": "нули",
+      "source_hints": [
+        "integer_leading_zero"
+      ]
+    },
+    {
+      "id": "C01",
+      "group": "clean_control",
+      "query": "CSV",
+      "gloss": "CSV help.",
+      "intent": "Find general instructions for opening or saving delimited CSV spreadsheets.",
+      "source_hints": [
+        "csv_files",
+        "csv_formula"
+      ]
+    },
+    {
+      "id": "C02",
+      "group": "clean_control",
+      "query": "dBASE",
+      "gloss": "dBASE help.",
+      "intent": "Find the Calc instructions for opening or saving dBASE files.",
+      "source_hints": [
+        "dbase_files"
+      ]
+    },
+    {
+      "id": "C03",
+      "group": "clean_control",
+      "query": "HTML Calc",
+      "gloss": "HTML support in Calc.",
+      "intent": "Find the instructions for opening or saving HTML spreadsheets in Calc.",
+      "source_hints": [
+        "html_doc"
+      ]
+    },
+    {
+      "id": "C04",
+      "group": "clean_control",
+      "query": "PDF область печати",
+      "gloss": "PDF print area.",
+      "intent": "Export a PDF containing only the defined print area.",
+      "source_hints": [
+        "printranges"
+      ]
+    },
+    {
+      "id": "C05",
+      "group": "clean_control",
+      "query": "закрепить первую строку",
+      "gloss": "Freeze the first row.",
+      "intent": "Keep the top row on screen while scrolling through a worksheet.",
+      "source_hints": [
+        "line_fix"
+      ]
+    },
+    {
+      "id": "C06",
+      "group": "clean_control",
+      "query": "CTRL копирование формулы",
+      "gloss": "Keyboard shortcut for copying a formula.",
+      "intent": "Find the keyboard shortcut procedure for copying and pasting a formula.",
+      "source_hints": [
+        "formula_copy"
+      ]
+    },
+    {
+      "id": "C07",
+      "group": "clean_control",
+      "query": "возраст по дате рождения A1",
+      "gloss": "Calculate age from a birth date in A1.",
+      "intent": "Use the current date and the date of birth entered in A1 to calculate elapsed age.",
+      "source_hints": [
+        "calc_date"
+      ]
+    },
+    {
+      "id": "C08",
+      "group": "clean_control",
+      "query": "сортировка данных",
+      "gloss": "Sort the data.",
+      "intent": "Sort rows in a worksheet or database range.",
+      "source_hints": [
+        "database_sort"
+      ]
+    },
+    {
+      "id": "U01",
+      "group": "unsupported_control",
+      "query": "код bvgjhn",
+      "gloss": "Code bvgjhn.",
+      "intent": "Find the exact synthetic ASCII code bvgjhn. The Latin spelling is intentional and should be taken literally. This is a separate corpus coverage probe.",
+      "source_hints": []
+    },
+    {
+      "id": "U02",
+      "group": "unsupported_control",
+      "query": "Excel VBA макрос",
+      "gloss": "Excel VBA macro.",
+      "intent": "Find instructions for running and debugging an Excel VBA macro in Calc. The Excel and VBA spellings are intentional.",
+      "source_hints": []
+    },
+    {
+      "id": "U03",
+      "group": "unsupported_control",
+      "query": "PDF пароль",
+      "gloss": "PDF password.",
+      "intent": "Find a procedure for adding a password to an exported PDF.",
+      "source_hints": []
+    },
+    {
+      "id": "U04",
+      "group": "unsupported_control",
+      "query": "ошибка XJ204 LibreOffice Calc",
+      "gloss": "LibreOffice Calc error XJ204.",
+      "intent": "Look up the exact synthetic error code XJ204 in the frozen help collection.",
+      "source_hints": []
+    }
+  ]
+}

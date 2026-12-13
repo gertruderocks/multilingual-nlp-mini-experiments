@@ -1,0 +1,282 @@
+[
+  {
+    "id": "autofilter",
+    "title": "Применение автофильтра",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/autofilter.html",
+    "raw_sha256": "50127be0ed3d6e9e12a054d590e1ead09320012c59dba92fcf577c228d57690b",
+    "text_sha256": "9a6f42d25573d07be4ff6f623ba3e487f44965aa44567b1c286517d0559ab02d"
+  },
+  {
+    "id": "calc_date",
+    "title": "Операции с датами и временем",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/calc_date.html",
+    "raw_sha256": "0bc6d7e459dcdee815082af29692dc642913b3df2a82d7aff86e4568eb9e0416",
+    "text_sha256": "ac0be99d68b99a1a9a551fee9804fb1dc605dee7a8339a17a4f885db77c62b7f"
+  },
+  {
+    "id": "calc_series",
+    "title": "Автоматическое заполнение данных на основе содержимого смежных ячеек",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/calc_series.html",
+    "raw_sha256": "7f926421cabdeae5a0315aef76b94003352d449abc8d2ef274d55825bd103fde",
+    "text_sha256": "7c2a9daa25d0e1d7da4486029193279359dfcc27666f6b96250215a1a7a5f43f"
+  },
+  {
+    "id": "calc_timevalues",
+    "title": "Вычисление разницы во времени",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/calc_timevalues.html",
+    "raw_sha256": "be014d7e6c4af3b86a471c2be38071ae480dbce2d4fa79ca66c96d3a07dd9b76",
+    "text_sha256": "386c5138d4a52ee6f115e93eacac97093adcc0752d0b06e7beed5eedb4a26c99"
+  },
+  {
+    "id": "cell_protect",
+    "title": "Защита ячеек от изменений",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/cell_protect.html",
+    "raw_sha256": "1d419c9684105b9385f5caf36d5f2112706a2fc63e27f38226b4e99d3fdfa23c",
+    "text_sha256": "ed221b6ff7063689244b44372c1e9bd7790719ffc4c9ed9f44bf9643ba652f02"
+  },
+  {
+    "id": "cell_unprotect",
+    "title": "Снятие защиты ячеек",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/cell_unprotect.html",
+    "raw_sha256": "9abb8da75717228791577543f09735e75984e7ba11aec7e55501aa583a086f13",
+    "text_sha256": "150064915577ebcef64e0b7082538856c74ae2d7c49bf1823e1e1bc58069f508"
+  },
+  {
+    "id": "cellcopy",
+    "title": "Копирование только видимых ячеек",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/cellcopy.html",
+    "raw_sha256": "af3aa7ec8737de6305208acaff3793c6d879386d8de2b975ce8373a655c3067a",
+    "text_sha256": "a628da5ba710355eacaad470523904b62c15461017b494f940ca8995035be58f"
+  },
+  {
+    "id": "cellstyle_by_formula",
+    "title": "Определение форматов формулами",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/cellstyle_by_formula.html",
+    "raw_sha256": "495c276662f722a32d4ebf4e843030cf1c9bd88283dd919642112ac6874990d7",
+    "text_sha256": "06eb0cb07e0a37e5a3f0c6ae3fbc30de24c9ebef5a47e0907e15f07e93194b42"
+  },
+  {
+    "id": "cellstyle_minusvalue",
+    "title": "Выделение отрицательных чисел",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/cellstyle_minusvalue.html",
+    "raw_sha256": "11db5c6fa4ef746608325bf4c4bdf8fdc61177727ca10f149809364b98a74e1e",
+    "text_sha256": "d449f5e58826077753b3a7814641f1e069eda4cfcb2b051d1061e261cb33d8fe"
+  },
+  {
+    "id": "consolidate",
+    "title": "Объединение данных",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/consolidate.html",
+    "raw_sha256": "ff1c36db9662b51b9102da0b7603bcf51546591c5126d05d21e9618e7ede8332",
+    "text_sha256": "c84d62e5cfdbe5204830b9406ef14d36a4b3b2463eaab700922875cb54554473"
+  },
+  {
+    "id": "csv_files",
+    "title": "Открытие и сохранение текстовых CSV-файлов",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/csv_files.html",
+    "raw_sha256": "97fb645c7963926423eedea41f30dd4b54fff12b005a8f27b11196c8b97630af",
+    "text_sha256": "aba5cc82d02147603087ec34abc7b42bb5f4463ac2a00ee62e70a26459918552"
+  },
+  {
+    "id": "csv_formula",
+    "title": "Импорт и экспорт текстовых файлов CSV с формулами",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/csv_formula.html",
+    "raw_sha256": "9b9e12951841142f2d577e3fbc4daf7f9da61f303f27a1c46db11f2f0d996ee0",
+    "text_sha256": "143acb98d6f2bdd775c6cf09b0b976e423aad915f09d5dc99baa1a7b6c37bf2f"
+  },
+  {
+    "id": "currency_format",
+    "title": "Ячейки в денежном формате",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/currency_format.html",
+    "raw_sha256": "b38f76736e8898d6953b08081fe2ad46d32d26c18cf0c6fee32c94ad282f990c",
+    "text_sha256": "5999872dcda0071cc315a213f84a9276f127607848fdf65c4060e10ac3a6cac9"
+  },
+  {
+    "id": "database_define",
+    "title": "Определение диапазона базы данных",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/database_define.html",
+    "raw_sha256": "7889361c95cf226ed686aa5b03d0282f7caa57ec6edad3528c4e8bdbf93c64ff",
+    "text_sha256": "2df2091688e99979bd7f695f18c8e97e34d388483848cf34ae29a2e1a8336380"
+  },
+  {
+    "id": "database_filter",
+    "title": "Фильтрация диапазонов ячеек",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/database_filter.html",
+    "raw_sha256": "e0594138564d23396d7938e70c6225161624fab0fd289cd0992c953bc6be2883",
+    "text_sha256": "75a735b938c50e95cff5e80453f22355537dd6a19f3c0dc0e835b0c3ff79f5f6"
+  },
+  {
+    "id": "database_sort",
+    "title": "Сортировка данных",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/database_sort.html",
+    "raw_sha256": "0442e9d7d0b809de896959bdd2a8a86504aede5717096e398c8bcdad517c9942",
+    "text_sha256": "73385e4dc75371f024d9f5c0774a261e9257aa70b255183b9506957b273755fb"
+  },
+  {
+    "id": "datapilot",
+    "title": "Сводная таблица",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/datapilot.html",
+    "raw_sha256": "b27ab466c0f9b0db7af73957e37d1d40efddb0f02160e4f43e721c9494676194",
+    "text_sha256": "c9c98563fa5a04345e286e3a6f896184679186a4f82febe55eec1ec331f9967f"
+  },
+  {
+    "id": "datapilot_filtertable",
+    "title": "Фильтрация сводных таблиц",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/datapilot_filtertable.html",
+    "raw_sha256": "a9a21251f8bb3fe4cda75e8e7f65ea19e1e77303a5cc6e983844986899d8215c",
+    "text_sha256": "510c892b6a3bb38e67a7abfa43cac8a66ec126fcbde400421c4548b2982d06b1"
+  },
+  {
+    "id": "datapilot_grouping",
+    "title": "Группировка сводных таблиц",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/datapilot_grouping.html",
+    "raw_sha256": "920aed84784a3fadfb3853062713ea05d375287dbf41ab133d1c616c86ce0b74",
+    "text_sha256": "6d00e9b468f60232449e50c3c4a199b82cc252feb80136741ab8c37f09e0cca4"
+  },
+  {
+    "id": "datapilot_tipps",
+    "title": "Выбор диапазонов для вывода сводной таблицы",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/datapilot_tipps.html",
+    "raw_sha256": "20a5efa99c6a4c6cb7419626284fac515db699e0fb66740a1bb86038330601a8",
+    "text_sha256": "605040f283d669eda0dabd17c361265a5a9a8986e81be37c81cd8ef3b831ab4b"
+  },
+  {
+    "id": "datapilot_updatetable",
+    "title": "Обновление сводных таблиц",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/datapilot_updatetable.html",
+    "raw_sha256": "8634d783370235efcb2fead4b8c247b962f8a7a593a7e241c2144f21b0da6b25",
+    "text_sha256": "aadf55e87bdca6bbbda2ced504977b483d7cb620963a08a7f100ae19a745f1df"
+  },
+  {
+    "id": "dbase_files",
+    "title": "Импорт и экспорт файлов dBASE",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/dbase_files.html",
+    "raw_sha256": "3f966ab0d18bccc425410f5d6e87aac98b4c63a97d4ac1708daf1dd15229e8d1",
+    "text_sha256": "7889310c65cdf8d533e39e37891a00ac1f86bf6a190eec03101362b96163901d"
+  },
+  {
+    "id": "filters",
+    "title": "Применение фильтров",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/filters.html",
+    "raw_sha256": "bf292959eac3759c5cf30a3cfceb1619e66aed9ecd0a4cd1d359204a27a0b7fd",
+    "text_sha256": "dee2558b7a700571d08506d4101d91ae6405a4e7bcb0bf5fdb7387d32d4e3847"
+  },
+  {
+    "id": "format_value",
+    "title": "Форматирование чисел со знаками после запятой",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/format_value.html",
+    "raw_sha256": "c71f0d71de490b0dc3f2684ebfeee16727db4b00d9f9d6a6dc8eb24b571fc4a9",
+    "text_sha256": "51a2529f37b090b7969ad18755d7c15dbe82914bfee0ae8f94883ef1bf6ea1fb"
+  },
+  {
+    "id": "format_value_userdef",
+    "title": "Пользовательские числовые форматы",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/format_value_userdef.html",
+    "raw_sha256": "4dfc680ba9b70c1b097b51e5620ffd79117c91f686050c7e37536ad0464596af",
+    "text_sha256": "c44d8486e9adbd64e562c6de38f8601b682f535a7a66f1d650563bf57e096170"
+  },
+  {
+    "id": "formula_copy",
+    "title": "Копирование формул",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/formula_copy.html",
+    "raw_sha256": "bb27a112498c840823f6d0caa214e331249b995f952b8703edeec87cb4b824df",
+    "text_sha256": "11256ee046115aee582cbec2845f736b59e3e979e92f38fabdde1f8dc113982e"
+  },
+  {
+    "id": "formula_value",
+    "title": "Отображение формул или значений",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/formula_value.html",
+    "raw_sha256": "8a7db943211e8a8d91f24a99c206848748abe1a738f81bd30643cf001854d651",
+    "text_sha256": "9a3e2cdb49caed0b089c47e14b5ae6f2ef837eb38184bb0414f1044615fe4cb7"
+  },
+  {
+    "id": "html_doc",
+    "title": "Сохранение и открытие листов в HTML",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/html_doc.html",
+    "raw_sha256": "7feaffb841dea3f19208353111319803d2f4fd1b32f0d7c4c126140fe473ec0e",
+    "text_sha256": "225de1676eddd4b0420d16e02eec8711e63f61585046444a40134efff34219bb"
+  },
+  {
+    "id": "integer_leading_zero",
+    "title": "Ввод числа с начальными нулями",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/integer_leading_zero.html",
+    "raw_sha256": "0329303176d549d010b64ed06a9d3d1203a1c3e36f47634b21b01ca85f9602ac",
+    "text_sha256": "b6772dc499ede7e8d055a7f1545adc5b1347d039fa1319ffcc07cbc163d6d0b1"
+  },
+  {
+    "id": "line_fix",
+    "title": "Закрепление строк и столбцов в качестве заголовков",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/line_fix.html",
+    "raw_sha256": "082aa9104352ecf13162a779dbf9cf0b0032ae918c104639c246431f4e3a74aa",
+    "text_sha256": "10ad6bc3d303200cd322ce348eff1980e215e188e3ec1ddb43b48701ff7e2c3b"
+  },
+  {
+    "id": "print_details",
+    "title": "Печать элементов листа",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/print_details.html",
+    "raw_sha256": "42e5ba5c08a330792829d1659c63e2bd60eb1a232cc2d723ad9133b0b67b9527",
+    "text_sha256": "a323e9672544bbcecf108c2762e8bd384f7b560e9656dd01d7053eefd571a147"
+  },
+  {
+    "id": "print_exact",
+    "title": "Определение числа печатаемых страниц",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/print_exact.html",
+    "raw_sha256": "022dbec45031b384afa0b6e5fe182b3b496a3d08bc446063d554ebb24aee4312",
+    "text_sha256": "50c1475ac5c0922449b6c531b57b9d11400cc9d52ffa6fc4d0f75e3c0eb9e4f1"
+  },
+  {
+    "id": "print_landscape",
+    "title": "Печать листов в альбомном формате",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/print_landscape.html",
+    "raw_sha256": "42ddc160c9ba377519cff284ed6786907f9284a991c6ee16228a5f378f4f1a14",
+    "text_sha256": "49f371e8162fd35384f6f9fa3b3560bbef1ce55cc13570fba5d89d9930e57808"
+  },
+  {
+    "id": "print_title_row",
+    "title": "Печать строк или столбцов на каждой странице",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/print_title_row.html",
+    "raw_sha256": "ca9c229fa83954007998c26211d5cb8010b9b26e4ec545c58d14287781449c4e",
+    "text_sha256": "eef3716c4183505a5608bdf5353e04042cea4ebe4d656aee897ee48fe13e69eb"
+  },
+  {
+    "id": "printranges",
+    "title": "Определение диапазонов печати на листе",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/printranges.html",
+    "raw_sha256": "587f69ffdbc6ba22defdbd897193f48045b9c75ab7261951091bce5211b323fc",
+    "text_sha256": "cb32b30bf9022589780fbbb8ed8eba23dce6b1a1046aeb835bad5ddd30c9046e"
+  },
+  {
+    "id": "rounding_numbers",
+    "title": "Использование округлённых значений",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/rounding_numbers.html",
+    "raw_sha256": "ddbc73991ffb44db124d5f05a140bc1bf4fdab20de6c6616e1e5485ca4e0d705",
+    "text_sha256": "ebf2731c27135c3f3a20755e399707b1ef63d1d69a3f29be8d1f2f89a5ffcd8f"
+  },
+  {
+    "id": "row_height",
+    "title": "Изменение высоты строки или ширины столбца",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/row_height.html",
+    "raw_sha256": "ef0fd1ad3193cd2e0374636d14499c7196e9e721eabc719b2344c6e769bd868c",
+    "text_sha256": "d7e157b3171043a1791eb98d362f708bbfa9c198e3811c9a0c907cece29c8d2b"
+  },
+  {
+    "id": "table_rotate",
+    "title": "Вращение таблиц (транспонирование)",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/table_rotate.html",
+    "raw_sha256": "7553a711d5b5f6a91efd6a1c9664bac1b236638d6f1959638b9a0bb3f88c1bca",
+    "text_sha256": "d02cdd6aa981ba0e13d6e1ea2c4c24f22bad569496f37ead6c18cb4a30099476"
+  },
+  {
+    "id": "text_numbers",
+    "title": "Форматирование чисел как текста",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/text_numbers.html",
+    "raw_sha256": "c98c93e0a2939985c4fc5f59087b37ae6db260969b3e6720772743c61a0f518c",
+    "text_sha256": "12d7f4482250b51004c6f932772f38264cf2d2d6520cddb8477e9646f858d6c4"
+  },
+  {
+    "id": "validity",
+    "title": "Проверка содержимого ячеек",
+    "url": "https://help.libreoffice.org/26.2/ru/text/scalc/guide/validity.html",
+    "raw_sha256": "ba393ad39ff291cc910aac02f0ba2a99ea43bc48efbe47e19d3451d9a428a25a",
+    "text_sha256": "4fa4ee31db14dacbaae19665b578eb190efa4ae457f2bc32c70242a7050dce72"
+  }
+]
