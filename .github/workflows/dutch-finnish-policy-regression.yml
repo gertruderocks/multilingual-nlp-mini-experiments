@@ -56,5 +56,5 @@ jobs:
           PYTHONPATH: "."
         run: |
           output="$RUNNER_TEMP/dutch-finnish-clause-review-results.json"
-          python -B clause-check/review_audit.py --fixture clause-check/fixture.json +            --probes clause-check/review-probes.json --output "$output"
+          python -B clause-check/review_audit.py --fixture clause-check/fixture.json --probes clause-check/review-probes.json --output "$output"
           cmp clause-check/review-results.json "$output"
