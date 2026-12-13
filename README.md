@@ -39,6 +39,8 @@ In studies 05–07 and 09, I started with 99 Estonian Wikipedia article leads. I
 | [09 · Wording changes in Estonian search](experiments/09-etwiki-wording/README.md) | I changed one word per query while keeping the intended article and the rest of the query fixed. | In ten new intents, seven alternative wordings kept the intended page first and **three returned zero results**. In the pilot, the Booking.com page stayed first even when the changed booking verb was absent from the index. |
 | [10 · Release review of an Estonian search alias](experiments/10-estonian-search-alias/README.md) | I tested a one-way alias for a webinar spelling and checked intended ranks and newly added results. | Two mock training guides rose from third to first. A spelling lookup gained an irrelevant registration guide even though the glossary stayed first, so the alias **failed the release check**. |
 
+In 06.1, I tested whether adding a context word to an ambiguous query helps and what happens when the search requires that word group. A context word taken from the *Aasta* article moved it to second. The stricter rule excluded the intended slush and snow articles on two other queries. [06.1 · When context words help Estonian query expansion](experiments/06-etwiki-query-expansion/context-queries/README.md)
+
 ## Comparative studies
 
 [08 · Finnish and Estonian tokenization](experiments/08-fi-et-tokenization/README.md) tested two tokenizers on 32 word pairs. For two Estonian words, both tokenizers returned two pieces and split them differently at the grammatical ending. The study shows why a review of tokenizer changes should record the pieces and where they begin as well as the counts.
