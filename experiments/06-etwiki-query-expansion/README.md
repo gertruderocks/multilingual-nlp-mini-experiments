@@ -1,51 +1,52 @@
 <a name="mini-experiment-6--query-expansion-for-ambiguous-estonian-searches"></a>
+<a name="mini-experiment-06--query-expansion-for-ambiguous-estonian-searches"></a>
 
-# Mini-experiment 06 · Query expansion for ambiguous Estonian searches
+# 06 · Query expansion for ambiguous Estonian searches
 
-When a keyword search misses a page because the typed word has several possible dictionary forms, one fix is to search those forms too. I tested whether this **query expansion** recovered intended pages and what else it brought into the results. I changed the query rule on a fixed index of 99 Estonian Wikipedia article openings. A search for *lörtsis* (“in slush”) went from returning no pages to ranking *Lörts* first. [Saved *lörtsis* rankings and matched terms](results.json#L3096-L3173)
-
-Two of three fresh targets reached the top ten. A first-pass AI review labeled four of the 14 additions across those top-ten lists relevant and ten off-topic. Nine off-topic additions came from *aastasse*. Its target, *Aasta* (“year”), tied for 22nd–23rd behind pages that used the same word in dates or statistics. [Saved *aastasse* rankings and matched terms](results.json#L3342-L3510) · [Relevance counts for the fresh searches](relevance-results.json#L55-L82)
+An Estonian keyword search returned nothing for *lörtsis* (“in slush”) because the analyzer offered two possible dictionary forms. Searching both forms put *Lörts* first. For *aastasse*, as in “from year to year,” expansion added nine off-topic pages to the first ten. All nine matched the intended dictionary form, *aasta* (“year”). I built a replay to inspect both effects before changing a search default. [Slush ranks](results.json#L3096-L3173) · [Year ranks](results.json#L3342-L3510)
 
 ## How I tested it
 
-Both query rules searched the same index built from the December 1, 2026 Estonian Wikipedia snapshot. I ignored letter case throughout and used Vabamorf, an Estonian word-form analyzer, on the article openings. The index used the dictionary form when the analyzer gave one distinct form made up of letters. Otherwise it kept the word’s original spelling. Both rules used the same settings for BM25, a keyword scoring method. [Protocol](PROTOCOL.md) · [Scoring code](compare.py)
+I held the index, BM25 scoring settings, and 99 Estonian Wikipedia article openings fixed. The index used Vabamorf through EstNLTK to replace each word with its dictionary form when the analysis gave one distinct form made up of letters. It kept the original spelling otherwise. Both rules ignored letter case. The experiment changed only the query terms sent to that index. [Frozen index inputs](../05-etwiki-retrieval/fixture.json) · [Protocol](PROTOCOL.md)
 
-- **Baseline.** I applied the same rule to the query as to the indexed words. Vabamorf proposed both *lörts* (“wet snow”) and *lörtsima* (“to spoil”), so the search kept *lörtsis*. [Estonian Language Institute’s entries for *lörts*](https://sonaveeb.ee/search/unif/dlall/dsall/l%C3%B6rts/1/est) and [*lörtsima*](https://sonaveeb.ee/search/unif/est/eki/l%C3%B6rtsima/1/est)
-- **Expansion.** I searched for the typed word and each distinct dictionary form made up of letters. A page received its highest score across those terms, so matching more than one term earned no extra credit.
+| Query rule | What it sent to BM25 for *lörtsis* |
+| --- | --- |
+| Baseline used the same normalization as the index | *lörtsis*, because Vabamorf proposed *lörts* and *lörtsima* |
+| Expansion kept the typed form and added each alphabetic dictionary form | *lörtsis*, *lörts*, *lörtsima* |
 
-I treated *lörtsis* as a known miss and checked that all 36 searches from the earlier comparison reproduced their saved results. For fresh cases, I looked for singular noun forms in the pinned Estonian Dependency Treebank test split. The annotated dictionary form had to match a title, appear in the article opening, and be one of at least two dictionary forms the analyzer proposed. The opening had to use the same sense as the source sentence and omit the typed form. Four forms across three previously unused target pages passed. I took one form per page in a fixed order and froze the three queries before scoring. [Earlier comparison](../05-etwiki-retrieval/README.md) · [Selection code](select_queries.py) · [Sense decisions](sense-reviews.json) · [Frozen queries](fresh-queries.json)
+BM25 scores each term against the index. For each page I kept the highest term score, so matching additional forms earned no extra credit. This is the same score-combination rule that Elasticsearch documents for `dis_max` with a zero tie breaker. Here it operates on alternative forms of one Estonian query word. [Scoring code](compare.py) · [Elasticsearch `dis_max`](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-dis-max-query)
+
+I replayed all 36 searches from 05 and treated the observed *lörtsis* miss as a diagnostic. For new cases, I used the pinned Estonian Dependency Treebank to find singular noun forms for which Vabamorf offered at least two dictionary forms. The annotated lemma had to match an unused article title, the opening had to cover the same sense and contain the lemma, and the typed form had to be absent from that opening. Four candidates across three articles met these conditions. I froze one per article before scoring. [05 baseline](../05-etwiki-retrieval/README.md) · [Selection code](select_queries.py) · [Sense decisions](sense-reviews.json) · [Fresh queries](fresh-queries.json)
 
 ## Target ranks
 
-**Unranked** means the intended article received no positive score. The search could still return other pages. I report the last position in a tie. The first row is the previously observed miss. The other three are fresh searches.
+| Query | Intended article | Baseline rank | Expanded rank | English gloss |
+| --- | --- | ---: | ---: | --- |
+| *lörtsis* | *Lörts* | Unranked | 1 | in slush |
+| *lumme* | *Lumi* | Unranked | 1 | into the snow |
+| *talus* | *Talu* | Unranked | 1 | at the farm |
+| *aastasse* | *Aasta* | Unranked | 23 | as in “from year to year” |
 
-| Query and intended meaning | Intended article | Baseline rank | Expanded rank |
-| --- | --- | ---: | ---: |
-| *lörtsis*, “in slush” | *Lörts* | Unranked | 1 |
-| *lumme*, “into the snow” | *Lumi* | Unranked | 1 |
-| *talus*, “at the farm” | *Talu* | Unranked | 1 |
-| *aastasse*, as in “from year to year” | *Aasta* | Unranked | 23 |
-
-For the three fresh searches, **mean reciprocal rank at 10 (MRR@10)** rose from 0.000 to 0.667. It awards 1 for first place, 1/2 for second place, and zero outside the first ten, then averages across searches. The baseline and expansion produced identical target ranks and top-ten lists for the other 35 queries I replayed from the earlier comparison. [Saved summary and per-query results](results.json)
+The first row is the known miss. The other three were fresh targets. **Unranked** means that the target received no positive score. Other pages could still appear. I report the last position in a tie. The three fresh targets went from zero to two in the first ten. Mean reciprocal rank at ten rose from 0.000 to 0.667. This measure averages 1 divided by the target rank when it is in the first ten and zero otherwise. All 35 other replayed searches kept their target ranks and displayed top-ten lists. [Summary and ranked results](results.json)
 
 ## What else turned up?
 
-I pooled the two top-ten lists for each query and gave an AI reviewer the intended meaning and each article opening in page-ID order. I withheld the methods, scores, and ranks. The reviewer marked an opening relevant when it substantially covered the intended topic. For example, an article on precipitation qualified for *lumme* because it described forms of snow. I counted entries per query, so the same page could receive different labels for different queries. [Relevance criteria](PROTOCOL.md#review-the-first-ten-results) · [Labels and reasons](relevance-labels.csv)
+For the known miss and the three fresh queries, I pooled both top-ten lists. An AI reviewer read the intended meaning and 16 query–article pairs in page-ID order, with query rule, scores, and ranks hidden. An article counted as relevant if its opening substantially covered the intended topic. I recorded which judged pages entered or left the first ten. [Relevance criteria](PROTOCOL.md#review-the-first-ten-results) · [Judgments and reasons](relevance-labels.csv)
 
-| Searches | Relevant entries added | Off-topic entries added |
-| --- | ---: | ---: |
-| Earlier miss (*lörtsis*) | 1 | 0 |
-| Three fresh searches | 4 | 10 |
+| Query group | Relevant entries added | Off-topic entries added | Entries displaced |
+| --- | ---: | ---: | ---: |
+| Known miss | 1 | 0 | 0 |
+| Three fresh queries | 4 | 10 | 0 |
 
-Expansion filled empty slots in all four top-ten lists. The only result returned at baseline, a military-unit article that used *aastasse* in a date, stayed in its list. [Relevance counts](relevance-results.json)
+The effect depended on the intent. For *lumme*, the search added the snow article, a slush article, and a precipitation article that explained snowfall. All three were judged relevant. For *talus*, it put the farm article first and added a street article that mentioned a farm while explaining the street name. [Snow ranks](results.json#L3174-L3254) · [Farm ranks](results.json#L3255-L3341) · [Relevance counts](relevance-results.json)
 
-For *aastasse*, expansion returned 36 matches. The reviewer labeled all ten displayed openings off-topic for the year as a unit of time. All nine added entries matched the intended form *aasta*. One also matched *aastane*, another dictionary form the analyzer proposed. Biographies and place articles used *aasta* to date events, and the precipitation article used it in climate statistics. This one search accounted for nine of the ten off-topic additions across the fresh queries. [Saved *aastasse* rankings and matched terms](results.json#L3342-L3510)
+For *aastasse*, the baseline returned *Special Air Service*, whose opening used the typed form in a date. Expansion kept that page and added nine others to the first ten. All nine matched *aasta*, the intended form, and one also matched *aastane*. The top result was *Sademed* (“precipitation”), which used years to report climate statistics. The article defining the year as a unit of time tied for positions 22–23. The analyzer had supplied the intended form. The remaining failure was retrieval of the intended topic. [Rankings and matched terms](results.json#L3342-L3510) · [Year relevance labels](relevance-labels.csv#L8-L17)
 
 ## What the results cover
 
-The scorer measured where each assigned page ranked. One exploratory AI review of 16 query–page pairs supplied the relevance counts. I selected the fresh cases because the analyzer already offered the intended dictionary form. The study shows what expansion changed on four selected searches in this collection.
+The test gives a search team two checks to carry into a release evaluation. Preserve the zero-result recovery for *lörtsis* and inspect results that use a correct dictionary form in passing, as in *aastasse*. This fixture selected cases where the analyzer already offered the intended form, and the relevance counts come from one exploratory AI review of article openings. Expansion filled empty slots on these test cases, so the run gives limited evidence about what happens when an existing top ten is already useful.
 
-For a release review, I’d keep *lörtsis* as a case where expansion recovers the target and *aastasse* as a case where a correct dictionary form brings in off-topic results. Before enabling the rule more broadly, I’d test representative Estonian queries, including searches that already return good results, and have reviewers independently judge what enters and leaves the top ten.
+I’d widen the fixture to representative Estonian queries with known useful results, have Estonian-speaking reviewers independently grade the pooled results, and check useful results displaced as well as recovered targets. GOV.UK’s Search API documents a related production practice. It scores rankings against manually graded documents before evaluating a change with users. [GOV.UK rank evaluation](https://docs.publishing.service.gov.uk/repos/search-api/search-quality-metrics.html)
 
 ## Reproduce the comparison
 
@@ -82,13 +83,12 @@ To recreate the review packet, use the directory printed above. Run `review.py` 
 
 ## Next steps
 
-- **Check which results expansion displaces.** Add ambiguous searches whose intended articles already rank in the top ten. Compare the pages that enter and leave to see whether expansion pushes useful results down.
-- **Test whether a short phrase helps.** On the same index, compare *aastasse* with a search that specifies the year as a unit of time. Check whether pages that explain the unit rank above pages that use *aasta* in dates.
+In 06.1, I added a context word to *aastasse* and held the query text fixed when comparing optional and required matches. A word taken from the *Aasta* page moved it from a tie for 22nd–23rd to second under both rules. Requiring both word groups still left a precipitation article first and suppressed useful slush and snow articles on two other queries. [06.1 · When context words help Estonian query expansion](context-queries/README.md)
+
+For a release check, I’d widen the test to ambiguous searches that already show useful results. I’d measure which pages enter and leave the first ten on fresh queries and ask Estonian-speaking reviewers to judge the changes.
 
 <a name="experiment-7--short-and-long-word-forms"></a>
 
 ### Experiment 07 · Short and long word forms
 
-In this experiment, the baseline kept *lörtsis* because Vabamorf returned two dictionary forms. That choice raises a question about consistency. **Does search give the intended article the same rank when a reader uses either of two grammatical forms with the same meaning?**
-
-In 07, I compare pairs such as *perre* and *peresse* (“into the family”), using one index for both forms and one intended article per pair. I record the analyzer’s readings, the terms each search uses, and the article’s rank for each form. This lets me trace any difference in rank back to the query terms. [Short and long word forms experiment](../07-etwiki-illatives/README.md)
+Short and long forms such as *perre* and *peresse* (“into the family”) give another test of analyzer behavior. I traced each form through the analyzer, query terms, and intended article’s rank on a fixed index. [Short and long word forms](../07-etwiki-illatives/README.md)

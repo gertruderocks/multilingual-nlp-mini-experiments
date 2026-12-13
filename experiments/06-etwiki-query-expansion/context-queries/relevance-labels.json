@@ -1,0 +1,146 @@
+[
+  {
+    "intent_id": "year",
+    "page_id": 8252,
+    "label": "relevant",
+    "reasons": "Defines a year using the interval between recurring events in Earth's orbit around the Sun and extends the concept to other planets."
+  },
+  {
+    "intent_id": "year",
+    "page_id": 68789,
+    "label": "irrelevant",
+    "reasons": "Uses years to report precipitation statistics and the date of a scientific contribution."
+  },
+  {
+    "intent_id": "year",
+    "page_id": 135014,
+    "label": "irrelevant",
+    "reasons": "Uses years to date events in the municipality and to describe an annual service."
+  },
+  {
+    "intent_id": "year",
+    "page_id": 402268,
+    "label": "irrelevant",
+    "reasons": "Uses years to date the player's life and hockey career."
+  },
+  {
+    "intent_id": "year",
+    "page_id": 409413,
+    "label": "irrelevant",
+    "reasons": "Uses years to date events in the village and monastery's history."
+  },
+  {
+    "intent_id": "year",
+    "page_id": 429872,
+    "label": "irrelevant",
+    "reasons": "Identifies the specific year 57 BC without explaining the unit of time."
+  },
+  {
+    "intent_id": "year",
+    "page_id": 448453,
+    "label": "irrelevant",
+    "reasons": "Uses years and year ranges to give a timeline of the coach's life and career."
+  },
+  {
+    "intent_id": "year",
+    "page_id": 476629,
+    "label": "irrelevant",
+    "reasons": "Uses years to date population counts for an administrative district."
+  },
+  {
+    "intent_id": "year",
+    "page_id": 513814,
+    "label": "irrelevant",
+    "reasons": "Uses years to date events in the military unit's history."
+  },
+  {
+    "intent_id": "year",
+    "page_id": 628696,
+    "label": "irrelevant",
+    "reasons": "Uses years for football career dates and a contract duration."
+  },
+  {
+    "intent_id": "year",
+    "page_id": 635722,
+    "label": "irrelevant",
+    "reasons": "Uses years to date performances, honors, and career milestones."
+  },
+  {
+    "intent_id": "slush",
+    "page_id": 68789,
+    "label": "irrelevant",
+    "reasons": "Includes slush in a list of precipitation forms without explaining its composition or conditions."
+  },
+  {
+    "intent_id": "slush",
+    "page_id": 187402,
+    "label": "relevant",
+    "reasons": "Defines slush as precipitation made up of snow and rain and describes conditions in which it falls."
+  },
+  {
+    "intent_id": "snow",
+    "page_id": 68789,
+    "label": "unclear",
+    "reasons": "Classifies snowflakes as solid precipitation and gives sizes, including during heavy snowfall, but offers little explanation of snow or how it falls."
+  },
+  {
+    "intent_id": "snow",
+    "page_id": 68796,
+    "label": "relevant",
+    "reasons": "Defines snow, explains how ice crystals form and fall, and describes forms of snowfall."
+  },
+  {
+    "intent_id": "snow",
+    "page_id": 187402,
+    "label": "irrelevant",
+    "reasons": "Explains mixed rain and snow, with snow discussed only as a component of that mixture."
+  },
+  {
+    "intent_id": "farm",
+    "page_id": 16269,
+    "label": "irrelevant",
+    "reasons": "Defines a city and mentions agriculture only in characterizing city residents."
+  },
+  {
+    "intent_id": "farm",
+    "page_id": 30667,
+    "label": "irrelevant",
+    "reasons": "Defines a village and mentions farms as part of its settlement pattern."
+  },
+  {
+    "intent_id": "farm",
+    "page_id": 68789,
+    "label": "irrelevant",
+    "reasons": "Explains precipitation and mentions agriculture only as a sector affected by it."
+  },
+  {
+    "intent_id": "farm",
+    "page_id": 128925,
+    "label": "relevant",
+    "reasons": "Defines the farm as a landed holding and describes its buildings, agricultural land, livestock, and production."
+  },
+  {
+    "intent_id": "farm",
+    "page_id": 466625,
+    "label": "irrelevant",
+    "reasons": "Describes a street named after a specific farm without explaining farms as agricultural properties."
+  },
+  {
+    "intent_id": "name-shannon",
+    "page_id": 428138,
+    "label": "relevant",
+    "reasons": "Gives Claude Shannon's biography, including his life dates and contributions to information theory and computing."
+  },
+  {
+    "intent_id": "name-holik",
+    "page_id": 402268,
+    "label": "relevant",
+    "reasons": "Matches Jaroslav Holík with the accented í and describes his life and hockey career."
+  },
+  {
+    "intent_id": "unsupported-spoil",
+    "page_id": 187402,
+    "label": "irrelevant",
+    "reasons": "Explains mixed rain and snow and related noun senses without addressing the verb sense of damaging a reputation."
+  }
+]

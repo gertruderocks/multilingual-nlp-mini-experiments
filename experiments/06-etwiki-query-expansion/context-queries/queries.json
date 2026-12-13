@@ -1,0 +1,75 @@
+{
+  "selection": "Eight authored diagnostic queries, chosen before ranking this follow-up. The year leads had been inspected when choosing the deliberately text-aligned cue. The remaining cues are topic or name probes, not held-out user queries.",
+  "cases": [
+    {
+      "id": "year-text-aligned",
+      "kind": "text_aligned",
+      "head": "aastasse",
+      "query": "aastasse ajavahemik",
+      "gloss": "into the year + time interval",
+      "intent": "Find an explanation of the year as a unit of time. The cue is wording from the target lead, deliberately chosen to test what happens when the exact vocabulary is supplied.",
+      "target_page_id": 8252
+    },
+    {
+      "id": "year-natural",
+      "kind": "topic_cue",
+      "head": "aastasse",
+      "query": "aastasse ajaühik",
+      "gloss": "into the year + unit of time",
+      "intent": "Find an explanation of the year as a unit of time. The user's cue names the concept and need not occur in the target lead.",
+      "target_page_id": 8252
+    },
+    {
+      "id": "slush",
+      "kind": "topic_cue",
+      "head": "lörtsis",
+      "query": "lörtsis sademed",
+      "gloss": "in slush + precipitation",
+      "intent": "Find information about slush as a kind of precipitation.",
+      "target_page_id": 187402
+    },
+    {
+      "id": "snow",
+      "kind": "topic_cue",
+      "head": "lumme",
+      "query": "lumme lumesadu",
+      "gloss": "into the snow + snowfall",
+      "intent": "Find an explanation of snow and snowfall.",
+      "target_page_id": 68796
+    },
+    {
+      "id": "farm",
+      "kind": "topic_cue",
+      "head": "talus",
+      "query": "talus põllumajandus",
+      "gloss": "at the farm + agriculture",
+      "intent": "Find an explanation of a farm as an agricultural property.",
+      "target_page_id": 128925
+    },
+    {
+      "id": "name-shannon",
+      "kind": "exact_name",
+      "query": "Claude Shannon",
+      "gloss": "Claude Shannon",
+      "intent": "Find the biography for the exact person name.",
+      "target_page_id": 428138
+    },
+    {
+      "id": "name-holik",
+      "kind": "exact_name",
+      "query": "Jaroslav Holík",
+      "gloss": "Jaroslav Holík",
+      "intent": "Find the biography for the exact person name, including the typed diacritic.",
+      "target_page_id": 402268
+    },
+    {
+      "id": "unsupported-spoil",
+      "kind": "coverage_probe",
+      "head": "lörtsis",
+      "query": "lörtsis maine",
+      "gloss": "tarnished [a] reputation",
+      "intent": "Find advice or an explanation about damaging a reputation. The lörtsima reading is intended, rather than wet snow.",
+      "target_page_id": null
+    }
+  ]
+}

@@ -1,0 +1,1365 @@
+{
+  "input_sha256": {
+    "fixture": "6a435287094ff84becfb2114c3ec344230cd28ba81c8d91e9892e4509fbe8ec3",
+    "corpus": "084205c497976cbe20071903d44a20f65378b4864899b7988d1e0f182be57b4c",
+    "previous": "94aeda03034fe39a26a16d5555598736423f36b14107a496813fb98ccfe64d46",
+    "queries": "391250a2a07fe78ac473c38fed9bffc7a45d71866e45797fa9a1ae82589ae0ea",
+    "relevance": "61387e2249f5edc38952f5f5eff030268711932a26a0d99a32c558931a8de44e"
+  },
+  "verified_single_word_replays": 39,
+  "review": {
+    "judged_intent_page_pairs": 24,
+    "displayed_positions_across_query_rows": {
+      "head_expanded": {
+        "relevant": 3,
+        "irrelevant": 23,
+        "unclear": 1
+      },
+      "context_optional": {
+        "relevant": 6,
+        "irrelevant": 26,
+        "unclear": 1
+      },
+      "context_required": {
+        "relevant": 4,
+        "irrelevant": 1,
+        "unclear": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "year-text-aligned",
+      "kind": "text_aligned",
+      "head": "aastasse",
+      "query": "aastasse ajavahemik",
+      "gloss": "into the year + time interval",
+      "intent": "Find an explanation of the year as a unit of time. The cue is wording from the target lead, deliberately chosen to test what happens when the exact vocabulary is supplied.",
+      "target_page_id": 8252,
+      "target_title": "Aasta",
+      "head_expanded": {
+        "groups": [
+          [
+            "aastasse",
+            "aasta",
+            "aastane"
+          ]
+        ],
+        "matching_documents": 36,
+        "target_rank_best": 22,
+        "target_rank_worst": 23,
+        "top_10": [
+          {
+            "page_id": 68789,
+            "title": "Sademed",
+            "revision_id": 6737576,
+            "score": 3.9060731367841237,
+            "matched_groups": [
+              [
+                "aasta",
+                "aastane"
+              ]
+            ]
+          },
+          {
+            "page_id": 513814,
+            "title": "Special Air Service",
+            "revision_id": 7231588,
+            "score": 2.83088451499895,
+            "matched_groups": [
+              [
+                "aastasse",
+                "aasta"
+              ]
+            ]
+          },
+          {
+            "page_id": 448453,
+            "title": "Aino Sillaots",
+            "revision_id": 6781029,
+            "score": 1.8160656996614117,
+            "matched_groups": [
+              [
+                "aasta"
+              ]
+            ]
+          },
+          {
+            "page_id": 402268,
+            "title": "Jaroslav Holík",
+            "revision_id": 6874555,
+            "score": 1.7382016045657118,
+            "matched_groups": [
+              [
+                "aasta"
+              ]
+            ]
+          },
+          {
+            "page_id": 635722,
+            "title": "Nafissatou Thiam",
+            "revision_id": 7270002,
+            "score": 1.7166386075481959,
+            "matched_groups": [
+              [
+                "aasta"
+              ]
+            ]
+          },
+          {
+            "page_id": 409413,
+            "title": "Novõi Zagoriv",
+            "revision_id": 7222411,
+            "score": 1.6905930619699647,
+            "matched_groups": [
+              [
+                "aasta"
+              ]
+            ]
+          },
+          {
+            "page_id": 628696,
+            "title": "Mohammed Salisu",
+            "revision_id": 6554415,
+            "score": 1.6779643138296674,
+            "matched_groups": [
+              [
+                "aasta"
+              ]
+            ]
+          },
+          {
+            "page_id": 429872,
+            "title": "57 eKr",
+            "revision_id": 5272597,
+            "score": 1.6597424511978431,
+            "matched_groups": [
+              [
+                "aasta"
+              ]
+            ]
+          },
+          {
+            "page_id": 135014,
+            "title": "Köyliö vald",
+            "revision_id": 5482354,
+            "score": 1.5918694893672285,
+            "matched_groups": [
+              [
+                "aasta"
+              ]
+            ]
+          },
+          {
+            "page_id": 476629,
+            "title": "Znamenskoje rajoon (Orjoli oblast)",
+            "revision_id": 5617646,
+            "score": 1.5890392674857006,
+            "matched_groups": [
+              [
+                "aasta"
+              ]
+            ]
+          }
+        ],
+        "judged_top_10": {
+          "relevant": 0,
+          "irrelevant": 10,
+          "unclear": 0
+        }
+      },
+      "context_optional": {
+        "groups": [
+          [
+            "aastasse",
+            "aasta",
+            "aastane"
+          ],
+          [
+            "ajavahemik"
+          ]
+        ],
+        "matching_documents": 36,
+        "target_rank_best": 2,
+        "target_rank_worst": 2,
+        "top_10": [
+          {
+            "page_id": 68789,
+            "title": "Sademed",
+            "revision_id": 6737576,
+            "score": 6.081375343499252,
+            "matched_groups": [
+              [
+                "aasta",
+                "aastane"
+              ],
+              [
+                "ajavahemik"
+              ]
+            ]
+          },
+          {
+            "page_id": 8252,
+            "title": "Aasta",
+            "revision_id": 6478015,
+            "score": 5.887582624385544,
+            "matched_groups": [
+              [
+                "aasta"
+              ],
+              [
+                "ajavahemik"
+              ]
+            ]
+          },
+          {
+            "page_id": 513814,
+            "title": "Special Air Service",
+            "revision_id": 7231588,
+            "score": 2.83088451499895,
+            "matched_groups": [
+              [
+                "aastasse",
+                "aasta"
+              ],
+              []
+            ]
+          },
+          {
+            "page_id": 448453,
+            "title": "Aino Sillaots",
+            "revision_id": 6781029,
+            "score": 1.8160656996614117,
+            "matched_groups": [
+              [
+                "aasta"
+              ],
+              []
+            ]
+          },
+          {
+            "page_id": 402268,
+            "title": "Jaroslav Holík",
+            "revision_id": 6874555,
+            "score": 1.7382016045657118,
+            "matched_groups": [
+              [
+                "aasta"
+              ],
+              []
+            ]
+          },
+          {
+            "page_id": 635722,
+            "title": "Nafissatou Thiam",
+            "revision_id": 7270002,
+            "score": 1.7166386075481959,
+            "matched_groups": [
+              [
+                "aasta"
+              ],
+              []
+            ]
+          },
+          {
+            "page_id": 409413,
+            "title": "Novõi Zagoriv",
+            "revision_id": 7222411,
+            "score": 1.6905930619699647,
+            "matched_groups": [
+              [
+                "aasta"
+              ],
+              []
+            ]
+          },
+          {
+            "page_id": 628696,
+            "title": "Mohammed Salisu",
+            "revision_id": 6554415,
+            "score": 1.6779643138296674,
+            "matched_groups": [
+              [
+                "aasta"
+              ],
+              []
+            ]
+          },
+          {
+            "page_id": 429872,
+            "title": "57 eKr",
+            "revision_id": 5272597,
+            "score": 1.6597424511978431,
+            "matched_groups": [
+              [
+                "aasta"
+              ],
+              []
+            ]
+          },
+          {
+            "page_id": 135014,
+            "title": "Köyliö vald",
+            "revision_id": 5482354,
+            "score": 1.5918694893672285,
+            "matched_groups": [
+              [
+                "aasta"
+              ],
+              []
+            ]
+          }
+        ],
+        "judged_top_10": {
+          "relevant": 1,
+          "irrelevant": 9,
+          "unclear": 0
+        }
+      },
+      "context_required": {
+        "groups": [
+          [
+            "aastasse",
+            "aasta",
+            "aastane"
+          ],
+          [
+            "ajavahemik"
+          ]
+        ],
+        "matching_documents": 2,
+        "target_rank_best": 2,
+        "target_rank_worst": 2,
+        "top_10": [
+          {
+            "page_id": 68789,
+            "title": "Sademed",
+            "revision_id": 6737576,
+            "score": 6.081375343499252,
+            "matched_groups": [
+              [
+                "aasta",
+                "aastane"
+              ],
+              [
+                "ajavahemik"
+              ]
+            ]
+          },
+          {
+            "page_id": 8252,
+            "title": "Aasta",
+            "revision_id": 6478015,
+            "score": 5.887582624385544,
+            "matched_groups": [
+              [
+                "aasta"
+              ],
+              [
+                "ajavahemik"
+              ]
+            ]
+          }
+        ],
+        "judged_top_10": {
+          "relevant": 1,
+          "irrelevant": 1,
+          "unclear": 0
+        }
+      }
+    },
+    {
+      "id": "year-natural",
+      "kind": "topic_cue",
+      "head": "aastasse",
+      "query": "aastasse ajaühik",
+      "gloss": "into the year + unit of time",
+      "intent": "Find an explanation of the year as a unit of time. The user's cue names the concept and need not occur in the target lead.",
+      "target_page_id": 8252,
+      "target_title": "Aasta",
+      "head_expanded": {
+        "groups": [
+          [
+            "aastasse",
+            "aasta",
+            "aastane"
+          ]
+        ],
+        "matching_documents": 36,
+        "target_rank_best": 22,
+        "target_rank_worst": 23,
+        "top_10": [
+          {
+            "page_id": 68789,
+            "title": "Sademed",
+            "revision_id": 6737576,
+            "score": 3.9060731367841237,
+            "matched_groups": [
+              [
+                "aasta",
+                "aastane"
+              ]
+            ]
+          },
+          {
+            "page_id": 513814,
+            "title": "Special Air Service",
+            "revision_id": 7231588,
+            "score": 2.83088451499895,
+            "matched_groups": [
+              [
+                "aastasse",
+                "aasta"
+              ]
+            ]
+          },
+          {
+            "page_id": 448453,
+            "title": "Aino Sillaots",
+            "revision_id": 6781029,
+            "score": 1.8160656996614117,
+            "matched_groups": [
+              [
+                "aasta"
+              ]
+            ]
+          },
+          {
+            "page_id": 402268,
+            "title": "Jaroslav Holík",
+            "revision_id": 6874555,
+            "score": 1.7382016045657118,
+            "matched_groups": [
+              [
+                "aasta"
+              ]
+            ]
+          },
+          {
+            "page_id": 635722,
+            "title": "Nafissatou Thiam",
+            "revision_id": 7270002,
+            "score": 1.7166386075481959,
+            "matched_groups": [
+              [
+                "aasta"
+              ]
+            ]
+          },
+          {
+            "page_id": 409413,
+            "title": "Novõi Zagoriv",
+            "revision_id": 7222411,
+            "score": 1.6905930619699647,
+            "matched_groups": [
+              [
+                "aasta"
+              ]
+            ]
+          },
+          {
+            "page_id": 628696,
+            "title": "Mohammed Salisu",
+            "revision_id": 6554415,
+            "score": 1.6779643138296674,
+            "matched_groups": [
+              [
+                "aasta"
+              ]
+            ]
+          },
+          {
+            "page_id": 429872,
+            "title": "57 eKr",
+            "revision_id": 5272597,
+            "score": 1.6597424511978431,
+            "matched_groups": [
+              [
+                "aasta"
+              ]
+            ]
+          },
+          {
+            "page_id": 135014,
+            "title": "Köyliö vald",
+            "revision_id": 5482354,
+            "score": 1.5918694893672285,
+            "matched_groups": [
+              [
+                "aasta"
+              ]
+            ]
+          },
+          {
+            "page_id": 476629,
+            "title": "Znamenskoje rajoon (Orjoli oblast)",
+            "revision_id": 5617646,
+            "score": 1.5890392674857006,
+            "matched_groups": [
+              [
+                "aasta"
+              ]
+            ]
+          }
+        ],
+        "judged_top_10": {
+          "relevant": 0,
+          "irrelevant": 10,
+          "unclear": 0
+        }
+      },
+      "context_optional": {
+        "groups": [
+          [
+            "aastasse",
+            "aasta",
+            "aastane"
+          ],
+          [
+            "ajaühik"
+          ]
+        ],
+        "matching_documents": 36,
+        "target_rank_best": 22,
+        "target_rank_worst": 23,
+        "top_10": [
+          {
+            "page_id": 68789,
+            "title": "Sademed",
+            "revision_id": 6737576,
+            "score": 3.9060731367841237,
+            "matched_groups": [
+              [
+                "aasta",
+                "aastane"
+              ],
+              []
+            ]
+          },
+          {
+            "page_id": 513814,
+            "title": "Special Air Service",
+            "revision_id": 7231588,
+            "score": 2.83088451499895,
+            "matched_groups": [
+              [
+                "aastasse",
+                "aasta"
+              ],
+              []
+            ]
+          },
+          {
+            "page_id": 448453,
+            "title": "Aino Sillaots",
+            "revision_id": 6781029,
+            "score": 1.8160656996614117,
+            "matched_groups": [
+              [
+                "aasta"
+              ],
+              []
+            ]
+          },
+          {
+            "page_id": 402268,
+            "title": "Jaroslav Holík",
+            "revision_id": 6874555,
+            "score": 1.7382016045657118,
+            "matched_groups": [
+              [
+                "aasta"
+              ],
+              []
+            ]
+          },
+          {
+            "page_id": 635722,
+            "title": "Nafissatou Thiam",
+            "revision_id": 7270002,
+            "score": 1.7166386075481959,
+            "matched_groups": [
+              [
+                "aasta"
+              ],
+              []
+            ]
+          },
+          {
+            "page_id": 409413,
+            "title": "Novõi Zagoriv",
+            "revision_id": 7222411,
+            "score": 1.6905930619699647,
+            "matched_groups": [
+              [
+                "aasta"
+              ],
+              []
+            ]
+          },
+          {
+            "page_id": 628696,
+            "title": "Mohammed Salisu",
+            "revision_id": 6554415,
+            "score": 1.6779643138296674,
+            "matched_groups": [
+              [
+                "aasta"
+              ],
+              []
+            ]
+          },
+          {
+            "page_id": 429872,
+            "title": "57 eKr",
+            "revision_id": 5272597,
+            "score": 1.6597424511978431,
+            "matched_groups": [
+              [
+                "aasta"
+              ],
+              []
+            ]
+          },
+          {
+            "page_id": 135014,
+            "title": "Köyliö vald",
+            "revision_id": 5482354,
+            "score": 1.5918694893672285,
+            "matched_groups": [
+              [
+                "aasta"
+              ],
+              []
+            ]
+          },
+          {
+            "page_id": 476629,
+            "title": "Znamenskoje rajoon (Orjoli oblast)",
+            "revision_id": 5617646,
+            "score": 1.5890392674857006,
+            "matched_groups": [
+              [
+                "aasta"
+              ],
+              []
+            ]
+          }
+        ],
+        "judged_top_10": {
+          "relevant": 0,
+          "irrelevant": 10,
+          "unclear": 0
+        }
+      },
+      "context_required": {
+        "groups": [
+          [
+            "aastasse",
+            "aasta",
+            "aastane"
+          ],
+          [
+            "ajaühik"
+          ]
+        ],
+        "matching_documents": 0,
+        "target_rank_best": null,
+        "target_rank_worst": null,
+        "top_10": [],
+        "judged_top_10": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      }
+    },
+    {
+      "id": "slush",
+      "kind": "topic_cue",
+      "head": "lörtsis",
+      "query": "lörtsis sademed",
+      "gloss": "in slush + precipitation",
+      "intent": "Find information about slush as a kind of precipitation.",
+      "target_page_id": 187402,
+      "target_title": "Lörts",
+      "head_expanded": {
+        "groups": [
+          [
+            "lörtsis",
+            "lörts",
+            "lörtsima"
+          ]
+        ],
+        "matching_documents": 1,
+        "target_rank_best": 1,
+        "target_rank_worst": 1,
+        "top_10": [
+          {
+            "page_id": 187402,
+            "title": "Lörts",
+            "revision_id": 6491350,
+            "score": 6.836579629075595,
+            "matched_groups": [
+              [
+                "lörts"
+              ]
+            ]
+          }
+        ],
+        "judged_top_10": {
+          "relevant": 1,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      },
+      "context_optional": {
+        "groups": [
+          [
+            "lörtsis",
+            "lörts",
+            "lörtsima"
+          ],
+          [
+            "sademed",
+            "sade"
+          ]
+        ],
+        "matching_documents": 2,
+        "target_rank_best": 1,
+        "target_rank_worst": 1,
+        "top_10": [
+          {
+            "page_id": 187402,
+            "title": "Lörts",
+            "revision_id": 6491350,
+            "score": 6.836579629075595,
+            "matched_groups": [
+              [
+                "lörts"
+              ],
+              []
+            ]
+          },
+          {
+            "page_id": 68789,
+            "title": "Sademed",
+            "revision_id": 6737576,
+            "score": 6.646494718179972,
+            "matched_groups": [
+              [],
+              [
+                "sademed"
+              ]
+            ]
+          }
+        ],
+        "judged_top_10": {
+          "relevant": 1,
+          "irrelevant": 1,
+          "unclear": 0
+        }
+      },
+      "context_required": {
+        "groups": [
+          [
+            "lörtsis",
+            "lörts",
+            "lörtsima"
+          ],
+          [
+            "sademed",
+            "sade"
+          ]
+        ],
+        "matching_documents": 0,
+        "target_rank_best": null,
+        "target_rank_worst": null,
+        "top_10": [],
+        "judged_top_10": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      }
+    },
+    {
+      "id": "snow",
+      "kind": "topic_cue",
+      "head": "lumme",
+      "query": "lumme lumesadu",
+      "gloss": "into the snow + snowfall",
+      "intent": "Find an explanation of snow and snowfall.",
+      "target_page_id": 68796,
+      "target_title": "Lumi",
+      "head_expanded": {
+        "groups": [
+          [
+            "lumme",
+            "lumi",
+            "lumm"
+          ]
+        ],
+        "matching_documents": 3,
+        "target_rank_best": 1,
+        "target_rank_worst": 1,
+        "top_10": [
+          {
+            "page_id": 68796,
+            "title": "Lumi",
+            "revision_id": 6866855,
+            "score": 5.781970882558013,
+            "matched_groups": [
+              [
+                "lumi"
+              ]
+            ]
+          },
+          {
+            "page_id": 187402,
+            "title": "Lörts",
+            "revision_id": 6491350,
+            "score": 3.590044655567581,
+            "matched_groups": [
+              [
+                "lumi"
+              ]
+            ]
+          },
+          {
+            "page_id": 68789,
+            "title": "Sademed",
+            "revision_id": 6737576,
+            "score": 1.9768872658299674,
+            "matched_groups": [
+              [
+                "lumi"
+              ]
+            ]
+          }
+        ],
+        "judged_top_10": {
+          "relevant": 1,
+          "irrelevant": 1,
+          "unclear": 1
+        }
+      },
+      "context_optional": {
+        "groups": [
+          [
+            "lumme",
+            "lumi",
+            "lumm"
+          ],
+          [
+            "lumesadu"
+          ]
+        ],
+        "matching_documents": 3,
+        "target_rank_best": 1,
+        "target_rank_worst": 1,
+        "top_10": [
+          {
+            "page_id": 68796,
+            "title": "Lumi",
+            "revision_id": 6866855,
+            "score": 5.781970882558013,
+            "matched_groups": [
+              [
+                "lumi"
+              ],
+              []
+            ]
+          },
+          {
+            "page_id": 68789,
+            "title": "Sademed",
+            "revision_id": 6737576,
+            "score": 4.4534191875431155,
+            "matched_groups": [
+              [
+                "lumi"
+              ],
+              [
+                "lumesadu"
+              ]
+            ]
+          },
+          {
+            "page_id": 187402,
+            "title": "Lörts",
+            "revision_id": 6491350,
+            "score": 3.590044655567581,
+            "matched_groups": [
+              [
+                "lumi"
+              ],
+              []
+            ]
+          }
+        ],
+        "judged_top_10": {
+          "relevant": 1,
+          "irrelevant": 1,
+          "unclear": 1
+        }
+      },
+      "context_required": {
+        "groups": [
+          [
+            "lumme",
+            "lumi",
+            "lumm"
+          ],
+          [
+            "lumesadu"
+          ]
+        ],
+        "matching_documents": 1,
+        "target_rank_best": null,
+        "target_rank_worst": null,
+        "top_10": [
+          {
+            "page_id": 68789,
+            "title": "Sademed",
+            "revision_id": 6737576,
+            "score": 4.4534191875431155,
+            "matched_groups": [
+              [
+                "lumi"
+              ],
+              [
+                "lumesadu"
+              ]
+            ]
+          }
+        ],
+        "judged_top_10": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 1
+        }
+      }
+    },
+    {
+      "id": "farm",
+      "kind": "topic_cue",
+      "head": "talus",
+      "query": "talus põllumajandus",
+      "gloss": "at the farm + agriculture",
+      "intent": "Find an explanation of a farm as an agricultural property.",
+      "target_page_id": 128925,
+      "target_title": "Talu",
+      "head_expanded": {
+        "groups": [
+          [
+            "talus",
+            "talu",
+            "taluma"
+          ]
+        ],
+        "matching_documents": 2,
+        "target_rank_best": 1,
+        "target_rank_worst": 1,
+        "top_10": [
+          {
+            "page_id": 128925,
+            "title": "Talu",
+            "revision_id": 7027596,
+            "score": 6.055482575883033,
+            "matched_groups": [
+              [
+                "talu"
+              ]
+            ]
+          },
+          {
+            "page_id": 466625,
+            "title": "Lehtmäe tänav",
+            "revision_id": 5296507,
+            "score": 5.151390855248492,
+            "matched_groups": [
+              [
+                "talu"
+              ]
+            ]
+          }
+        ],
+        "judged_top_10": {
+          "relevant": 1,
+          "irrelevant": 1,
+          "unclear": 0
+        }
+      },
+      "context_optional": {
+        "groups": [
+          [
+            "talus",
+            "talu",
+            "taluma"
+          ],
+          [
+            "põllumajandus"
+          ]
+        ],
+        "matching_documents": 5,
+        "target_rank_best": 1,
+        "target_rank_worst": 1,
+        "top_10": [
+          {
+            "page_id": 128925,
+            "title": "Talu",
+            "revision_id": 7027596,
+            "score": 8.581381131856528,
+            "matched_groups": [
+              [
+                "talu"
+              ],
+              [
+                "põllumajandus"
+              ]
+            ]
+          },
+          {
+            "page_id": 466625,
+            "title": "Lehtmäe tänav",
+            "revision_id": 5296507,
+            "score": 5.151390855248492,
+            "matched_groups": [
+              [
+                "talu"
+              ],
+              []
+            ]
+          },
+          {
+            "page_id": 30667,
+            "title": "Küla",
+            "revision_id": 6893538,
+            "score": 3.68616597404536,
+            "matched_groups": [
+              [],
+              [
+                "põllumajandus"
+              ]
+            ]
+          },
+          {
+            "page_id": 16269,
+            "title": "Linn",
+            "revision_id": 7236507,
+            "score": 2.3488740036161744,
+            "matched_groups": [
+              [],
+              [
+                "põllumajandus"
+              ]
+            ]
+          },
+          {
+            "page_id": 68789,
+            "title": "Sademed",
+            "revision_id": 6737576,
+            "score": 1.8286891918026016,
+            "matched_groups": [
+              [],
+              [
+                "põllumajandus"
+              ]
+            ]
+          }
+        ],
+        "judged_top_10": {
+          "relevant": 1,
+          "irrelevant": 4,
+          "unclear": 0
+        }
+      },
+      "context_required": {
+        "groups": [
+          [
+            "talus",
+            "talu",
+            "taluma"
+          ],
+          [
+            "põllumajandus"
+          ]
+        ],
+        "matching_documents": 1,
+        "target_rank_best": 1,
+        "target_rank_worst": 1,
+        "top_10": [
+          {
+            "page_id": 128925,
+            "title": "Talu",
+            "revision_id": 7027596,
+            "score": 8.581381131856528,
+            "matched_groups": [
+              [
+                "talu"
+              ],
+              [
+                "põllumajandus"
+              ]
+            ]
+          }
+        ],
+        "judged_top_10": {
+          "relevant": 1,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      }
+    },
+    {
+      "id": "name-shannon",
+      "kind": "exact_name",
+      "query": "Claude Shannon",
+      "gloss": "Claude Shannon",
+      "intent": "Find the biography for the exact person name.",
+      "target_page_id": 428138,
+      "target_title": "Claude Shannon",
+      "context_optional": {
+        "groups": [
+          [
+            "claude"
+          ],
+          [
+            "shannon"
+          ]
+        ],
+        "matching_documents": 1,
+        "target_rank_best": 1,
+        "target_rank_worst": 1,
+        "top_10": [
+          {
+            "page_id": 428138,
+            "title": "Claude Shannon",
+            "revision_id": 7203001,
+            "score": 10.682372013302377,
+            "matched_groups": [
+              [
+                "claude"
+              ],
+              [
+                "shannon"
+              ]
+            ]
+          }
+        ],
+        "judged_top_10": {
+          "relevant": 1,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      },
+      "context_required": {
+        "groups": [
+          [
+            "claude"
+          ],
+          [
+            "shannon"
+          ]
+        ],
+        "matching_documents": 1,
+        "target_rank_best": 1,
+        "target_rank_worst": 1,
+        "top_10": [
+          {
+            "page_id": 428138,
+            "title": "Claude Shannon",
+            "revision_id": 7203001,
+            "score": 10.682372013302377,
+            "matched_groups": [
+              [
+                "claude"
+              ],
+              [
+                "shannon"
+              ]
+            ]
+          }
+        ],
+        "judged_top_10": {
+          "relevant": 1,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      }
+    },
+    {
+      "id": "name-holik",
+      "kind": "exact_name",
+      "query": "Jaroslav Holík",
+      "gloss": "Jaroslav Holík",
+      "intent": "Find the biography for the exact person name, including the typed diacritic.",
+      "target_page_id": 402268,
+      "target_title": "Jaroslav Holík",
+      "context_optional": {
+        "groups": [
+          [
+            "jaroslav"
+          ],
+          [
+            "holík"
+          ]
+        ],
+        "matching_documents": 1,
+        "target_rank_best": 1,
+        "target_rank_worst": 1,
+        "top_10": [
+          {
+            "page_id": 402268,
+            "title": "Jaroslav Holík",
+            "revision_id": 6874555,
+            "score": 10.114981508479662,
+            "matched_groups": [
+              [
+                "jaroslav"
+              ],
+              [
+                "holík"
+              ]
+            ]
+          }
+        ],
+        "judged_top_10": {
+          "relevant": 1,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      },
+      "context_required": {
+        "groups": [
+          [
+            "jaroslav"
+          ],
+          [
+            "holík"
+          ]
+        ],
+        "matching_documents": 1,
+        "target_rank_best": 1,
+        "target_rank_worst": 1,
+        "top_10": [
+          {
+            "page_id": 402268,
+            "title": "Jaroslav Holík",
+            "revision_id": 6874555,
+            "score": 10.114981508479662,
+            "matched_groups": [
+              [
+                "jaroslav"
+              ],
+              [
+                "holík"
+              ]
+            ]
+          }
+        ],
+        "judged_top_10": {
+          "relevant": 1,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      }
+    },
+    {
+      "id": "unsupported-spoil",
+      "kind": "coverage_probe",
+      "head": "lörtsis",
+      "query": "lörtsis maine",
+      "gloss": "tarnished [a] reputation",
+      "intent": "Find advice or an explanation about damaging a reputation. The lörtsima reading is intended, rather than wet snow.",
+      "target_page_id": null,
+      "target_title": null,
+      "head_expanded": {
+        "groups": [
+          [
+            "lörtsis",
+            "lörts",
+            "lörtsima"
+          ]
+        ],
+        "matching_documents": 1,
+        "target_rank_best": null,
+        "target_rank_worst": null,
+        "top_10": [
+          {
+            "page_id": 187402,
+            "title": "Lörts",
+            "revision_id": 6491350,
+            "score": 6.836579629075595,
+            "matched_groups": [
+              [
+                "lörts"
+              ]
+            ]
+          }
+        ],
+        "judged_top_10": {
+          "relevant": 0,
+          "irrelevant": 1,
+          "unclear": 0
+        }
+      },
+      "context_optional": {
+        "groups": [
+          [
+            "lörtsis",
+            "lörts",
+            "lörtsima"
+          ],
+          [
+            "maine"
+          ]
+        ],
+        "matching_documents": 1,
+        "target_rank_best": null,
+        "target_rank_worst": null,
+        "top_10": [
+          {
+            "page_id": 187402,
+            "title": "Lörts",
+            "revision_id": 6491350,
+            "score": 6.836579629075595,
+            "matched_groups": [
+              [
+                "lörts"
+              ],
+              []
+            ]
+          }
+        ],
+        "judged_top_10": {
+          "relevant": 0,
+          "irrelevant": 1,
+          "unclear": 0
+        }
+      },
+      "context_required": {
+        "groups": [
+          [
+            "lörtsis",
+            "lörts",
+            "lörtsima"
+          ],
+          [
+            "maine"
+          ]
+        ],
+        "matching_documents": 0,
+        "target_rank_best": null,
+        "target_rank_worst": null,
+        "top_10": [],
+        "judged_top_10": {
+          "relevant": 0,
+          "irrelevant": 0,
+          "unclear": 0
+        }
+      }
+    }
+  ]
+}
