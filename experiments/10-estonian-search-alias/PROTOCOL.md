@@ -2,7 +2,7 @@
 
 ## Question
 
-Can an exact-token alias from *vebinar* to *veebiseminar* recover intended pages while preserving useful results in an Estonian training portal? Compare the current exact-word search and one candidate rule on the same documents, queries, tokenizer, and BM25 settings.
+Can a one-way query-time alias from *vebinar* to *veebiseminar* recover intended pages while preserving useful results in a mock Estonian training portal? Compare baseline surface-form BM25 and the candidate alias on the same documents, queries, tokenizer, and scoring settings.
 
 ## Freeze two evaluations
 
@@ -13,7 +13,7 @@ The labels describe the stated task and audience. The same author wrote the mock
 
 ## Candidate rule
 
-Index the mock page title and body together. Use the same exact-token BM25 and NFC normalization with case folding as in 09. Trigger the candidate rule only for the complete token `vebinar` when `veebiseminar` is absent from the query. Keep the literal spelling eligible. Use the larger of the two per-document term scores for the spelling pair to give one contribution for that query slot. Sum the remaining term scores as usual. Order equal scores by ascending page ID.
+Index the mock page title and body together. Use the same surface-form BM25 and NFC normalization with case folding as in 09. Trigger the alias only on the complete normalized query token `vebinar` when `veebiseminar` is absent from the query. Keep the literal spelling eligible. Use the larger of the two per-document term scores for the spelling pair to give one contribution for that query slot. Sum the remaining term scores as usual. Order equal scores by ascending page ID.
 
 ## Check the candidate
 

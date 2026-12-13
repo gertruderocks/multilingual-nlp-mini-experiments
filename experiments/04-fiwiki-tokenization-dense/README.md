@@ -4,21 +4,21 @@
 
 A Finnish help search has to connect forms such as *ruuassa* (“in the food”) and *ruoka* (“food”). I tested whether multilingual E5-small could find intended Finnish Wikipedia articles when the search word changed form. I then checked whether adding a stronger keyword baseline changed which systems I’d take into a release evaluation.
 
-In the main run, multilingual E5-small put the designated article in the first ten for **19 of 20** inflected searches, compared with **12 of 20** for dictionary-form BM25. In a comparison after the run, query-expanded BM25 found **all 20** in the first ten. E5 kept the higher mean reciprocal rank at ten (0.842 versus 0.810). Those results give me two candidates to evaluate on representative queries. [Main run](results.json#L2995-L3026) · [Post-run comparison](#context-from-experiment-2)
+In the main run, the dense search setup using multilingual E5-small put the designated article in the first ten for **19 of 20** inflected queries, compared with **12 of 20** for lemmatized BM25. In a post-run comparison, expanded BM25 found **all 20** in the first ten. Dense retrieval had the higher mean reciprocal rank at ten (0.842 versus 0.810). Those results give me two search configurations to evaluate on representative queries. [Main run](results.json#L2995-L3026) · [Post-run comparison](#context-from-experiment-2)
 
 ## Why compare E5 with BM25?
 
 I held the article collection and test searches fixed and compared three search setups. Each setup used its own method for representing the queries and documents and scoring the results.
 
-- **Exact-word BM25** ranks articles by matches to the typed word after normalizing case.
-- **Dictionary-form BM25** uses the same keyword ranking method and substitutes a dictionary form when the analyzer and filter supply a single choice.
-- **Multilingual E5-small** encodes queries and passages as **embeddings**, vectors that represent the text. Dense retrieval scores the similarity between those vectors. A passage can score well even when it uses a different word form.
+- **Surface-form BM25** matches exact tokens after Unicode normalization and case folding. A surface form is the form as written, such as *ruuassa*.
+- **Lemmatized BM25** uses the same lexical ranking method. It substitutes a **lemma** (the dictionary headword, here *ruoka*) when the analysis and filter yield one eligible choice. The rule applies at indexing and query time and falls back to the surface form when no single eligible lemma is available.
+- **Dense retrieval with multilingual E5-small** encodes queries and passages as **embeddings**, vectors that represent the text. The ranker scores their cosine similarity, so a passage can rank even when it uses a different word form.
 
 I chose E5-small because its published retrieval results include Finnish and I could run it locally on a CPU. I kept the two saved BM25 runs as baselines and recorded the designated page’s rank for each query. [Comparison code](compare.py) · [E5 model card and Finnish benchmark results](https://huggingface.co/intfloat/multilingual-e5-small/blob/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md)
 
 ## What I compared
 
-I reused the **576 article bodies, 20 designated pages, and 60 searches** from experiment 01. For each page, the fixed set contains an exact title, an inflected form, and a made-up word created by editing the title. The main comparison uses the 20 inflected searches. Those forms were chosen to be absent as exact words in their designated articles. [Original experiment](../01-fiwiki-retrieval/README.md) · [Fixed queries](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json) · [Saved BM25 results](../01-fiwiki-retrieval/retrieval/fiwiki-20261201-retrieval-results.json)
+I reused the **576 article bodies, 20 designated pages, and 60 queries** from experiment 01. For each page, the fixed set contains an exact title, an attested inflected form, and an edit-matched **nonword** constructed from the title. The main comparison uses the 20 inflected queries, whose surface forms were absent from their designated articles by design. [Original experiment](../01-fiwiki-retrieval/README.md) · [Fixed queries](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json) · [Saved BM25 results](../01-fiwiki-retrieval/retrieval/fiwiki-20261201-retrieval-results.json)
 
 For E5, I cut the same article prose into 1,125 overlapping passages and gave each article the score of its best passage. The 190 articles split into multiple passages had more chances to match. The comparison covers each search setup’s full ranking method, including how it represents and scores the text. [Comparison protocol](PROTOCOL.md)
 
@@ -26,29 +26,29 @@ For E5, I cut the same article prose into 1,125 overlapping passages and gave ea
 
 Each count is the number of searches in which the designated article reached the first ten results.
 
-| Search group | Exact-word BM25 | Dictionary-form BM25 | Dense E5 |
+| Query group | Surface-form BM25 | Lemmatized BM25 | Dense retrieval (E5-small) |
 | --- | ---: | ---: | ---: |
 | Exact titles | 20/20 | 20/20 | 20/20 |
 | Inflected words | 0/20 | 12/20 | 19/20 |
-| Made-up words | 0/20 | 0/20 | 16/20 |
+| Edit-matched nonwords | 0/20 | 0/20 | 16/20 |
 
-For the inflected searches, the primary metric, **MRR@10**, was **0.842** for E5, **0.567** for dictionary-form BM25, and **0.000** for exact-word BM25. This metric averages the credit for each search. A first-place target gets 1, a third-place target gets 1/3, and a target outside the first ten gets 0.
+For the inflected queries, **mean reciprocal rank at ten (MRR@10)** was **0.842** for the dense setup, **0.567** for lemmatized BM25, and **0.000** for surface-form BM25. This metric averages the credit for each query. A first-place target gets 1, a third-place target gets 1/3, and a target outside the first ten gets 0.
 
-E5 brought seven of the eight targets missed by dictionary-form BM25 into the first ten. It also moved three previously first-ranked pages down. [Per-query ranks](results.json)
+The dense setup brought seven of the eight targets missed by lemmatized BM25 into the first ten. It also moved three previously first-ranked pages down. [Per-query ranks](results.json)
 
 <a name="context-from-experiment-2"></a>
 
 ### Context from experiment 02
 
-After the run, I matched the query, assigned page, and article revision for the same 20 inflected searches in experiment 02. That saved keyword run searched the typed word alongside eligible dictionary forms. I compared each pair’s contribution to MRR@10. E5 earned more credit for five queries, the same for ten, and less for five. [Saved expanded BM25 results](../02-fiwiki-query-expansion/results.json) · [How expanded BM25 worked](../02-fiwiki-query-expansion/README.md#how-the-comparison-worked)
+After the run, I matched the query, assigned page, and article revision for the same 20 inflected searches in experiment 02. That saved run used **lexical query expansion**, adding eligible candidate lemmas to the typed form. I compared each pair’s contribution to MRR@10. Dense retrieval earned more credit for five queries, the same for ten, and less for five. [Saved expanded BM25 results](../02-fiwiki-query-expansion/results.json) · [How expanded BM25 worked](../02-fiwiki-query-expansion/README.md#how-the-comparison-worked)
 
-| Inflected-search measure | Dense E5 | Expanded BM25 |
+| Inflected-search measure | Dense retrieval | Expanded BM25 |
 | --- | ---: | ---: |
 | Assigned page first | 15/20 | 14/20 |
 | Assigned page in the first ten | 19/20 | 20/20 |
 | MRR@10 | 0.842 | 0.810 |
 
-| Finnish query | Assigned page | Dictionary-form BM25 rank | Expanded BM25 rank | E5 rank | English meaning |
+| Finnish query | Assigned page | Lemmatized BM25 rank | Expanded BM25 rank | E5 rank | English meaning |
 | --- | --- | ---: | ---: | ---: | --- |
 | *Tulevaisuudessa* | *Tulevaisuus* | Unranked | 2 | 1 | in the future |
 | *Liikkeessä* | *Liike* | Unranked | 5 | 25 | in motion |
@@ -58,16 +58,16 @@ For *Unionissa*, expanded BM25 put a chemistry article first. The first-pass rev
 
 ### What the ranks measure
 
-Each search had a page assigned in advance. For *Teossa*, the assigned *Teko* page describes a word processor. The word in the source sentence is a form of the Finnish noun meaning “deed.” E5 ranked the software page second. Across the other 19 inflected searches, E5 placed 18 designated pages in the first ten, and dictionary-form BM25 placed 12. The *Teossa* case shows why the target rank and the relevance of that page need separate checks. [Original target note](../01-fiwiki-retrieval/QUERY-RESULTS.md#L22-L28)
+Each search had a page assigned in advance. For *Teossa*, the assigned *Teko* page describes a word processor. The word in the source sentence is a form of the Finnish noun meaning “deed.” E5 ranked the software page second. Across the other 19 inflected searches, E5 placed 18 designated pages in the first ten, and lemmatized BM25 placed 12. The *Teossa* case shows why the target rank and the relevance of that page need separate checks. [Original target note](../01-fiwiki-retrieval/QUERY-RESULTS.md#L22-L28)
 
-E5 scored every article for every query. It put *Tulevaisuus* first for *Tulevaisuudessa* and for the made-up *Tulevaisuutäkse*. Made-up strings in this test were edits of article titles and can share spelling clues with those titles. This behavior gives me a case to check when testing whether search should return a result for unsupported input. [Saved ranks for the real query and its made-up control](results.json#L4542-L4644)
+The dense ranker scored every article for every query. It put *Tulevaisuus* first for *Tulevaisuudessa* and for the nonword *Tulevaisuutäkse*. Nonwords in this fixture were edits of article titles and can share spelling clues with those titles. This behavior gives me a case to check when testing whether search should return a result for unsupported input. [Ranks for the inflected query and its control](results.json#L4542-L4644)
 
 E5’s training data included Wikipedia title–passage pairs. The measured ranks apply to this checkpoint and fixed article collection, with possible overlap with training material. [Training details](https://huggingface.co/intfloat/multilingual-e5-small/blob/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md)
 
 <details>
 <summary>Ranks for all 20 inflected searches</summary>
 
-| Inflected search | Intended article | Dictionary-form BM25 | Dense E5 |
+| Inflected search | Intended article | Lemmatized BM25 | Dense retrieval |
 | --- | --- | ---: | ---: |
 | *Hulluudessa* | *Hulluus* | 1 | 1 |
 | *Liikkeessä* | *Liike* | Unranked | 25 |
@@ -96,16 +96,16 @@ E5’s training data included Wikipedia title–passage pairs. The measured rank
 
 ## Inspecting the token splits
 
-A tokenizer breaks text into pieces and assigns each piece an ID for the model. I gave the E5 and FinBERT tokenizers the 20 exact titles and their inflected forms as isolated words. FinBERT is a Finnish language model. I used its tokenizer for this inspection, and only E5 ranked articles in the dense retrieval run. [Tokenization protocol](PROTOCOL.md#tokenization)
+**Subword tokenization** maps text to model vocabulary units and their IDs. A token can cover a whole word or part of one. I gave the E5-small and FinBERT tokenizers the 20 titles and their inflected forms as isolated words. FinBERT supplied the tokenizer comparison. E5-small supplied the embeddings used for retrieval. [Tokenization protocol](PROTOCOL.md#tokenization)
 
 | Finnish word | E5 token labels | FinBERT token labels | English meaning |
 | --- | --- | --- | --- |
 | *Ruoka* | `▁Ruoka` | `Ruoka` | food |
 | *Ruuassa* | `▁Ruu` + `assa` | `Ruu` + `##assa` | in the food |
 
-Both tokenizers split *Ruuassa* into *Ruu* and *assa*. E5’s `▁` marks a preceding space or the start of the input. FinBERT’s `##` marks a continuation within the word. Both grouped the grammatical ending *-ssa* with the preceding *a*. [Saved token labels](results.json#L4332-L4406) · [Tokenizer documentation](https://huggingface.co/docs/transformers/tokenizer_summary)
+Both tokenizers split *Ruuassa* into *Ruu* and *assa*. E5’s `▁` represents whitespace, including the marker added at the start of the input. FinBERT’s `##` marks a continuation within the word. The Finnish inessive suffix is *-ssa*. In both tokenizations, *assa* includes the suffix and the preceding vowel. [Saved token labels](results.json#L4332-L4406) · [Tokenizer documentation](https://huggingface.co/docs/transformers/tokenizer_summary)
 
-On isolated words, the inflected form took more token positions in **12 of 20** pairs with E5 and **15 of 20** with FinBERT. The E5 retrieval run used its required `query: ` prefix. For *Ruuassa*, E5 put the intended *Ruoka* article third and dictionary-form BM25 put it first. The pieces show how the model receives the word. The rank comparison covers differences in representation, windowing, and scoring across the search setups. [Saved *Ruuassa* results](results.json#L4340-L4406)
+On isolated words, the inflected form took more tokens in **12 of 20** pairs with the E5 tokenizer and **15 of 20** with the FinBERT tokenizer. The E5 retrieval run used its required `query: ` prefix. For *Ruuassa*, the dense ranker put the intended *Ruoka* article third and lemmatized BM25 put it first. The subword splits describe the model input. The ranks reflect the full search configurations, including document representation, windowing, and scoring. [Saved *Ruuassa* results](results.json#L4340-L4406)
 
 <a name="what-id-test-before-choosing-a-search-setup"></a>
 
@@ -135,6 +135,6 @@ cmp "$study/results.json" "$run_dir/results.json"
 
 ## Next experiment
 
-Mini-experiment 05 compares exact-word and dictionary-form search using Estonian Wikipedia articles and word forms from the Estonian Dependency Treebank. [Experiment 05](../05-etwiki-retrieval/README.md) · [All Estonian studies](../../README.md#estonian-studies)
+Mini-experiment 05 compares surface-form and lemmatized search using Estonian Wikipedia articles and word forms from the Estonian Dependency Treebank. [Experiment 05](../05-etwiki-retrieval/README.md) · [All Estonian studies](../../README.md#estonian-studies)
 
 Experiment 08 reuses both tokenizers to compare token counts and splits in Finnish and Estonian. [Comparative tokenization study](../08-fi-et-tokenization/README.md)

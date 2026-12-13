@@ -2,24 +2,24 @@
 
 # Mini-experiment 08 · What token counts miss in Finnish and Estonian
 
-I tested a diagnostic question for search teams comparing tokenizers. **Can two tokenizers give the same word the same number of pieces and still split it differently?** This happened on two Estonian words in a sample of 32 Finnish and Estonian noun pairs. In both cases, E5 put the start of the grammatical ending at a token boundary. FinBERT kept it inside a token. [Saved results](results.json#L82-L96)
+I tested a diagnostic question for search teams comparing tokenizers. **Can two subword tokenizers emit the same number of tokens for an inflected word form and still split it differently?** This happened on two Estonian examples in a sample of 32 Finnish and Estonian noun pairs. In both cases, the E5 tokenizer put the start of the case suffix at a token boundary. The FinBERT tokenizer kept it inside a token. [Saved results](results.json#L82-L96)
 
 ## One word, two splits
 
-A tokenizer breaks text into pieces a model can process. For Estonian *juunis* (“in June”), the final *-s* expresses “in.” E5 put a break before the *s*. FinBERT grouped the *s* with the preceding letters. The table shows the spans of the original word that each token covers. [Saved *juunis* tokens and character positions](results.json#L2029-L2120)
+Subword tokenization can split a word into smaller units from the tokenizer’s vocabulary. For Estonian *juunis* (“in June”), the final *-s* is the inessive case suffix and expresses “in.” The tokenizer outputs below show where that suffix starts. In these token labels, `▁` marks a word start and `##` marks a continuation. The character spans index the normalized input. [Saved *juunis* tokens and character positions](results.json#L2029-L2120) · [Hugging Face tokenization algorithms](https://github.com/huggingface/transformers/blob/main/docs/source/en/tokenizer_summary.md)
 
-| Tokenizer | Pieces of *juunis* | Start of *-s* |
-| --- | --- | --- |
-| Multilingual E5-small | `juuni` + `s` | At a token boundary |
-| Cased FinBERT | `juu` + `nis` | Inside the second token |
+| Tokenizer | Token labels for *juunis* | Character spans [start, end) | Start of *-s* |
+| --- | --- | --- | --- |
+| Multilingual E5-small | `▁juuni` + `s` | [0, 5), [5, 6) | At a token boundary |
+| Cased FinBERT | `juu` + `##nis` | [0, 3), [3, 6) | Inside the second token |
 
 ## How I ran the check
 
-I froze 20 Finnish and 12 Estonian pairs from earlier search experiments. Each pair contains a dictionary form and an attested singular **inessive**, a grammatical form that expresses “in” in this test. I lowercased both languages, applied Unicode NFC normalization, and supplied each word in isolation. [Finnish pairs](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json) · [Estonian pairs](../05-etwiki-retrieval/fixture.json)
+I froze 20 Finnish and 12 Estonian pairs from earlier search experiments. Each pair contains a **lemma**, or dictionary headword, and a singular inessive form attested in a treebank. I lowercased the word forms, applied Unicode NFC normalization, and supplied each form in isolation. [Finnish pairs](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json) · [Estonian pairs](../05-etwiki-retrieval/fixture.json)
 
-I reused the pinned E5 and FinBERT tokenizers from 04. E5 is a multilingual model, and FinBERT was trained on Finnish text. I included FinBERT as a Finnish-trained comparison point to exercise the same diagnostic on both samples. The position of the ending describes the split. Its effect on search would need to be measured against a task outcome such as relevance. [E5 model card](https://huggingface.co/intfloat/multilingual-e5-small) · [FinBERT training and vocabulary](https://turkunlp.org/FinBERT/) · [Tokenizer revisions](../04-fiwiki-tokenization-dense/PROTOCOL.md#tokenization)
+I ran the tokenizer components pinned in 04. Multilingual E5-small is an embedding model. FinBERT was trained on Finnish text and serves as the Finnish-trained comparison point for both samples. The diagnostic measures alignment between a token boundary and the written case suffix. A retrieval evaluation would separately measure whether a candidate search system returns relevant results. [E5 model card](https://huggingface.co/intfloat/multilingual-e5-small) · [FinBERT training and vocabulary](https://turkunlp.org/FinBERT/) · [Tokenizer revisions](../04-fiwiki-tokenization-dense/PROTOCOL.md#tokenization)
 
-I saved each token’s label and character span and compared the number of pieces per word. For the inflected form, I checked whether the first character of the grammatical ending falls at a token boundary or inside a token. The comparison uses the same 32 pairs for both tokenizers. [Frozen inputs](fixture.json) · [Measurement protocol](PROTOCOL.md) · [Comparison code](compare.py)
+I saved each token’s label and character offsets and compared the token count for each word form. For the inflected form, I checked whether the first character of the written case suffix falls at a token boundary or inside a token. Both tokenizers received the same 32 pairs. [Frozen inputs](fixture.json) · [Measurement protocol](PROTOCOL.md) · [Comparison code](compare.py)
 
 ## What I found
 
@@ -30,13 +30,13 @@ I compared ending positions only when both tokenizers gave usable character span
 | Finnish | 20 | 17 | 2 | 0 |
 | Estonian | 12 | 11 | 5 | 2 |
 
-The two Estonian words were *juunis* and *rannas*. Four E5 outputs had overlapping spans. In those cases E5 emitted a separate opening marker whose span overlapped the next token. I kept the token count and left the ending position unclassified. [Saved *rannas* comparison](results.json#L2821-L2910) · [Example of overlapping spans](results.json#L2381-L2470)
+The two Estonian word forms were *juunis* and *rannas*. Four outputs from the E5 tokenizer had overlapping character spans. In those cases it emitted the separate `▁` marker with a span that overlapped the next token. I kept the token count and left the suffix alignment unclassified. [Saved *rannas* comparison](results.json#L2821-L2910) · [Example of overlapping spans](results.json#L2381-L2470)
 
-Within each dictionary-form and inessive pair, I also counted how often the inessive needed more tokens. E5 used more in 13 of 20 Finnish pairs and 7 of 12 Estonian pairs. FinBERT used more in 4 of 20 Finnish pairs and 3 of 12 Estonian pairs. [Counts by tokenizer and language](results.json#L31-L81)
+Within each lemma and inessive pair, I also counted how often the inessive used more tokens. The E5 tokenizer used more in 13 of 20 Finnish pairs and 7 of 12 Estonian pairs. The FinBERT tokenizer used more in 4 of 20 Finnish pairs and 3 of 12 Estonian pairs. [Counts by tokenizer and language](results.json#L31-L81)
 
 ## How I’d use the check in a release review
 
-I’d keep a small set of word pairs and their expected outputs for the tokenizer in use. When comparing the current model and tokenizer with a candidate model and its tokenizer, I’d record counts, pieces, and spans for both. If a search result changes, those records let a teammate check whether the word was split differently before investigating the rest of the search pipeline.
+I’d keep a small set of word-form pairs and their expected tokenizer outputs as a regression fixture. When comparing the current model and tokenizer with a candidate model and its tokenizer, I’d record token counts, labels, and offsets. If a search result changes, those records let a teammate check whether segmentation changed before investigating the rest of the search pipeline.
 
 The 32 isolated word pairs came from earlier Wikipedia-title retrieval tests. They provide fixed cases for a component check.
 

@@ -4,7 +4,7 @@
 
 ## Question
 
-Does replacing one word in an Estonian query change the rank of the intended page in exact-word search? Keep the topic, remaining words, corpus, and ranker fixed within each comparison.
+Does replacing one word in an Estonian query change the target’s rank under surface-form BM25? Keep the topic, remaining words, corpus, and ranker fixed within each comparison.
 
 ## Select and freeze the cases
 
@@ -18,6 +18,6 @@ Rebuild the 99 leads from Experiment 05 using the December 1, 2026 Estonian Wiki
 
 ## Run the comparison
 
-Normalize text to NFC and case-fold the tokens. Sum the existing exact-word BM25 scores for distinct query tokens with `k1=1.2` and `b=0.75`. A lead can rank based on a partial match. Use the last tied position as the target rank. An unranked target has no matching query term and receives zero reciprocal rank. Save how many leads each term matches and how often it occurs in the target.
+Normalize text to NFC and case-fold the tokens. Sum the surface-form BM25 scores for distinct query terms with `k1=1.2` and `b=0.75`. A lead can rank based on a partial match. Use the last tied position as the target rank. An unranked target has no matching query term and receives zero reciprocal rank. Save how many leads each term matches and how often it occurs in the target.
 
 Report each target rank and whether the changed query puts that page in the top ten. For the extension, compare each alternative with its own reference. Count rank changes within each group and describe cases with unranked variants separately. The extension groups have different topics, and the collections for the two phases differ. Treat the results as fixed regression cases for search vocabulary. Product relevance and language-wide rates require representative searches and relevance judgments. [Saved output](results.json)

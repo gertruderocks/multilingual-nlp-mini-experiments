@@ -12,8 +12,8 @@ This follow-up compares two search configurations on the same Finnish LibreOffic
 
 ## Search configurations
 
-- **Expanded BM25** uses the lemmatized index from 01 and the query alternatives rule from 02. Extend the single-word score to multiword searches by taking the largest score among each distinct surface token’s alternatives and summing those per-token scores. Only pages with a positive score are returned.
-- **Multilingual E5-small** uses the pinned checkpoint and CPU passage encoding from 04. Rank each article by its highest-scoring passage. E5 ranks the collection even when the query lacks an actionable match. Both systems use a stable article ID to break ties.
+- **Expanded BM25** builds an index of the Calc articles with the lemmatization rule from 01 and uses the query expansion rule from 02. Each distinct query token contributes the best score among its surface form and eligible candidate lemmas. Sum those per-token scores and return pages with positive scores.
+- **Dense retrieval with multilingual E5-small** uses the pinned checkpoint and CPU passage encoding from 04. Rank each article by the highest cosine similarity between the query embedding and an embedding of one of its passages. The dense ranker scores the collection even when the query lacks an actionable match. Both systems use a stable article ID to break ties.
 
 ## Relevance review
 

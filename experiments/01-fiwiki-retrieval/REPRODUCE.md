@@ -1,6 +1,6 @@
 # Reproduce the Finnish Wikipedia retrieval experiment
 
-The scored run uses a fixed 60-query fixture and 576 article bodies extracted from the **December 1, 2026** Finnish Wikipedia snapshot. It compares raw and lemmatized BM25 and checks the replay against the [saved per-query results](retrieval/fiwiki-20261201-retrieval-results.json).
+The scored run uses a fixed 60-query fixture and 576 article bodies extracted from the **December 1, 2026** Finnish Wikipedia snapshot. It compares BM25 on normalized surface forms with BM25 on terms lemmatized when the analyzer readings agree. The replay checks against the [saved per-query results](retrieval/fiwiki-20261201-retrieval-results.json).
 
 ## 1. Set up the environment
 

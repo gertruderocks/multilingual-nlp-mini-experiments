@@ -2,11 +2,11 @@
 
 # Mini-experiment 04 protocol
 
-When a Finnish search word changes form, how often does the same article still reach the first ten results? Compare exact-word BM25, dictionary-form BM25, and a multilingual dense retriever on the same designated targets. Describe how two model tokenizers split the titles and their inflected forms.
+When a Finnish query uses an inflected form, how often does the same article still reach the first ten results? Compare surface-form BM25, lemmatized BM25, and a multilingual dense retriever on the same designated targets. Surface-form matching uses normalized tokens as written. Lemmatized matching substitutes an eligible lemma (dictionary headword) when the analysis and filter give a single choice. Record the subword segmentation of titles and their inflected forms for both model tokenizers.
 
 ## Fixed inputs
 
-Use the 576 article bodies and 20 designated target pages from experiment 01. Reuse its 60 queries and both sets of saved BM25 ranks. Each target has an exact-title query, an attested inessive query, and an edit-matched made-up word. Preserve the spelling and capitalization in the fixture. Verify the snapshot, extracted prose, query fixture, corpus manifest, and saved scores before the comparison. Use the original article prose as input to the dense model.
+Use the 576 article bodies and 20 designated target pages from experiment 01. Reuse its 60 queries and both sets of saved BM25 ranks. Each target has an exact-title query, an attested inessive query, and an edit-matched nonword. Preserve the spelling and capitalization in the fixture. Verify the snapshot, extracted prose, query fixture, corpus manifest, and saved scores before the comparison. Use the original article prose as input to the dense model.
 
 - Snapshot is Finnish Wikipedia 20261201.
 - Query fixture SHA-256 is `c0b0239bb426eaf2dc4a7482aa2acb2a035cda4f46afffa0ae683f6a6f7dd211`.

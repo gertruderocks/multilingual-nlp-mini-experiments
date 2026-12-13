@@ -2,9 +2,9 @@
 
 # Mini-experiment 02 · Query expansion for ambiguous Finnish words
 
-A search for *Unionissa* (“in the union”) missed the Finnish Wikipedia page *Unioni*, which lists meanings of “union.” Adding the analyzer’s dictionary forms moved *Unioni* to second place. A chemistry article came first because it matched the added name *Union*. The first-pass relevance review labeled the chemistry article off-topic for this query. [Saved *Unionissa* results](results.json#L5581-L5624) · [Relevance labels](relevance-labels.csv#L28-L36)
+A search for *Unionissa* (“in the union”) missed the Finnish Wikipedia page *Unioni*, which lists meanings of “union.” Adding candidate **lemmas**, the forms used as dictionary headwords, moved *Unioni* to second place. A chemistry article came first because it matched the term from the proper-name reading *Union*. The first-pass relevance review labeled the chemistry article off-topic for this query. [Saved *Unionissa* results](results.json#L5581-L5624) · [Relevance labels](relevance-labels.csv#L28-L36)
 
-I tested whether searching several dictionary forms could recover intended pages and tracked what else appeared. The baseline used PyOmorfi, a Finnish word-form analyzer, to select a dictionary form when its readings agreed. When the readings gave competing forms, the baseline used the typed word. The candidate kept the typed word and added eligible dictionary forms. Both rules searched the same dictionary-form index of 576 Finnish Wikipedia articles and used the same analyzer and ranking settings. [Earlier search baseline](../01-fiwiki-retrieval/README.md) · [Comparison protocol](PROTOCOL.md)
+I tested whether query expansion could recover intended pages and tracked what else appeared. The baseline used PyOmorfi, a Finnish morphological analyzer, to select one lemma when eligible readings agreed on a single alphabetic lemma. Otherwise it kept the **surface form**, the word form as typed. The expansion rule kept the surface form and added eligible candidate lemmas. Both rules used the same lemmatized index of 576 Finnish Wikipedia articles and the same analyzer and ranking settings. [Earlier search baseline](../01-fiwiki-retrieval/README.md) · [Comparison protocol](PROTOCOL.md)
 
 ## Results at a glance
 
@@ -12,7 +12,7 @@ I tested whether searching several dictionary forms could recover intended pages
 
 ## One search, two rules
 
-For `Unionissa`, PyOmorfi suggested the name `Union` from the capitalized spelling and the common noun `unioni` from the lowercase one. The search matched terms without regard to capitalization, so the name entered the search as `union`.
+For `Unionissa`, PyOmorfi suggested the name `Union` from the capitalized spelling and the common noun `unioni` from the casefolded spelling. Unicode case folding makes terms comparable without regard to capitalization, so the proper-name reading supplied the search term `union`.
 
 ![The saved input was Unionissa. Searching for unionissa alone returned no pages. Searching for unionissa, union, or unioni returned nine. The International Union of Pure and Applied Chemistry came first, and the intended page Unioni came second.](unionissa-search-results.svg)
 
@@ -22,7 +22,7 @@ The matching terms trace the first two results to different readings. An assista
 
 ## Original and new test searches
 
-The original test had three one-word searches for each of 20 assigned articles. It included an exact title, a different grammatical form, and a made-up word. I selected the eight misses after that run so I could diagnose them. I replayed all 60 searches to check what expansion recovered and what it displaced. I also froze four fresh ambiguous queries for other articles already in the index before scoring. The two groups let me examine difficult queries without assuming that they occur at the same rate in ordinary Finnish search.
+The original test had three one-word searches for each of 20 assigned articles. It included an exact title, an attested inflected word form, and an edit-matched nonword control. The control uses a made-up string with the same types and positions of character edits as the paired inflection. I selected the eight misses after that run so I could diagnose them. I replayed all 60 searches to check which targets expansion recovered and which results it displaced. I also froze four fresh queries with competing lemma candidates for other articles already in the index before scoring. The two groups let me examine difficult queries without assuming that they occur at the same rate in ordinary Finnish search.
 
 ## What I built
 
@@ -30,9 +30,9 @@ The Python runner verifies that all 60 saved baseline ranks reproduce. It record
 
 ## How the comparison worked
 
-I reused the dictionary-form index from 01, built from the December 1, 2026 Finnish Wikipedia snapshot. I also kept PyOmorfi 1.0.1 and the settings for BM25, the keyword scoring method used to rank matches.
+I reused the lemmatized index from 01, built from the December 1, 2026 Finnish Wikipedia snapshot. I kept PyOmorfi 1.0.1 and the settings for BM25, the keyword scoring method used to rank matches.
 
-For *asemassa* (“in a position” in the source sentence), PyOmorfi suggested `asema` (“position”) as a dictionary form for the whole word. It also proposed a split into `ase` (“weapon”) and `massa` (“mass”). Expansion searched for `asemassa` and the whole form `asema`, leaving out both pieces. The designated *Asema* page, a list of meanings, moved from unranked to third. [Exact rules for choosing forms](PROTOCOL.md#comparison) · [Saved Asemassa ranks](results.json#L5704-L5764)
+For *asemassa* (“in a position” in the source sentence), PyOmorfi proposed `asema` (“position”) as the whole-word lemma and returned a separate compound analysis with `ase` (“weapon”) and `massa` (“mass”). Expansion searched for the casefolded surface form `asemassa` and the whole-word lemma `asema`, leaving the compound components out. The designated *Asema* page, a list of meanings, moved from unranked to third. [Exact rules for choosing candidates](PROTOCOL.md#comparison) · [Saved Asemassa ranks](results.json#L5704-L5764)
 
 A page matched if its indexed text contained any of the search terms. BM25 scored each term separately, and each page kept its highest score. For ties, I used the last tied position for target ranks and page ID to order the displayed results.
 
@@ -46,7 +46,7 @@ A page matched if its indexed text contained any of the search terms. BM25 score
 | Fresh ambiguous queries | 4 | 0 → 4 | 0.000 → 0.875 |
 | Other original inflections | 12 | 12 → 12 | 0.944 → 0.944 |
 | Original exact titles | 20 | 20 → 20 | 0.838 → 0.833 |
-| Original made-up words | 20 | 0 → 0 | 0.000 → 0.000 |
+| Original edit-matched nonwords | 20 | 0 → 0 | 0.000 → 0.000 |
 
 The recovered original targets landed at ranks 1 to 5. Excluding the *Teko* mismatch, all seven other previously missed targets still reached the top ten. The rank counts measure recovery of the page assigned for each query. [Saved rankings](results.json) · [Teko article revision](https://fi.wikipedia.org/w/index.php?oldid=21734885) · [Original query fixture](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json)
 
@@ -54,11 +54,11 @@ The 20 exact-title searches checked whether expansion pushed already findable pa
 
 The *Viesti* target (“message” or “relay”) stayed first and two pages entered the top ten. In all, two of the 52 replay queries outside the original misses changed their ordered top-ten lists. The topical review covered the original misses and fresh queries. The changes for *Viesti* and *Lehti* remain unjudged. [Saved query ranks and lists](results.json)
 
-The 20 made-up searches checked whether a spelling change of the same size as each paired Finnish inflection could also produce a match. PyOmorfi supplied no eligible additions for those strings, and both rules returned zero results. [Comparison queries and rankings](results.json)
+The 20 nonword controls tested whether the edit-matched strings could also produce matches. PyOmorfi supplied no eligible expansion terms for those strings, and both rules returned zero results. [Comparison queries and rankings](results.json)
 
-The fresh set used four articles already in the index and outside the original 20 targets. The search forms were attested in Finnish-FTB, a separate annotated Finnish corpus. Eleven eligible title–form pairs covered four titles. I used a fixed hash order to select one query per title and saved the set before scoring. All four queries had competing dictionary forms. [Saved fresh queries](fresh-queries.json)
+The fresh set used four articles already in the index and outside the original 20 targets. The search forms were attested in Finnish-FTB, a separate annotated Finnish corpus. Eleven eligible title–form pairs covered four titles. I used a fixed hash order to select one query per title and saved the set before scoring. All four queries had competing lemma candidates. [Saved fresh queries](fresh-queries.json)
 
-| Fresh search | Intended page | Added forms | Target rank, baseline → expansion |
+| Fresh search | Intended page | Added lemma terms | Target rank, baseline → expansion |
 | --- | --- | --- | ---: |
 | `Aikaani` | *Aika* (time) | `aika`, `aikaan` | Unranked → 2 |
 | `Syömistä` | *Syöminen* (eating) | `syödä`, `syöminen` | Unranked → 1 |

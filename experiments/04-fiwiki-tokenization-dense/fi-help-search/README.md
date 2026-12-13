@@ -17,7 +17,7 @@ I’d keep both queries in the regression set. A change that improves scrolling 
 
 ## How I tested
 
-I froze 40 articles from LibreOffice Calc 26.2 Help and authored 24 Finnish queries covering exact feature names, everyday paraphrases, easily confused operations, and tasks the collection might lack instructions for. Nine Finnish-majority articles retained English fallback text. Both rankers received the same titles and article text. Expanded BM25 matched typed words and eligible Finnish dictionary forms on a lemmatized index. In the dense retrieval setup, multilingual E5-small encoded queries and passages as numerical vectors. The ranker scored each article by its most similar passage.
+I froze 40 articles from LibreOffice Calc 26.2 Help and authored 24 Finnish queries covering exact feature names, everyday paraphrases, easily confused operations, and tasks the collection might lack instructions for. Nine Finnish-majority articles retained English fallback text. Both rankers received the same titles and article text. In the lexical setup, I indexed words by their **lemma** (dictionary headword) when the analyzer and filter yielded a single eligible lemma. Otherwise I kept the case-folded surface form. At query time, I used BM25, a lexical ranking method, to score the typed form and eligible candidate lemmas. It took the best score among a query token’s alternatives and added those scores across tokens. In the dense setup, multilingual E5-small encoded queries and passages as **embeddings**, or numerical vectors. The ranker gave each article its highest passage score by cosine similarity.
 
 I pooled each system’s first five results with candidate source pages identified when writing the tasks. AI reviewers graded whole articles with ranks, scores, and system identities hidden. A grade of **2** meant enough information to complete the task, **1** meant partial help, and **0** meant no useful help. A second AI review agreed on 49 of 50 grades it rechecked before I resolved the disagreement. The pool contained 208 judgments. [Corpus and protocol](PROTOCOL.md) · [Judgments](judgments.json) · [Second review](judgment-audit.json)
 
@@ -33,13 +33,13 @@ The table covers 17 of 24 tasks with a judged actionable article. Six tasks lack
 | Actionable help in the first five | 12/17 | 15/17 |
 | Mean nDCG@5 | 0.543 | 0.728 |
 
-nDCG@5 gives more credit to useful pages near the top, relative to the best ordering of the judged pages. The E5-based ranker alone put actionable help first on six tasks. Expanded BM25 alone did so on three. Both succeeded on four and both missed on four. [Per-query grades and results](results.json)
+Normalized discounted cumulative gain at five (**nDCG@5**) gives more credit to relevant pages near the top, relative to the best ordering of the judged pages. The E5-based ranker alone put actionable help first on six tasks. Expanded BM25 alone did so on three. Both succeeded on four and both missed on four. [Per-query grades and results](results.json)
 
 <a name="when-the-collection-has-no-actionable-answer"></a>
 
 ### Unsupported tasks
 
-Both systems returned pages for all six unsupported tasks. When asked to refresh a pivot table automatically every five minutes, the E5-based ranker put the manual refresh guide first with a similarity score of **0.885621**. The same ranker’s actionable CSV result scored **0.862599** on a query about selecting a semicolon delimiter. In this run, a single minimum score that kept the useful CSV result would also keep the partial refresh result. [Pivot refresh ranks](rankings.json#L934-L979) · [CSV ranks](rankings.json#L199-L245) · [Collection coverage checks](scope.json)
+Both systems returned pages for all six unsupported tasks. When asked to refresh a pivot table automatically every five minutes, the E5-based ranker put the manual refresh guide first with a cosine similarity score of **0.885621**. The same ranker’s actionable CSV result scored **0.862599** on a query about selecting a semicolon delimiter. In this run, a single minimum score that kept the useful CSV result would also keep the partial refresh result. [Pivot refresh ranks](rankings.json#L934-L979) · [CSV ranks](rankings.json#L199-L245) · [Collection coverage checks](scope.json)
 
 <a name="local-operating-cost"></a>
 
@@ -52,7 +52,7 @@ I timed search in process on Apple silicon, with warm processes and 288 single-q
 | Analyzer and tokenizer caches cleared before each call | 12.31 ms | 8.97 ms |
 | Caches primed and retained for the same 24 queries | 0.13 ms | 10.71 ms |
 
-Token caching reversed the local latency comparison. BM25 reused Finnish word analyses. The dense setup still computed a query embedding on every call. The E5-small model weights file occupied 470.6 MB separately from the search index. [Timing record](timings.json) · [Replay instructions](REPRODUCE.md)
+Retaining the caches reversed the local latency comparison. The BM25 setup reused Finnish morphological analyses. The dense setup retained its tokenizer cache and still computed a query embedding on every call. The E5-small model weights file occupied 470.6 MB separately from the search index. [Timing record](timings.json) · [Replay instructions](REPRODUCE.md)
 
 <a name="what-i-would-take-into-a-pilot"></a>
 

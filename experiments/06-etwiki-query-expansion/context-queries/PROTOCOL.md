@@ -11,14 +11,14 @@ The queries use keyword-style wording and the documented intended meaning. The c
 ## Conditions
 
 - **Single-word expansion.** Replicate the 06 rule on the first word for cases with an ambiguous or inflected short query.
-- **Two words, optional groups.** Score the best-matching term per word and add the two scores. Include any page that matches at least one word group.
-- **Two words, required groups.** Keep the same query and score, with eligibility restricted to pages that match both groups.
+- **Two words, optional term groups.** Score the best-matching term per word and add the two scores. Include pages that match at least one group (Boolean OR).
+- **Two words, required term groups.** Keep the two-word query and score calculation. Include only pages that match both groups (Boolean AND) anywhere in the indexed text.
 
-An expanded group contains the typed word and the analyzer's complete alphabetic lemma candidates. A match means any term in its group occurs in the index. Matching multiple alternatives within a group never adds their scores. Use ascending page ID to order tied displayed results and report the last tied position for the target.
+An expanded group contains the normalized surface form and the analyzer’s candidate lemmas consisting only of letters. A group matches when any term in it occurs in the index. Score a matched group by its highest-scoring alternative. Use ascending page ID to order tied displayed results and report the last tied position for the target.
 
 ## Checks
 
-Record the target’s rank, total matched pages, first ten results, and the terms that matched. Compare the change from the first condition to the second as query reformulation. Compare the two-word conditions as a change in matching policy. Inspect individual results, especially instance names and words with the same dictionary form in several senses. Use the coverage probe to record which article is offered for the alternate intent, without a target-rank metric.
+Record the target’s rank, total matched pages, first ten results, and the terms that matched. Compare the change from the first condition to the second as query reformulation. Compare the two-word conditions as a change in matching policy. Inspect individual results, including personal-name queries and cases where several senses share a lemma. Report the result offered for the alternate intent as a coverage probe without a designated target.
 
 For an exploratory relevance review, take the union of the first ten pages across tested conditions, merge pools when the intended task is the same, and present each lead and intent in page-ID order with ranks, scores and conditions hidden. Judge useful coverage of the topic as relevant, incidental mentions or different senses as irrelevant, and insufficient title and lead evidence as unclear. Scope claims to the judged article openings.
 

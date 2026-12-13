@@ -1,46 +1,47 @@
 <a name="mini-experiment-5--can-search-find-estonian-articles-when-words-change-form"></a>
 <a name="mini-experiment-05--can-search-find-estonian-articles-when-words-change-form"></a>
+<a name="05--exact-word-and-dictionary-form-search-in-estonian"></a>
 
-# 05 · Exact-word and dictionary-form search in Estonian
+# 05 · Surface-form and lemmatized search in Estonian
 
-An Estonian search can return a populated results page and still miss the article the reader needs. I built a regression test for one cause, a valid inflected query whose typed form is absent from the target text. On 12 selected cases from 99 Wikipedia article openings, dictionary-form matching recovered **11 targets in the first ten, including nine in first place**. The saved analyzer readings, query terms, and ranks trace each recovery or miss to a search decision. [Results by query type](results.json#L31-L89)
+An Estonian search can return a populated results page and still miss the article the reader needs. I built a regression test for one cause, a valid inflected query whose typed form is absent from the target text. I tested **lemmatization**, which maps word forms to their **lemmas** (dictionary headwords). On 12 selected cases from 99 Wikipedia article openings, the lemmatized search recovered **11 targets in the first ten, including nine in first place**. The saved morphological analyses, query terms, and ranks trace each recovery or miss to a search decision. [Results by query type](results.json#L31-L89)
 
 ## How I tested it
 
-I tested singular noun forms that express “in,” known as the **inessive**. Adding *-s* to *maja* gives *majas*, which means “in the house.” In another treebank example, *toas* (“in the room”) becomes *toa* if you remove the final *-s*. Its dictionary form is *tuba* (“room”). The test set includes six inflections that add *-s* directly to the dictionary spelling and six with other spelling changes. [Treebank examples for *majas* and *toas*](PROTOCOL.md#treebank-examples)
+I tested singular noun forms in the **inessive** case, which can express location inside something. Adding *-s* to *maja* gives *majas*, which means “in the house.” In another treebank example, *toas* (“in the room”) becomes *toa* if you remove the final *-s*. Its lemma is *tuba* (“room”). The test set includes six forms that add *-s* directly to the lemma and six with other spelling changes. [Treebank examples for *majas* and *toas*](PROTOCOL.md#treebank-examples) · [Universal Dependencies case documentation](https://universaldependencies.org/et/feat/Case.html)
 
-I found 196 pairs of dictionary forms and inflected spellings in the Estonian Dependency Treebank test split. Their dictionary forms matched titles in the December 1, 2026 Estonian Wikipedia snapshot. A title match can point to the wrong article. I excluded *voorus* (“in a round”) because its treebank sentence refers to voting and the article titled *Voor* describes a glacial hill. I checked each source sentence against the article opening and froze the sense decisions before scoring. Each target opening contained the title word and omitted the selected inflected form, which made the target miss under exact matching a condition of the test. I added 23 articles linked from the targets and 64 background articles. [Candidate preparation](prepare_candidates.py) · [Sense decisions](sense-reviews.json) · [Frozen inputs](fixture.json)
+I found 196 lemma–word form pairs in the Estonian Dependency Treebank test split whose annotated lemmas matched titles in the December 1, 2026 Estonian Wikipedia snapshot. A title match can point to the wrong article. I excluded *voorus* (“in a round”) because its treebank sentence refers to voting and the article titled *Voor* describes a glacial hill. I checked each source sentence against the article opening and froze the sense decisions before scoring. Each target opening contained the title word and omitted the selected inflected form, which made a surface-form miss on the target a condition of the test. I added 23 articles linked from the targets and 64 background articles. [Candidate preparation](prepare_candidates.py) · [Sense decisions](sense-reviews.json) · [Frozen inputs](fixture.json)
 
-Each target had three one-word queries. The title *Maja* checked that the article was findable by name. The attested form *majas* tested whether the search connected it to the title. The made-up spelling *Majaz* served as a negative control with a comparable spelling change. For each control, I matched the number, type, and position of character edits and screened the string against the treebank vocabulary and the target opening. [Worked *Maja* example](fixture.json#L160-L182) · [Test design](PROTOCOL.md#build-and-freeze-the-test-set)
+Each target had three one-word queries. The title *Maja* checked that the article was findable by name. The attested form *majas* tested whether the search connected it to the title. The constructed nonword *Majaz* served as an edit-matched negative control. For each nonword, I matched the number, type, and position of character edits and screened the string against the treebank vocabulary and the target opening. [Worked *Maja* example](fixture.json#L160-L182) · [Test design](PROTOCOL.md#build-and-freeze-the-test-set)
 
-Both methods ignored case and used the same articles and settings for BM25, a keyword scoring method.
+Both methods used the same articles and settings for BM25, a keyword ranking function. Both used Unicode normalization (NFC) and case folding for case-insensitive matching.
 
-- **Exact-word search** matched typed words to the words in the article openings.
-- **Dictionary-form search** used Vabamorf, an Estonian word-form analyzer, on both the queries and the indexed text. The code substituted a dictionary form when the analyzer returned a single distinct alphabetic form. It kept the typed or indexed word when the analysis was missing or offered several dictionary forms. [Scoring code](score.py) · [Analyzer settings](PROTOCOL.md#compare-and-report)
+- **Surface-form BM25** matched the typed word form to the same word form in the article openings after that preprocessing.
+- **Lemmatized BM25** used the Vabamorf morphological analyzer on alphabetic query and document tokens. With contextual disambiguation disabled, the search adapter used a lemma when the returned analyses yielded exactly one distinct alphabetic lemma. Otherwise it kept the case-folded surface form. [Scoring code](score.py) · [Analyzer settings](PROTOCOL.md#compare-and-report)
 
 ## Results
 
 Each method column shows how many searches put the intended article in the first ten, followed by **mean reciprocal rank at 10 (MRR@10)**. That measure gives 1 for a target in first place, 1/2 for second place, and zero outside the first ten. I used the last position for tied targets and averaged the credit across the searches in each row. [Saved aggregate results](results.json#L31-L89)
 
-| Query type | Exact-word search | Dictionary-form search |
+| Query type | Surface-form BM25 | Lemmatized BM25 |
 | --- | ---: | ---: |
 | Exact title | 12 of 12 · 0.896 | 12 of 12 · 0.903 |
 | Inflected form meaning “in” | 0 of 12 · 0.000 | 11 of 12 · 0.819 |
-| Edit-matched made-up word | 0 of 12 · 0.000 | 0 of 12 · 0.000 |
+| Edit-matched nonword | 0 of 12 · 0.000 | 0 of 12 · 0.000 |
 
-Dictionary-form search put all six targets in the simple *-s* group first. In the other spelling group, it put five of six targets in the first ten, with three in first place. Both methods put ten of the 12 exact titles first. Neither method returned any pages for the 12 made-up controls. [Results by spelling group](results.json#L90-L206) · [Per-query results](results.json)
+Lemmatized BM25 put all six targets in the simple *-s* group first. In the other spelling group, it put five of six targets in the first ten, with three in first place. Both methods put ten of the 12 exact titles first. The 12 nonword controls returned zero results in both methods. [Results by spelling group](results.json#L90-L206) · [Per-query results](results.json)
 
-| Typed query | Exact-word search | Dictionary-form search | Meaning |
+| Typed query | Surface-form BM25 | Lemmatized BM25 | Meaning |
 | --- | --- | --- | --- |
 | *majas* | 0 results | Searched *maja*. *Maja* ranked first. | in the house |
 | *keeles* | 10 results. *Keel* was absent. | Searched *keel*. *Keel* ranked third. | in a language |
 | *lörtsis* | 0 results | Kept *lörtsis*. Still 0 results. | in slush |
 
-With *keeles*, watching for zero results would miss the failure. The original search returned ten pages while leaving out the designated article. The *lörtsis* case exposes a different failure. The treebank phrase *põlvini lörtsis* means “knee-deep in slush.” Given only the word *lörtsis*, Vabamorf offered *lörts* (“wet snow”) and *lörtsima* (“to spoil”). The normalization rule kept the typed word, so the query still missed. [*majas* trace](results.json#L750-L783) · [*keeles* trace](results.json#L1208-L1243) · [*lörtsis* trace](results.json#L1322-L1372) · [Treebank examples](PROTOCOL.md#treebank-examples)
+With *keeles*, watching for zero results would miss the failure. The surface-form search returned ten pages while leaving out the designated article. The *lörtsis* case exposes a different failure. The treebank phrase *põlvini lörtsis* means “knee-deep in slush.” Given only the word *lörtsis*, Vabamorf proposed the lemmas *lörts* (“wet snow”) and *lörtsima* (“to spoil”). The adapter's fallback kept the surface form, so the query still missed. [*majas* trace](results.json#L750-L783) · [*keeles* trace](results.json#L1208-L1243) · [*lörtsis* trace](results.json#L1322-L1372) · [Treebank examples](PROTOCOL.md#treebank-examples)
 
 ## What the results cover
 
-The results measure recovery of one reviewed target per query. The set was selected to reproduce an exact-word miss, so the recovery count applies to this failure fixture. It measures the combined effect of normalizing indexed text and queries. The other returned pages were unjudged, and the two spelling groups are small. To choose a search configuration for a release, I’d compare it with the deployed baseline on representative queries and judge the top results for relevance. [Frozen inputs](fixture.json) · [Per-query results](results.json)
+The results measure recovery of one reviewed target per query. The set was selected to reproduce surface-form target misses, so the recovery count applies to this failure fixture. It measures the combined effect of applying lemmatization to indexed text and queries. The other returned pages were unjudged, and the two spelling groups are small. To choose a search configuration for a release, I’d compare it with the deployed baseline on representative queries and judge the top results for relevance. [Frozen inputs](fixture.json) · [Per-query results](results.json)
 
 EstNLTK provides the analyzer used here. Elasticsearch offers an Estonian stemming pipeline, and GliLem compares stemming and lemmatization on a translated entity-search collection. This fixture adds a downstream regression check for an individual failure. It lets a team see which reading reached the search engine and whether the expected article surfaced. [EstNLTK](https://github.com/estnltk/estnltk) · [Elasticsearch Estonian analyzer](https://github.com/elastic/elasticsearch/blob/main/docs/reference/text-analysis/analysis-lang-analyzer.md#estonian-analyzer) · [GliLem paper](https://aclanthology.org/2025.nodalida-1.10/)
 
@@ -50,7 +51,7 @@ Before changing an analyzer or a normalization rule, I’d replay three checks.
 
 - **Exact titles.** Compare each target’s rank to the saved baseline to catch regressions in searches that already work.
 - **Attested forms.** Check whether expected matches still surface, and inspect the saved readings and query terms when a rank changes. Keep *lörtsis* as a known miss and judge the pages a proposed fix adds.
-- **Made-up controls.** Investigate new matches for the edit-matched cases before accepting a broader matching rule.
+- **Nonword controls.** Investigate new matches for the edit-matched cases before accepting a broader matching rule.
 
 These checks cover failure modes a team can reproduce. The follow-up holds the index fixed and examines whether expanding ambiguous queries adds useful pages. [Frozen inputs](fixture.json) · [06 · Estonian query expansion](../06-etwiki-query-expansion/README.md)
 
@@ -81,8 +82,8 @@ I’ve studied Estonian, and this project gave me a reason to return to it. Afte
 
 ## Estonian follow-ups
 
-- **06 · Query expansion for ambiguous Estonian searches.** I kept this index fixed and let the search try the typed form and Vabamorf’s candidate dictionary forms. *Lörts* moved to first place. I also checked the relevance of the added results for three fresh searches. [Estonian query expansion experiment](../06-etwiki-query-expansion/README.md)
-- **07 · Search with short and long Estonian word forms.** I tested five pairs, including *perre* and *peresse*, which can both mean “into the family.” Both forms in each pair used the same dictionary search term and gave the intended article the same rank. [Short and long word forms experiment](../07-etwiki-illatives/README.md)
+- **06 · Query expansion for ambiguous Estonian searches.** I kept this index fixed and let the search try the surface form and Vabamorf’s candidate lemmas. *Lörts* moved to first place. I also checked the relevance of the added results for three fresh searches. [Estonian query expansion experiment](../06-etwiki-query-expansion/README.md)
+- **07 · Search with short and long Estonian word forms.** I tested five pairs, including *perre* and *peresse*, which can both mean “into the family.” Both forms in each pair used the same lemma as the search term and gave the intended article the same rank. [Short and long word forms experiment](../07-etwiki-illatives/README.md)
 - **08 · Comparative study of Finnish and Estonian tokenization.** I reused the 12 Estonian inessive pairs to check what two tokenizers do with the same words. Two Estonian forms got the same number of tokens from each tokenizer with different splits at the grammatical ending. [Comparative tokenization study](../08-fi-et-tokenization/README.md) · [July Estonian research notes](https://github.com/gertruderocks/multilingual-evaluation-lab/blob/46058ba391916628460e5c62aa2232191b4612ac/docs/languages/estonian.md#future-experiments)
 - **09 · Wording changes in Estonian search.** I held the intended article fixed and used alternatives with documented English or Russian sources. Three of ten new alternative wordings returned zero results in exact-word search. [Wording study](../09-etwiki-wording/README.md) · [Earlier notes on language contact](https://github.com/gertruderocks/multilingual-evaluation-lab/blob/184f0d6857cc8cd96b5b943e2e5dff7aff99db66/docs/comparative-methodology.md#language-contact)
 

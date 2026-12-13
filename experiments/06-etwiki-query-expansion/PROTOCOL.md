@@ -2,14 +2,14 @@
 
 # Mini-experiment 06 protocol · Query expansion for ambiguous Estonian searches
 
-Can a search recover the intended article when an Estonian word has several possible dictionary forms? Measure the change in target rank and judge the relevance of the pages that enter and leave the first ten results. This follows the Estonian pilot and the Finnish query expansion study. [Estonian pilot](../05-etwiki-retrieval/README.md) · [Finnish comparison](../02-fiwiki-query-expansion/PROTOCOL.md)
+Can lexical query expansion recover the intended article when an Estonian surface form has several candidate lemmas (dictionary headwords)? Measure the change in target rank and judge the relevance of the pages that enter and leave the first ten results. This follows the Estonian pilot and the Finnish query expansion study. [Estonian pilot](../05-etwiki-retrieval/README.md) · [Finnish comparison](../02-fiwiki-query-expansion/PROTOCOL.md)
 
 ## Keep the article index fixed
 
 Reuse all 99 article leads, their exact revisions, and the lemmatized BM25 index from 05. Use the same Vabamorf settings through EstNLTK 1.7.5. Check the input hashes and replay the baseline for all 36 queries in 05 before comparing them to expansion. [Frozen 05 inputs](../05-etwiki-retrieval/fixture.json) · [Vabamorf settings](../05-etwiki-retrieval/PROTOCOL.md#compare-and-report)
 
-- **Baseline.** Use the dictionary form if the analyzer returns one distinct form made up of letters. Otherwise keep the typed form.
-- **Expansion.** Keep the typed form and add every distinct complete dictionary form made up of letters that Vabamorf returns. Use the same normalization as the baseline. Score each term with BM25 and give a page its highest score across terms.
+- **Baseline.** Use the lemma if the analyzer’s readings yield one distinct lemma consisting only of letters. Otherwise keep the NFC-normalized, case-folded surface form.
+- **Expansion.** Keep the normalized surface form and add every distinct alphabetic lemma Vabamorf returns. Score each term with BM25 and give a page its highest score across those alternatives.
 - **Ranks.** Use the last tied rank for target metrics. For displayed results, order ties by ascending page ID. Return only pages with positive scores. Record search terms, target position, first ten results, and which pages enter or leave.
 
 ## Find and freeze the searches

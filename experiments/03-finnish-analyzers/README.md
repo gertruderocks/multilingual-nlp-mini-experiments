@@ -1,19 +1,20 @@
 <a name="mini-experiment-3--comparing-two-finnish-word-analyzers"></a>
+<a name="mini-experiment-03--comparing-two-finnish-word-analyzers"></a>
 
-# Mini-experiment 03 · Comparing two Finnish word analyzers
+# Mini-experiment 03 · Comparing two Finnish morphological analyzers
 
-When a Finnish search misses a compound word, the query filter is one place to check. I traced dictionary forms from two Finnish word analyzers, PyVoikko and PyOmorfi, through the filters that choose which forms to pass to search. The expected form came from the annotation for each word in its original sentence. [Test words](fresh-queries.json) · [Comparison code](compare.py)
+When a Finnish search misses a compound word, the query filter is one place to check. I traced candidate **lemmas**, the forms used as dictionary headwords, from two Finnish morphological analyzers, PyVoikko and PyOmorfi, through the filters that choose which candidates to pass to search. I used the lemma annotated in each word’s original sentence as the reference. [Test words](fresh-queries.json) · [Comparison code](compare.py) · [Universal Dependencies morphology](https://universaldependencies.org/u/overview/morphology.html)
 
-On 13 of the 60 test words, PyVoikko returned the expected form and the filter discarded it because the entry also listed the parts of a compound. A check of the saved output found that keeping the full form would have let the filter pass the expected PyVoikko form for **57 of 60 words**, up from **40 of 60**. That gives a search team a specific rule to test before changing how it handles compounds. [Saved results](results.json) · [Compound audit](#what-the-compound-audit-found)
+On 13 of the 60 test words, PyVoikko returned the reference lemma and the filter discarded it because the analysis also listed the components of a compound. A check of the saved output found that keeping the whole-word lemma would have let the filter pass the reference lemma for **57 of 60 words**, up from **40 of 60**. That gives a search team a specific rule to test before changing how it handles compounds. [Saved results](results.json) · [Compound audit](#what-the-compound-audit-found)
 
 ## One word, two outputs
 
-I gave both tools *koulupäivän* from *rankan koulupäivän jälkeen* (“after a tough school day”). Its dictionary form is *koulupäivä* (“school day”), a compound of *koulu* (“school”) and *päivä* (“day”). [Test-case annotation](fresh-queries.json#L54-L60)
+I gave both tools the inflected form *koulupäivän* from *rankan koulupäivän jälkeen* (“after a tough school day”). Its lemma is *koulupäivä* (“school day”), a compound of *koulu* (“school”) and *päivä* (“day”). [Test-case annotation](fresh-queries.json#L54-L60)
 
-The query rule keeps the original word and adds eligible dictionary forms. I set the filters for each analyzer before the run. For a compound, I wanted the search to try the full form *koulupäivä* without adding *koulu* and *päivä* as separate search terms. [Earlier query expansion experiment](../02-fiwiki-query-expansion/README.md)
+The query rule keeps the casefolded surface form, the word form in the input, and adds eligible candidate lemmas. I set the filters for each analyzer before the run. For a compound, I wanted the search to try the whole-word lemma *koulupäivä* without adding *koulu* and *päivä* as separate search terms. [Earlier query expansion experiment](../02-fiwiki-query-expansion/README.md)
 
-- **PyVoikko** returned one entry with *koulupäivä* in the whole-word field (`BASEFORM`) and *koulu* and *päivä* in a separate parts field (`COMPOUND_PARTS`). I set the filter to skip the entire entry when the parts field was filled, so it discarded the full form too. Since the fields are separate, the code could have kept *koulupäivä* and ignored the parts.
-- **PyOmorfi** returned two entries. One listed *koulu* and *päivä*. The other listed *koulupäivä* on its own, so the filter kept it.
+- **PyVoikko** returned one analysis with *koulupäivä* in the whole-word field (`BASEFORM`) and *koulu* and *päivä* in a separate components field (`COMPOUND_PARTS`). I set the filter to skip the entire analysis when the components field was filled, so it discarded the whole-word lemma too. Since the fields are separate, the code could have kept *koulupäivä* and left out the components.
+- **PyOmorfi** returned two analyses. One listed the compound components *koulu* and *päivä*. The other listed the single lemma *koulupäivä*, which passed the filter.
 
 ![Both tools return koulupäivä. PyVoikko gives it alongside the compound’s parts, so the filter skips that entry. PyOmorfi also gives it in a separate entry, so the filter keeps it.](koulupaivan-analyzer-outputs.svg)
 
@@ -21,43 +22,43 @@ The query rule keeps the original word and adds eligible dictionary forms. I set
 
 ## Why it matters for search
 
-Suppose someone types *koulupäivän* into a Finnish help center and the article they need uses *koulupäivä*. The search needs a way to connect those two forms. Before tuning the ranker, I’d inspect which dictionary forms the analyzer returned and which ones reached the query. Here the expected form was present in the analyzer output and absent from the final candidate set.
+Suppose someone types *koulupäivän* into a Finnish help center and the article they need uses *koulupäivä*. The search needs a way to connect those two forms. Before tuning the ranker, I’d inspect which candidate lemmas the analyzer returned and which ones reached the query. Here the reference lemma appeared in the analyzer output and the filter removed it.
 
 The same trace gives a team a starting point when search supplies the source material for an AI answer, as in retrieval-augmented generation (RAG). [How RAG uses search](https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation)
 
-[Experiment 01](../01-fiwiki-retrieval/README.md) compared exact-word search with dictionary-form matching. Experiment 02 kept the article index fixed and changed which terms the search could try. This experiment looks at the preceding step in the pipeline, where the search code picks which dictionary forms to use.
+[Experiment 01](../01-fiwiki-retrieval/README.md) compared surface-form BM25 with lemmatized BM25. Experiment 02 kept the article index fixed and tested query expansion. This experiment looks at the preceding step in the pipeline, where the search code selects candidate lemmas.
 
 ## Voikko and Omorfi
 
 | Project | What it does |
 | --- | --- |
 | Voikko | Finnish language software that grew out of spell-checking. It analyzes word forms and supports spelling, grammar checking, and hyphenation. [Voikko project](https://voikko.puimula.org/) |
-| Omorfi | An open Finnish lexicon and set of language tools. It can work back from an inflected word such as *koulupäivän* to its dictionary form or generate inflected forms from a dictionary entry. [Omorfi project](https://flammie.github.io/omorfi/) |
+| Omorfi | Open Finnish morphological resources and tools for analyzing word forms and generating inflections. [Omorfi project](https://github.com/flammie/omorfi) |
 
 I tested the Python packages PyVoikko 0.6 and PyOmorfi 1.0.1 and pinned the checksums of their bundled models. [PyVoikko](https://pypi.org/project/pyvoikko/0.6/) · [PyOmorfi](https://pypi.org/project/pyomorfi/1.0.1/)
 
 ## How I tested it
 
-I chose 60 inflected forms of singular common nouns from the Finnish-FTB test set, a collection of annotated Finnish sentences. The sample had 15 words in each of four grammatical cases. I gave both tools each word on its own and checked whether their accepted forms included the dictionary form annotated in the source sentence. Other candidates can be valid readings of the word in isolation. The test ends at query-term selection. I report the eight search words from experiment 01’s misses separately from the 60-word comparison.
+I chose 60 inflected forms of singular common nouns from the Finnish-FTB test set, a collection of annotated Finnish sentences. The sample had 15 words in each of four grammatical cases. I gave both tools each word on its own and checked whether the accepted candidates included the reference lemma from the source sentence. Other candidates can be valid readings of an isolated word. This measures reference-lemma coverage at query-term selection. I report the eight search words from experiment 01’s misses separately from the 60-word comparison.
 
-Capitalization can change what the tools return, so I tried each word as written and in lowercase when that changed it. For one of the eight earlier searches, I tried *Unionissa* (“in the union”) and its lowercase form *unionissa*. The code kept eligible suggestions made up of letters and counted different capitalizations of the same form as one suggestion. A word could still have several distinct suggestions if they came from separate entries that passed the rule. I saved the entries the filter considered, including the ones it skipped. [Selection code](select_queries.py) · [Exact rules by analyzer](PROTOCOL.md#how-the-saved-run-applied-the-rules)
+Capitalization can change the analyzer output. I tried the attested spelling and its Unicode-casefolded form when they differed, such as *Unionissa* and *unionissa* (“in the union”). The filters kept eligible whole-word candidates made up of letters, then normalized and deduplicated them. Separate analyses could still supply several distinct lemmas. I saved the analyses that passed the filter and the ones it excluded. [Selection code](select_queries.py) · [Exact rules by analyzer](PROTOCOL.md#how-the-saved-run-applied-the-rules)
 
 ## Results
 
-| Where the expected form passed the rule | Words out of 60 |
+| Where the reference lemma passed the filter | Words out of 60 |
 | --- | ---: |
 | Both | 40 |
 | PyVoikko only | 0 |
 | PyOmorfi only | 13 |
 | Neither | 7 |
 
-For 34 words, the filter kept the same form or forms from both tools. For six more, their sets of accepted forms partly overlapped. The expected form passed for 40 words with PyVoikko and 53 with PyOmorfi. These counts reflect the two Python packages under the stated rules. [Results by word and grammatical case](results.json)
+For 34 words, both tools produced identical nonempty candidate sets after filtering. For six more, the sets partly overlapped. The reference lemma passed for 40 words with PyVoikko and 53 with PyOmorfi. These counts reflect the two Python packages under the stated rules. [Results by word and grammatical case](results.json)
 
 ### What the compound audit found
 
-After the run, I used the saved output to check a simpler rule for PyVoikko. Keep the full form from `BASEFORM` when it is made up of letters, including when the entry lists parts in a separate field. Leave the parts out.
+After the run, I used the saved output to check a simpler rule for PyVoikko. Keep the alphabetic whole-word lemma from `BASEFORM` even when the analysis lists components in a separate field. Leave the components out.
 
-That rule would keep the expected form for **57 of 60 words**, up from **40 of 60**. It would recover the expected form in all 13 cases where only PyOmorfi’s form passed, and in four cases where neither passed. The audit counts which expected forms the revised filter would pass on the saved output. Article ranks and result relevance need a separate test. [Compound audit](results.json#L178-L185)
+That rule would keep the reference lemma for **57 of 60 words**, up from **40 of 60**. It would recover the reference lemma in all 13 cases where only PyOmorfi’s candidate passed, and in four cases where neither analyzer’s candidate passed. The audit counts which reference lemmas the revised filter would pass on the saved output. Article ranks and result relevance need a separate test. [Compound audit](results.json#L178-L185)
 
 <a name="an-earlier-ranking-example-from-experiment-2"></a>
 
@@ -91,4 +92,4 @@ cmp "$study/fresh-queries.json" "$run_dir/fresh-queries.json"
 
 ## Next experiments
 
-Experiment 04 compares Finnish tokenization and tests dense retrieval against the original BM25 runs. In 05, I used the Estonian analyzer Vabamorf for a dictionary-form search on Estonian Wikipedia. [Experiment 04](../04-fiwiki-tokenization-dense/README.md) · [Experiment 05](../05-etwiki-retrieval/README.md) · [All Estonian studies](../../README.md#estonian-studies)
+Experiment 04 compares Finnish tokenization and tests dense retrieval against the original BM25 runs. In 05, I used the Estonian morphological analyzer Vabamorf for lemmatized BM25 on Estonian Wikipedia. [Experiment 04](../04-fiwiki-tokenization-dense/README.md) · [Experiment 05](../05-etwiki-retrieval/README.md) · [All Estonian studies](../../README.md#estonian-studies)

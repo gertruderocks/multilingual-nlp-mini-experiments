@@ -1,13 +1,13 @@
 # Query expansion protocol
 
-Test whether keeping the word a reader typed and adding candidate dictionary forms can recover intended Finnish Wikipedia articles and how this changes the relevance of the first ten results.
+Test whether lexical query expansion with the normalized surface form and candidate lemmas (dictionary headwords) recovers intended Finnish Wikipedia articles. Check what happens to relevance in the first ten results.
 
 ## Comparison
 
 Use the same 576 article revisions, prose extraction, lemmatized index, PyOmorfi 1.0.1, and BM25 settings (`k1=1.2`, `b=0.75`) as experiment 01. Verify the saved input hashes and replay every original baseline query.
 
-- **Baseline.** Run the experiment 01 query rule. Use a single usable lemma when the eligible readings agree. Otherwise use the casefolded input.
-- **Expansion.** Keep the casefolded input and add each distinct alphabetic lemma from an eligible reading that returns exactly one lemma. Use the existing filtering for unrecognized readings, derivations, and stylistic variants. A reading with several lemmas supplies no standalone expansion term. It can coexist with a separate reading that supplies one.
+- **Baseline.** Run the experiment 01 query rule. Use a single usable lemma when the eligible readings agree. Otherwise use the NFC-normalized, case-folded surface form.
+- **Expansion.** Keep the normalized surface form and add each distinct alphabetic lemma from an eligible reading that returns exactly one lemma. Use the existing filtering for unrecognized readings, derivations, and stylistic variants. A reading with several lemmas supplies no standalone expansion term. It can coexist with a separate reading that supplies one.
 - **Ranking.** Score every alternative with the same BM25 scorer on the same index. Give a page the maximum of its alternative scores so matching several forms grants no extra credit. Record the worst position in ties for target metrics. Break ties by ascending page ID when displaying the first ten results.
 
 ## Queries and outcomes

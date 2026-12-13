@@ -1,8 +1,8 @@
 # Finnish word forms and search ranks
 
-The table shows the 20 searches that used a different form of the article title. Each linked article is the intended result. The English glosses give a brief sense of the title in the linked article. The rank columns show where that article appeared under each search method. “Unranked” means the intended article received no positive score. Other articles could still appear in the results. [Finnish search experiment](README.md)
+The table shows the 20 searches that used an inflected form of the article title. Each linked article is the intended result. Surface-form BM25 matched tokens after Unicode NFC normalization and case folding. Lemmatized BM25 used an eligible lemma (dictionary headword) when the analyzer readings agreed and otherwise kept the normalized surface form. The English glosses describe the linked articles. “Unranked” means the intended article received no positive score. Other articles could still appear in the results. [Finnish search experiment](README.md)
 
-| Intended article | Word searched | Word used after normalization | Exact-word rank | Dictionary-form rank |
+| Intended article | Inflected query | Search term in lemmatized BM25 | Surface-form BM25 rank | Lemmatized BM25 rank |
 | --- | --- | --- | ---: | ---: |
 | [Hulluus](https://fi.wikipedia.org/w/index.php?oldid=24042451) (madness) | `Hulluudessa` | `hulluus` | Unranked | 1 |
 | [Liike](https://fi.wikipedia.org/w/index.php?oldid=22265925) (movement or shop) | `Liikkeessä` | `liikkeessä` | Unranked | Unranked |
@@ -29,9 +29,9 @@ The Finnish-FTB example for *teossa* uses the common noun *teko* (“deed”). T
 
 ## Exact-title and made-up searches
 
-Each article also had two comparison searches. The rank columns show the intended article’s position for the exact-title search. The made-up words returned zero matches in both versions.
+Each article also had an exact-title comparison query and an edit-matched nonword control. The rank columns show the intended article’s position for the exact-title query. The nonwords returned zero matches under both search configurations.
 
-| Exact title | Made-up word | Exact-title rank with exact words | Exact-title rank with dictionary forms |
+| Exact title | Edit-matched nonword | Exact-title rank in surface-form BM25 | Exact-title rank in lemmatized BM25 |
 | --- | --- | ---: | ---: |
 | `Hulluus` | `Hulluumijse` | 2 | 1 |
 | `Liike` | `Liidköejpo` | 2 | 4 |
