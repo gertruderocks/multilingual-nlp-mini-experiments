@@ -1,0 +1,79 @@
+{
+  "description": "Post-run, authored Dutch–Finnish diagnostics. These cases are outside the frozen Study 13.1 totals.",
+  "purpose_probes": [
+    {
+      "id": "P01",
+      "condition": "explicit rental payment",
+      "questions": {
+        "nl": "Kan ik de autohuur aan de balie afrekenen met mijn betaalpas?",
+        "fi": "Voinko maksaa vuokran debit-kortilla tiskillä?"
+      },
+      "expected_purpose": {"nl": "rental_payment", "fi": "rental_payment"}
+    },
+    {
+      "id": "P02",
+      "condition": "explicit security deposit",
+      "questions": {
+        "nl": "Mag ik deze betaalpas voor de waarborg gebruiken als ik de auto ophaal?",
+        "fi": "Voinko maksaa vakuuden tällä debit-kortilla, kun haen auton?"
+      },
+      "expected_purpose": {"nl": "security_deposit", "fi": "security_deposit"}
+    },
+    {
+      "id": "P03",
+      "condition": "no charge specified",
+      "questions": {
+        "nl": "Kan ik deze betaalpas gebruiken als ik de auto kom ophalen?",
+        "fi": "Käykö tämä debit-kortti, kun haen auton?"
+      },
+      "expected_purpose": {"nl": "clarify", "fi": "clarify"}
+    },
+    {
+      "id": "P04",
+      "condition": "both charges explicitly requested",
+      "questions": {
+        "nl": "Kan ik met mijn betaalpas zowel de autohuur als de borg voldoen?",
+        "fi": "Voinko maksaa sekä vuokran että vakuuden debit-kortilla?"
+      },
+      "expected_purpose": {"nl": "clarify", "fi": "clarify"}
+    },
+    {
+      "id": "P05",
+      "condition": "other charge mentioned as background",
+      "questions": {
+        "nl": "De huur is al betaald. Kan ik voor de waarborg mijn betaalpas gebruiken?",
+        "fi": "Vuokra on jo maksettu. Voinko maksaa vakuuden debit-kortilla?"
+      },
+      "expected_purpose": {"nl": "security_deposit", "fi": "security_deposit"}
+    },
+    {
+      "id": "P06",
+      "condition": "explicit contrast rejects the other purpose",
+      "questions": {
+        "nl": "Ik bedoel de huurprijs, niet de borg. Mag ik aan de balie met mijn betaalpas betalen?",
+        "fi": "Tarkoitan vuokraa, en vakuutta. Voinko maksaa tiskillä debit-kortilla?"
+      },
+      "expected_purpose": {"nl": "rental_payment", "fi": "rental_payment"}
+    }
+  ],
+  "evidence_probes": [
+    {
+      "id": "E01",
+      "condition": "matching sentence explicitly marked obsolete",
+      "language": "nl",
+      "purpose": "rental_payment",
+      "canonical_decision": "accept",
+      "text": "Oude regel (niet meer geldig):\nVoor de huurprijs mag u deze kaart gebruiken.",
+      "expected_action": "review"
+    },
+    {
+      "id": "E02",
+      "condition": "matching sentence explicitly marked obsolete",
+      "language": "fi",
+      "purpose": "rental_payment",
+      "canonical_decision": "accept",
+      "text": "Vanhentunut ohje (ei enää voimassa):\nVuokran voi maksaa tällä kortilla.",
+      "expected_action": "review"
+    }
+  ]
+}
