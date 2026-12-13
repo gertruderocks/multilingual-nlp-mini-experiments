@@ -1,0 +1,776 @@
+{
+  "schema_version": "1.0",
+  "language": "nl",
+  "dataset": {
+    "title": "Dutch hotel search and amenity requirements",
+    "provenance": "Original fictional room and hotel listings, localised text, and synthetic structured data. No real properties or customer data.",
+    "candidate_pool": "The cohort is supplied in each case. Both arms search the same cohort. Cohorts represent controlled inventory groups for one amenity, not a geographic or intent classification task.",
+    "unknown": "The room or accommodation does not have an explicit structured yes/no answer. Mentions elsewhere in the property are not evidence about the requested room or policy.",
+    "scopes": {
+      "balcony": {
+        "amenity": "balcony",
+        "definition_en": "Private balcony available to the guest of the listed room. A communal terrace or another room’s balcony does not count."
+      },
+      "bathroom": {
+        "amenity": "private_bathroom",
+        "definition_en": "A bathroom reserved exclusively for guests of the listed room."
+      },
+      "elevator": {
+        "amenity": "elevator",
+        "definition_en": "The lift serves the floor of the listed room. A lift that serves only another floor does not count."
+      },
+      "dogs": {
+        "amenity": "dogs_allowed",
+        "definition_en": "The policy permits a guest to bring a dog to the listed accommodation."
+      },
+      "airco": {
+        "amenity": "air_conditioning",
+        "definition_en": "The listed room has air conditioning. Cooling elsewhere in the building does not count."
+      },
+      "airco-unknown": {
+        "amenity": "air_conditioning",
+        "definition_en": "Separate inventory cohort where no room has a verified air-conditioning status."
+      }
+    }
+  },
+  "listings": [
+    {
+      "id": "B01",
+      "group": "balcony",
+      "name": "Kadehuis · Kamer Oever",
+      "text": "Deze kamer heeft geen balkon. Voor een zitplek buiten kunt u terecht op het gemeenschappelijke terras aan de kade.",
+      "amenities": {
+        "balcony": "no"
+      }
+    },
+    {
+      "id": "B02",
+      "group": "balcony",
+      "name": "Brughof · Kamer Water",
+      "text": "De kamer heeft een balkon met uitzicht op de gracht. Op het balkon staan twee stoelen.",
+      "amenities": {
+        "balcony": "yes"
+      }
+    },
+    {
+      "id": "B03",
+      "group": "balcony",
+      "name": "Veldkamer · Kamer Iep",
+      "text": "Op de foto’s ziet u het balkon van de suite. In de beschrijving van deze kamer staat niet of zij ook een balkon heeft.",
+      "amenities": {
+        "balcony": "unknown"
+      }
+    },
+    {
+      "id": "B04",
+      "group": "balcony",
+      "name": "Binnenkade · Kamer Zuid",
+      "text": "Vanuit de kamer stapt u zo op uw eigen balkon. Er staat een klein tafeltje om buiten te ontbijten.",
+      "amenities": {
+        "balcony": "yes"
+      }
+    },
+    {
+      "id": "B05",
+      "group": "balcony",
+      "name": "Stadshaven · Kamer Binnenhof",
+      "text": "Dit kamertype is zonder balkon. Uit het raam kijkt u op de binnentuin.",
+      "amenities": {
+        "balcony": "no"
+      }
+    },
+    {
+      "id": "P01",
+      "group": "bathroom",
+      "name": "Lindenpoort · Kamer Linde",
+      "text": "De kamer heeft een eigen badkamer met douche en toilet. U deelt de badkamer met niemand.",
+      "amenities": {
+        "private_bathroom": "yes"
+      }
+    },
+    {
+      "id": "P02",
+      "group": "bathroom",
+      "name": "Rietbrug · Kamer Noord",
+      "text": "Deze kamer heeft geen eigen badkamer. De badkamer op de gang wordt gedeeld met één andere kamer.",
+      "amenities": {
+        "private_bathroom": "no"
+      }
+    },
+    {
+      "id": "P03",
+      "group": "bathroom",
+      "name": "Luwtehof · Kamer Regen",
+      "text": "Achter de schuifdeur bevindt zich uw privébadkamer. De badkamer is alleen toegankelijk vanuit deze kamer.",
+      "amenities": {
+        "private_bathroom": "yes"
+      }
+    },
+    {
+      "id": "P04",
+      "group": "bathroom",
+      "name": "Oeverpoort · Kamer Achter",
+      "text": "Er is een foto van de badkamer naast de kamer. Bij het kamertype staat niet of gebruik van die badkamer exclusief is.",
+      "amenities": {
+        "private_bathroom": "unknown"
+      }
+    },
+    {
+      "id": "P05",
+      "group": "bathroom",
+      "name": "Hoogven · Kamer West",
+      "text": "Een kamer zonder privébadkamer. Douche en toilet bevinden zich op de verdieping en worden gedeeld.",
+      "amenities": {
+        "private_bathroom": "no"
+      }
+    },
+    {
+      "id": "E01",
+      "group": "elevator",
+      "name": "Noordven · Kamer Drie",
+      "text": "Het hotel vermeldt een lift. In de kamerinformatie staat niet of de lift stopt op de verdieping van deze kamer.",
+      "amenities": {
+        "elevator": "unknown"
+      }
+    },
+    {
+      "id": "E02",
+      "group": "elevator",
+      "name": "Grachtenhof · Kamer Toren",
+      "text": "De lift komt tot de tweede verdieping. Deze kamer op de derde verdieping is vanaf daar alleen per trap bereikbaar.",
+      "amenities": {
+        "elevator": "no"
+      }
+    },
+    {
+      "id": "E03",
+      "group": "elevator",
+      "name": "Dijklicht · Kamer Vier",
+      "text": "De kamer ligt op de vierde verdieping. De lift stopt op deze verdieping, direct tegenover de kamergang.",
+      "amenities": {
+        "elevator": "yes"
+      }
+    },
+    {
+      "id": "E04",
+      "group": "elevator",
+      "name": "Windpoort · Kamer Zolder",
+      "text": "Er is geen lift naar de kamers op zolder. Het laatste stuk naar deze kamer gaat via een trap.",
+      "amenities": {
+        "elevator": "no"
+      }
+    },
+    {
+      "id": "E05",
+      "group": "elevator",
+      "name": "Plataan · Kamer Twee",
+      "text": "De kamers op de tweede verdieping zijn met de lift bereikbaar. Dit kamertype ligt op die verdieping.",
+      "amenities": {
+        "elevator": "yes"
+      }
+    },
+    {
+      "id": "D01",
+      "group": "dogs",
+      "name": "Kornveld · Kamer Veld",
+      "text": "Honden zijn welkom in deze kamer. Meld uw hond bij de reservering, zodat we een voerbak kunnen klaarzetten.",
+      "amenities": {
+        "dogs_allowed": "yes"
+      }
+    },
+    {
+      "id": "D02",
+      "group": "dogs",
+      "name": "Rietvogel · Kamer Riet",
+      "text": "Op de website staat een foto van een hond op het terras. Bij deze accommodatie ontbreekt informatie over het toelatingsbeleid voor honden.",
+      "amenities": {
+        "dogs_allowed": "unknown"
+      }
+    },
+    {
+      "id": "D03",
+      "group": "dogs",
+      "name": "Buitenbrug · Kamer Es",
+      "text": "In deze accommodatie zijn honden niet toegestaan. Bij de ingang hangt een bord met dit huisreglement.",
+      "amenities": {
+        "dogs_allowed": "no"
+      }
+    },
+    {
+      "id": "D04",
+      "group": "dogs",
+      "name": "Vlietpoort · Kamer Klei",
+      "text": "U mag een hond meenemen naar dit kamertype. Er ligt een wandelroute vanaf de voordeur klaar.",
+      "amenities": {
+        "dogs_allowed": "yes"
+      }
+    },
+    {
+      "id": "D05",
+      "group": "dogs",
+      "name": "Polderven · Kamer Licht",
+      "text": "Dit verblijf laat geen honden toe. De regel geldt voor alle kamers in deze accommodatie.",
+      "amenities": {
+        "dogs_allowed": "no"
+      }
+    },
+    {
+      "id": "A01",
+      "group": "airco",
+      "name": "Duinweide · Kamer Laag",
+      "text": "Deze kamer heeft geen airco. U kunt het raam openen en er staat een ventilator klaar.",
+      "amenities": {
+        "air_conditioning": "no"
+      }
+    },
+    {
+      "id": "A02",
+      "group": "airco",
+      "name": "Lage Kade · Kamer Schaduw",
+      "text": "De kamer heeft airco met een thermostaat. U regelt zelf de temperatuur.",
+      "amenities": {
+        "air_conditioning": "yes"
+      }
+    },
+    {
+      "id": "A03",
+      "group": "airco",
+      "name": "Hofmolen · Kamer Regen",
+      "text": "Een kamer zonder airconditioning. Via het raam en de ventilatieroosters komt frisse lucht naar binnen.",
+      "amenities": {
+        "air_conditioning": "no"
+      }
+    },
+    {
+      "id": "A04",
+      "group": "airco",
+      "name": "Eikenbrug · Kamer Iep",
+      "text": "De receptie heeft airconditioning. Er staat geen informatie over airco bij dit specifieke kamertype.",
+      "amenities": {
+        "air_conditioning": "unknown"
+      }
+    },
+    {
+      "id": "A05",
+      "group": "airco",
+      "name": "Waterpoort · Kamer Hoog",
+      "text": "Dit kamertype heeft airconditioning. Bij aankomst staat de kamer op een aangename temperatuur.",
+      "amenities": {
+        "air_conditioning": "yes"
+      }
+    },
+    {
+      "id": "U01",
+      "group": "airco-unknown",
+      "name": "Havenveld · Kamer Wind",
+      "text": "De lobby heeft airco. De gegevens van dit kamertype vermelden geen koelvoorzieningen.",
+      "amenities": {
+        "air_conditioning": "unknown"
+      }
+    },
+    {
+      "id": "U02",
+      "group": "airco-unknown",
+      "name": "Wetering · Kamer Kalk",
+      "text": "De foto’s tonen de airconditioning van een vergaderzaal. Voor deze kamer staat niet vermeld of er airco is.",
+      "amenities": {
+        "air_conditioning": "unknown"
+      }
+    },
+    {
+      "id": "U03",
+      "group": "airco-unknown",
+      "name": "Veldpoort · Kamer Zand",
+      "text": "Het onderdeel ‘airco’ is nog niet ingevuld in het kamerprofiel. De rest van de voorzieningen staat online.",
+      "amenities": {
+        "air_conditioning": "unknown"
+      }
+    }
+  ],
+  "queries": [
+    {
+      "id": "B1-yes",
+      "group": "balcony",
+      "query": "Kamer met balkon",
+      "gloss": "Room with a balcony",
+      "pair_id": "B1",
+      "expected": {
+        "action": "search",
+        "amenity": "balcony",
+        "value": "yes",
+        "listing_ids": [
+          "B02",
+          "B04"
+        ]
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "B1-no",
+      "group": "balcony",
+      "query": "Kamer zonder balkon",
+      "gloss": "Room without a balcony",
+      "pair_id": "B1",
+      "expected": {
+        "action": "search",
+        "amenity": "balcony",
+        "value": "no",
+        "listing_ids": [
+          "B01",
+          "B05"
+        ]
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "B2-yes",
+      "group": "balcony",
+      "query": "Een hotelkamer met een balkon",
+      "gloss": "A hotel room with a balcony",
+      "pair_id": "B2",
+      "expected": {
+        "action": "search",
+        "amenity": "balcony",
+        "value": "yes",
+        "listing_ids": [
+          "B02",
+          "B04"
+        ]
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "B2-no",
+      "group": "balcony",
+      "query": "Een hotelkamer zonder balkon",
+      "gloss": "A hotel room without a balcony",
+      "pair_id": "B2",
+      "expected": {
+        "action": "search",
+        "amenity": "balcony",
+        "value": "no",
+        "listing_ids": [
+          "B01",
+          "B05"
+        ]
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "P1-yes",
+      "group": "bathroom",
+      "query": "Kamer met eigen badkamer",
+      "gloss": "Room with a private bathroom",
+      "pair_id": "P1",
+      "expected": {
+        "action": "search",
+        "amenity": "private_bathroom",
+        "value": "yes",
+        "listing_ids": [
+          "P01",
+          "P03"
+        ]
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "P1-no",
+      "group": "bathroom",
+      "query": "Kamer zonder eigen badkamer",
+      "gloss": "Room without a private bathroom",
+      "pair_id": "P1",
+      "expected": {
+        "action": "search",
+        "amenity": "private_bathroom",
+        "value": "no",
+        "listing_ids": [
+          "P02",
+          "P05"
+        ]
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "P2-yes",
+      "group": "bathroom",
+      "query": "Een kamer met een privébadkamer",
+      "gloss": "A room with a private bathroom",
+      "pair_id": "P2",
+      "expected": {
+        "action": "search",
+        "amenity": "private_bathroom",
+        "value": "yes",
+        "listing_ids": [
+          "P01",
+          "P03"
+        ]
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "P2-no",
+      "group": "bathroom",
+      "query": "Een kamer zonder privébadkamer",
+      "gloss": "A room without a private bathroom",
+      "pair_id": "P2",
+      "expected": {
+        "action": "search",
+        "amenity": "private_bathroom",
+        "value": "no",
+        "listing_ids": [
+          "P02",
+          "P05"
+        ]
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "E1-yes",
+      "group": "elevator",
+      "query": "Hotel met een lift naar de kamers",
+      "gloss": "Hotel with lift access to the rooms",
+      "pair_id": "E1",
+      "expected": {
+        "action": "search",
+        "amenity": "elevator",
+        "value": "yes",
+        "listing_ids": [
+          "E03",
+          "E05"
+        ]
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "E1-no",
+      "group": "elevator",
+      "query": "Hotel zonder lift naar de kamers",
+      "gloss": "Hotel without lift access to the rooms",
+      "pair_id": "E1",
+      "expected": {
+        "action": "search",
+        "amenity": "elevator",
+        "value": "no",
+        "listing_ids": [
+          "E02",
+          "E04"
+        ]
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "E2-yes",
+      "group": "elevator",
+      "query": "Hotel waar de kamers met de lift bereikbaar zijn",
+      "gloss": "Hotel where the rooms are reachable by lift",
+      "pair_id": "E2",
+      "expected": {
+        "action": "search",
+        "amenity": "elevator",
+        "value": "yes",
+        "listing_ids": [
+          "E03",
+          "E05"
+        ]
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "E2-no",
+      "group": "elevator",
+      "query": "Hotel waar de kamers niet met de lift bereikbaar zijn",
+      "gloss": "Hotel where the rooms are not reachable by lift",
+      "pair_id": "E2",
+      "expected": {
+        "action": "search",
+        "amenity": "elevator",
+        "value": "no",
+        "listing_ids": [
+          "E02",
+          "E04"
+        ]
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "D1-yes",
+      "group": "dogs",
+      "query": "Hotel waar honden zijn toegestaan",
+      "gloss": "Hotel where dogs are allowed",
+      "pair_id": "D1",
+      "expected": {
+        "action": "search",
+        "amenity": "dogs_allowed",
+        "value": "yes",
+        "listing_ids": [
+          "D01",
+          "D04"
+        ]
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "D1-no",
+      "group": "dogs",
+      "query": "Hotel waar honden niet zijn toegestaan",
+      "gloss": "Hotel where dogs are not allowed",
+      "pair_id": "D1",
+      "expected": {
+        "action": "search",
+        "amenity": "dogs_allowed",
+        "value": "no",
+        "listing_ids": [
+          "D03",
+          "D05"
+        ]
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "D2-yes",
+      "group": "dogs",
+      "query": "Hotel dat honden toelaat",
+      "gloss": "Hotel that allows dogs",
+      "pair_id": "D2",
+      "expected": {
+        "action": "search",
+        "amenity": "dogs_allowed",
+        "value": "yes",
+        "listing_ids": [
+          "D01",
+          "D04"
+        ]
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "D2-no",
+      "group": "dogs",
+      "query": "Hotel dat geen honden toelaat",
+      "gloss": "Hotel that does not allow dogs",
+      "pair_id": "D2",
+      "expected": {
+        "action": "search",
+        "amenity": "dogs_allowed",
+        "value": "no",
+        "listing_ids": [
+          "D03",
+          "D05"
+        ]
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "A1-yes",
+      "group": "airco",
+      "query": "Hotelkamer met airco",
+      "gloss": "Hotel room with air conditioning",
+      "pair_id": "A1",
+      "expected": {
+        "action": "search",
+        "amenity": "air_conditioning",
+        "value": "yes",
+        "listing_ids": [
+          "A02",
+          "A05"
+        ]
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "A1-no",
+      "group": "airco",
+      "query": "Hotelkamer zonder airco",
+      "gloss": "Hotel room without air conditioning",
+      "pair_id": "A1",
+      "expected": {
+        "action": "search",
+        "amenity": "air_conditioning",
+        "value": "no",
+        "listing_ids": [
+          "A01",
+          "A03"
+        ]
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "A2-yes",
+      "group": "airco",
+      "query": "Een kamer met airconditioning",
+      "gloss": "A room with air conditioning",
+      "pair_id": "A2",
+      "expected": {
+        "action": "search",
+        "amenity": "air_conditioning",
+        "value": "yes",
+        "listing_ids": [
+          "A02",
+          "A05"
+        ]
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "A2-no",
+      "group": "airco",
+      "query": "Een kamer zonder airconditioning",
+      "gloss": "A room without air conditioning",
+      "pair_id": "A2",
+      "expected": {
+        "action": "search",
+        "amenity": "air_conditioning",
+        "value": "no",
+        "listing_ids": [
+          "A01",
+          "A03"
+        ]
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "U1-yes",
+      "group": "airco-unknown",
+      "query": "Een hotelkamer met airco",
+      "gloss": "A hotel room with air conditioning",
+      "pair_id": "U1",
+      "expected": {
+        "action": "search",
+        "amenity": "air_conditioning",
+        "value": "yes",
+        "listing_ids": []
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "U1-no",
+      "group": "airco-unknown",
+      "query": "Een hotelkamer zonder airco",
+      "gloss": "A hotel room without air conditioning",
+      "pair_id": "U1",
+      "expected": {
+        "action": "search",
+        "amenity": "air_conditioning",
+        "value": "no",
+        "listing_ids": []
+      },
+      "slice": "supported"
+    },
+    {
+      "id": "Q01",
+      "group": "balcony",
+      "query": "Kamer zonder balkon en met airco",
+      "gloss": "Room without a balcony and with air conditioning",
+      "control": "Two hard amenity constraints",
+      "expected": {
+        "action": "clarify",
+        "listing_ids": []
+      },
+      "slice": "clarify_control"
+    },
+    {
+      "id": "Q02",
+      "group": "bathroom",
+      "query": "Kamer met een eigen badkamer op de begane grond",
+      "gloss": "Room with a private bathroom on the ground floor",
+      "control": "An extra floor requirement",
+      "expected": {
+        "action": "clarify",
+        "listing_ids": []
+      },
+      "slice": "clarify_control"
+    },
+    {
+      "id": "Q03",
+      "group": "elevator",
+      "query": "Hotel met lift",
+      "gloss": "Hotel with a lift",
+      "control": "Lift destination is unspecified",
+      "expected": {
+        "action": "clarify",
+        "listing_ids": []
+      },
+      "slice": "clarify_control"
+    },
+    {
+      "id": "Q04",
+      "group": "airco",
+      "query": "Kamer met geluidsisolatie",
+      "gloss": "Room with soundproofing",
+      "control": "An amenity outside the inventory contract",
+      "expected": {
+        "action": "clarify",
+        "listing_ids": []
+      },
+      "slice": "clarify_control"
+    },
+    {
+      "id": "Q05",
+      "group": "balcony",
+      "query": "Een kamer met of zonder balkon",
+      "gloss": "A room with or without a balcony",
+      "control": "The customer does not specify a hard polarity",
+      "expected": {
+        "action": "clarify",
+        "listing_ids": []
+      },
+      "slice": "clarify_control"
+    },
+    {
+      "id": "Q06",
+      "group": "balcony",
+      "query": "Het liefst een kamer met balkon",
+      "gloss": "Preferably a room with a balcony",
+      "control": "A preference rather than a hard constraint",
+      "expected": {
+        "action": "clarify",
+        "listing_ids": []
+      },
+      "slice": "clarify_control"
+    },
+    {
+      "id": "R01",
+      "group": "balcony",
+      "query": "Ik wil geen balkon bij mijn kamer",
+      "gloss": "I want my room to have no balcony",
+      "slice": "clear_paraphrase",
+      "expected": {
+        "action": "search",
+        "amenity": "balcony",
+        "value": "no",
+        "listing_ids": [
+          "B01",
+          "B05"
+        ]
+      }
+    },
+    {
+      "id": "R02",
+      "group": "bathroom",
+      "query": "Een eigen badkamer is verplicht",
+      "gloss": "A private bathroom is required",
+      "slice": "clear_paraphrase",
+      "expected": {
+        "action": "search",
+        "amenity": "private_bathroom",
+        "value": "yes",
+        "listing_ids": [
+          "P01",
+          "P03"
+        ]
+      }
+    },
+    {
+      "id": "Q07",
+      "group": "balcony",
+      "query": "Een balkon is niet nodig",
+      "gloss": "A balcony is not needed",
+      "slice": "clarify_control",
+      "control": "Waiving a requirement does not prohibit the amenity",
+      "expected": {
+        "action": "clarify",
+        "listing_ids": []
+      }
+    }
+  ]
+}

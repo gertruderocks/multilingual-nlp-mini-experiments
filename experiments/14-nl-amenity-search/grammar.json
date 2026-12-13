@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "language": "nl",
+  "prefixes": ["", "ik zoek"],
+  "phrases": {
+    "balcony": {
+      "yes": ["kamer met balkon", "een kamer met balkon", "een kamer met een balkon", "hotelkamer met balkon", "een hotelkamer met een balkon"],
+      "no": ["kamer zonder balkon", "een kamer zonder balkon", "hotelkamer zonder balkon", "een hotelkamer zonder balkon"]
+    },
+    "private_bathroom": {
+      "yes": ["kamer met eigen badkamer", "een kamer met eigen badkamer", "een kamer met een eigen badkamer", "een kamer met een privébadkamer"],
+      "no": ["kamer zonder eigen badkamer", "een kamer zonder eigen badkamer", "een kamer zonder privébadkamer"]
+    },
+    "elevator": {
+      "yes": ["hotel met een lift naar de kamers", "een hotel met een lift naar de kamers", "hotel waar de kamers met de lift bereikbaar zijn"],
+      "no": ["hotel zonder lift naar de kamers", "een hotel zonder lift naar de kamers", "hotel waar de kamers niet met de lift bereikbaar zijn"]
+    },
+    "dogs_allowed": {
+      "yes": ["hotel waar honden zijn toegestaan", "een hotel waar honden zijn toegestaan", "hotel dat honden toelaat"],
+      "no": ["hotel waar honden niet zijn toegestaan", "een hotel waar honden niet zijn toegestaan", "hotel dat geen honden toelaat"]
+    },
+    "air_conditioning": {
+      "yes": ["hotelkamer met airco", "een hotelkamer met airco", "een kamer met airco", "een kamer met airconditioning"],
+      "no": ["hotelkamer zonder airco", "een hotelkamer zonder airco", "een kamer zonder airco", "een kamer zonder airconditioning"]
+    }
+  }
+}
