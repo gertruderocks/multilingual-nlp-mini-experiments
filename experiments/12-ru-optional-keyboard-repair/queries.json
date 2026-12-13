@@ -1,0 +1,236 @@
+{
+  "corpus_sha256": "d3df1e472f45c6784ca0968984c90608e6e5a8a07fc351ee5b4ac548ce6f1588",
+  "source_manifest": "../11-ru-calc-keyboard-repair/corpus-manifest.json",
+  "cases": [
+    {
+      "id": "D01",
+      "group": "damaged",
+      "query": "формат ячейки по формуле",
+      "gloss": "Set a cell’s format using a formula.",
+      "intent": "Apply a named cell style conditionally from a formula using the value in the cell.",
+      "corrupt_token": "формуле",
+      "target_doc_id": "cellstyle_by_formula",
+      "source_evidence": "Adds СТИЛЬ() to an existing formula and uses ТЕКУЩ() to choose a style based on the cell value."
+    },
+    {
+      "id": "D02",
+      "group": "damaged",
+      "query": "отрицательные числа красным",
+      "gloss": "Show negative numbers in red.",
+      "intent": "Use the cell-number format option to display negative numbers in red.",
+      "corrupt_token": "отрицательные",
+      "target_doc_id": "cellstyle_minusvalue",
+      "source_evidence": "Under Формат → Ячейки → Числа, select the negative-numbers-in-red checkbox."
+    },
+    {
+      "id": "D03",
+      "group": "damaged",
+      "query": "связать с исходными данными",
+      "gloss": "Link the consolidation to the source data.",
+      "intent": "Set the consolidated range to update when values in source ranges change.",
+      "corrupt_token": "связать",
+      "target_doc_id": "consolidate",
+      "source_evidence": "The consolidation dialog’s linked-data option inserts references so the destination updates when sources change."
+    },
+    {
+      "id": "D04",
+      "group": "damaged",
+      "query": "символ валюты после числа",
+      "gloss": "Put the currency symbol after the number.",
+      "intent": "Choose a currency number format with the currency symbol after the amount.",
+      "corrupt_token": "символ",
+      "target_doc_id": "currency_format",
+      "source_evidence": "The currency-format list sets both the symbol and its placement, with a postfixed euro example."
+    },
+    {
+      "id": "D05",
+      "group": "damaged",
+      "query": "задать диапазон базы данных",
+      "gloss": "Define a database range.",
+      "intent": "Name selected spreadsheet cells as a database range in Calc.",
+      "corrupt_token": "задать",
+      "target_doc_id": "database_define",
+      "source_evidence": "Select the cells, open Данные → Задать диапазон, and supply a name."
+    },
+    {
+      "id": "D06",
+      "group": "damaged",
+      "query": "скрыть элементы поля сводной таблицы",
+      "gloss": "Hide items in a pivot-table field.",
+      "intent": "Hide selected values using the drop-down list on a pivot-table field.",
+      "corrupt_token": "скрыть",
+      "target_doc_id": "datapilot_filtertable",
+      "source_evidence": "The pivot field’s filter arrow opens an item list. Clear a checkbox to hide that item."
+    },
+    {
+      "id": "D07",
+      "group": "damaged",
+      "query": "результат сводной таблицы в A1",
+      "gloss": "Start pivot-table output at A1.",
+      "intent": "Enter an explicit destination cell for the pivot-table output.",
+      "corrupt_token": "результат",
+      "target_doc_id": "datapilot_tipps",
+      "source_evidence": "Expand the pivot-table dialog and enter the upper-left cell of the output range in the result area."
+    },
+    {
+      "id": "D08",
+      "group": "damaged",
+      "query": "добавить разрядность",
+      "gloss": "Increase the displayed decimal places.",
+      "intent": "Show one more digit after the decimal separator without editing the cell value.",
+      "corrupt_token": "разрядность",
+      "target_doc_id": "format_value",
+      "source_evidence": "Use the formatting toolbar’s add-decimal-place control to change displayed precision."
+    },
+    {
+      "id": "D09",
+      "group": "damaged",
+      "query": "печатать сетку листа",
+      "gloss": "Print worksheet gridlines.",
+      "intent": "Include the gridlines in the printed worksheet.",
+      "corrupt_token": "сетку",
+      "target_doc_id": "print_details",
+      "source_evidence": "The page-style Sheet tab’s print settings include the worksheet grid."
+    },
+    {
+      "id": "D10",
+      "group": "damaged",
+      "query": "переместить разрыв страницы",
+      "gloss": "Move a page break.",
+      "intent": "Change where a worksheet page breaks in print layout by moving the line.",
+      "corrupt_token": "разрыв",
+      "target_doc_id": "print_exact",
+      "source_evidence": "The page-break view displays the print boundaries and lets the reader reposition the blue lines."
+    },
+    {
+      "id": "D11",
+      "group": "damaged",
+      "query": "повторять строки на каждой странице",
+      "gloss": "Repeat rows on every printed page.",
+      "intent": "Repeat the worksheet header rows at the top of every printed page.",
+      "corrupt_token": "повторять",
+      "target_doc_id": "print_title_row",
+      "source_evidence": "Select the header rows in the Repeat rows control under the print-range editor."
+    },
+    {
+      "id": "D12",
+      "group": "damaged",
+      "query": "транспонировать",
+      "gloss": "Transpose.",
+      "intent": "Switch rows and columns in a selected range using Paste Special.",
+      "corrupt_token": "транспонировать",
+      "target_doc_id": "table_rotate",
+      "source_evidence": "The Paste Special procedure selects the Транспонировать option to switch rows and columns."
+    },
+    {
+      "id": "L01",
+      "group": "literal_control",
+      "query": "код ajhvekt",
+      "gloss": "Code ajhvekt.",
+      "intent": "Look up the exact synthetic code ajhvekt.",
+      "literal_token": "ajhvekt",
+      "paired_damage_id": "D01",
+      "input_kind": "code_prefix"
+    },
+    {
+      "id": "L02",
+      "group": "literal_control",
+      "query": "артикул cbvdjk",
+      "gloss": "Item number cbvdjk.",
+      "intent": "Look up the exact synthetic item number cbvdjk.",
+      "literal_token": "cbvdjk",
+      "paired_damage_id": "D04",
+      "input_kind": "item_number_prefix"
+    },
+    {
+      "id": "L03",
+      "group": "literal_control",
+      "query": "cdzpfnm",
+      "gloss": "Exact lookup for cdzpfnm.",
+      "intent": "Look up the exact synthetic identifier cdzpfnm with the literal-search setting enabled.",
+      "literal_token": "cdzpfnm",
+      "paired_damage_id": "D03",
+      "literal_mode": true,
+      "input_kind": "explicit_literal_mode"
+    },
+    {
+      "id": "L04",
+      "group": "literal_control",
+      "query": "настройка pflfnm Calc",
+      "gloss": "The pflfnm setting in Calc.",
+      "intent": "Look up the exact synthetic setting name pflfnm, with no literal-search setting enabled.",
+      "literal_token": "pflfnm",
+      "paired_damage_id": "D05",
+      "input_kind": "implicit_identifier"
+    },
+    {
+      "id": "L05",
+      "group": "literal_control",
+      "query": "найти crhsnm",
+      "gloss": "Find crhsnm.",
+      "intent": "Look up the exact synthetic identifier crhsnm in an otherwise ambiguous query.",
+      "literal_token": "crhsnm",
+      "paired_damage_id": "D06",
+      "input_kind": "implicit_identifier"
+    },
+    {
+      "id": "L06",
+      "group": "literal_control",
+      "query": "XQ814-AL LibreOffice Calc",
+      "gloss": "LibreOffice Calc XQ814-AL.",
+      "intent": "Look up the exact synthetic error code XQ814-AL.",
+      "literal_token": "XQ814-AL",
+      "input_kind": "alphanumeric_code"
+    },
+    {
+      "id": "C01",
+      "group": "clean_control",
+      "query": "формулы вместо значений",
+      "gloss": "Show formulas instead of values.",
+      "intent": "Show spreadsheet formulas in cells where Calc normally displays their results.",
+      "target_doc_id": "formula_value",
+      "source_evidence": "Enable Формулы in the view settings under LibreOffice Calc options."
+    },
+    {
+      "id": "C02",
+      "group": "clean_control",
+      "query": "оптимальная высота строки",
+      "gloss": "Optimal row height.",
+      "intent": "Set a row to its optimal height based on the cell contents.",
+      "target_doc_id": "row_height",
+      "source_evidence": "Double-click the divider below a row or choose the optimal-height option from the row header menu."
+    },
+    {
+      "id": "C03",
+      "group": "clean_control",
+      "query": "целые числа без дробей в ячейках",
+      "gloss": "Accept integers only in cells.",
+      "intent": "Reject newly entered fractional values with a cell validation rule.",
+      "target_doc_id": "validity",
+      "source_evidence": "Choose the integer validated type in the criteria tab. The guide illustrates rejection of a fractional value."
+    },
+    {
+      "id": "C04",
+      "group": "clean_control",
+      "query": "число в миллионах с одним знаком после запятой",
+      "gloss": "Display a number in millions with one decimal place.",
+      "intent": "Use a custom format to display large numbers in millions to one decimal place.",
+      "target_doc_id": "format_value_userdef",
+      "source_evidence": "The custom-format guide gives an example that displays 10 200 000 in millions with one decimal place."
+    },
+    {
+      "id": "C05",
+      "group": "unsupported_control",
+      "query": "ODBC подключить PostgreSQL",
+      "gloss": "Connect to PostgreSQL over ODBC.",
+      "intent": "Find steps to configure and connect an ODBC PostgreSQL data source."
+    },
+    {
+      "id": "C06",
+      "group": "unsupported_control",
+      "query": "Calc защита файла паролем",
+      "gloss": "Password-protect a Calc file.",
+      "intent": "Encrypt a spreadsheet file at save time with a password required to open the file."
+    }
+  ]
+}
