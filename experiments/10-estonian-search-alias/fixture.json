@@ -1,0 +1,151 @@
+{
+  "documents": [
+    {
+      "id": 1,
+      "title": "Veebiseminar: registreerimine",
+      "body": "Ava koolituskalender ja vali sobiv veebiseminar. Vajuta sündmuse lehel nupule „Registreeru“. Kui registreerimine õnnestub, saad kinnituskirja koos osalemislingiga."
+    },
+    {
+      "id": 2,
+      "title": "Veebiseminar: salvestis ja slaidid",
+      "body": "Veebiseminari salvestis ilmub järgmisel tööpäeval koolitusportaali jaotisse „Läbitud koolitused“. Ava koolituse kaart ning vali „Vaata salvestist“. Kui esineja jagas slaide, leiad need samalt lehelt."
+    },
+    {
+      "id": 3,
+      "title": "Veebiseminar: heli ei tööta",
+      "body": "Kui esineja heli ei ole kuulda, kontrolli, kas brauseri vahekaart on vaigistatud. Vali mängija seadetes oma kõrvaklapid või kõlarid. Kui heli ikka ei tööta, laadi leht uuesti ja ava osalemislink samas brauseris."
+    },
+    {
+      "id": 4,
+      "title": "Registreerimine lõppes enne koolitust",
+      "body": "Kui registreerimine on suletud, kontrolli koolituse lehel järgmise toimumise kuupäeva. Täitunud koolituse ootenimekirjaga saad liituda nupust „Lisa mind ootenimekirja“."
+    },
+    {
+      "id": 5,
+      "title": "Videokoosoleku heli Teamsis",
+      "body": "See juhend käsitleb töörühma koosolekuid Teamsi rakenduses. Ava koosoleku menüüst „Seadme sätted“ ja tee proovikõne. Meeskonna koosolekute salvestised asuvad vestluses."
+    },
+    {
+      "id": 6,
+      "title": "Koolituskalendri kasutamine",
+      "body": "Kalendris saab koolitusi liigi järgi filtreerida. Vali „Veebiseminar“, ava sündmuse kaart ja vajuta „Registreeru“. Lõppenud sündmuste kaardid jäävad kalendrisse kuupäeva järgi leitavaks."
+    },
+    {
+      "id": 7,
+      "title": "Koolitustõend: allalaadimine",
+      "body": "Ava oma profiilis „Läbitud koolitused“. Vali koolituse juures „Laadi tõend alla“. Koolitustõend salvestatakse PDF-failina."
+    },
+    {
+      "id": 8,
+      "title": "Sõnastik: veebiseminar, webinar ja vebinar",
+      "body": "Kirjapilt „veebiseminar“ on meie koolitusportaali tekstides eelistatud. Inglise keeles kasutatakse kuju „webinar“. Eesti tekstides kohtab ka mugandit „vebinar“. Kõik need nimetavad veebis peetavat seminari."
+    },
+    {
+      "id": 9,
+      "title": "„Vebinar 2024“: programmi arhiiv",
+      "body": "Siin on 2024. aasta katseprogrammi „Vebinar 2024“ päevakavad. Programmi arhiiv sisaldab kohtumiste kuupäevi ja esinejate nimesid. Ava kuupäev, et näha vastava kohtumise päevakava."
+    },
+    {
+      "id": 10,
+      "title": "Iga-aastane veebiseminar: 2024. aasta arhiiv",
+      "body": "Juhtimiskoolituse arhiivis on 2024. aasta veebiseminari slaidid ja avalik kokkuvõte. Tegemist on juhtide iga-aastase infotunniga."
+    },
+    {
+      "id": 11,
+      "title": "Veebiseminar: osalemislink ei avane",
+      "body": "Ava osalemislink kinnituskirjast või koolituskalendrist. Kui leht küsib õigusi, logi sisse töömeiliga. Kui registreerimine on kinnitatud ja link ikka ei avane, pöördu koolitustoe poole."
+    },
+    {
+      "id": 12,
+      "title": "Vestlus ja küsimused veebiseminaril",
+      "body": "Vestlus avaneb mängija paremas servas. Kirjuta küsimus vestlusse või vajuta nupule „Esita küsimus“. Esineja vaatab küsimused üle ettekande lõpus."
+    },
+    {
+      "id": 13,
+      "title": "Koolitusvideo salvestis: avaldamine ja kustutamine",
+      "body": "Korraldaja saab salvestise üles laadida koolituse haldusvaatest. Enne avaldamist vali sihtrühm. Aegunud salvestis eemaldatakse sama vaate nupust „Kustuta“."
+    }
+  ],
+  "cases": [
+    {
+      "id": "registration",
+      "group": "task",
+      "intent": "Find instructions for registering for a scheduled webinar in the training portal.",
+      "target": 1,
+      "relevant": [1, 6],
+      "queries": [
+        {"label": "adapted", "text": "vebinar registreerimine"},
+        {"label": "canonical", "text": "veebiseminar registreerimine"}
+      ],
+      "note": "The calendar guide also tells employees how to sign up. Waiting-list and access troubleshooting pages address different situations."
+    },
+    {
+      "id": "recording",
+      "group": "task",
+      "intent": "Find and replay the recording of a webinar after attending it.",
+      "target": 2,
+      "relevant": [2],
+      "queries": [
+        {"label": "adapted", "text": "vebinar salvestis"},
+        {"label": "canonical", "text": "veebiseminar salvestis"}
+      ],
+      "note": "Instructions for organizers publishing recordings or for staff finding Teams meeting recordings answer other tasks."
+    },
+    {
+      "id": "audio",
+      "group": "task",
+      "intent": "Troubleshoot missing presenter audio during a browser-based employee webinar.",
+      "target": 3,
+      "relevant": [3],
+      "queries": [
+        {"label": "adapted", "text": "vebinar heli ei tööta"},
+        {"label": "canonical", "text": "veebiseminar heli ei tööta"}
+      ],
+      "note": "The Teams article concerns a different service and the access article concerns opening the webinar link."
+    },
+    {
+      "id": "glossary",
+      "group": "alias_control",
+      "intent": "Check the training portal's preferred spelling of the word vebinar.",
+      "target": 8,
+      "relevant": [8],
+      "queries": [
+        {"label": "control", "text": "vebinar kirjapilt"}
+      ],
+      "note": "A terminology lookup requires the spelling guide."
+    },
+    {
+      "id": "named-archive",
+      "group": "alias_control",
+      "intent": "Find the agenda archive for the internal series titled Vebinar 2024.",
+      "target": 9,
+      "relevant": [9],
+      "queries": [
+        {"label": "control", "text": "Vebinar 2024 arhiiv"}
+      ],
+      "note": "The annual leadership webinar is a different event with its own 2024 archive."
+    },
+    {
+      "id": "inflected-boundary",
+      "group": "unchanged_control",
+      "intent": "Find out how to ask a question in the chat during a webinar.",
+      "target": 12,
+      "relevant": [12],
+      "queries": [
+        {"label": "control", "text": "vestlus vebinaril"}
+      ],
+      "note": "The query uses an inflected surface form of vebinar. It checks the scope of the exact-token rule."
+    },
+    {
+      "id": "certificate",
+      "group": "unchanged_control",
+      "intent": "Find where to download an employee training certificate.",
+      "target": 7,
+      "relevant": [7],
+      "queries": [
+        {"label": "control", "text": "koolitustõend allalaadimine"}
+      ],
+      "note": "This control covers an unrelated workflow in the same portal."
+    }
+  ]
+}
