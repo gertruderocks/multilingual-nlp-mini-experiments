@@ -1,6 +1,6 @@
 # 14 · Dutch hotel search with required and excluded amenities
 
-A hotel has a lift. Does it reach the floor of the specific room a traveller sees? A listing that mentions a lift can rank well on both “with lift access” and “without lift access.” If search also passes only its highest-ranked listings to the amenity filter, an eligible room can disappear before the check runs.
+A hotel has a lift. Does it reach the floor of the specific room a traveler sees? A listing that mentions a lift can rank well on both “with lift access” and “without lift access.” If search also passes only its highest-ranked listings to the amenity filter, an eligible room can disappear before the check runs.
 
 I built a replayable regression test for that decision using 31 Dutch queries and 28 fictional listings. Filtering only the top two lexical candidates left **3 of 20 requests empty even though verified matches existed**. A three-candidate shortlist restored eligible first results on all 20 and retained **24 of 40 eligible results**. First-result accuracy alone missed that loss of choice.
 
@@ -55,13 +55,13 @@ Every shortlist depth excluded incompatible and unknown listings. For the lift e
 | *Een balkon is niet nodig* | A balcony isn’t necessary | Leave the balcony unconstrained | Asks for clarification and applies no filter |
 | *Ik wil geen balkon bij mijn kamer* | I don’t want a balcony with my room | Require confirmed absence | Asks for clarification and leaves the request unresolved |
 
-On the first query the hold protects against adding a restriction the traveller waived. On the second it is a coverage failure. The other clear paraphrase, *Een eigen badkamer is verplicht* (“A private bathroom is required”), also went unresolved. These are two authored coverage probes. They show where this phrase grammar needs work and offer no estimate of how often Dutch travellers use unseen wording. [Cases Q07, R01, and R02](fixture.json)
+On the first query the hold protects against adding a restriction the traveler waived. On the second it is a coverage failure. The other clear paraphrase, *Een eigen badkamer is verplicht* (“A private bathroom is required”), also went unresolved. These are two authored coverage probes. They show where this phrase grammar needs work and offer no estimate of how often Dutch travelers use unseen wording. [Cases Q07, R01, and R02](fixture.json)
 
 ## Release decision
 
 Keep the tested phrases and catalog states as a regression fixture. Apply required and excluded amenity checks before imposing a hard candidate cutoff. Where the service can only filter a shortlist, continue the search or report that the checked shortlist had no verified result. An empty shortlist and an exhausted scope justify different messages.
 
-For wider Dutch free text, I would freeze new paraphrases and mixed constraints before comparing parsers. I would also add independent room and property labels and test stale or wrong-scope records. Catalog accuracy, search latency, and traveller outcomes each require separate evidence. [Reproduce the results](REPRODUCE.md)
+For wider Dutch free text, I would freeze new paraphrases and mixed constraints before comparing parsers. I would also add independent room and property labels and test stale or wrong-scope records. Catalog accuracy, search latency, and traveler outcomes each require separate evidence. [Reproduce the results](REPRODUCE.md)
 
 ## How this relates to public work
 

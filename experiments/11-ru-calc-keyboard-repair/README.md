@@ -73,4 +73,4 @@ Barnes, Joshi, and Sawaf studied keyboard-layout errors in cross-border e-commer
 
 ## Reproduce the run
 
-The replay rebuilds the versioned help collection, verifies the source hashes, and regenerates the rankings and scores from the saved judgments. The help articles are by the LibreOffice Documentation Team and published by The Document Foundation. [Replay instructions](REPRODUCE.md) · [LibreOffice source and licence notice](https://help.libreoffice.org/26.2/ru/text/scalc/guide/csv_files.html)
+The replay rebuilds the versioned help collection, verifies the source hashes, and regenerates the rankings and scores from the saved judgments. The help articles are by the LibreOffice Documentation Team and published by The Document Foundation. [Replay instructions](REPRODUCE.md) · [LibreOffice source and license notice](https://help.libreoffice.org/26.2/ru/text/scalc/guide/csv_files.html)

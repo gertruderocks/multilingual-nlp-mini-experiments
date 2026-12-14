@@ -2,7 +2,7 @@
 
 # 13 · Finding the right car rental policy in Dutch and Finnish
 
-A traveller asks whether they can use a debit card when they pick up a rental car. In this simulated support test, the system says yes in both Dutch and Finnish. It found a rule for a different pickup location. The branch the traveller actually booked rejects debit cards for that reservation.
+A traveler asks whether they can use a debit card when they pick up a rental car. In this simulated support test, the system says yes in both Dutch and Finnish. It found a rule for a different pickup location. The branch the traveler actually booked rejects debit cards for that reservation.
 
 I tested two ways to choose the rule. Giving policies a higher score when they matched the booking got **2 of 8 complete reservations** right in both languages. Filtering out policies that conflicted with key booking details raised that to **8 of 8** on the same cases. A later check also got all eight right by looking up the rule using all five booking fields, when each combination identified one policy.
 
@@ -12,7 +12,7 @@ I built a release check that verifies the policy and decision in both languages.
 
 ## One booking field changes the answer
 
-Two fictional reservations differ only in their pickup location. Both travellers ask the same question within each language. A third reservation omits the pickup location.
+Two fictional reservations differ only in their pickup location. Both travelers ask the same question within each language. A third reservation omits the pickup location.
 
 | Pickup location | Correct response | Ranking with a score bonus | Ranking with a filter |
 | --- | --- | --- | --- |
@@ -90,6 +90,6 @@ The prototype runs locally using Python’s standard library. [Replay and case w
 
 One rental booking can have separate rules for paying the rental price and covering the deposit. Study 13.1 checks whether the system picks the rule for the right charge and whether its wording supports the answer in each language. [13.1 · Rental payment or deposit](clause-check/README.md)
 
-Study 14 moves to hotel search and tests how a short list of candidates can hide rooms that meet a traveller’s requirements. [14 · Dutch hotel search with required and excluded amenities](../14-nl-amenity-search/README.md)
+Study 14 moves to hotel search and tests how a short list of candidates can hide rooms that meet a traveler’s requirements. [14 · Dutch hotel search with required and excluded amenities](../14-nl-amenity-search/README.md)
 
 [All experiments](../../README.md)

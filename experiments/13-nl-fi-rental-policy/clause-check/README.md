@@ -1,8 +1,8 @@
 # 13.1 · Can I use this card for the rental or the deposit?
 
-A Finnish traveller asks whether a debit card can cover the security deposit. The prototype replies yes and quotes an accurate sentence about paying the **rental price**. Both rules apply to the same fictional booking. The **deposit** rule says no.
+A Finnish traveler asks whether a debit card can cover the security deposit. The prototype replies yes and quotes an accurate sentence about paying the **rental price**. Both rules apply to the same fictional booking. The **deposit** rule says no.
 
-The experiment separates two checks that a release team can run on a support answer. Did the search select the clause for the charge the traveller asked about? Does that clause’s localized text support the decision? On 32 Dutch and Finnish questions, the text check stopped all **eight answers based on a contradiction or gap in the selected localized text** and still let through **two answers for the wrong charge**. The guarded policy failed the frozen release criteria. [Frozen results](results.json)
+The experiment separates two checks that a release team can run on a support answer. Did the search select the clause for the charge the traveler asked about? Does that clause’s localized text support the decision? On 32 Dutch and Finnish questions, the text check stopped all **eight answers based on a contradiction or gap in the selected localized text** and still let through **two answers for the wrong charge**. The guarded policy failed the frozen release criteria. [Frozen results](results.json)
 
 This distinction matters in a rental workflow. Booking.com’s public payments FAQ describes deposit requirements separately from other card requirements for a selected car offer. The cases here use independently authored fictional bookings and policies. [Booking.com payments FAQ](https://developers.booking.com/demand/docs/payments/payments-faqs)
 
@@ -50,8 +50,8 @@ The matcher tests a small set of complete sentences. The authored fixture measur
 
 | Project | What it evaluates | How 13.1 relates |
 | --- | --- | --- |
-| [MuPLeR](https://github.com/embeddings-benchmark/mteb/blob/main/mteb/tasks/retrieval/multilingual/mupler_retrieval.py) | Retrieval across parallel legal passages and queries, including Dutch and Finnish. | I hold the booking key fixed and score whether the retrieved clause covers the charge the traveller asks about. [Dataset](https://huggingface.co/datasets/mteb/MuPLeR-retrieval) |
+| [MuPLeR](https://github.com/embeddings-benchmark/mteb/blob/main/mteb/tasks/retrieval/multilingual/mupler_retrieval.py) | Retrieval across parallel legal passages and queries, including Dutch and Finnish. | I hold the booking key fixed and score whether the retrieved clause covers the charge the traveler asks about. [Dataset](https://huggingface.co/datasets/mteb/MuPLeR-retrieval) |
 | [bLLeQA](https://github.com/nikolay-banar/blleqa/blob/main/README.md) | Grounded Dutch–French legal QA, with checks for retrieval, citation, refusal, and answer generation. | I compare the action taken on each localized clause when the structured payment rule and its displayed text disagree. |
 | [RAGChecker](https://github.com/amazon-science/RAGChecker) | Claim-level evaluation with separate diagnostics for retrieval and generation. | This prototype isolates retrieval of the applicable clause from a deterministic check on the selected text. |
-| [CONFLICTS](https://github.com/google-research-datasets/rag_conflicts) | Questions with retrieved passages labelled for types of knowledge conflict. | The fixture seeds disagreements between the localized text and canonical rule, alongside the distinct failure of choosing the wrong charge. |
+| [CONFLICTS](https://github.com/google-research-datasets/rag_conflicts) | Questions with retrieved passages labeled for types of knowledge conflict. | The fixture seeds disagreements between the localized text and canonical rule, alongside the distinct failure of choosing the wrong charge. |
 | [τ-bench](https://github.com/sierra-research/tau2-bench/blob/main/RELEASE_NOTES.md) | Localized customer-service simulations with multi-step agent workflows. | This pilot produces one replayable policy decision with an evidence ID and an explicit reason for answering or holding. |

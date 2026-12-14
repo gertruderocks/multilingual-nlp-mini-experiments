@@ -1,6 +1,6 @@
 # Replay Study 12
 
-Run from the repository root with Python 3.12 and Bash. The full replay fetches the same 40 Russian Calc Help 26.2 pages as Study 11. The builder verifies the source and text hashes. The evaluator separately checks the reconstructed corpus hash against the frozen fixture. [Source manifest](../11-ru-calc-keyboard-repair/corpus-manifest.json) · [LibreOffice help guide and licence notice](https://help.libreoffice.org/26.2/ru/text/scalc/guide/format_value.html)
+Run from the repository root with Python 3.12 and Bash. The full replay fetches the same 40 Russian Calc Help 26.2 pages as Study 11. The builder verifies the source and text hashes. The evaluator separately checks the reconstructed corpus hash against the frozen fixture. [Source manifest](../11-ru-calc-keyboard-repair/corpus-manifest.json) · [LibreOffice help guide and license notice](https://help.libreoffice.org/26.2/ru/text/scalc/guide/format_value.html)
 
 ```sh
 base=experiments/01-fiwiki-retrieval

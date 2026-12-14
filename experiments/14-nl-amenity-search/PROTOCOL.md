@@ -28,11 +28,11 @@ The grammar normalizes case, Unicode, whitespace, and outer sentence punctuation
 - On recognized requests with no verified matches, check that the filter returns the no-verified-match action and an empty list. The outcome describes verification on the supplied inventory.
 - For the supported-grammar release check, require all exact supported queries to parse correctly and return eligible results when available, zero incompatible or unknown inventory results on supported requests, correct no-verified-match outcomes, and no automatic filter on any ambiguous or unsupported control. Treat the separate clear-paraphrase cases as a coverage check for a broader Dutch trial.
 
-This pilot tests a narrow grammar and eligibility enforcement on trusted synthetic records. Broader Dutch language performance, catalog accuracy, and effect on traveller behavior require different evidence.
+This pilot tests a narrow grammar and eligibility enforcement on trusted synthetic records. Broader Dutch language performance, catalog accuracy, and effect on traveler behavior require different evidence.
 
 ## Post-run audit · Where to apply the filter
 
-The original result depends on applying the strict filter to the complete supplied cohort. Test what changes if a search service sends only an unfiltered shortlist to the same filter. This is an exploratory audit added after inspecting the frozen pilot. It reuses all 22 supported requests, the same catalogue and expected eligible IDs, the same phrase grammar, and the same ranking. The two clear paraphrases and seven clarification controls are outside this audit because it asks what happens after the parser resolves a supported request.
+The original result depends on applying the strict filter to the complete supplied cohort. Test what changes if a search service sends only an unfiltered shortlist to the same filter. This is an exploratory audit added after inspecting the frozen pilot. It reuses all 22 supported requests, the same catalog and expected eligible IDs, the same phrase grammar, and the same ranking. The two clear paraphrases and seven clarification controls are outside this audit because it asks what happens after the parser resolves a supported request.
 
 Compare the first 1, 2, 3, 4, and 5 lexical candidates with the full supplied cohort. Apply the same eligibility rule to the available candidates and return at most three. Label an empty filtered shortlist as incomplete when it has unseen candidates. Reserve no verified match for an empty filtered set after examining the complete supplied cohort. The audit measures result loss at these cutoffs and leaves runtime and total search coverage unmeasured.
 
