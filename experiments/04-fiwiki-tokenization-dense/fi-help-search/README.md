@@ -1,8 +1,10 @@
 # 04.1 · Evaluating Finnish help search for a release decision
 
-How do I repeat column headers on every printed page? How do I keep the top row visible while scrolling? The two tasks need different instructions. In a test on **40 Finnish LibreOffice Calc help articles**, a search using the multilingual E5-small model put the printing guide first for both.
+I asked how to keep the top row of a spreadsheet visible while scrolling. A search using the multilingual E5-small model put a guide to printing column headings first. When I asked how to repeat the headings on every printed page, E5 put the same guide first. This time it was right.
 
-I ran 24 Finnish help tasks through E5 and **expanded BM25**, a keyword ranker that also searches for eligible dictionary headwords. Among the 17 tasks with a judged actionable answer, E5 put actionable help first for **10** and expanded BM25 for **7**. Both returned pages for all six tasks without an actionable answer in this collection. I’d keep expanded BM25 as the baseline for a pilot that checks both first-result usefulness and when to show a result. [Saved results](results.json) · [Original study 04](../README.md) · [All experiments](../../../README.md)
+I compared E5 with **expanded BM25**, a keyword search method that also looks for dictionary forms of the words in a query. Both searched the same **40 Finnish LibreOffice Calc help articles**. AI reviewers found complete instructions for 17 of my 24 questions. E5 put a complete answer first for **10 of 17** and expanded BM25 for **7 of 17**.
+
+Both methods returned results for all six questions designed to test gaps in the collection. I’d keep expanded BM25 as the baseline for a pilot with Finnish speakers and test when to flag an incomplete answer. [Saved results](results.json) · [Original study 04](../README.md) · [All experiments](../../../README.md)
 
 <a name="the-search-decision"></a>
 
@@ -17,26 +19,34 @@ I’d keep both queries in the regression set. A change that improves scrolling 
 
 ### Where is “Freeze” in the Finnish menu?
 
-The key word in the question is *vieritän* (“I scroll”). The keyword search put the right guide first. You could open each of the first five E5 results and still miss it. Reading the [Finnish guide](https://help.libreoffice.org/latest/fi/text/scalc/guide/line_fix.html) revealed a second problem. What do you select when the instructions name an English command and the menus are in Finnish?
+The clue in the scrolling question is *vieritän* (“I scroll”). Expanded BM25 put the right guide first. But step 2 of the [Finnish guide](https://help.libreoffice.org/26.2/fi/text/scalc/guide/line_fix.html) tells readers to choose **View > Freeze Rows and Columns**. What do they select if their menus are in Finnish?
 
-The heading uses *lukitseminen* (“locking”). The explanation uses *kiinnittää* (“to pin”). The menu instruction switches to English and tells the reader to choose **View > Freeze Rows and Columns**. In LibreOffice 26.2, the [Finnish help translation](https://github.com/LibreOffice/translations/blob/3c46e19d1baad36f8ecafd7e2be5fde6ca2eaee1/source/fi/helpcontent2/source/text/scalc/guide.po#L7841-L7884) is blank for that step, but the Finnish interface has labels for both the [menu](https://github.com/LibreOffice/translations/blob/3c46e19d1baad36f8ecafd7e2be5fde6ca2eaee1/source/fi/officecfg/registry/data/org/openoffice/Office/UI.po#L27327-L27335) and the [command](https://github.com/LibreOffice/translations/blob/3c46e19d1baad36f8ecafd7e2be5fde6ca2eaee1/source/fi/officecfg/registry/data/org/openoffice/Office/UI.po#L629-L637).
+The heading uses *lukitseminen* (“locking”). The first paragraph uses *kiinnittää* (“to pin”). Then the instructions switch to English. In LibreOffice 26.2, the [Finnish translation for step 2](https://github.com/LibreOffice/translations/blob/3c46e19d1baad36f8ecafd7e2be5fde6ca2eaee1/source/fi/helpcontent2/source/text/scalc/guide.po#L7877-L7884) is blank, even though the [View menu](https://github.com/LibreOffice/translations/blob/3c46e19d1baad36f8ecafd7e2be5fde6ca2eaee1/source/fi/officecfg/registry/data/org/openoffice/Office/UI.po#L27327-L27335) and [Freeze Rows and Columns command](https://github.com/LibreOffice/translations/blob/3c46e19d1baad36f8ecafd7e2be5fde6ca2eaee1/source/fi/officecfg/registry/data/org/openoffice/Office/UI.po#L629-L637) both have Finnish labels.
 
-**My proposed instructions for keeping the top row visible**
+**Proposed revision for keeping the top row visible**
 
-Why select row 2? Calc freezes the rows above the selection.
+Calc freezes the rows above the selection. To keep just the top row visible, start with row 2.
 
-| Step | Finnish instructions | Literal English translation |
+| Step | Calc in Finnish | Calc in English |
 | --- | --- | --- |
 | 1 | Valitse rivi 2. | Select row 2. |
-| 2 | Valitse **Näytä > Kiinnitä rivit ja sarakkeet**. | Select **View > Pin rows and columns**. |
+| 2 | Valitse **Näytä > Kiinnitä rivit ja sarakkeet**. | Select **View > Freeze Rows and Columns**. |
 | 3 | Vieritä taulukkoa alaspäin ja tarkista, että rivi 1 pysyy näkyvissä. | Scroll down and check that row 1 stays visible. |
 
-In step 2, *Kiinnitä rivit ja sarakkeet* means “Pin rows and columns.” If you’re using Calc in English, the command to look for is **View > Freeze Rows and Columns**.
+*Kiinnitä rivit ja sarakkeet* literally means “Pin rows and columns.”
 
-The rankings alone can’t tell us whether the language switch affected search or made the instructions harder to follow. I’d test those questions separately.
+### Can readers find the guide by its Finnish command?
 
-- **Can readers finish the task?** Give Finnish speakers the same spreadsheet and either the current guide or the revision. Check whether they can keep the top row visible as they scroll to row 200 without coaching.
-- **Does the guide move up in the results?** Translate only the English menu instruction in a copy of the article. Rerun the scrolling and printing queries with both search methods and compare the rankings with the original results.
+I tested the bookmark index in [Finnish Calc Help 26.2](https://help.libreoffice.org/26.2/fi/text/scalc/guide/line_fix.html) separately. In **Search in bookmarks for chosen module**, I typed `Kiinnitä`, the first word of the Finnish command. **No entries appeared.** I cleared the field and typed `freezing`. Six entries linked to the guide, including *freezing rows or columns*.
+
+The [translation file](https://github.com/LibreOffice/translations/blob/3c46e19d1baad36f8ecafd7e2be5fde6ca2eaee1/source/fi/helpcontent2/source/text/scalc/guide.po#L7832-L7839) groups all eight index terms for this guide into one entry. Its Finnish translation is empty. I’d translate the terms, include the exact command *Kiinnitä rivit ja sarakkeet*, and repeat both searches to check whether readers can find the guide in either language.
+
+The bookmark index played no part in the original rankings. Both methods searched [article titles and text](retrieve.py#L110-L128), so the untranslated index terms can’t explain why E5 missed the guide.
+
+### How I’d test the revised instructions
+
+- **Can readers follow the instructions?** Give Finnish speakers the same spreadsheet and either the current guide or the proposed revision. Compare how many can keep row 1 visible as they scroll to row 200 without help.
+- **Does translating step 2 change the rankings?** Translate only that step in a test copy of the guide. Rebuild both search indexes and rerun the scrolling and printing questions. Compare each guide’s rank with the original results for its task.
 
 ## How I tested
 
