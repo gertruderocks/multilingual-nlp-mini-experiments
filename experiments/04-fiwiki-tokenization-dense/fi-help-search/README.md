@@ -25,11 +25,13 @@ The heading uses *lukitseminen* (“locking”). The explanation uses *kiinnitt�
 
 Why select row 2? Calc freezes the rows above the selection.
 
-| Step | Finnish | English translation |
+| Step | Finnish instructions | Literal English translation |
 | --- | --- | --- |
 | 1 | Valitse rivi 2. | Select row 2. |
-| 2 | Valitse **Näytä > Kiinnitä rivit ja sarakkeet**. | Select **View > Freeze Rows and Columns**. |
+| 2 | Valitse **Näytä > Kiinnitä rivit ja sarakkeet**. | Select **View > Pin rows and columns**. |
 | 3 | Vieritä taulukkoa alaspäin ja tarkista, että rivi 1 pysyy näkyvissä. | Scroll down and check that row 1 stays visible. |
+
+In step 2, *Kiinnitä rivit ja sarakkeet* means “Pin rows and columns.” If you’re using Calc in English, the command to look for is **View > Freeze Rows and Columns**.
 
 The rankings alone can’t tell us whether the language switch affected search or made the instructions harder to follow. I’d test those questions separately.
 
