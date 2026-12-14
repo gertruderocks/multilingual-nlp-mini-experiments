@@ -3,22 +3,22 @@
 
 # Mini-experiment 07 · Regression checks for paired Estonian query forms
 
-Two Estonian queries can express the same intent and behave differently in search. With exact token matching, *tasku* found the article about a pocket at rank one, while *taskusse* returned zero results. Both forms can mean “into the pocket.” After lemmatization, both queries used *tasku*, the **lemma** (dictionary headword), and put the intended article first. [Saved analyzer readings and ranks](results.json#L291-L398)
+Two Estonian queries can express the same intent and behave differently in search. Both `tasku` and `taskusse` can mean “into the pocket.” With exact word-form matching, `tasku` put the article about a pocket first and `taskusse` returned zero results. **Lemmatization**, or mapping a word to its **lemma** (dictionary headword), gave both queries the term `tasku` and put the article first for both. [Saved analyzer readings and ranks](results.json#L291-L398)
 
-I built a paired regression fixture around five examples like this on 103 Estonian Wikipedia article openings. It checks both the term passed to the ranker and the intended article’s rank. **Lemmatization produced the same term and the same top-ten target rank for both forms in all five pairs.** Four targets ranked first and one ranked second. [Paired results](results.json#L32-L89)
+I built a fixed set of five query pairs to test when this normalization recovers a known target. I ran all ten queries on 103 Estonian Wikipedia article openings and saved the terms and ranks for future regression checks. **Both forms in each of the five pairs mapped to the same dictionary headword and gave the target the same rank.** Four targets ranked first and one ranked second. [Paired results](results.json#L32-L89)
 
 ## How I tested it
 
 Estonian has short and long forms of the **illative**, a grammatical case that can express direction into something. For each search configuration, I held the intended noun sense, target article, and index fixed across the two queries in a pair. The comparison changes the one-word query form. The two search configurations differ in how they normalize text at indexing and query time. [Estonian Language Institute’s guide](https://teatmik.eki.ee/teatmik/luhike-sisseutlev/) · [Protocol](PROTOCOL.md)
 
-I screened the pinned Estonian Dependency Treebank train and test splits for singular common nouns attested in both forms. I used the treebank’s additive tag (`Case=Add`) for the short form and its illative tag (`Case=Ill`) plus the ending *-sse* for the long form. Six pairs qualified for a sense check against matching nonredirect article titles. I kept four after comparing both source sentences with the article opening. For example, the *fookusse/fookusesse* sentences use “focus” to mean attention, while the matching article describes focus in optics. [Treebank case tags](https://universaldependencies.org/et/feat/Case.html) · [Selection code](build_pairs.py) · [Sense decisions](sense-reviews.json)
+I screened the pinned train and test splits of the Estonian Dependency Treebank, a collection of sentences with grammatical annotations. I looked for singular common nouns attested in both forms. I used `Case=Add` for the short form and `Case=Ill` plus the ending *-sse* for the long form. The annotation matters because a short form can also end in *-sse*, as in `tootmisse`. Six pairs had matching Wikipedia titles that led directly to an article. I kept four after comparing the meaning in both source sentences with the meaning in the article opening. For example, the `fookusse` and `fookusesse` sentences use “focus” to mean attention, while the matching article describes focus in optics. [Treebank and license](https://universaldependencies.org/treebanks/et_edt/index.html) · [Treebank case tags](https://universaldependencies.org/et/feat/Case.html) · [Selection code](build_pairs.py) · [Sense decisions](sense-reviews.json)
 
-I added *perre/peresse* as a separate example from the Estonian Language Institute’s grammar guide. It gives both forms in the same example about bringing a dog into a family. The snapshot redirects *Pere* to *Perekond*, so I used *Perekond* as the intended article for both searches. I started with the 99 article openings from 05, added four target openings, and froze all five pairs before scoring. [Experiment 05](../05-etwiki-retrieval/README.md) · [Frozen pairs and source records](fixture.json) · [Protocol](PROTOCOL.md)
+I added `perre` and `peresse` from the Estonian Language Institute’s grammar guide. It gives both forms in the same example about bringing a dog into a family. The Wikipedia snapshot redirects *Pere* to *Perekond*, so I used *Perekond* as the target for both searches. I started with the 99 article openings from 05 and added four target openings. The replay builds the fixed set of five pairs before it scores them. [Experiment 05](../05-etwiki-retrieval/README.md) · [Frozen pairs and source records](fixture.json) · [Protocol](PROTOCOL.md)
 
-Both methods used the same article openings and settings for BM25, a keyword ranking function. Both used Unicode normalization (NFC) and case folding for case-insensitive matching.
+Both methods used the same article openings and settings for BM25, a keyword-ranking method. Both used Unicode normalization (NFC) and case folding for case-insensitive matching. A **surface form** is the word as typed in the query or written in the document.
 
 - **Surface-form BM25** matched the typed form to the same word form in the article openings after that preprocessing.
-- **Lemmatized BM25** used the Vabamorf morphological analyzer on the query and indexed text. The search adapter used a lemma when the analyses yielded exactly one distinct alphabetic lemma. Otherwise it kept the case-folded surface form. [Scoring code](score_pairs.py) · [Analyzer settings](../05-etwiki-retrieval/PROTOCOL.md#compare-and-report)
+- **Lemmatized BM25** used EstNLTK’s Vabamorf analyzer to get possible grammatical readings of each query and indexed word. The search adapter used a lemma only when all returned readings agreed on a single lemma made up entirely of letters. Otherwise it kept the case-folded surface form. [Scoring code](score_pairs.py) · [Analyzer settings](../05-etwiki-retrieval/PROTOCOL.md#compare-and-report)
 
 ## Target ranks
 
@@ -34,7 +34,7 @@ Each rank pair is in short-form, long-form order. **Unranked** means the intende
 
 The surface-form baseline produced four pairs in which both targets were unranked and one short-only hit. It returned no results for nine of the ten individual queries. Lemmatized BM25 found all five targets in the top ten for each form. Mean reciprocal rank at ten (MRR@10) rose from 0.20 for the short forms and 0.00 for the long forms to 0.90 for each. The measure gives each query credit equal to one divided by its target rank, or zero if the target is outside the top ten. [Summary results](results.json#L32-L89)
 
-In the pocket example, the short illative *tasku* is spelled like the lemma and appears in the article opening. Vabamorf returned three analyses for *tasku* (short illative, genitive, and nominative). All three agreed on the lemma. The adapter searched for that lemma for both *tasku* and *taskusse*. This is why the normalization check compares distinct lemmas as well as recording individual analyses. [Saved *Tasku* analyzer readings and ranks](results.json#L291-L398)
+In the pocket example, the short illative `tasku` is spelled like the lemma and appears in the article opening. Vabamorf returned three readings for `tasku`, each with a different grammatical case. All three gave the lemma `tasku`. The adapter used it for both queries because the readings agreed on the search term. [Saved *Tasku* analyzer readings and ranks](results.json#L291-L398)
 
 The family pair exposes a different issue. Both *perre* and *peresse* resolved to *pere*. In a separate replay of the same lemmatized index, I sorted the scores from `term_scores("pere")`. The detached-house article *Eramu* ranked first at 4.383. Its opening uses *pere* once in 48 indexed tokens to describe a house for one family. The intended family article, *Perekond*, scored 3.288 with two occurrences in 226 indexed tokens. BM25’s length adjustment outweighed the extra occurrence in *Perekond*. Since both variants already sent the same correct lemma, I’d start any investigation of that ordering with the index and ranking. [Saved *Perekond* analyzer readings and ranks](results.json#L491-L582) · [Term scorer](../01-fiwiki-retrieval/work/run_bm25_smoke_test.py#L57-L68) · [Pinned *Eramu* article](https://et.wikipedia.org/w/index.php?oldid=6741309)
 
@@ -46,10 +46,10 @@ The Webis query-variation benchmark tests how retrieval models respond to query 
 
 ## How I’d use the pairs in a regression check
 
-For an Estonian help center or catalog, I’d run both forms of known equivalent queries before and after an analyzer or index update. I’d compare the emitted search term and keep a target-rank expectation for each query. [Scoring code](score_pairs.py)
+The scorer records the search term, the target rank for each query, and whether the pair has the same target rank. The replay compares that output with the saved baseline. For an Estonian help center or catalog, I’d use those three signals when an analyzer or index changes. [Scoring code](score_pairs.py)
 
 - **Different emitted terms.** Inspect the saved analyses and adapter’s fallback rule to find where the forms diverged. Add fallback cases such as *lörtsis* to cover queries for which the analyzer proposes distinct lemmas. [Earlier query fallback](../06-etwiki-query-expansion/README.md#how-i-tested-it)
-- **Same term, lower ranks.** Inspect the index and scoring. A paired-rank check alone would pass if both targets fell from first to third together. Separate expectations for the two ranks catch a drop in both. [Paired target ranks](results.json#L32-L89)
+- **Same term, lower ranks.** Inspect the index and scoring. If the target fell from first to third for both queries, pair agreement would stay the same. Comparing each rank with the baseline exposes the drop. [Paired target ranks](results.json#L32-L89)
 
 ## Reproduce the comparison
 
@@ -87,4 +87,4 @@ I verified the replay on Apple silicon macOS with Python 3.12.3, cached source f
 
 ## Next steps
 
-Experiment 08 compares how tokenizers split lemmas and their paired inflected forms in Finnish and Estonian. It records how each tokenizer segments the written form. [Comparative tokenization study](../08-fi-et-tokenization/README.md)
+Experiment 08 uses Finnish and Estonian word forms to show how a tokenizer can change its split while keeping the same token count. [Study 08](../08-fi-et-tokenization/README.md) · [All experiments](../../README.md)

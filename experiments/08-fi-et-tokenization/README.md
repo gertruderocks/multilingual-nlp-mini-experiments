@@ -2,11 +2,11 @@
 
 # Mini-experiment 08 · What token counts miss in Finnish and Estonian
 
-When a search team upgrades an embedding model, a token count can stay the same even when the input to the model changes. I checked two pinned tokenizers on 32 Finnish and Estonian noun pairs. On two Estonian forms, both tokenizers emitted two tokens. One put the start of the case suffix at a token boundary, and the other put it inside a token. This gives a team a concrete regression check for token labels and character offsets alongside token counts. [Saved comparison](results.json#L82-L96)
+When a search team changes a tokenizer, it can change how a word is split while keeping the same number of pieces. I compared the tokenizers from multilingual E5-small and cased FinBERT on 32 Finnish and Estonian noun pairs. Among five Estonian forms with equal token counts and usable character spans from both tokenizers, **two split the word differently at the start of its ending**. The comparison gives teams a way to spot changes that a count would miss. [Saved comparison](results.json#L82-L96)
 
 ## One word, two splits
 
-Subword tokenization can split a word into smaller units from the tokenizer’s vocabulary. In Estonian *juunis* (“in June”), *-s* is the inessive case suffix and starts at character offset 5. The spans below are zero-based, with the start included and the end excluded. In these outputs, `▁` marks the start of the isolated word and `##` marks a continuation. [Saved *juunis* tokens and character positions](results.json#L2029-L2120) · [Hugging Face tokenization algorithms](https://github.com/huggingface/transformers/blob/main/docs/source/en/tokenizer_summary.md)
+**Subword tokenization** can split a word into smaller units from the tokenizer’s vocabulary. In Estonian `juunis` (“in June”), `-s` is the ending for the **inessive**, a grammatical case that expresses location “in” something in these examples. It starts at character position 5, counting from zero. A token’s **character offsets** give the span it covers, with the start included and the end excluded. The E5 tokenizer uses `▁` for whitespace and places it at the start of this isolated input. FinBERT’s `##` marks a continuation of the word. [Saved *juunis* tokens and offsets](results.json#L2029-L2120) · [Hugging Face tokenization algorithms](https://huggingface.co/docs/transformers/tokenizer_summary)
 
 | Tokenizer | Token labels for *juunis* | Character spans [start, end) | Start of *-s* |
 | --- | --- | --- | --- |
@@ -17,15 +17,15 @@ The same distinction appeared in *rannas* (“at the beach”). The E5 tokenizer
 
 ## How I ran the check
 
-I froze 20 Finnish and 12 Estonian pairs from earlier search experiments. Each pair contains a **lemma**, or dictionary headword, and a singular inessive form attested in a treebank. I lowercased the word forms, applied Unicode NFC normalization, and supplied each form in isolation. [Finnish pairs](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json) · [Estonian pairs](../05-etwiki-retrieval/fixture.json)
+I reused 20 Finnish and 12 Estonian pairs from earlier search experiments. Each pair contains a **lemma**, or dictionary headword, and a singular inessive form from a treebank, a collection of grammatically annotated sentences. The fixture records the source sentence and token IDs for all 32 pairs. I lowercased the words, applied Unicode NFC normalization, and supplied each of the 64 word forms in isolation. [Finnish pairs](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json) · [Estonian pairs](../05-etwiki-retrieval/fixture.json) · [UD Finnish-FTB (CC BY 4.0)](https://universaldependencies.org/treebanks/fi_ftb/index.html) · [UD Estonian-EDT (CC BY-NC-SA 4.0)](https://universaldependencies.org/treebanks/et_edt/index.html)
 
-I used the pinned Unigram tokenizer from multilingual E5-small and the pinned WordPiece tokenizer from cased FinBERT, a Finnish-trained model. Both received the same normalized strings with special tokens omitted. The two configurations differ in vocabulary, training data, and tokenization algorithm, so I measured each tokenizer as a complete component. Only the tokenizer files and their configurations were loaded. [E5 model card](https://huggingface.co/intfloat/multilingual-e5-small) · [FinBERT training and vocabulary](https://turkunlp.org/FinBERT/) · [Tokenizer revisions](../04-fiwiki-tokenization-dense/PROTOCOL.md#tokenization)
+I used Hugging Face’s `AutoTokenizer` to load the pinned Unigram tokenizer from multilingual E5-small and the pinned WordPiece tokenizer from cased FinBERT, a model trained on Finnish. Both received the same normalized strings with special tokens omitted. The two configurations differ in vocabulary, training data, and tokenization algorithm, so the comparison measures each tokenizer as a whole. The replay loads tokenizer assets and configurations only. [E5 model card](https://huggingface.co/intfloat/multilingual-e5-small) · [FinBERT training and vocabulary](https://turkunlp.org/FinBERT/) · [Tokenizer revisions](../04-fiwiki-tokenization-dense/PROTOCOL.md#tokenization)
 
 I saved the token count, labels, and character offsets for each word form. For the inflected form, I checked whether the first character of the written case suffix falls at a token boundary or inside a token. [Frozen inputs](fixture.json) · [Measurement protocol](PROTOCOL.md) · [Comparison code](compare.py)
 
 ## What I found
 
-I counted tokens for every form. I classified the suffix alignment only when the spans covered the whole inflected word in order, without overlaps or unknown tokens. The last column counts cases where the two tokenizers had equal counts and different suffix alignment. [Saved comparison counts](results.json#L82-L96) · [Offset checks](compare.py)
+I counted tokens for every form. I classified the position of the suffix start only when the spans covered the whole inflected word in order, without gaps, overlaps, or unknown tokens. I counted the **Equal token counts** column from the individual word records. The last column uses only rows with equal token counts and usable spans from both tokenizers. [Saved comparison counts](results.json#L82-L96) · [Individual word records](results.json#L97) · [Offset checks](compare.py)
 
 | Language | Inflected words | Equal token counts | Usable spans from both | Equal counts with usable spans | Different alignment among those equal counts |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -74,3 +74,5 @@ I verified the replay on Apple silicon macOS with a provisioned Python 3.12 envi
 ## Next steps
 
 For a Finnish and Estonian rollout decision, I’d compare the current system with a candidate intended to support both languages. I’d use representative, de-identified queries in their normal format, judge the relevance of the results, and measure input token counts and truncation. The tokenizer report would help explain results from that evaluation.
+
+[Study 07 · Estonian query normalization and search ranks](../07-etwiki-illatives/README.md) · [All experiments](../../README.md)

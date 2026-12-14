@@ -1,6 +1,12 @@
 # Multilingual NLP mini-experiments
 
-I build reproducible evaluations of multilingual search and support systems. The studies test how changes to word form, wording, keyboard layout, and booking context affect results in Finnish, Estonian, Russian, and Dutch. They include test inputs, scoring code, per-query results, and replay instructions.
+I build reproducible tests for multilingual search and support. I use individual search results to diagnose missed matches, check what a proposed change would break, and decide whether it is ready to try. The studies cover Finnish, Estonian, Russian, and Dutch. Each write-up links to the inputs, scoring code, saved results, and replay instructions.
+
+## Start here
+
+- **Make a release decision.** Two parsers asked for clarification on all 16 Dutch hotel requests labeled as hard bathroom requirements or exclusions. I would defer a free-text hard-filter trial. [Study 14.1](experiments/14.1-nl-bathroom-evidence/README.md)
+- **Trace a missed search.** Two Estonian forms for “into the pocket” reached different results until both normalized to the same dictionary headword. [Study 07](experiments/07-etwiki-illatives/README.md)
+- **Check a tokenizer change.** Two tokenizers split the Estonian word for “in June” into two pieces each. Only one split the ending into its own piece. [Study 08](experiments/08-fi-et-tokenization/README.md)
 
 [Finnish studies](#finnish-studies) · [Estonian studies](#estonian-studies) · [Comparative studies](#comparative-studies) · [Russian studies](#russian-studies) · [Dutch and Finnish travel support](#dutch-and-finnish-travel-support) · [Dutch hotel search](#dutch-hotel-search) · [Next studies](#next-studies)
 
@@ -8,7 +14,7 @@ I build reproducible evaluations of multilingual search and support systems. The
 
 ### How the studies connect
 
-A search for *ruuassa* (“in the food”) can miss an article that uses *ruoka* (“food”). *Ruuassa* is the inflected surface form and *ruoka* is the lemma (dictionary headword). I tested matching surface forms, lemmatizing words, and expanding queries with candidate lemmas. I also tested dense retrieval using multilingual E5-small to encode queries and passages as vectors. These retrieval studies shared a collection of 576 Finnish Wikipedia articles. The analyzer study used a separate set of annotated Finnish words to trace which lemmas the search filter kept.
+A search for *ruuassa* (“in the food”) can miss an article that uses *ruoka* (“food”). *Ruuassa* is the inflected surface form and *ruoka* is the lemma (dictionary headword). I used BM25, a keyword-ranking method, to compare surface forms, lemmatized words, and queries expanded with candidate lemmas. I also tested dense retrieval using multilingual E5-small to encode queries and passages as vectors. These retrieval studies shared a collection of 576 Finnish Wikipedia articles. The analyzer study used a separate set of annotated Finnish words to trace which lemmas the search filter kept.
 
 | Published experiment | What I tested | What I found |
 | --- | --- | --- |
@@ -23,19 +29,19 @@ The post-run comparison in 04 uses the same 20 inflected searches. Expanded BM25
 
 These ranks track pages chosen in advance. Some target pages cover a different meaning from the source sentence, as with the word processor page *Teko*. Experiment 02 assessed the relevance of other returned pages with first-pass model labels. [What the ranks measure](experiments/04-fiwiki-tokenization-dense/README.md#what-the-ranks-measure) · [Relevance review](experiments/02-fiwiki-query-expansion/README.md#relevance-of-the-top-ten)
 
-In study 04.1, I compared expanded BM25 with a dense search setup that uses E5-small on 24 Finnish Calc help tasks. Among 17 tasks with a judged actionable answer, the E5-based setup put one first for 10 and expanded BM25 did so for seven. The study also measures the cost of both ranking methods and examines six tasks the collection could not answer. [04.1 · Finnish help search](experiments/04-fiwiki-tokenization-dense/fi-help-search/README.md)
+In study 04.1, I compared expanded BM25 with a dense search setup that uses E5-small on 24 Finnish Calc help tasks. AI judgments identified an actionable page for 17 tasks. The E5-based setup put an actionable page first for 10 of these tasks and expanded BM25 did so for seven. The study also measures the cost of both ranking methods and examines six tasks with no actionable answer in the collection. [04.1 · Finnish help search](experiments/04-fiwiki-tokenization-dense/fi-help-search/README.md)
 
 <a name="estonian-study"></a>
 
 ## Estonian studies
 
-In studies 05–07 and 09, I started with 99 Estonian Wikipedia article leads. I used the Estonian Dependency Treebank for attested word forms in 05–07 and documented wording alternatives for the matched queries in 09. In 10, I tested a search alias in a mock training portal and replayed a known miss on the 09 Wikipedia index. [Estonian Dependency Treebank](https://universaldependencies.org/treebanks/et_edt/index.html)
+The Wikipedia studies start with 99 Estonian article openings. I used the Estonian Dependency Treebank for attested word forms in 05–07 and added four articles for the paired searches in 07. In 09, I documented alternative wording for matched queries. In 10, I tested a search alias in a mock training portal and replayed a known miss on the 09 Wikipedia index. [Estonian Dependency Treebank](https://universaldependencies.org/treebanks/et_edt/index.html)
 
 | Experiment | What I tested | What I found |
 | --- | --- | --- |
 | [05 · Surface-form and lemmatized search](experiments/05-etwiki-retrieval/README.md) | I compared surface-form and lemmatized BM25 for 12 Estonian inessive queries, forms that express meanings such as “in.” | Lemmatized BM25 put **11 of 12** targets in the first ten. Vabamorf proposed two distinct lemmas for *lörtsis*, so the search kept the typed form and missed *Lörts*. |
 | [06 · Query expansion for ambiguous words](experiments/06-etwiki-query-expansion/README.md) | On the same index, I expanded each query to include the typed form and eligible candidate lemmas. | Expansion put *Lörts* first after the original search missed it. Two of three fresh targets also ranked first. A first-pass review found 10 off-topic additions across the fresh searches. |
-| [07 · Regression checks for paired Estonian query forms](experiments/07-etwiki-illatives/README.md) | I compared short and long illative variants, which express meanings such as “into,” on a fixed article collection. | Both forms in all **five pairs** mapped to the same lemma and produced the same target rank. Four targets ranked first and one second. The fixture checks both pair agreement and the rank each query should reach. |
+| [07 · Regression checks for paired Estonian query forms](experiments/07-etwiki-illatives/README.md) | I compared short and long illative variants, which express meanings such as “into,” on a fixed article collection. | Both forms in all **five pairs** mapped to the same lemma and produced the same target rank. Four targets ranked first and one second. The saved results capture both pair agreement and individual ranks for future regression checks. |
 | [09 · Wording changes in Estonian search](experiments/09-etwiki-wording/README.md) | I changed one word per query while keeping the intended article and the rest of the query fixed. | In ten new intents, seven alternative wordings kept the intended page first and **three returned zero results**. In the pilot, the Booking.com page stayed first even when the changed booking verb was absent from the index. |
 | [10 · Release review of an Estonian search alias](experiments/10-estonian-search-alias/README.md) | I tested a one-way alias for a webinar spelling and checked intended ranks and newly added results. | Two mock training guides rose from third to first. A spelling lookup gained an irrelevant registration guide even though the glossary stayed first, so the alias **failed the release check**. |
 
@@ -43,7 +49,7 @@ In 06.1, I tested whether adding a context word to an ambiguous query helps and 
 
 ## Comparative studies
 
-[08 · Finnish and Estonian tokenization](experiments/08-fi-et-tokenization/README.md) tested two tokenizers on 32 word pairs. Two Estonian forms had equal token counts and different suffix alignment. Four forms had overlapping offsets in one tokenizer, so the study kept their counts and left their alignment unclassified. The fixture gives a release reviewer a way to inspect token labels and offsets as well as counts.
+In 08, I tested two tokenizers on 32 Finnish and Estonian noun pairs. Both assigned two tokens to *juunis* (“in June”) and *rannas* (“at the beach”). For each word, one tokenizer split the ending into its own token and the other kept it with part of the stem. Four forms had overlapping character spans in one tokenizer, so I kept their token counts and left their suffix alignment unclassified. [08 · Finnish and Estonian tokenization](experiments/08-fi-et-tokenization/README.md)
 
 ## Russian studies
 
@@ -57,13 +63,13 @@ In 12, I tested offering a correction while keeping the typed query and rankings
 
 In 13, I tested whether the same fictional rental reservation received the correct policy and decision in Dutch and Finnish. Both languages could agree on the wrong branch’s policy. Filtering by the supplied booking details improved paired correctness from two of eight to eight of eight complete reservations at the frozen ranking settings. [13 · Finding the right car rental policy in Dutch and Finnish](experiments/13-nl-fi-rental-policy/README.md)
 
-In 13.1, the same verified reservation has two rules, one for the rental payment and one for the deposit. The localized-text check blocked eight answers from contradictory or incomplete text in the selected clause, yet two answers still used the wrong charge. A post-run audit separates purpose lookup from evidence wording and shows that the checker can accept an obsolete quote. [13.1 · Rental payment or deposit](experiments/13-nl-fi-rental-policy/clause-check/README.md)
+In 13.1, two rules apply to the same fictional reservation, one for the rental payment and one for the deposit. The localized-text check blocked eight answers from contradictory or incomplete text in the selected clause, yet two answers still used the wrong charge. A post-run audit separates purpose lookup from evidence wording and shows that the checker can accept an obsolete quote. [13.1 · Rental payment or deposit](experiments/13-nl-fi-rental-policy/clause-check/README.md)
 
 ## Dutch hotel search
 
-In 14, I tested whether Dutch hotel search honors required and excluded amenities. Filtering only the first two candidates hid every verified match on three of 20 supported requests. The first three candidates restored first-result eligibility on all 20 and retained 24 of 40 eligible results. The study distinguishes a shortlist with no eligible results from a fully checked cohort with no verified match. [14 · Dutch hotel search with required and excluded amenities](experiments/14-nl-amenity-search/README.md)
+In 14, I tested whether Dutch hotel search honors required and excluded amenities. Filtering only the first two candidates hid every verified match on three of 20 supported requests. Filtering the first three candidates returned an eligible first result on all 20 and kept 24 of the 40 eligible result slots across those requests. The study distinguishes a shortlist with no eligible results from a fully checked cohort with no verified match. [14 · Dutch hotel search with required and excluded amenities](experiments/14-nl-amenity-search/README.md)
 
-In 14.1, I tested whether Dutch free text triggers the intended bathroom filter using 32 new requests and documented evidence for 16 room types. Both phrase parsers resolved zero of 16 hard requests. The expansion correctly recognized one request that made a private bathroom optional, so I would defer broader free-text filtering. [14.1 · When should Dutch hotel search apply a bathroom filter?](experiments/14.1-nl-bathroom-evidence/README.md)
+In 14.1, I tested whether Dutch free text triggers the intended bathroom filter using 32 new requests and documented evidence for 16 room types. Both phrase parsers asked for clarification on all 16 requests labeled as hard requirements or exclusions. The expansion correctly recognized one request that made a private bathroom optional. I would defer a trial of hard bathroom filters on free text. [14.1 · When should Dutch hotel search apply a bathroom filter?](experiments/14.1-nl-bathroom-evidence/README.md)
 
 ## Next studies
 
