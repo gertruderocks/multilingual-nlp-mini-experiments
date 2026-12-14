@@ -8,7 +8,7 @@
       "forms": {
         "reference": {"word": "jumestus", "gloss": "makeup"},
         "english": {"word": "meik", "gloss": "makeup", "source_word": "make-up", "source": "https://arhiiv.eki.ee/dict/vsl/index.cgi?Q=meik"},
-        "russian": {"word": "grimm", "gloss": "stage or screen makeup", "source_word": "грим", "source": "https://sonaveeb.ee/search/unif/est/eki/grimm/1/est"}
+        "russian": {"word": "grimm", "gloss": "stage or screen makeup", "source_word": "грим", "source": "https://arhiiv.eki.ee/dict/vsl/index.cgi?Q=vn"}
       }
     },
     {
@@ -51,7 +51,7 @@
       "sense_note": "Saadetud means sent and narrows the intended sense of meil to an email message.",
       "forms": {
         "reference": {"word": "e-kiri", "gloss": "email message"},
-        "english": {"word": "meil", "gloss": "email message", "source_word": "e-mail", "source": "https://eki.ee/teatmik/tsitaatsonade-kirjutamine/"}
+        "english": {"word": "meil", "gloss": "email message", "source_word": "e-mail", "source": "https://teatmik.eki.ee/teatmik/tsitaatsonade-kirjutamine/"}
       }
     },
     {
@@ -60,7 +60,7 @@
       "frame": "{term}",
       "forms": {
         "reference": {"word": "sülearvuti", "gloss": "laptop"},
-        "english": {"word": "läptop", "gloss": "laptop (colloquial)", "source_word": "laptop", "source": "https://sonaveeb.ee/search/unif/est/eki/laptop/1/est"}
+        "english": {"word": "läptop", "gloss": "laptop (colloquial)", "source_word": "laptop", "source": "https://sonaveeb.ee/search/unif/est/eki/laptop/1/est", "source_note": "Sõnaveeb lists läptop as a colloquial variant of laptop."}
       }
     },
     {
@@ -69,7 +69,7 @@
       "frame": "{term}",
       "forms": {
         "reference": {"word": "pildipunkt", "gloss": "pixel"},
-        "english": {"word": "piksel", "gloss": "pixel", "source_word": "pixel", "source": "https://eki.ee/teatmik/sulandsonad/"}
+        "english": {"word": "piksel", "gloss": "pixel", "source_word": "pixel", "source": "https://teatmik.eki.ee/teatmik/sulandsonad/"}
       }
     },
     {
@@ -78,7 +78,7 @@
       "frame": "{term}",
       "forms": {
         "reference": {"word": "veebiseminar", "gloss": "webinar"},
-        "english": {"word": "vebinar", "gloss": "webinar", "source_word": "webinar", "source": "https://eki.ee/teatmik/sulandsonad/"}
+        "english": {"word": "vebinar", "gloss": "webinar", "source_word": "webinar", "source": "https://teatmik.eki.ee/teatmik/sulandsonad/"}
       }
     },
     {
@@ -87,7 +87,7 @@
       "frame": "{term}",
       "forms": {
         "reference": {"word": "vangla", "gloss": "prison"},
-        "russian": {"word": "türm", "gloss": "prison", "source_word": "тюрьма", "source_gloss": "prison", "source": "https://sonaveeb.ee/search/unif/est/eki/t%C3%BCrm/1/est"}
+        "russian": {"word": "türm", "gloss": "prison", "source_word": "тюрьма", "source_gloss": "prison", "source": "https://arhiiv.eki.ee/dict/ety/index.cgi?Q=t%C3%BCr"}
       }
     },
     {
