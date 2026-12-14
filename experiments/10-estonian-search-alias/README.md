@@ -1,6 +1,6 @@
 # Mini-experiment 10 · Release review of an Estonian search alias
 
-I tested whether search should add `veebiseminar` when someone types `vebinar` (“webinar”). On a fictional Estonian training portal with 13 pages, the rule moved two help guides from third to first. It also added a registration guide to the first three results for someone checking the spelling of `vebinar`. The glossary stayed first, so a rank check alone would have missed the new irrelevant result. **I’d hold the rule. I set a criterion before scoring that spelling and title lookups should gain no unrelated pages in their first three results.** [Saved release checks](results.json#L10-L15) · [Spelling lookup ranks](results.json#L431-L491)
+I tested whether search should add `veebiseminar` when someone types `vebinar`. Both Estonian words mean “webinar.” On a fictional Estonian training portal with 13 pages, the rule moved two help guides from third to first. It also added a registration guide to the first three results for someone checking the spelling of `vebinar`. The glossary stayed first, so a rank check alone would have missed the new irrelevant result. **I’d hold the rule. I set a criterion before scoring that spelling and title lookups should gain no unrelated pages in their first three results.** [Saved release checks](results.json#L10-L15) · [Spelling lookup ranks](results.json#L431-L491)
 
 Study 09 found that `vebinar` returned no results on a local index of Estonian Wikipedia article openings. I replayed that known miss and used the mock portal to test which pages the rule adds for registration, recording playback, spelling, and event-title searches. The Estonian Language Institute lists both forms, and the mock portal uses `veebiseminar` as its preferred term. [Original vocabulary test](../09-etwiki-wording/README.md#extension-results) · [Estonian Language Institute examples](https://teatmik.eki.ee/teatmik/sulandsonad/) · [Mock portal glossary](fixture.json#L39-L43)
 
@@ -22,11 +22,11 @@ All three task targets for `vebinar` were already in the first three at baseline
 
 | Estonian query | Intended page rank, before → after | English gloss |
 | --- | --- | --- |
-| *vebinar registreerimine* | 3 → 1 | Register for a webinar |
-| *vebinar salvestis* | 3 → 1 | Watch a webinar recording |
-| *vebinar heli ei tööta* | 1 → 1 | Fix missing webinar audio |
+| `vebinar registreerimine` | 3 → 1 | Webinar registration |
+| `vebinar salvestis` | 3 → 1 | Webinar recording |
+| `vebinar heli ei tööta` | 1 → 1 | Webinar audio isn’t working |
 
-For *vebinar salvestis*, exact-token search led with instructions for organizers to publish or delete a recording. The guide an attendee needed was third. Both guides matched *salvestis* (“recording”). After expansion, the attendee guide also matched *veebiseminar* and moved to first. The organizer guide moved to second. [Playback rankings and matched terms](results.json#L154-L218) · [Playback relevance labels](fixture.json#L83-L93)
+For `vebinar salvestis` (“webinar recording”), exact-token search led with instructions for organizers to publish or delete a recording. The guide an attendee needed was third. Both guides matched `salvestis` (“recording”). After expansion, the attendee guide also matched `veebiseminar` and moved to first. The organizer guide moved to second. [Playback rankings and matched terms](results.json#L154-L218) · [Playback relevance labels](fixture.json#L83-L93)
 
 Across all ten queries, **mean reciprocal rank (MRR)** rose from 0.867 to 1.000. MRR gives a first-place target 1, a third-place target ⅓, and averages the credit across queries. I calculated it after the run as a summary of target ranking. [Full mock rankings and matched terms](results.json)
 
@@ -34,7 +34,7 @@ Across all ten queries, **mean reciprocal rank (MRR)** rose from 0.867 to 1.000.
 
 ## Why the rule failed the release check
 
-For *vebinar kirjapilt* (“spelling of *vebinar*”), I labeled the glossary as the only page that answers the question. A page outside that query’s labeled set is **off-intent** for the release check. [Judgments for the spelling query](fixture.json#L107-L116)
+For `vebinar kirjapilt` (“spelling of `vebinar`”), I labeled the glossary as the only page that answers the question. A page outside that query’s labeled set is **off-intent** for the release check. [Judgments for the spelling query](fixture.json#L107-L116)
 
 | Rank | Exact-word search | Search with the alias |
 | --- | --- | --- |
