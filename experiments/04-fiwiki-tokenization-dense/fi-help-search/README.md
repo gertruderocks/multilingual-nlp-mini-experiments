@@ -15,9 +15,30 @@ I ran 24 Finnish help tasks through E5 and **expanded BM25**, a keyword ranker t
 
 I’d keep both queries in the regression set. A change that improves scrolling results also needs to preserve the correct procedure for printing. [Print query ranks](rankings.json#L591-L637) · [Scrolling query ranks](rankings.json#L297-L343)
 
+### Where is “Freeze” in the Finnish menu?
+
+The key word in the question is *vieritän* (“I scroll”). The keyword search put the right guide first. You could open each of the first five E5 results and still miss it. Reading the [Finnish guide](https://help.libreoffice.org/latest/fi/text/scalc/guide/line_fix.html) revealed a second problem. What do you select when the instructions name an English command and the menus are in Finnish?
+
+The heading uses *lukitseminen* (“locking”). The explanation uses *kiinnittää* (“to pin”). The menu instruction switches to English and tells the reader to choose **View > Freeze Rows and Columns**. In LibreOffice 26.2, the [Finnish help translation](https://github.com/LibreOffice/translations/blob/3c46e19d1baad36f8ecafd7e2be5fde6ca2eaee1/source/fi/helpcontent2/source/text/scalc/guide.po#L7841-L7884) is blank for that step, but the Finnish interface has labels for both the [menu](https://github.com/LibreOffice/translations/blob/3c46e19d1baad36f8ecafd7e2be5fde6ca2eaee1/source/fi/officecfg/registry/data/org/openoffice/Office/UI.po#L27327-L27335) and the [command](https://github.com/LibreOffice/translations/blob/3c46e19d1baad36f8ecafd7e2be5fde6ca2eaee1/source/fi/officecfg/registry/data/org/openoffice/Office/UI.po#L629-L637).
+
+**My proposed instructions for keeping the top row visible**
+
+Why select row 2? Calc freezes the rows above the selection.
+
+| Step | Finnish | English translation |
+| --- | --- | --- |
+| 1 | Valitse rivi 2. | Select row 2. |
+| 2 | Valitse **Näytä > Kiinnitä rivit ja sarakkeet**. | Select **View > Freeze Rows and Columns**. |
+| 3 | Vieritä taulukkoa alaspäin ja tarkista, että rivi 1 pysyy näkyvissä. | Scroll down and check that row 1 stays visible. |
+
+The rankings alone can’t tell us whether the language switch affected search or made the instructions harder to follow. I’d test those questions separately.
+
+- **Can readers finish the task?** Give Finnish speakers the same spreadsheet and either the current guide or the revision. Check whether they can keep the top row visible as they scroll to row 200 without coaching.
+- **Does the guide move up in the results?** Translate only the English menu instruction in a copy of the article. Rerun the scrolling and printing queries with both search methods and compare the rankings with the original results.
+
 ## How I tested
 
-I fixed the 40 articles and 24 tasks before retrieval. The tasks covered exact feature names, paraphrases, easily confused operations, and tasks I expected the collection to lack. Nine articles were mostly in Finnish and included sections where the site fell back to English. Both rankers received the same titles and article text. [Source manifest](corpus-manifest.json) · [Frozen tasks](queries.json)
+I fixed the 40 articles and 24 tasks before retrieval. The tasks covered exact feature names, paraphrases, easily confused operations, and tasks I expected the collection to lack. The [original manifest](corpus-manifest.json) flags nine articles with English passages. The untranslated command in the scrolling guide is an additional example, so the flags don’t capture every language switch. Both rankers received the same titles and article text. [Frozen tasks](queries.json)
 
 - **Expanded BM25.** I used PyOmorfi, a Finnish word analyzer, to index eligible **lemmas** (dictionary headwords) when its analyses agreed on one. Otherwise the index kept the **surface form**, the word as written after standardizing capitalization and equivalent Unicode characters. The query kept that normalized form and added eligible lemmas. For each distinct query word, an article got credit for its highest-scoring alternative. The ranker added those scores across query words. [Retrieval code](retrieve.py) · [PyOmorfi](https://pypi.org/project/pyomorfi/1.0.1/)
 - **Dense retrieval with E5.** The model encoded the query and each passage as **embeddings**, or numerical vectors. The ranker used **cosine similarity**, which compares the directions of those vectors, and gave each article its highest passage score. [Model card at the tested revision](https://huggingface.co/intfloat/multilingual-e5-small/blob/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md)
