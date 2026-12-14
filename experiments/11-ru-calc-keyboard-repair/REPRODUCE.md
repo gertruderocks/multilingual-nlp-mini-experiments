@@ -1,6 +1,6 @@
 # Replay Study 11
 
-Run from the repository root with Python 3.12 and Bash. The article text is from the pinned Russian Calc Help release and is rebuilt locally. The review packet contains scraped article text and stays in the replay directory. The saved [assessment pool](assessment-pool.json) contains only article IDs. [Corpus manifest](corpus-manifest.json) · [Source help guide and licence notice](https://help.libreoffice.org/26.2/ru/text/scalc/guide/csv_files.html)
+Run from the repository root with Python 3.12 and Bash. The article text is from the pinned Russian Calc Help release and is rebuilt locally. The review packet contains scraped article text and stays in the replay directory. The saved [assessment pool](assessment-pool.json) contains only article IDs. [Corpus manifest](corpus-manifest.json) · [Source help guide and license notice](https://help.libreoffice.org/26.2/ru/text/scalc/guide/csv_files.html)
 
 The scorer imports the tokenizer and BM25 implementation from Study 01. Install the shared requirements for those imports. Study 11 scores surface tokens and makes no morphological analyzer calls.
 

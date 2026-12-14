@@ -1,23 +1,25 @@
 # 14 · Dutch hotel search with required and excluded amenities
 
-A hotel has a lift. Does it reach the floor of the specific room a traveller sees? A listing that mentions a lift can rank well on both “with lift access” and “without lift access.” If search also passes only its highest-ranked listings to the amenity filter, an eligible room can disappear before the check runs.
+A hotel has an elevator. Does it reach the floor of the specific room a traveler sees? A listing that mentions an elevator can rank well on both “with elevator access” and “without elevator access.” If search also passes only its highest-ranked listings to the amenity filter, an eligible room can disappear before the check runs.
 
 I built a replayable regression test for that decision using 31 Dutch queries and 28 fictional listings. Filtering only the top two lexical candidates left **3 of 20 requests empty even though verified matches existed**. A three-candidate shortlist restored eligible first results on all 20 and retained **24 of 40 eligible results**. First-result accuracy alone missed that loss of choice.
 
 ## One word changes which room qualifies
 
-Adding *niet* (“not”) reverses the lift requirement. The original text ranker returned the same room first for both queries.
+Adding *niet* (“not”) reverses the elevator requirement. The original text ranker returned the same room first for both queries.
 
 | Dutch request | English gloss | Text ranking, first result | Filter across the full cohort, first result |
 | --- | --- | --- | --- |
-| *Hotel waar de kamers met de lift bereikbaar zijn* | Hotel where the rooms can be reached by lift | E05 · Lift serves the room’s floor | E05 · Lift serves the room’s floor |
-| *Hotel waar de kamers niet met de lift bereikbaar zijn* | Hotel where the rooms cannot be reached by lift | E05 · Lift serves the room’s floor | E02 · Room is one floor above the last lift stop |
+| `Hotel waar de kamers met de lift bereikbaar zijn` | Hotel where the rooms can be reached by elevator | E05 · Elevator serves the room’s floor | E05 · Elevator serves the room’s floor |
+| `Hotel waar de kamers niet met de lift bereikbaar zijn` | Hotel where the rooms cannot be reached by elevator | E05 · Elevator serves the room’s floor | E02 · Room is one floor above the last elevator stop |
 
-For the second query, the first two lexical results were E05 and E01. E05 fails the requested exclusion. E01 advertises a lift and has unknown coverage for the room’s floor. E02 ranked third, so a filter applied to the first two candidates would return an empty list. In this fixture, lift access means the lift serves the room’s floor. [Listings and query labels](fixture.json) · [Per-query rankings](results.json)
+The Dutch queries use the word `lift`. The catalog and parser use the amenity ID `elevator`. The parser matches the full normalized phrases in the table. [Test fixture](fixture.json) · [Phrase grammar](grammar.json)
+
+For the second query, the first two lexical results were E05 and E01. E05 fails the requested exclusion. E01 advertises an elevator and has unknown coverage for the room’s floor. E02 ranked third, so a filter applied to the first two candidates would return an empty list. In this fixture, elevator access means the elevator serves the room’s floor. [Listings and query labels](fixture.json) · [Per-query rankings](results.json)
 
 ## Frozen pilot
 
-I used six candidate cohorts covering balconies, private bathrooms, access to rooms by lift, whether dogs are allowed, and room air conditioning. Each query receives a candidate cohort. Listing names and descriptions are ranking inputs. Separate structured catalog fields record `yes`, `no`, or `unknown` at the applicable room or property scope. The listings are fictional, and I drafted the Dutch text with AI assistance. I froze the fixture, grammar, and scoring criteria before the pilot. [Protocol](PROTOCOL.md) · [Fixture](fixture.json)
+I used six candidate cohorts covering balconies, private bathrooms, access to rooms by elevator, whether dogs are allowed, and room air conditioning. Each query receives a candidate cohort. Listing names and descriptions are ranking inputs. Separate structured catalog fields record `yes`, `no`, or `unknown` at the applicable room or property scope. The listings are fictional, and I drafted the Dutch text with AI assistance. I froze the fixture, grammar, and scoring criteria before the pilot. [Protocol](PROTOCOL.md) · [Fixture](fixture.json)
 
 - **Text ranking** returns the three highest TF-IDF cosine scores for the raw query and listing text.
 - **Verified amenity filter** uses a fixed grammar to interpret the entire query. It restricts the results to the requested recorded status, then keeps up to three, in the same lexical order. It returns no verified match after an empty check of the full supplied cohort. A query outside the grammar prompts clarification.
@@ -46,7 +48,7 @@ After the pilot, I held the query, parser, ranking, and eligibility rule fixed a
 | First 4 | 0/20 | 10/10 | 34/40 |
 | Full cohort (3 or 5) | 0/20 | 10/10 | 40/40 |
 
-Every shortlist depth excluded incompatible and unknown listings. For the lift exclusion, the first three candidates recover E02 while omitting E04, a second verified match at rank five. The two requests in the all-unknown air-conditioning cohort show the other side of the decision. Checking two of the three candidates establishes that the shortlist has no verified match. Checking all three establishes that the full cohort has no verified match. These are cutoff effects in a fixed fixture, so a larger search system would need its own coverage and latency evaluation. [Shortlist audit results](shortlist-audit-results.json) · [Audit code](audit_shortlist.py)
+Every shortlist depth excluded incompatible and unknown listings. For the elevator exclusion, the first three candidates recover E02 while omitting E04, a second verified match at rank five. The two requests in the all-unknown air-conditioning cohort show the other side of the decision. Checking two of the three candidates establishes that the shortlist has no verified match. Checking all three establishes that the full cohort has no verified match. These are cutoff effects in a fixed fixture, so a larger search system would need its own coverage and latency evaluation. [Shortlist audit results](shortlist-audit-results.json) · [Audit code](audit_shortlist.py)
 
 ## When the query itself is unresolved
 
@@ -55,13 +57,13 @@ Every shortlist depth excluded incompatible and unknown listings. For the lift e
 | *Een balkon is niet nodig* | A balcony isn’t necessary | Leave the balcony unconstrained | Asks for clarification and applies no filter |
 | *Ik wil geen balkon bij mijn kamer* | I don’t want a balcony with my room | Require confirmed absence | Asks for clarification and leaves the request unresolved |
 
-On the first query the hold protects against adding a restriction the traveller waived. On the second it is a coverage failure. The other clear paraphrase, *Een eigen badkamer is verplicht* (“A private bathroom is required”), also went unresolved. These are two authored coverage probes. They show where this phrase grammar needs work and offer no estimate of how often Dutch travellers use unseen wording. [Cases Q07, R01, and R02](fixture.json)
+On the first query the hold protects against adding a restriction the traveler waived. On the second it is a coverage failure. The other clear paraphrase, *Een eigen badkamer is verplicht* (“A private bathroom is required”), also went unresolved. These are two authored coverage probes. They show where this phrase grammar needs work and offer no estimate of how often Dutch travelers use unseen wording. [Cases Q07, R01, and R02](fixture.json)
 
 ## Release decision
 
 Keep the tested phrases and catalog states as a regression fixture. Apply required and excluded amenity checks before imposing a hard candidate cutoff. Where the service can only filter a shortlist, continue the search or report that the checked shortlist had no verified result. An empty shortlist and an exhausted scope justify different messages.
 
-For wider Dutch free text, I would freeze new paraphrases and mixed constraints before comparing parsers. I would also add independent room and property labels and test stale or wrong-scope records. Catalog accuracy, search latency, and traveller outcomes each require separate evidence. [Reproduce the results](REPRODUCE.md)
+For wider Dutch free text, I would freeze new paraphrases and mixed constraints before comparing parsers. I would also add independent room and property labels and test stale or wrong-scope records. Catalog accuracy, search latency, and traveler outcomes each require separate evidence. [Reproduce the results](REPRODUCE.md)
 
 ## How this relates to public work
 
