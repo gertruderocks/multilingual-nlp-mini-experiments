@@ -60,7 +60,7 @@
               "word": "grimm",
               "gloss": "stage or screen makeup",
               "source_word": "грим",
-              "source": "https://sonaveeb.ee/search/unif/est/eki/grimm/1/est"
+              "source": "https://arhiiv.eki.ee/dict/vsl/index.cgi?Q=vn"
             }
           },
           "page_id": 224559,
@@ -386,7 +386,7 @@
               "word": "meil",
               "gloss": "email message",
               "source_word": "e-mail",
-              "source": "https://eki.ee/teatmik/tsitaatsonade-kirjutamine/"
+              "source": "https://teatmik.eki.ee/teatmik/tsitaatsonade-kirjutamine/"
             }
           },
           "page_id": 55134,
@@ -405,7 +405,8 @@
               "word": "läptop",
               "gloss": "laptop (colloquial)",
               "source_word": "laptop",
-              "source": "https://sonaveeb.ee/search/unif/est/eki/laptop/1/est"
+              "source": "https://sonaveeb.ee/search/unif/est/eki/laptop/1/est",
+              "source_note": "Sõnaveeb lists läptop as a colloquial variant of laptop."
             }
           },
           "page_id": 129571,
@@ -424,7 +425,7 @@
               "word": "piksel",
               "gloss": "pixel",
               "source_word": "pixel",
-              "source": "https://eki.ee/teatmik/sulandsonad/"
+              "source": "https://teatmik.eki.ee/teatmik/sulandsonad/"
             }
           },
           "page_id": 227801,
@@ -443,7 +444,7 @@
               "word": "vebinar",
               "gloss": "webinar",
               "source_word": "webinar",
-              "source": "https://eki.ee/teatmik/sulandsonad/"
+              "source": "https://teatmik.eki.ee/teatmik/sulandsonad/"
             }
           },
           "page_id": 552841,
@@ -463,7 +464,7 @@
               "gloss": "prison",
               "source_word": "тюрьма",
               "source_gloss": "prison",
-              "source": "https://sonaveeb.ee/search/unif/est/eki/t%C3%BCrm/1/est"
+              "source": "https://arhiiv.eki.ee/dict/ety/index.cgi?Q=t%C3%BCr"
             }
           },
           "page_id": 36899,
