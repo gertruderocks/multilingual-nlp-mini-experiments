@@ -2,11 +2,9 @@
 
 # Mini-experiment 09 · When one word changes an Estonian search result
 
-I tested what happens when you change one word in an Estonian search query. I ran the queries through a keyword ranker on two small collections of Estonian Wikipedia article openings. For each query, I chose a target article in advance and checked both its rank and which query words it matched. [Protocol](PROTOCOL.md) · [Frozen fixture](fixture.json)
+A first-place result can hide a gap in search vocabulary. If other words carry the query, a rank check can pass even when the word you changed matches nothing. I tested this by changing one word at a time in Estonian queries against a keyword index of Wikipedia article openings. Two booking verbs matched nothing while the intended article stayed first. In a second set of ten query pairs, seven alternatives still put the intended article first and three returned zero results. To test whether keyword search supports an alternate wording, I’d check what the changed word matched alongside where the intended page ranked. [Saved results](results.json)
 
-The first part of Study 09 tested three topics. For the Booking.com topic, I ran three ways to ask about reserving a hotel room. The Wikipedia article titled *Booking.com* ranked first for all three, even though `reserveerida` and `bukkida` matched none of the 102 indexed article openings. The unchanged words `booking` and `saab` (“can”) carried those two queries. Target rank alone hid the vocabulary gap. [Saved Booking.com ranks and term matches](results.json#L126-L233)
-
-In the second part, I tested ten new query pairs. **Seven alternatives matched the intended article opening and put it first. Three returned zero results.** [Saved results](results.json)
+Booking.com was one of three topics in the first part of Study 09. I ran three ways to ask about reserving a hotel room. The Wikipedia article titled *Booking.com* ranked first for all three. The verbs `reserveerida` and `bukkida` matched none of the 102 indexed article openings. In those two queries, `booking` and `saab` (“can”) matched the intended page. In the third query, `broneerida` also matched it. [Saved Booking.com ranks and term matches](results.json#L126-L233)
 
 ## How I tested wording changes
 
@@ -63,9 +61,13 @@ The webinar article opening uses `veebiseminar` and the English spelling `webina
 
 ## Use the findings in a release review
 
-For a help center or catalog, I’d use this fixture to decide which issue to investigate. A missing token such as *vebinar* is a candidate for a documented alias if the wording fits the intended task. A query like *näitleja meik* needs a target check even though it returned a page. A rank-one result carried by unchanged terms needs a term-coverage check before I count the new wording as supported. [Per-query term and rank evidence](results.json)
+For a help center or catalog, I’d track three things in a search regression test. Each tells me what to investigate when the wording changes. [Per-query term and rank evidence](results.json)
 
-I tested that alias in a mock training portal in Study 10. The follow-up checked the first three results and recorded which pages the alias added. [Release review of an Estonian search alias](../10-estonian-search-alias/README.md) · [All experiments](../../README.md)
+- **Did the intended page rank?** The query `näitleja meik` returned an actor’s biography. A check of the expected page would catch that miss even with a nonempty result list.
+- **Did the changed word match?** For the two Booking.com queries carried by unchanged words, I’d check the index for the new verbs before counting them as supported.
+- **Which pages entered the results?** The query `põõnaga sinel` added a second page while keeping the target first. I’d review that added page when judging whether the wording change helped.
+
+The missing term `vebinar` gave me a concrete change to test. In Study 10, I added a search alias for it in a mock training portal. I tracked both target ranks and the pages the alias introduced in the first three results. [Release review of an Estonian search alias](../10-estonian-search-alias/README.md) · [All experiments](../../README.md)
 
 The Query Variation Generators project tests retrieval pipelines across several kinds of validated query variation. This fixture holds one lexical ranker fixed and logs the individual term matches behind each rank. It gives a team a way to trace one reproducible vocabulary failure before investing in a broader relevance evaluation. [Query Variation Generators on GitHub](https://github.com/Guzpenha/query_variation_generators)
 
