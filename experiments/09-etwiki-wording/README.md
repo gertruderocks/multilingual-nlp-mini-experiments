@@ -4,11 +4,11 @@
 
 A first-place result can hide a gap in keyword search. I changed one word at a time in Estonian queries and searched local indexes of Wikipedia article openings. The Wikipedia article about Booking.com ranked first for all three booking queries even though two of the verbs appeared nowhere in the index. Other words in the queries found the page. Checking which words matched alongside the target’s rank helps a search team decide which wording needs investigation. [Booking.com results](results.json#L126-L233)
 
-Booking was one of three topics in the first part of Study 09. In a second set of ten query pairs, seven alternate phrasings put the intended article first and three returned no results. [Ten additional topics](#extension-results)
+I then tested ten more topics, comparing two ways to phrase each search. The alternate query ranked the intended article first on seven topics and returned no results on three. [Results for the ten additional topics](#extension-results)
 
 ## How I tested wording changes
 
-I chose a target article for each search task in advance. Within each comparison, I held the target, article collection, surrounding words, and ranker settings fixed. The runner checks that each alternative changes exactly one **token**, a word unit recognized by the tokenizer. The first set tested three phrasings for each of three topics. The second set tested two phrasings for each of ten new topics. [Protocol](PROTOCOL.md) · [Frozen fixture](fixture.json)
+The first set covered actors’ makeup, criminal gangs, and hotel reservations, with three phrasings per topic. The second set tested two phrasings for each of ten new topics. I chose a target article for each search task in advance. Within each comparison, I held the target, article collection, surrounding words, and ranker settings fixed. The experiment script checks that each alternative changes exactly one **token**, a word unit recognized by the tokenizer. [Protocol](PROTOCOL.md) · [Frozen fixture](fixture.json)
 
 All queries and article text were in Estonian. I chose alternative wording from dictionary entries and language notes from the Estonian Language Institute. English and Russian labels record the source words associated with some alternatives. Most entries document a borrowing step. The dictionary lists `läptop` as a colloquial spelling for “laptop.” Some reference terms also have borrowing histories. [Case selection, glosses, and evidence](selection.json)
 
