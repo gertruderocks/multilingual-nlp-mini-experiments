@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "snapshot_date": "2026-12-13",
+  "criterion": "Both a toilet and a shower are documented as exclusive to the room type. At least one documented shared fixture yields no. Omission of either fixture or its exclusivity yields unknown when neither is documented as shared. Facilities may be inside or outside the room.",
+  "rooms": [
+    {
+      "id": "ATL01",
+      "property": "Hotel Atlanta",
+      "room_type": "Single, shared bathroom",
+      "url": "https://www.atlantahotelamsterdam.com/rooms",
+      "toilet": "shared",
+      "shower": "shared",
+      "status": "no",
+      "evidence_note": "The shared single category identifies the shower and toilet as common facilities."
+    },
+    {
+      "id": "ATL02",
+      "property": "Hotel Atlanta",
+      "room_type": "Single, private facilities",
+      "url": "https://www.atlantahotelamsterdam.com/rooms",
+      "toilet": "private",
+      "shower": "private",
+      "status": "yes",
+      "evidence_note": "The private single category lists the shower and toilet among the room's exclusive facilities."
+    },
+    {
+      "id": "ATL03",
+      "property": "Hotel Atlanta",
+      "room_type": "Twin, shared bathroom",
+      "url": "https://www.atlantahotelamsterdam.com/rooms",
+      "toilet": "shared",
+      "shower": "shared",
+      "status": "no",
+      "evidence_note": "The twin category for shared facilities states that both fixtures are shared."
+    },
+    {
+      "id": "ATL04",
+      "property": "Hotel Atlanta",
+      "room_type": "Double or Twin Comfort",
+      "url": "https://www.atlantahotelamsterdam.com/rooms",
+      "toilet": "private",
+      "shower": "private",
+      "status": "yes",
+      "evidence_note": "The comfort double or twin category lists the toilet and shower as private."
+    },
+    {
+      "id": "BST01",
+      "property": "Backstage Hotel Amsterdam",
+      "room_type": "Twin or double, private bathroom",
+      "url": "https://backstagehotel.com/nl/rooms/twin-double-private",
+      "toilet": "unknown",
+      "shower": "unknown",
+      "status": "unknown",
+      "evidence_note": "The category identifies the bathroom as private but does not name the toilet or shower in its listing text."
+    },
+    {
+      "id": "BST02",
+      "property": "Backstage Hotel Amsterdam",
+      "room_type": "Triple, private bathroom",
+      "url": "https://backstagehotel.com/nl/rooms/triple-private-bathroom",
+      "toilet": "unknown",
+      "shower": "unknown",
+      "status": "unknown",
+      "evidence_note": "The category identifies the bathroom as private but leaves the toilet and shower unspecified in its listing text."
+    },
+    {
+      "id": "JES01",
+      "property": "Hotel Jesse",
+      "room_type": "Twin, private bathroom",
+      "url": "https://hoteljesse.com/rooms/twin-room-with-private-bathroom/",
+      "toilet": "private",
+      "shower": "private",
+      "status": "yes",
+      "evidence_note": "The room's facility list labels the toilet and shower separately as private."
+    },
+    {
+      "id": "JES02",
+      "property": "Hotel Jesse",
+      "room_type": "Twin, shared bathroom",
+      "url": "https://hoteljesse.com/rooms/twin-room-with-shared-bathroom/",
+      "toilet": "shared",
+      "shower": "shared",
+      "status": "no",
+      "evidence_note": "The room's facility list labels both fixtures as shared."
+    },
+    {
+      "id": "JES03",
+      "property": "Hotel Jesse",
+      "room_type": "Triple, private bathroom",
+      "url": "https://hoteljesse.com/rooms/triple-room-with-private-bathroom/",
+      "toilet": "private",
+      "shower": "private",
+      "status": "yes",
+      "evidence_note": "The room's facility list indicates exclusive use of its toilet and shower."
+    },
+    {
+      "id": "BOH01",
+      "property": "Hotel La Bohème",
+      "room_type": "Single",
+      "url": "https://la-boheme-amsterdam.com/nl/kamers/",
+      "toilet": "shared",
+      "shower": "shared",
+      "status": "no",
+      "evidence_note": "The Dutch room page says the shower and separate toilet serve all three single rooms."
+    },
+    {
+      "id": "BOH02",
+      "property": "Hotel La Bohème",
+      "room_type": "Twin",
+      "url": "https://la-boheme-amsterdam.com/nl/kamers/",
+      "toilet": "private",
+      "shower": "private",
+      "status": "yes",
+      "evidence_note": "The Dutch twin-room section identifies a shower and toilet for each unit's own use."
+    },
+    {
+      "id": "BOH03",
+      "property": "Hotel La Bohème",
+      "room_type": "Triple",
+      "url": "https://la-boheme-amsterdam.com/nl/kamers/",
+      "toilet": "private",
+      "shower": "private",
+      "status": "yes",
+      "evidence_note": "The Dutch triple-room section states that each unit has its own toilet and shower."
+    },
+    {
+      "id": "VER01",
+      "property": "Hotel Verdi",
+      "room_type": "Small single, attic",
+      "url": "https://hotelverdi.nl/en/rooms",
+      "toilet": "shared",
+      "shower": "private",
+      "status": "no",
+      "evidence_note": "The room section specifies an exclusive shower beside the room and a shared toilet one floor below."
+    },
+    {
+      "id": "VER02",
+      "property": "Hotel Verdi",
+      "room_type": "Single, shared fixtures",
+      "url": "https://hotelverdi.nl/en/rooms",
+      "toilet": "shared",
+      "shower": "shared",
+      "status": "no",
+      "evidence_note": "The single-room description states that occupants share the shower and toilet outside the room."
+    },
+    {
+      "id": "VER03",
+      "property": "Hotel Verdi",
+      "room_type": "Single, en suite",
+      "url": "https://hotelverdi.nl/en/rooms",
+      "toilet": "private",
+      "shower": "private",
+      "status": "yes",
+      "evidence_note": "The room-rate table clarifies that the en-suite single includes both fixtures for private use."
+    },
+    {
+      "id": "VER04",
+      "property": "Hotel Verdi",
+      "room_type": "Small twin, en suite",
+      "url": "https://hotelverdi.nl/en/rooms",
+      "toilet": "private",
+      "shower": "private",
+      "status": "yes",
+      "evidence_note": "The small en-suite twin entry in the room-rate table identifies both fixtures as private."
+    }
+  ]
+}

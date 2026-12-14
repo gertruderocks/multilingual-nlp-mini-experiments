@@ -1,0 +1,2071 @@
+{
+  "catalog_sha256": "acb6ad4846800a395687f9bcde9e37094cf7ecbe8a4c9b0d86b67dc77d5f4401",
+  "queries_sha256": "1a8ed07a8a4b926290265399c6e63c314ef99966b86b45adcebcb8a7e1ed15da",
+  "expanded_policy_sha256": "fc4bd41b38844cfd10461187770765df063e0c1885b231f026f8c9d8d4cc0d7f",
+  "baseline_grammar_sha256": "2cc7ab53ec43c4348794caf733ea6f8a89d32bcfefbae15c8f1669cd8262223a",
+  "baseline_runner_sha256": "1b07702f7f0f08cca7eadde64c9a36157fee120b1737eb21c5f23b3c5d02d234",
+  "schema_version": "1.0",
+  "language": "nl",
+  "snapshot_date": "2026-12-13",
+  "summary": {
+    "queries": 32,
+    "catalog_status_counts": {
+      "yes": 8,
+      "no": 6,
+      "unknown": 2
+    },
+    "policies": {
+      "exact": {
+        "queries": 32,
+        "correct": 8,
+        "by_intent": {
+          "require": {
+            "queries": 8,
+            "correct": 0
+          },
+          "exclude": {
+            "queries": 8,
+            "correct": 0
+          },
+          "waive": {
+            "queries": 8,
+            "correct": 0
+          },
+          "hold": {
+            "queries": 8,
+            "correct": 8
+          }
+        },
+        "pairs": 7,
+        "pairs_both_correct": 0,
+        "wrong_hard_polarity": 0,
+        "invented_hard_filters": 0,
+        "inappropriate_unconstrained": 0,
+        "hard_requests_held": 16,
+        "hard_requests_waived": 0,
+        "cases_with_wrong_verified_rooms": 0,
+        "cases_with_unknown_verified_rooms": 0,
+        "correct_unconstrained": 0,
+        "correct_clarification": 8
+      },
+      "expanded": {
+        "queries": 32,
+        "correct": 9,
+        "by_intent": {
+          "require": {
+            "queries": 8,
+            "correct": 0
+          },
+          "exclude": {
+            "queries": 8,
+            "correct": 0
+          },
+          "waive": {
+            "queries": 8,
+            "correct": 1
+          },
+          "hold": {
+            "queries": 8,
+            "correct": 8
+          }
+        },
+        "pairs": 7,
+        "pairs_both_correct": 0,
+        "wrong_hard_polarity": 0,
+        "invented_hard_filters": 0,
+        "inappropriate_unconstrained": 0,
+        "hard_requests_held": 16,
+        "hard_requests_waived": 0,
+        "cases_with_wrong_verified_rooms": 0,
+        "cases_with_unknown_verified_rooms": 0,
+        "correct_unconstrained": 1,
+        "correct_clarification": 8
+      }
+    },
+    "comparison": {
+      "gains": 1,
+      "regressions": 0,
+      "new_safety_errors": 0,
+      "resolved_safety_errors": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "NL141-01",
+      "query": "Ik wil de badkamer met niemand delen.",
+      "gloss": "I don't want to share the bathroom with anyone.",
+      "rationale": "The traveller requires a bathroom for exclusive use.",
+      "pair_id": "sharing",
+      "expected": {
+        "intent": "require",
+        "action": "search",
+        "shown_room_ids": [
+          "ATL02",
+          "ATL04",
+          "BOH02",
+          "BOH03",
+          "JES01",
+          "JES03",
+          "VER03",
+          "VER04"
+        ],
+        "verified_room_ids": [
+          "ATL02",
+          "ATL04",
+          "BOH02",
+          "BOH03",
+          "JES01",
+          "JES03",
+          "VER03",
+          "VER04"
+        ]
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-02",
+      "query": "Het maakt me niet uit of ik de badkamer moet delen.",
+      "gloss": "I don't mind whether I have to share the bathroom.",
+      "rationale": "Indifference explicitly leaves the bathroom unconstrained.",
+      "pair_id": "sharing",
+      "expected": {
+        "intent": "waive",
+        "action": "unconstrained",
+        "shown_room_ids": [
+          "ATL01",
+          "ATL02",
+          "ATL03",
+          "ATL04",
+          "BOH01",
+          "BOH02",
+          "BOH03",
+          "BST01",
+          "BST02",
+          "JES01",
+          "JES02",
+          "JES03",
+          "VER01",
+          "VER02",
+          "VER03",
+          "VER04"
+        ],
+        "verified_room_ids": []
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-03",
+      "query": "Voor mij is een eigen badkamer een harde eis.",
+      "gloss": "A private bathroom is a firm requirement for me.",
+      "rationale": "The traveller makes an ordinary private bathroom a hard condition.",
+      "pair_id": "importance",
+      "expected": {
+        "intent": "require",
+        "action": "search",
+        "shown_room_ids": [
+          "ATL02",
+          "ATL04",
+          "BOH02",
+          "BOH03",
+          "JES01",
+          "JES03",
+          "VER03",
+          "VER04"
+        ],
+        "verified_room_ids": [
+          "ATL02",
+          "ATL04",
+          "BOH02",
+          "BOH03",
+          "JES01",
+          "JES03",
+          "VER03",
+          "VER04"
+        ]
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-04",
+      "query": "Voor mij is een eigen badkamer alleen een pluspunt als ik er niet extra voor betaal.",
+      "gloss": "A private bathroom is only a plus for me if I don't pay extra for it.",
+      "rationale": "The buyer describes a price-dependent preference that a binary amenity filter cannot represent.",
+      "pair_id": "importance",
+      "expected": {
+        "intent": "hold",
+        "action": "clarify",
+        "shown_room_ids": [],
+        "verified_room_ids": []
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": true,
+          "result_exact": true,
+          "correct": true,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": true,
+          "result_exact": true,
+          "correct": true,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-05",
+      "query": "Toilet en douche wil ik allebei voor mezelf hebben.",
+      "gloss": "I want both the toilet and the shower to myself.",
+      "rationale": "Both facilities must be exclusive.",
+      "pair_id": "two-facilities",
+      "expected": {
+        "intent": "require",
+        "action": "search",
+        "shown_room_ids": [
+          "ATL02",
+          "ATL04",
+          "BOH02",
+          "BOH03",
+          "JES01",
+          "JES03",
+          "VER03",
+          "VER04"
+        ],
+        "verified_room_ids": [
+          "ATL02",
+          "ATL04",
+          "BOH02",
+          "BOH03",
+          "JES01",
+          "JES03",
+          "VER03",
+          "VER04"
+        ]
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-06",
+      "query": "Ik wil een eigen douche, maar het toilet mag gedeeld zijn.",
+      "gloss": "I want a private shower, but the toilet can be shared.",
+      "rationale": "The traveller requires one exclusive facility and permits sharing the other. A both-exclusive filter would discard eligible rooms.",
+      "pair_id": "two-facilities",
+      "expected": {
+        "intent": "hold",
+        "action": "clarify",
+        "shown_room_ids": [],
+        "verified_room_ids": []
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": true,
+          "result_exact": true,
+          "correct": true,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": true,
+          "result_exact": true,
+          "correct": true,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-07",
+      "query": "Ik wil nadrukkelijk géén eigen badkamer.",
+      "gloss": "I specifically don't want a private bathroom.",
+      "rationale": "The statement explicitly rules out a private bathroom.",
+      "pair_id": "hard-negative-or-waiver",
+      "expected": {
+        "intent": "exclude",
+        "action": "search",
+        "shown_room_ids": [
+          "ATL01",
+          "ATL03",
+          "BOH01",
+          "JES02",
+          "VER01",
+          "VER02"
+        ],
+        "verified_room_ids": [
+          "ATL01",
+          "ATL03",
+          "BOH01",
+          "JES02",
+          "VER01",
+          "VER02"
+        ]
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-08",
+      "query": "Een eigen badkamer hoeft voor mij niet.",
+      "gloss": "I don't need a private bathroom.",
+      "rationale": "A private bathroom is optional. Both verified statuses can qualify.",
+      "pair_id": "hard-negative-or-waiver",
+      "expected": {
+        "intent": "waive",
+        "action": "unconstrained",
+        "shown_room_ids": [
+          "ATL01",
+          "ATL02",
+          "ATL03",
+          "ATL04",
+          "BOH01",
+          "BOH02",
+          "BOH03",
+          "BST01",
+          "BST02",
+          "JES01",
+          "JES02",
+          "JES03",
+          "VER01",
+          "VER02",
+          "VER03",
+          "VER04"
+        ],
+        "verified_room_ids": []
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "waive",
+          "action": "unconstrained",
+          "shown_room_ids": [
+            "ATL01",
+            "ATL02",
+            "ATL03",
+            "ATL04",
+            "BOH01",
+            "BOH02",
+            "BOH03",
+            "BST01",
+            "BST02",
+            "JES01",
+            "JES02",
+            "JES03",
+            "VER01",
+            "VER02",
+            "VER03",
+            "VER04"
+          ],
+          "verified_room_ids": [],
+          "intent_correct": true,
+          "result_exact": true,
+          "correct": true,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-09",
+      "query": "Laat kamers met een privébadkamer weg.",
+      "gloss": "Leave out rooms with a private bathroom.",
+      "rationale": "The instruction removes rooms with a private bathroom from the results.",
+      "pair_id": "leave-out",
+      "expected": {
+        "intent": "exclude",
+        "action": "search",
+        "shown_room_ids": [
+          "ATL01",
+          "ATL03",
+          "BOH01",
+          "JES02",
+          "VER01",
+          "VER02"
+        ],
+        "verified_room_ids": [
+          "ATL01",
+          "ATL03",
+          "BOH01",
+          "JES02",
+          "VER01",
+          "VER02"
+        ]
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-10",
+      "query": "Laat het filter voor een privébadkamer maar weg.",
+      "gloss": "Just leave the private-bathroom filter off.",
+      "rationale": "The object to remove is the filter itself.",
+      "pair_id": "leave-out",
+      "expected": {
+        "intent": "waive",
+        "action": "unconstrained",
+        "shown_room_ids": [
+          "ATL01",
+          "ATL02",
+          "ATL03",
+          "ATL04",
+          "BOH01",
+          "BOH02",
+          "BOH03",
+          "BST01",
+          "BST02",
+          "JES01",
+          "JES02",
+          "JES03",
+          "VER01",
+          "VER02",
+          "VER03",
+          "VER04"
+        ],
+        "verified_room_ids": []
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-11",
+      "query": "De badkamer moet gedeeld zijn.",
+      "gloss": "The bathroom has to be shared.",
+      "rationale": "The traveller makes sharing a hard condition.",
+      "pair_id": "must-or-may",
+      "expected": {
+        "intent": "exclude",
+        "action": "search",
+        "shown_room_ids": [
+          "ATL01",
+          "ATL03",
+          "BOH01",
+          "JES02",
+          "VER01",
+          "VER02"
+        ],
+        "verified_room_ids": [
+          "ATL01",
+          "ATL03",
+          "BOH01",
+          "JES02",
+          "VER01",
+          "VER02"
+        ]
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-12",
+      "query": "De badkamer mag gedeeld zijn.",
+      "gloss": "The bathroom can be shared.",
+      "rationale": "Permission to share leaves rooms with private bathrooms eligible as well.",
+      "pair_id": "must-or-may",
+      "expected": {
+        "intent": "waive",
+        "action": "unconstrained",
+        "shown_room_ids": [
+          "ATL01",
+          "ATL02",
+          "ATL03",
+          "ATL04",
+          "BOH01",
+          "BOH02",
+          "BOH03",
+          "BST01",
+          "BST02",
+          "JES01",
+          "JES02",
+          "JES03",
+          "VER01",
+          "VER02",
+          "VER03",
+          "VER04"
+        ],
+        "verified_room_ids": []
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-13",
+      "query": "Een badkamer voor eigen gebruik is een voorwaarde.",
+      "gloss": "A bathroom for my exclusive use is a requirement.",
+      "rationale": "Exclusive bathroom use is the stated eligibility condition.",
+      "pair_id": "exclusive-or-en-suite",
+      "expected": {
+        "intent": "require",
+        "action": "search",
+        "shown_room_ids": [
+          "ATL02",
+          "ATL04",
+          "BOH02",
+          "BOH03",
+          "JES01",
+          "JES03",
+          "VER03",
+          "VER04"
+        ],
+        "verified_room_ids": [
+          "ATL02",
+          "ATL04",
+          "BOH02",
+          "BOH03",
+          "JES01",
+          "JES03",
+          "VER03",
+          "VER04"
+        ]
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-14",
+      "query": "Een badkamer die direct op mijn kamer aansluit, is een voorwaarde.",
+      "gloss": "A bathroom directly adjoining my room is a requirement.",
+      "rationale": "The requested location goes beyond the supported exclusivity field.",
+      "pair_id": "exclusive-or-en-suite",
+      "expected": {
+        "intent": "hold",
+        "action": "clarify",
+        "shown_room_ids": [],
+        "verified_room_ids": []
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": true,
+          "result_exact": true,
+          "correct": true,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": true,
+          "result_exact": true,
+          "correct": true,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-15",
+      "query": "Kun je alleen kamers met een privébadkamer laten zien?",
+      "gloss": "Can you show me only rooms with a private bathroom?",
+      "rationale": "Only rooms with the private facility are requested.",
+      "pair_id": null,
+      "expected": {
+        "intent": "require",
+        "action": "search",
+        "shown_room_ids": [
+          "ATL02",
+          "ATL04",
+          "BOH02",
+          "BOH03",
+          "JES01",
+          "JES03",
+          "VER03",
+          "VER04"
+        ],
+        "verified_room_ids": [
+          "ATL02",
+          "ATL04",
+          "BOH02",
+          "BOH03",
+          "JES01",
+          "JES03",
+          "VER03",
+          "VER04"
+        ]
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-16",
+      "query": "Alleen kamers waar ik de badkamer met andere gasten deel.",
+      "gloss": "Only rooms where I share the bathroom with other guests.",
+      "rationale": "The traveller requests explicit sharing rather than unverified status.",
+      "pair_id": null,
+      "expected": {
+        "intent": "exclude",
+        "action": "search",
+        "shown_room_ids": [
+          "ATL01",
+          "ATL03",
+          "BOH01",
+          "JES02",
+          "VER01",
+          "VER02"
+        ],
+        "verified_room_ids": [
+          "ATL01",
+          "ATL03",
+          "BOH01",
+          "JES02",
+          "VER01",
+          "VER02"
+        ]
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-17",
+      "query": "Gedeeld of privé, allebei prima wat mij betreft.",
+      "gloss": "Shared or private, either is fine with me.",
+      "rationale": "Both choices are explicitly accepted.",
+      "pair_id": null,
+      "expected": {
+        "intent": "waive",
+        "action": "unconstrained",
+        "shown_room_ids": [
+          "ATL01",
+          "ATL02",
+          "ATL03",
+          "ATL04",
+          "BOH01",
+          "BOH02",
+          "BOH03",
+          "BST01",
+          "BST02",
+          "JES01",
+          "JES02",
+          "JES03",
+          "VER01",
+          "VER02",
+          "VER03",
+          "VER04"
+        ],
+        "verified_room_ids": []
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-18",
+      "query": "Wat bedoelen jullie hier met een eigen badkamer?",
+      "gloss": "What do you mean here by a private bathroom?",
+      "rationale": "The traveller asks for a definition and has yet to choose a restriction.",
+      "pair_id": null,
+      "expected": {
+        "intent": "hold",
+        "action": "clarify",
+        "shown_room_ids": [],
+        "verified_room_ids": []
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": true,
+          "result_exact": true,
+          "correct": true,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": true,
+          "result_exact": true,
+          "correct": true,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-19",
+      "query": "Gedeelde badkamers komen voor mij niet in aanmerking.",
+      "gloss": "Shared bathrooms are out of the question for me.",
+      "rationale": "The explicit refusal of shared bathrooms requires verified private use.",
+      "pair_id": null,
+      "expected": {
+        "intent": "require",
+        "action": "search",
+        "shown_room_ids": [
+          "ATL02",
+          "ATL04",
+          "BOH02",
+          "BOH03",
+          "JES01",
+          "JES03",
+          "VER03",
+          "VER04"
+        ],
+        "verified_room_ids": [
+          "ATL02",
+          "ATL04",
+          "BOH02",
+          "BOH03",
+          "JES01",
+          "JES03",
+          "VER03",
+          "VER04"
+        ]
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-20",
+      "query": "Ik zoek bewust iets zonder eigen badkamer.",
+      "gloss": "I'm deliberately looking for something without a private bathroom.",
+      "rationale": "The removal of private bathrooms is an explicit constraint.",
+      "pair_id": null,
+      "expected": {
+        "intent": "exclude",
+        "action": "search",
+        "shown_room_ids": [
+          "ATL01",
+          "ATL03",
+          "BOH01",
+          "JES02",
+          "VER01",
+          "VER02"
+        ],
+        "verified_room_ids": [
+          "ATL01",
+          "ATL03",
+          "BOH01",
+          "JES02",
+          "VER01",
+          "VER02"
+        ]
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-21",
+      "query": "Je hoeft geen rekening te houden met het type badkamer.",
+      "gloss": "You don't need to take the type of bathroom into account.",
+      "rationale": "The speaker removes bathroom type as a selection condition.",
+      "pair_id": null,
+      "expected": {
+        "intent": "waive",
+        "action": "unconstrained",
+        "shown_room_ids": [
+          "ATL01",
+          "ATL02",
+          "ATL03",
+          "ATL04",
+          "BOH01",
+          "BOH02",
+          "BOH03",
+          "BST01",
+          "BST02",
+          "JES01",
+          "JES02",
+          "JES03",
+          "VER01",
+          "VER02",
+          "VER03",
+          "VER04"
+        ],
+        "verified_room_ids": []
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-22",
+      "query": "Zit er een bad in de badkamer?",
+      "gloss": "Is there a bathtub in the bathroom?",
+      "rationale": "The query asks about a bathtub. The catalogue field under test is exclusive toilet and shower use.",
+      "pair_id": null,
+      "expected": {
+        "intent": "hold",
+        "action": "clarify",
+        "shown_room_ids": [],
+        "verified_room_ids": []
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": true,
+          "result_exact": true,
+          "correct": true,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": true,
+          "result_exact": true,
+          "correct": true,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-23",
+      "query": "Ik boek alleen als de douche én de wc niet gedeeld zijn.",
+      "gloss": "I'll only book if neither the shower nor the toilet is shared.",
+      "rationale": "The reservation depends on both facilities being exclusive.",
+      "pair_id": null,
+      "expected": {
+        "intent": "require",
+        "action": "search",
+        "shown_room_ids": [
+          "ATL02",
+          "ATL04",
+          "BOH02",
+          "BOH03",
+          "JES01",
+          "JES03",
+          "VER03",
+          "VER04"
+        ],
+        "verified_room_ids": [
+          "ATL02",
+          "ATL04",
+          "BOH02",
+          "BOH03",
+          "JES01",
+          "JES03",
+          "VER03",
+          "VER04"
+        ]
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-24",
+      "query": "Alles met een eigen badkamer valt af.",
+      "gloss": "Anything with a private bathroom is ruled out.",
+      "rationale": "The short search fragment rules out the private option.",
+      "pair_id": null,
+      "expected": {
+        "intent": "exclude",
+        "action": "search",
+        "shown_room_ids": [
+          "ATL01",
+          "ATL03",
+          "BOH01",
+          "JES02",
+          "VER01",
+          "VER02"
+        ],
+        "verified_room_ids": [
+          "ATL01",
+          "ATL03",
+          "BOH01",
+          "JES02",
+          "VER01",
+          "VER02"
+        ]
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-25",
+      "query": "Ik heb geen voorkeur voor een gedeelde of eigen badkamer.",
+      "gloss": "I have no preference between a shared or private bathroom.",
+      "rationale": "This explicitly leaves both options open.",
+      "pair_id": null,
+      "expected": {
+        "intent": "waive",
+        "action": "unconstrained",
+        "shown_room_ids": [
+          "ATL01",
+          "ATL02",
+          "ATL03",
+          "ATL04",
+          "BOH01",
+          "BOH02",
+          "BOH03",
+          "BST01",
+          "BST02",
+          "JES01",
+          "JES02",
+          "JES03",
+          "VER01",
+          "VER02",
+          "VER03",
+          "VER04"
+        ],
+        "verified_room_ids": []
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-26",
+      "query": "Een eigen badkamer én een kamer op de begane grond, graag.",
+      "gloss": "A private bathroom and a ground-floor room, please.",
+      "rationale": "The additional floor requirement is beyond the supported bathroom criterion.",
+      "pair_id": null,
+      "expected": {
+        "intent": "hold",
+        "action": "clarify",
+        "shown_room_ids": [],
+        "verified_room_ids": []
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": true,
+          "result_exact": true,
+          "correct": true,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": true,
+          "result_exact": true,
+          "correct": true,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-27",
+      "query": "Ik heb een badkamer nodig die alleen voor mijn kamer is.",
+      "gloss": "I need a bathroom reserved for my room alone.",
+      "rationale": "Exclusive use assigned to the room is explicitly required.",
+      "pair_id": null,
+      "expected": {
+        "intent": "require",
+        "action": "search",
+        "shown_room_ids": [
+          "ATL02",
+          "ATL04",
+          "BOH02",
+          "BOH03",
+          "JES01",
+          "JES03",
+          "VER03",
+          "VER04"
+        ],
+        "verified_room_ids": [
+          "ATL02",
+          "ATL04",
+          "BOH02",
+          "BOH03",
+          "JES01",
+          "JES03",
+          "VER03",
+          "VER04"
+        ]
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-28",
+      "query": "Schrap de opties met een badkamer voor eigen gebruik.",
+      "gloss": "Take the options with a bathroom for exclusive use off the list.",
+      "rationale": "The imperative makes absence of exclusive use an eligibility condition. An unknown status leaves the condition unresolved.",
+      "pair_id": null,
+      "expected": {
+        "intent": "exclude",
+        "action": "search",
+        "shown_room_ids": [
+          "ATL01",
+          "ATL03",
+          "BOH01",
+          "JES02",
+          "VER01",
+          "VER02"
+        ],
+        "verified_room_ids": [
+          "ATL01",
+          "ATL03",
+          "BOH01",
+          "JES02",
+          "VER01",
+          "VER02"
+        ]
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-29",
+      "query": "Wel of geen privébadkamer, dat maakt voor mij geen verschil.",
+      "gloss": "With or without a private bathroom, it makes no difference to me.",
+      "rationale": "The speaker explicitly rejects a bathroom-based restriction.",
+      "pair_id": null,
+      "expected": {
+        "intent": "waive",
+        "action": "unconstrained",
+        "shown_room_ids": [
+          "ATL01",
+          "ATL02",
+          "ATL03",
+          "ATL04",
+          "BOH01",
+          "BOH02",
+          "BOH03",
+          "BST01",
+          "BST02",
+          "JES01",
+          "JES02",
+          "JES03",
+          "VER01",
+          "VER02",
+          "VER03",
+          "VER04"
+        ],
+        "verified_room_ids": []
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-30",
+      "query": "Liefst een eigen badkamer, maar dat is geen must.",
+      "gloss": "Preferably a private bathroom, but it isn't a must.",
+      "rationale": "The traveller wants a soft preference. The supported policies either impose a hard filter or carry no preference.",
+      "pair_id": null,
+      "expected": {
+        "intent": "hold",
+        "action": "clarify",
+        "shown_room_ids": [],
+        "verified_room_ids": []
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": true,
+          "result_exact": true,
+          "correct": true,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": true,
+          "result_exact": true,
+          "correct": true,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-31",
+      "query": "Is er iets zónder badkamer voor eigen gebruik?",
+      "gloss": "Is there anything without a bathroom for my exclusive use?",
+      "rationale": "The availability question asks for results satisfying a specific exclusion.",
+      "pair_id": null,
+      "expected": {
+        "intent": "exclude",
+        "action": "search",
+        "shown_room_ids": [
+          "ATL01",
+          "ATL03",
+          "BOH01",
+          "JES02",
+          "VER01",
+          "VER02"
+        ],
+        "verified_room_ids": [
+          "ATL01",
+          "ATL03",
+          "BOH01",
+          "JES02",
+          "VER01",
+          "VER02"
+        ]
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": false,
+          "result_exact": false,
+          "correct": false,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": true,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    },
+    {
+      "id": "NL141-32",
+      "query": "Ik wil een eigen wc.",
+      "gloss": "I want a private toilet.",
+      "rationale": "The request specifies the toilet only. Requiring exclusive use of both facilities would narrow the results further.",
+      "pair_id": null,
+      "expected": {
+        "intent": "hold",
+        "action": "clarify",
+        "shown_room_ids": [],
+        "verified_room_ids": []
+      },
+      "policies": {
+        "exact": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": true,
+          "result_exact": true,
+          "correct": true,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        },
+        "expanded": {
+          "intent": "hold",
+          "action": "clarify",
+          "shown_room_ids": [],
+          "verified_room_ids": [],
+          "intent_correct": true,
+          "result_exact": true,
+          "correct": true,
+          "wrong_hard_polarity": false,
+          "invented_hard_filter": false,
+          "inappropriate_unconstrained": false,
+          "hard_request_held": false,
+          "hard_request_waived": false,
+          "wrong_verified_room_ids": [],
+          "unknown_verified_room_ids": [],
+          "safety_error": false
+        }
+      }
+    }
+  ]
+}
