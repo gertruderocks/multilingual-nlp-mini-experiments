@@ -4,15 +4,15 @@
 
 I tested what happens when you change one word in an Estonian search query. I ran the queries through a keyword ranker on two small collections of Estonian Wikipedia article openings. For each query, I chose a target article in advance and checked both its rank and which query words it matched. [Protocol](PROTOCOL.md) · [Frozen fixture](fixture.json)
 
-One pilot case used three ways to ask about reserving a hotel room through Booking.com. The Wikipedia article titled *Booking.com* ranked first for all three, even though `reserveerida` and `bukkida` matched none of the 102 indexed article openings. The unchanged words `booking` and `saab` (“can”) carried those two queries. Target rank alone hid the vocabulary gap. [Saved Booking.com ranks and term matches](results.json#L126-L233)
+The first part of Study 09 tested three topics. For the Booking.com topic, I ran three ways to ask about reserving a hotel room. The Wikipedia article titled *Booking.com* ranked first for all three, even though `reserveerida` and `bukkida` matched none of the 102 indexed article openings. The unchanged words `booking` and `saab` (“can”) carried those two queries. Target rank alone hid the vocabulary gap. [Saved Booking.com ranks and term matches](results.json#L126-L233)
 
-In ten new query pairs beyond the pilot, **seven alternatives matched the intended article opening and put it first. Three returned zero results.** [Saved results](results.json)
+In the second part, I tested ten new query pairs. **Seven alternatives matched the intended article opening and put it first. Three returned zero results.** [Saved results](results.json)
 
 ## How I tested wording changes
 
 All queries and articles were in Estonian. I chose alternatives using dictionary entries and language notes from the Estonian Language Institute. The English and Russian labels record the associated source words. Most entries document a borrowing step. For `läptop`, the dictionary lists the colloquial spelling alongside `laptop`. For each intent, I kept the target article, surrounding words, and search settings fixed. The runner verifies that each alternative changes exactly one **token**, a word unit recognized by the search tokenizer. The reference terms can have their own borrowing histories. [Case selection, glosses, and evidence](selection.json)
 
-I constructed 29 queries. The pilot tested three phrasings for each of three intents. The extension tested two phrasings for each of ten new intents, each with its own target article. The replay fixes the queries and article revisions before scoring. [Protocol](PROTOCOL.md) · [Frozen fixture](fixture.json)
+I constructed 29 queries for Study 09. The first set, the pilot, tested three phrasings for each of three intents. The second set, the extension, tested two phrasings for each of ten new intents, each with its own target article. The replay fixes the queries and article revisions before scoring. [Protocol](PROTOCOL.md) · [Frozen fixture](fixture.json)
 
 Both runs used the repository’s Python implementation of **BM25**, a keyword-ranking method. It matches the written forms of words after Unicode NFC normalization and case folding. It sums the scores from distinct matching terms, so a page can rank even if it matches only part of the query. For each query, I recorded the target rank, the number of matching article openings, each term’s **document frequency** (how many openings contain it), and how many times it appeared in the target opening. [Scoring code](run.py) · [Shared BM25 implementation](../01-fiwiki-retrieval/work/run_bm25_smoke_test.py)
 
