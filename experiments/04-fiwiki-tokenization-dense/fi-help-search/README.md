@@ -33,7 +33,7 @@ Calc freezes the rows above the selection. To keep just the top row visible, sta
 | 2 | Valitse **Näytä > Kiinnitä rivit ja sarakkeet**. | Select **View > Freeze Rows and Columns**. |
 | 3 | Vieritä taulukkoa alaspäin ja tarkista, että rivi 1 pysyy näkyvissä. | Scroll down and check that row 1 stays visible. |
 
-*Kiinnitä rivit ja sarakkeet* literally means “Pin rows and columns.”
+A literal Finnish translation of “Freeze” is [*Jäädytä*](https://www.sanakirja.org/search.php?id=52994&l2=3). Both LibreOffice Calc and Microsoft Excel use *Kiinnitä* (“Pin”) in Finnish. Calc’s *Kiinnitä rivit ja sarakkeet* literally means “Pin rows and columns.” Excel calls [Freeze Panes](https://support.microsoft.com/en-us/excel/get-started/freeze-panes-to-lock-rows-and-columns) [Kiinnitä ruudut](https://support.microsoft.com/fi-fi/excel/get-started/freeze-panes-to-lock-rows-and-columns). **Use the command readers see on screen.**
 
 ### Can readers find the guide by its Finnish command?
 
@@ -47,6 +47,22 @@ The bookmark index played no part in the original rankings. Both methods searche
 
 - **Can readers follow the instructions?** Give Finnish speakers the same spreadsheet and either the current guide or the proposed revision. Compare how many can keep row 1 visible as they scroll to row 200 without help.
 - **Does translating step 2 change the rankings?** Translate only that step in a test copy of the guide. Rebuild both search indexes and rerun the scrolling and printing questions. Compare each guide’s rank with the original results for its task.
+
+### Proposed follow-up on Finnish search terms across spreadsheet apps
+
+Would someone who usually works in Excel or Google Sheets find the Calc guide using familiar terms? [Google’s Finnish instructions](https://support.google.com/docs/answer/9060449?hl=fi-fi) use both *Lukitus* (“locking”) and *Lukitse* (“lock”). That gives me a third search term to test alongside Calc’s command and a literal translation.
+
+| Finnish query | English gloss | Why test it? |
+| --- | --- | --- |
+| `Kiinnitä` | Pin | Calc and Excel use this verb in the Finnish command. |
+| `Lukitse` | Lock | Google Sheets Help uses this verb, and the Calc guide’s heading uses the related noun *lukitseminen*. |
+| `Jäädytä` | Freeze | A reader translating the English command literally might try this word. |
+
+I’d run each term separately in the Finnish Calc 26.2 bookmark index and through both search methods on the original 40 articles. For the index, I’d record whether any entry links to the freezing guide. For each ranker, I’d record the guide’s position in the first five results or mark it absent. I’d also check for results about protecting cells from edits, a different meaning of “lock.”
+
+To learn what readers actually type, I’d ask Finnish speakers who use each app to keep the top row visible in Calc as they scroll to row 200. Before showing them any of the three terms, I’d record their first query, whether they found the guide, and whether they completed the task without help.
+
+The bookmark check above covered `Kiinnitä` and the English word `freezing`. The three Finnish queries and the reader test are proposed follow-ups, outside the original 24 questions.
 
 ## How I tested
 
