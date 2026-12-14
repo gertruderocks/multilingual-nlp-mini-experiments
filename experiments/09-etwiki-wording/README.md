@@ -2,23 +2,25 @@
 
 # Mini-experiment 09 · When one word changes an Estonian search result
 
-A first-place result can hide a gap in search vocabulary. If other words carry the query, a rank check can pass even when the word you changed matches nothing. I tested this by changing one word at a time in Estonian queries against a keyword index of Wikipedia article openings. Two booking verbs matched nothing while the intended article stayed first. In a second set of ten query pairs, seven alternatives still put the intended article first and three returned zero results. To test whether keyword search supports an alternate wording, I’d check what the changed word matched alongside where the intended page ranked. [Saved results](results.json)
+A first-place result can hide a gap in keyword search. I changed one word at a time in Estonian queries and searched local indexes of Wikipedia article openings. The Wikipedia article about Booking.com ranked first for all three booking queries even though two of the verbs appeared nowhere in the index. Other words in the queries found the page. Checking which words matched alongside the target’s rank helps a search team decide which wording needs investigation. [Booking.com results](results.json#L126-L233)
 
-Booking.com was one of three topics in the first part of Study 09. I ran three ways to ask about reserving a hotel room. The Wikipedia article titled *Booking.com* ranked first for all three. The verbs `reserveerida` and `bukkida` matched none of the 102 indexed article openings. In those two queries, `booking` and `saab` (“can”) matched the intended page. In the third query, `broneerida` also matched it. [Saved Booking.com ranks and term matches](results.json#L126-L233)
+Booking was one of three topics in the first part of Study 09. In a second set of ten query pairs, seven alternate phrasings put the intended article first and three returned no results. [Ten additional topics](#extension-results)
 
 ## How I tested wording changes
 
-All queries and articles were in Estonian. I chose alternatives using dictionary entries and language notes from the Estonian Language Institute. The English and Russian labels record the associated source words. Most entries document a borrowing step. For `läptop`, the dictionary lists the colloquial spelling alongside `laptop`. For each intent, I kept the target article, surrounding words, and search settings fixed. The runner verifies that each alternative changes exactly one **token**, a word unit recognized by the search tokenizer. The reference terms can have their own borrowing histories. [Case selection, glosses, and evidence](selection.json)
+I chose a target article for each search task in advance. Within each comparison, I held the target, article collection, surrounding words, and ranker settings fixed. The runner checks that each alternative changes exactly one **token**, a word unit recognized by the tokenizer. The first set tested three phrasings for each of three topics. The second set tested two phrasings for each of ten new topics. [Protocol](PROTOCOL.md) · [Frozen fixture](fixture.json)
 
-I constructed 29 queries for Study 09. The first set, the pilot, tested three phrasings for each of three intents. The second set, the extension, tested two phrasings for each of ten new intents, each with its own target article. The replay fixes the queries and article revisions before scoring. [Protocol](PROTOCOL.md) · [Frozen fixture](fixture.json)
+All queries and article text were in Estonian. I chose alternative wording from dictionary entries and language notes from the Estonian Language Institute. English and Russian labels record the source words associated with some alternatives. Most entries document a borrowing step. For `läptop`, the dictionary lists the colloquial spelling alongside `laptop`. Some reference terms also have borrowing histories. [Case selection, glosses, and evidence](selection.json)
 
 Both runs used the repository’s Python implementation of **BM25**, a keyword-ranking method. It matches the written forms of words after Unicode NFC normalization and case folding. It sums the scores from distinct matching terms, so a page can rank even if it matches only part of the query. For each query, I recorded the target rank, the number of matching article openings, each term’s **document frequency** (how many openings contain it), and how many times it appeared in the target opening. [Scoring code](run.py) · [Shared BM25 implementation](../01-fiwiki-retrieval/work/run_bm25_smoke_test.py)
 
-Both collections use the same 99 Estonian Wikipedia article openings from the December 1, 2026 snapshot. The pilot adds three target openings for a total of 102. The extension adds ten new targets and 16 linked article openings for a total of 125. The Wikipedia contributors wrote the article text. The fixture records the relevant page revisions and text hashes so readers can reconstruct the collections. [Corpus sources and reuse terms](../05-etwiki-retrieval/PROTOCOL.md#sources) · [Frozen fixture](fixture.json)
+The two collections share 99 Estonian Wikipedia article openings from the December 1, 2026 snapshot. The first set adds three target openings for a total of 102. The second adds ten targets and 16 linked article openings for a total of 125. The fixture labels the sets `pilot` and `extension` and records Wikipedia page revisions and text hashes so readers can reconstruct the collections. [Corpus sources and reuse terms](../05-etwiki-retrieval/PROTOCOL.md#sources) · [Frozen fixture](fixture.json)
 
-## Pilot results
+<a name="pilot-results"></a>
 
-The results below give target ranks in reference, English-derived, and Russian-derived order. I used the last position for tied scores. An unranked target had no matching query terms in its lead, so other leads could still appear.
+## Results for the first three topics
+
+The results below give target ranks in reference, English-derived, and Russian-derived order. I used the last position for tied scores. An unranked article had no matching query terms in its opening. Other articles could still appear.
 
 | Estonian words tested | Target ranks | English meaning in context | Documented source words |
 | --- | --- | --- | --- |
@@ -26,12 +28,14 @@ The results below give target ranks in reference, English-derived, and Russian-d
 | *jõuk* / *gäng* / *kamp* | 1 / unranked / 1 | Criminal gang. *Gäng* is informal. | English [*gang*](https://arhiiv.eki.ee/dict/vsl/index.cgi?Q=l%C3%A4ng) · Russian [*компания*](https://arhiiv.eki.ee/dict/ety/index.cgi?Q=kamp), “company or group” |
 | *reserveerida* / *bukkida* / *broneerida* | 1 / 1 / 1 | To book a hotel room on Booking.com. *Bukkida* is colloquial. | English *book up* · Russian *бронировать*, “to book or reserve.” [Estonian Language Institute note](https://keeleabi.eki.ee/pdf/ks5_171.pdf) |
 
-- **An unchanged term returned a different page.** *Näitleja meik* (“actor’s makeup”) matched one lead on *näitleja* (“actor”). A separate inspection of the frozen index identified that lead as a biography of actor Kārlis Arnolds Avots. *Meik* was absent from the index and the intended *Grimm* article was unranked. A check for empty results alone would have missed this failure. [Makeup query and term matches](results.json#L26-L45) · [Pinned biography](https://et.wikipedia.org/w/index.php?oldid=7281076)
-- **Shared terms kept the target first.** The target matched `booking` and `saab` in all three booking queries. It also matched `broneerida` once. All three queries returned nine results and had the same target rank even though the third verb added evidence for the target. [Booking.com query terms and matches](results.json#L126-L233)
+- **Right page, unrecognized wording.** All three ways of asking about reserving a room through Booking.com returned nine results and ranked the same article first. Only `broneerida` appeared in the article opening, once. The other two verbs, `reserveerida` and `bukkida`, matched none of the 102 indexed openings. The words `booking` and `saab` (“can”) matched the intended page for all three queries. [Booking.com query terms and matches](results.json#L126-L233)
+- **Result returned, intended page missing.** In `näitleja meik` (“actor’s makeup”), only `näitleja` (“actor”) matched. It returned the biography of actor Kārlis Arnolds Avots. The word `meik` was absent from the index, and the intended *Grimm* article was unranked. [Makeup query and term matches](results.json#L26-L45) · [Pinned biography](https://et.wikipedia.org/w/index.php?oldid=7281076)
 
-## Extension results
+<a name="extension-results"></a>
 
-The reference phrasings put all ten targets first. The changed term itself appeared in the target opening for each of the seven successful alternatives. The three missed terms were `läptop`, `türm`, and `vebinar`. None occurred in the extension collection of 125 article openings. Fifteen of the 20 extension queries matched only one opening, two matched multiple openings, and three matched none. The test mainly measures which words can bring the intended article into the results. [Saved extension results](results.json)
+## Results for ten additional topics
+
+The reference phrasings put all ten targets first. Each of the seven alternatives that kept its target first also contained a changed word that appeared in the intended opening. The other three were single-word queries for `läptop`, `türm`, and `vebinar`. Those words were absent from all 125 indexed article openings. Fifteen of the 20 queries matched only one opening, two matched multiple openings, and three matched none. Most of these queries test whether the intended article appears at all. [Saved extension results](results.json)
 
 ### Queries with words borrowed from Russian
 
@@ -55,23 +59,19 @@ The reference phrasings put all ten targets first. The changed term itself appea
 | *pildipunkt* → *piksel* | 1 → 1 | pixel | English [*pixel*](https://teatmik.eki.ee/teatmik/sulandsonad/) |
 | *veebiseminar* → *vebinar* | 1 → no results | webinar | English [*webinar*](https://teatmik.eki.ee/teatmik/sulandsonad/) |
 
-The Russian-source alternatives illustrate both coverage outcomes. *Vangla* (“prison”) ranked its target first, while *türm*, from Russian *тюрьма*, matched zero leads. The lighthouse lead contains both *tuletorn* and *majakas*, the form borrowed from Russian *маяк*, so either wording found it. Both military greatcoat queries ranked *Sinel* first, and *põõnaga sinel* matched two leads where *põõnaga vormimantel* matched one. The new term changed which pages appeared even though the target rank held. [Prison and lighthouse term matches](results.json#L408-L471) · [Greatcoat term matches](results.json#L552-L591)
-
-The webinar article opening uses `veebiseminar` and the English spelling `webinar`. A search for the adapted Estonian spelling `vebinar` returned zero results. That made it a concrete case to test a query-time alias in Study 10. [Webinar term matches](results.json#L376-L407) · [Pinned webinar article](https://et.wikipedia.org/w/index.php?oldid=6388153)
-
 ## Use the findings in a release review
 
-For a help center or catalog, I’d track three things in a search regression test. Each tells me what to investigate when the wording changes. [Per-query term and rank evidence](results.json)
+For a help center or catalog, I’d use these outcomes to decide what to investigate. [Per-query term and rank evidence](results.json)
 
-- **Did the intended page rank?** The query `näitleja meik` returned an actor’s biography. A check of the expected page would catch that miss even with a nonempty result list.
-- **Did the changed word match?** For the two Booking.com queries carried by unchanged words, I’d check the index for the new verbs before counting them as supported.
-- **Which pages entered the results?** The query `põõnaga sinel` added a second page while keeping the target first. I’d review that added page when judging whether the wording change helped.
+- **A result appears but the intended page is missing.** Check which words retrieved the competing page, as in `näitleja meik`.
+- **The intended page ranks first on unchanged terms.** Check the word you changed before counting it as covered, as in the two booking queries.
+- **The intended page keeps its rank and the result list grows.** Review the additional result. For example, `põõnaga sinel` matched two openings while `põõnaga vormimantel` matched one. Both ranked *Sinel* first. [Greatcoat term matches](results.json#L552-L591)
 
-The missing term `vebinar` gave me a concrete change to test. In Study 10, I added a search alias for it in a mock training portal. I tracked both target ranks and the pages the alias introduced in the first three results. [Release review of an Estonian search alias](../10-estonian-search-alias/README.md) · [All experiments](../../README.md)
+The webinar article opening uses `veebiseminar` and the English spelling `webinar`. The tested Estonian spelling `vebinar` returned no results. That gave me a specific rule to try in Study 10. When someone typed `vebinar`, I tested adding `veebiseminar` as another search term. The follow-up checked which pages that rule introduces in a mock training portal. [Webinar term matches](results.json#L376-L407) · [Pinned webinar article](https://et.wikipedia.org/w/index.php?oldid=6388153) · [Study 10 release review](../10-estonian-search-alias/README.md) · [All experiments](../../README.md)
 
 The Query Variation Generators project tests retrieval pipelines across several kinds of validated query variation. This fixture holds one lexical ranker fixed and logs the individual term matches behind each rank. It gives a team a way to trace one reproducible vocabulary failure before investing in a broader relevance evaluation. [Query Variation Generators on GitHub](https://github.com/Guzpenha/query_variation_generators)
 
-These constructed queries test vocabulary coverage in two small Wikipedia collections. The target labels identify the intended articles. A broader study would need comparable topics to estimate any effect of the language a word came from. For a release decision, I’d collect representative product queries and ask reviewers to judge all returned pages, including competing matches.
+These constructed queries measure vocabulary coverage and ranking against assigned targets. For a product release decision, I’d collect representative queries and ask reviewers which returned pages actually serve each task. A study of borrowing origin would need comparable topics and a broader sample.
 
 ## Reproduce the comparison
 
@@ -98,4 +98,4 @@ Run this from the repository root with Bash, Python 3.12, and `curl`. The shared
 )
 ```
 
-I verified the replay on Apple silicon macOS with Python 3.12.3. The replay reused checksum-verified Wikipedia downloads and rebuilt both collections, the fixture, and the results byte for byte.
+On Apple silicon macOS with Python 3.12.3, the replay reused checksum-verified Wikipedia downloads and rebuilt both collections, the fixture, and the results byte for byte.
