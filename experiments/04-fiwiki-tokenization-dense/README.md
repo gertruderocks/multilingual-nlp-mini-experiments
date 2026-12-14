@@ -2,25 +2,27 @@
 
 # Mini-experiment 04 · Finnish tokenization and retrieval
 
-A Finnish help search has to connect forms such as *ruuassa* (“in the food”) and *ruoka* (“food”). I tested whether multilingual E5-small could find intended Finnish Wikipedia articles when the search word changed form. I then checked whether adding a stronger keyword baseline changed which systems I’d take into a release evaluation.
+A Finnish Wikipedia search can miss an article titled *Ruoka* (“food”) when a reader types *ruuassa* (“in the food”). I compared two versions of **BM25**, a keyword ranking method, with **dense retrieval** using multilingual E5-small. E5 turns queries and passages into numerical vectors called **embeddings** and ranks by their similarity. I measured where each method ranked an article assigned in advance.
 
-In the main run, the dense search setup using multilingual E5-small put the designated article in the first ten for **19 of 20** inflected queries, compared with **12 of 20** for lemmatized BM25. In a post-run comparison, expanded BM25 found **all 20** in the first ten. Dense retrieval had the higher mean reciprocal rank at ten (0.842 versus 0.810). Those results give me two search configurations to evaluate on representative queries. [Main run](results.json#L2995-L3026) · [Post-run comparison](#context-from-experiment-2)
+In the main run, E5 put the assigned page in the first ten for **19 of 20** queries using **inflected forms** such as *ruuassa*. **Lemmatized BM25**, which uses eligible **lemmas** (dictionary headwords) such as *ruoka*, did so for **12 of 20**. [Main run](results.json#L2995-L3026)
+
+In a later comparison on the same 20 queries, **expanded BM25** added candidate lemmas to the typed query and reached **all 20** in the first ten. E5 put the assigned page first for **15**, compared with **14** for expanded BM25. I’d compare both methods on queries with independently judged relevance before choosing a default. [Post-run comparison](#context-from-experiment-2)
 
 ## Why compare E5 with BM25?
 
 I held the article collection and test searches fixed and compared three search setups. Each setup used its own method for representing the queries and documents and scoring the results.
 
-- **Surface-form BM25** matches exact tokens after Unicode normalization and case folding. A surface form is the form as written, such as *ruuassa*.
-- **Lemmatized BM25** uses the same lexical ranking method. It substitutes a **lemma** (the dictionary headword, here *ruoka*) when the analysis and filter yield one eligible choice. The rule applies at indexing and query time and falls back to the surface form when no single eligible lemma is available.
-- **Dense retrieval with multilingual E5-small** encodes queries and passages as **embeddings**, vectors that represent the text. The ranker scores their cosine similarity, so a passage can rank even when it uses a different word form.
+- **Surface-form BM25** uses the word as written, such as *ruuassa*, after standardizing equivalent Unicode characters and applying **case folding** to ignore capitalization.
+- **Lemmatized BM25** uses the same keyword ranking method. It substitutes a lemma when the analysis and filter yield one eligible choice. The rule applies to terms in the index and query. It falls back to the normalized surface form when the analysis yields no single eligible lemma.
+- **Dense retrieval with multilingual E5-small** scores **cosine similarity**, which compares the direction of the query and passage embeddings. A passage can rank even when it uses a different word form.
 
 I chose E5-small because its published retrieval results include Finnish and I could run it locally on a CPU. I kept the two saved BM25 runs as baselines and recorded the designated page’s rank for each query. [Comparison code](compare.py) · [E5 model card and Finnish benchmark results](https://huggingface.co/intfloat/multilingual-e5-small/blob/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md)
 
 ## What I compared
 
-I reused the **576 article bodies, 20 designated pages, and 60 queries** from experiment 01. For each page, the fixed set contains an exact title, an attested inflected form, and an edit-matched **nonword** constructed from the title. The main comparison uses the 20 inflected queries, whose surface forms were absent from their designated articles by design. [Original experiment](../01-fiwiki-retrieval/README.md) · [Fixed queries](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json) · [Saved BM25 results](../01-fiwiki-retrieval/retrieval/fiwiki-20261201-retrieval-results.json)
+I reused the **576 article bodies, 20 designated pages, and 60 queries** from experiment 01. For each page, the fixed set contains an exact title, an inflected form recorded in a source sentence, and a **nonword** made by applying comparable character edits to the title. The main comparison uses the 20 inflected queries, whose surface forms were absent from their designated articles by design. [Original experiment](../01-fiwiki-retrieval/README.md) · [Fixed queries](../01-fiwiki-retrieval/fiwiki-20261201-independent-triplets.json) · [Saved BM25 results](../01-fiwiki-retrieval/retrieval/fiwiki-20261201-retrieval-results.json)
 
-For E5, I cut the same article prose into 1,125 overlapping passages and gave each article the score of its best passage. The 190 articles split into multiple passages had more chances to match. The comparison covers each search setup’s full ranking method, including how it represents and scores the text. [Comparison protocol](PROTOCOL.md)
+For E5, I cut the same article prose into 1,125 passages, with up to 384 body **tokens** (units of text the model processes) per passage and 64 tokens of overlap. Each article received the score of its best passage. The 190 articles split into multiple passages had more chances to match. The comparison covers each search setup’s full ranking method, including how it represents and scores the text. [Comparison protocol](PROTOCOL.md)
 
 ## Results
 
@@ -38,9 +40,9 @@ The dense setup brought seven of the eight targets missed by lemmatized BM25 int
 
 <a name="context-from-experiment-2"></a>
 
-### Context from experiment 02
+### Expanded BM25 on the same 20 queries
 
-After the run, I matched the query, assigned page, and article revision for the same 20 inflected searches in experiment 02. That saved run used **lexical query expansion**, adding eligible candidate lemmas to the typed form. I compared each pair’s contribution to MRR@10. Dense retrieval earned more credit for five queries, the same for ten, and less for five. [Saved expanded BM25 results](../02-fiwiki-query-expansion/results.json) · [How expanded BM25 worked](../02-fiwiki-query-expansion/README.md#how-the-comparison-worked)
+After the run, I matched the query, assigned page, and article revision for the same 20 inflected searches in experiment 02. I compared each pair’s contribution to MRR@10. Dense retrieval earned more credit for five queries, the same for ten, and less for five. [Saved expanded BM25 results](../02-fiwiki-query-expansion/results.json) · [How expanded BM25 worked](../02-fiwiki-query-expansion/README.md#how-the-comparison-worked)
 
 | Inflected-search measure | Dense retrieval | Expanded BM25 |
 | --- | ---: | ---: |
@@ -54,11 +56,11 @@ After the run, I matched the query, assigned page, and article revision for the 
 | *Liikkeessä* | *Liike* | Unranked | 5 | 25 | in motion |
 | *Unionissa* | *Unioni* | Unranked | 2 | 1 | in the union |
 
-For *Unionissa*, expanded BM25 put a chemistry article first. The first-pass review in 02 labeled that article off-topic for this query. E5 returned the assigned *Unioni* page first. For *Liikkeessä*, expanded BM25 put an article about motion in physics first. E5 put *Liite eli kliitti*, a linguistics article, first and the physics article third. The *Liike* target lists multiple meanings, so its rank is only one part of evaluating what the reader sees. [*Unionissa* in 02](../02-fiwiki-query-expansion/README.md#one-search-two-rules) · [*Liikkeessä* keyword results](../02-fiwiki-query-expansion/results.json#L5137-L5165) · [*Liikkeessä* E5 results](results.json#L3335-L3361) · [Corpus entry for the linguistics article](../01-fiwiki-retrieval/retrieval/fiwiki-20261201-retrieval-corpus.json#L503-L511)
+For *Unionissa*, expanded BM25 put a chemistry article first. The first-pass AI review in 02 labeled that article off-topic for this query. E5 returned the assigned *Unioni* page first. For *Liikkeessä*, expanded BM25 put an article about motion in physics first. E5 put *Liite eli kliitti*, a linguistics article, first and the physics article third. The *Liike* target lists multiple meanings, so its rank is only one part of evaluating what the reader sees. [*Unionissa* in 02](../02-fiwiki-query-expansion/README.md#one-search-two-rules) · [*Liikkeessä* keyword results](../02-fiwiki-query-expansion/results.json#L5157-L5176) · [*Liikkeessä* E5 results](results.json#L3335-L3361) · [Corpus entry for the linguistics article](../01-fiwiki-retrieval/retrieval/fiwiki-20261201-retrieval-corpus.json#L503-L511)
 
 ### What the ranks measure
 
-Each search had a page assigned in advance. For *Teossa*, the assigned *Teko* page describes a word processor. The word in the source sentence is a form of the Finnish noun meaning “deed.” E5 ranked the software page second. Across the other 19 inflected searches, E5 placed 18 designated pages in the first ten, and lemmatized BM25 placed 12. The *Teossa* case shows why the target rank and the relevance of that page need separate checks. [Original target note](../01-fiwiki-retrieval/QUERY-RESULTS.md#L22-L28)
+Each search had a page assigned in advance. The source sentence for *Teossa* is about making hay. E5 ranked the assigned *Teko* page, which describes a word processor, second. Across the other 19 inflected searches, E5 placed 18 assigned pages in the first ten, and lemmatized BM25 placed 12. The *Teossa* case shows why the target rank and the relevance of that page need separate checks. [Original target note](../01-fiwiki-retrieval/QUERY-RESULTS.md#teossa-source-context)
 
 The dense ranker scored every article for every query. It put *Tulevaisuus* first for *Tulevaisuudessa* and for the nonword *Tulevaisuutäkse*. Nonwords in this fixture were edits of article titles and can share spelling clues with those titles. This behavior gives me a case to check when testing whether search should return a result for unsupported input. [Ranks for the inflected query and its control](results.json#L4542-L4644)
 
@@ -67,7 +69,7 @@ E5’s training data included Wikipedia title–passage pairs. The measured rank
 <details>
 <summary>Ranks for all 20 inflected searches</summary>
 
-| Inflected search | Intended article | Lemmatized BM25 | Dense retrieval |
+| Inflected search | Assigned article | Lemmatized BM25 | Dense retrieval |
 | --- | --- | ---: | ---: |
 | *Hulluudessa* | *Hulluus* | 1 | 1 |
 | *Liikkeessä* | *Liike* | Unranked | 25 |
@@ -103,17 +105,21 @@ E5’s training data included Wikipedia title–passage pairs. The measured rank
 | *Ruoka* | `▁Ruoka` | `Ruoka` | food |
 | *Ruuassa* | `▁Ruu` + `assa` | `Ruu` + `##assa` | in the food |
 
-Both tokenizers split *Ruuassa* into *Ruu* and *assa*. E5’s `▁` represents whitespace, including the marker added at the start of the input. FinBERT’s `##` marks a continuation within the word. The Finnish inessive suffix is *-ssa*. In both tokenizations, *assa* includes the suffix and the preceding vowel. [Saved token labels](results.json#L4332-L4406) · [Tokenizer documentation](https://huggingface.co/docs/transformers/tokenizer_summary)
+Both tokenizers split *Ruuassa* into *Ruu* and *assa*. E5’s `▁` represents whitespace, including the marker added at the start of the input. FinBERT’s `##` marks a continuation within the word. The Finnish **inessive** case ending *-ssa* expresses “in” here. In both tokenizations, *assa* includes the ending and the preceding vowel. [Saved token labels](results.json#L4332-L4406) · [Tokenizer documentation](https://huggingface.co/docs/transformers/tokenizer_summary)
 
-On isolated words, the inflected form took more tokens in **12 of 20** pairs with the E5 tokenizer and **15 of 20** with the FinBERT tokenizer. The E5 retrieval run used its required `query: ` prefix. For *Ruuassa*, the dense ranker put the intended *Ruoka* article third and lemmatized BM25 put it first. The subword splits describe the model input. The ranks reflect the full search configurations, including document representation, windowing, and scoring. [Saved *Ruuassa* results](results.json#L4340-L4406)
+On isolated words, the inflected form took more tokens in **12 of 20** pairs with the E5 tokenizer and **15 of 20** with the FinBERT tokenizer. The E5 retrieval run used its required `query: ` prefix. For *Ruuassa*, the dense ranker put the assigned *Ruoka* article third and lemmatized BM25 put it first. The subword splits describe the model input. The ranks reflect the full search configurations, including document representation, windowing, and scoring. [Saved *Ruuassa* results](results.json#L4340-L4406)
 
 <a name="what-id-test-before-choosing-a-search-setup"></a>
+
+## What I’d test before choosing a default
+
+Expanded BM25 and E5 trade off finding every assigned page in the first ten against bringing more assigned pages to first place. To choose between them, I’d judge the first result on fresh inflected and exact-name searches. I’d also include questions the search collection cannot answer, since E5 assigns a rank to every article.
 
 <a name="follow-up-on-finnish-help-search"></a>
 
 ## 04.1 · Finnish help search
 
-In study 04.1, I compared expanded BM25 and a dense search setup using E5-small on 24 Finnish tasks and 40 LibreOffice Calc help articles. Among the 17 tasks with a judged actionable article, the E5-based setup put actionable instructions first for 10 and expanded BM25 did so for seven. Both returned pages on all six tasks outside the collection’s coverage. The follow-up covers the individual misses and how token caching changed local query latency. [04.1 · Finnish help search](fi-help-search/README.md)
+The follow-up compares expanded BM25 and E5-small on 24 Finnish spreadsheet tasks over 40 LibreOffice Calc help articles. It judges whether the first result gives actionable instructions and examines what the search returns when the collection has no answer. [04.1 · Finnish help search](fi-help-search/README.md)
 
 ## Reproduce the comparison
 

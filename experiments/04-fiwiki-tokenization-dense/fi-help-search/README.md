@@ -1,8 +1,8 @@
 # 04.1 · Evaluating Finnish help search for a release decision
 
-Search needs to recognize the operation a reader is trying to perform. In a Finnish spreadsheet help test, a search setup using multilingual E5-small put the same guide first for two tasks. The guide answered one question and covered the wrong feature for the other. I’d use expanded BM25 as the baseline and test the E5-based search setup on representative help queries before choosing a default.
+How do I repeat column headers on every printed page? How do I keep the top row visible while scrolling? The two tasks need different instructions. In a test on **40 Finnish LibreOffice Calc help articles**, a search using the multilingual E5-small model put the printing guide first for both.
 
-[Original study 04](../README.md) · [All experiments](../../../README.md)
+I ran 24 Finnish help tasks through E5 and **expanded BM25**, a keyword ranker that also searches for eligible dictionary headwords. Among the 17 tasks with a judged actionable answer, E5 put actionable help first for **10** and expanded BM25 for **7**. Both returned pages for all six tasks without an actionable answer in this collection. I’d keep expanded BM25 as the baseline for a pilot that checks both first-result usefulness and when to show a result. [Saved results](results.json) · [Original study 04](../README.md) · [All experiments](../../../README.md)
 
 <a name="the-search-decision"></a>
 
@@ -17,15 +17,18 @@ I’d keep both queries in the regression set. A change that improves scrolling 
 
 ## How I tested
 
-I froze 40 articles from LibreOffice Calc 26.2 Help and authored 24 Finnish queries covering exact feature names, everyday paraphrases, easily confused operations, and tasks the collection might lack instructions for. Nine Finnish-majority articles retained English fallback text. Both rankers received the same titles and article text. In the lexical setup, I indexed words by their **lemma** (dictionary headword) when the analyzer and filter yielded a single eligible lemma. Otherwise I kept the case-folded surface form. At query time, I used BM25, a lexical ranking method, to score the typed form and eligible candidate lemmas. It took the best score among a query token’s alternatives and added those scores across tokens. In the dense setup, multilingual E5-small encoded queries and passages as **embeddings**, or numerical vectors. The ranker gave each article its highest passage score by cosine similarity.
+I fixed the 40 articles and 24 tasks before retrieval. The tasks covered exact feature names, paraphrases, easily confused operations, and tasks I expected the collection to lack. Nine articles were mostly in Finnish and included sections where the site fell back to English. Both rankers received the same titles and article text. [Source manifest](corpus-manifest.json) · [Frozen tasks](queries.json)
 
-I pooled each system’s first five results with candidate source pages identified when writing the tasks. AI reviewers graded whole articles with ranks, scores, and system identities hidden. A grade of **2** meant enough information to complete the task, **1** meant partial help, and **0** meant no useful help. A second AI review agreed on 49 of 50 grades it rechecked before I resolved the disagreement. The pool contained 208 judgments. [Corpus and protocol](PROTOCOL.md) · [Judgments](judgments.json) · [Second review](judgment-audit.json)
+- **Expanded BM25.** I used PyOmorfi, a Finnish word analyzer, to index eligible **lemmas** (dictionary headwords) when its analyses agreed on one. Otherwise the index kept the **surface form**, the word as written after standardizing capitalization and equivalent Unicode characters. The query kept that normalized form and added eligible lemmas. For each distinct query word, an article got credit for its highest-scoring alternative. The ranker added those scores across query words. [Retrieval code](retrieve.py) · [PyOmorfi](https://pypi.org/project/pyomorfi/1.0.1/)
+- **Dense retrieval with E5.** The model encoded the query and each passage as **embeddings**, or numerical vectors. The ranker used **cosine similarity**, which compares the directions of those vectors, and gave each article its highest passage score. [Model card at the tested revision](https://huggingface.co/intfloat/multilingual-e5-small/blob/614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md)
+
+I combined each system’s first five results with candidate pages identified when writing the tasks. The AI review graded 208 task–article pairs using whole articles, with ranks, scores, and system names hidden. A grade of **2** meant enough information to complete the task, **1** meant partial help, and **0** meant no useful help. A second AI pass rechecked 50 pairs from six selected tasks and agreed on 49 before adjudication. The replay recalculates scores from these saved judgments. [Review criteria](PROTOCOL.md#relevance-review) · [Judgments](judgments.json) · [Second review](judgment-audit.json)
 
 <a name="relevance-results"></a>
 
 ## Relevance and answerability
 
-The table covers 17 of 24 tasks with a judged actionable article. Six tasks lacked an actionable article in the collection. On the remaining task, both systems found a page that explained the whole-number input rule and left the range unspecified.
+The table covers 17 of 24 tasks with a judged actionable article. Six tasks lacked an actionable article in the collection. The remaining task, E01, asked how to restrict input to whole numbers from 1 to 12. The closest page explained the whole-number setting without explaining the range. [Task wording](queries.json#L1-L10) · [Scope checks](scope.json)
 
 | Measure on the 17 answerable tasks | Expanded BM25 | E5-based search |
 | --- | ---: | ---: |
@@ -33,7 +36,7 @@ The table covers 17 of 24 tasks with a judged actionable article. Six tasks lack
 | Actionable help in the first five | 12/17 | 15/17 |
 | Mean nDCG@5 | 0.543 | 0.728 |
 
-Normalized discounted cumulative gain at five (**nDCG@5**) gives more credit to relevant pages near the top, relative to the best ordering of the judged pages. The E5-based ranker alone put actionable help first on six tasks. Expanded BM25 alone did so on three. Both succeeded on four and both missed on four. [Per-query grades and results](results.json)
+**Normalized discounted cumulative gain at five (nDCG@5)** rewards useful pages near the top and compares the list with the best possible ordering of the judged pages for that task. E5 alone put actionable help first on six tasks. Expanded BM25 alone did so on three. Both succeeded on four and both missed on four. [Per-query grades and results](results.json)
 
 <a name="when-the-collection-has-no-actionable-answer"></a>
 
@@ -52,7 +55,7 @@ I timed search in process on Apple silicon, with warm processes and 288 single-q
 | Analyzer and tokenizer caches cleared before each call | 12.31 ms | 8.97 ms |
 | Caches primed and retained for the same 24 queries | 0.13 ms | 10.71 ms |
 
-Retaining the caches reversed the local latency comparison. The BM25 setup reused Finnish morphological analyses. The dense setup retained its tokenizer cache and still computed a query embedding on every call. The E5-small model weights file occupied 470.6 MB separately from the search index. [Timing record](timings.json) · [Replay instructions](REPRODUCE.md)
+In this recorded run, retaining the caches changed which setup had the lower 95th-percentile latency. BM25 could reuse the word analyses. E5 retained its tokenizer cache and still computed a query embedding on every call. The E5-small model weights occupied 470.6 MB separately from the search index. Both methods ran on the same 24 repeated queries with prebuilt indexes. [Timing record](timings.json) · [Replay instructions](REPRODUCE.md)
 
 <a name="what-i-would-take-into-a-pilot"></a>
 
@@ -60,6 +63,6 @@ Retaining the caches reversed the local latency comparison. The BM25 setup reuse
 
 In a pilot, I’d test both search setups on fresh help queries judged by Finnish-speaking reviewers. I’d keep the printing and scrolling pair and exact feature names in the regression set. I’d test a no-qualified-match rule on separate examples, including partial matches, and check that it still serves actionable help when available. I’d agree on relevance and latency targets before testing the service on representative traffic and cache conditions.
 
-The study used one help collection and AI-assisted judgments of whole pages. A help assistant that shows or summarizes passages needs a separate check that the passages support the steps it presents. [Inputs and replay instructions](REPRODUCE.md)
+The study used one help collection and AI judgments of whole pages. A help assistant that shows or summarizes passages needs a separate check that those passages support the steps it presents. The source articles come from the LibreOffice Documentation Team’s Calc 26.2 Help, published by The Document Foundation. The replay guide credits the source and links its MPL-2.0 notice. [Sources and replay instructions](REPRODUCE.md)
 
 Study 11 uses the Russian editions of the same Calc topics to test how keyboard-layout repair changes the help results. [Russian help search](../../11-ru-calc-keyboard-repair/README.md)

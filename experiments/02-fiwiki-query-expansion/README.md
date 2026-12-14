@@ -2,19 +2,19 @@
 
 # Mini-experiment 02 · Query expansion for ambiguous Finnish words
 
-A search for *Unionissa* (“in the union”) missed the Finnish Wikipedia page *Unioni*, which lists meanings of “union.” Adding candidate **lemmas**, the forms used as dictionary headwords, moved *Unioni* to second place. A chemistry article came first because it matched the term from the proper-name reading *Union*. The first-pass relevance review labeled the chemistry article off-topic for this query. [Saved *Unionissa* results](results.json#L5581-L5624) · [Relevance labels](relevance-labels.csv#L28-L36)
+A search for *Unionissa* (“in the union”) missed the Finnish Wikipedia page *Unioni*, which lists meanings of “union.” With **query expansion**, I searched for possible dictionary headwords, or **lemmas**, alongside the word the reader typed. That moved *Unioni* to second place. A chemistry article came first because it matched *Union* as a name. A first-pass AI review labeled the chemistry article off-topic for this query. [Saved *Unionissa* results](results.json#L5581-L5624) · [Relevance labels](relevance-labels.csv#L28-L36)
 
-I tested whether query expansion could recover intended pages and tracked what else appeared. The baseline used PyOmorfi, a Finnish morphological analyzer, to select one lemma when eligible readings agreed on a single alphabetic lemma. Otherwise it kept the **surface form**, the word form as typed. The expansion rule kept the surface form and added eligible candidate lemmas. Both rules used the same lemmatized index of 576 Finnish Wikipedia articles and the same analyzer and ranking settings. [Earlier search baseline](../01-fiwiki-retrieval/README.md) · [Comparison protocol](PROTOCOL.md)
+I tested whether adding candidate lemmas could recover assigned pages and tracked what else appeared. Both rules used the same keyword ranking settings, the same Finnish word analyzer (PyOmorfi), and the same index of 576 Finnish Wikipedia articles. I changed only the search terms each rule sent to the ranker. [Earlier search baseline](../01-fiwiki-retrieval/README.md) · [Comparison protocol](PROTOCOL.md)
 
 ## Results at a glance
 
-**Expansion brought all eight previously missed assigned pages and all four fresh targets into the top ten.** One of the eight is the *Teko* word processor page, assigned to a query that meant “deed.” The other seven earlier targets also recovered. A first-pass model review labeled 23 of 46 additions off-topic for the original queries and 23 of 37 for the fresh queries. With *Teko* excluded, it labeled 14 of 36 original additions off-topic. Each addition counts a query and page together. [Saved rankings](results.json) · [Relevance totals](relevance-results.json)
+**Expansion brought all eight assigned pages from earlier misses and all four fresh targets into the top ten.** I selected the eight earlier misses for diagnosis. They include *Teossa*, whose source sentence is about making hay, while the assigned *Teko* page describes a word processor. All seven remaining assigned pages also recovered. On the four fresh searches, a first-pass AI review compared new results with the assigned topics and labeled **23 of 37 newly surfaced query–page pairs** off-topic. [Saved rankings](results.json) · [Relevance totals](relevance-results.json) · [Source-context note for *teossa*](../01-fiwiki-retrieval/QUERY-RESULTS.md#teossa-source-context)
 
 ## One search, two rules
 
-For `Unionissa`, PyOmorfi suggested the name `Union` from the capitalized spelling and the common noun `unioni` from the casefolded spelling. Unicode case folding makes terms comparable without regard to capitalization, so the proper-name reading supplied the search term `union`.
+For `Unionissa`, PyOmorfi gave two **readings**, or possible interpretations of the word. With the capitalized spelling it suggested the name `Union`. After **case folding**, which standardizes the spelling for comparisons that ignore capitalization, it suggested the common noun `unioni` from the input `unionissa`. Search used the casefolded terms `union` and `unioni` for the two readings.
 
-![The saved input was Unionissa. Searching for unionissa alone returned no pages. Searching for unionissa, union, or unioni returned nine. The International Union of Pure and Applied Chemistry came first, and the intended page Unioni came second.](unionissa-search-results.svg)
+![The saved input was Unionissa. Searching for unionissa alone returned no pages. Searching for unionissa, union, or unioni returned nine. The International Union of Pure and Applied Chemistry came first, and the assigned page Unioni came second.](unionissa-search-results.svg)
 
 The matching terms trace the first two results to different readings. An assistant that takes only the first result would receive the chemistry article for this query. [Saved *Unionissa* ranking and matching terms](results.json#L5581-L5624)
 
@@ -22,7 +22,7 @@ The matching terms trace the first two results to different readings. An assista
 
 ## Original and new test searches
 
-The original test had three one-word searches for each of 20 assigned articles. It included an exact title, an attested inflected word form, and an edit-matched nonword control. The control uses a made-up string with the same types and positions of character edits as the paired inflection. I selected the eight misses after that run so I could diagnose them. I replayed all 60 searches to check which targets expansion recovered and which results it displaced. I also froze four fresh queries with competing lemma candidates for other articles already in the index before scoring. The two groups let me examine difficult queries without assuming that they occur at the same rate in ordinary Finnish search.
+The original test had three one-word searches for each of 20 assigned articles. I used the exact title, a recorded **inflected form** (a grammatical form of the same word), and a made-up control with the same types and positions of character edits as the paired inflected form. I selected the eight misses after that run so I could diagnose them. I replayed all 60 searches to check which targets expansion recovered and which results it displaced. I also froze four fresh queries with competing lemma candidates for other articles already in the index before scoring. The two groups let me examine difficult queries without assuming that they occur at the same rate in ordinary Finnish search.
 
 ## What I built
 
@@ -30,9 +30,11 @@ The Python runner verifies that all 60 saved baseline ranks reproduce. It record
 
 ## How the comparison worked
 
-I reused the lemmatized index from 01, built from the December 1, 2026 Finnish Wikipedia snapshot. I kept PyOmorfi 1.0.1 and the settings for BM25, the keyword scoring method used to rank matches.
+I reused the lemmatized index from 01, built from the December 1, 2026 Finnish Wikipedia snapshot. The index stores eligible lemmas when the analyses agree and uses normalized word forms otherwise. I kept PyOmorfi 1.0.1 and the settings for **BM25**, the keyword scoring method used to rank matches.
 
-For *asemassa* (“in a position” in the source sentence), PyOmorfi proposed `asema` (“position”) as the whole-word lemma and returned a separate compound analysis with `ase` (“weapon”) and `massa` (“mass”). Expansion searched for the casefolded surface form `asemassa` and the whole-word lemma `asema`, leaving the compound components out. The designated *Asema* page, a list of meanings, moved from unranked to third. [Exact rules for choosing candidates](PROTOCOL.md#comparison) · [Saved Asemassa ranks](results.json#L5704-L5764)
+The baseline searched for a single whole-word lemma when the eligible readings agreed. Otherwise it searched for the **surface form**, the word as typed after case folding. Expansion searched for the casefolded surface form and the eligible candidate lemmas.
+
+For *asemassa* (“in a position” in the source sentence), PyOmorfi proposed `asema` (“position”) as the whole-word lemma. It also suggested a **compound** reading that treated the input as a combination of `ase` (“weapon”) and `massa` (“mass”). Expansion searched for `asemassa` and `asema`, leaving the compound parts out. The designated *Asema* page, a list of meanings, moved from unranked to third. [Exact rules for choosing candidates](PROTOCOL.md#comparison) · [Saved Asemassa ranks](results.json#L5704-L5764)
 
 A page matched if its indexed text contained any of the search terms. BM25 scored each term separately, and each page kept its highest score. For ties, I used the last tied position for target ranks and page ID to order the displayed results.
 
@@ -58,7 +60,7 @@ The 20 nonword controls tested whether the edit-matched strings could also produ
 
 The fresh set used four articles already in the index and outside the original 20 targets. The search forms were attested in Finnish-FTB, a separate annotated Finnish corpus. Eleven eligible title–form pairs covered four titles. I used a fixed hash order to select one query per title and saved the set before scoring. All four queries had competing lemma candidates. [Saved fresh queries](fresh-queries.json)
 
-| Fresh search | Intended page | Added lemma terms | Target rank, baseline → expansion |
+| Fresh search | Assigned page | Added lemma terms | Target rank, baseline → expansion |
 | --- | --- | --- | ---: |
 | `Aikaani` | *Aika* (time) | `aika`, `aikaan` | Unranked → 2 |
 | `Syömistä` | *Syöminen* (eating) | `syödä`, `syöminen` | Unranked → 1 |
@@ -67,14 +69,14 @@ The fresh set used four articles already in the index and outside the original 2
 
 ## Relevance of the top ten
 
-I used first-pass model labels for 101 query–page pairs. I pooled the two top-ten lists for each original miss and fresh query and used one label for each query and page. The review packet excluded ranks and system labels. The rubric judges a page against the topic of the assigned article, including meanings listed on a disambiguation page. Five of the eight original targets list multiple meanings. For `Teossa`, the review used the assigned article’s software topic. These labels measure agreement with those assigned topics. [Review rubric](PROTOCOL.md#relevance-review) · [Saved labels and rationales](relevance-labels.csv)
+I used first-pass model labels for 101 query–page pairs. I pooled the two top-ten lists for each original miss and fresh query and used one label for each query and page. The review packet excluded ranks and system labels. The rubric judges a page against the topic of the assigned article. For a **disambiguation page**, which lists meanings of the same title, it includes any of those meanings. Five of the eight original targets list multiple meanings. For `Teossa`, the review used the assigned article’s software topic. These labels measure agreement with those assigned topics. [Review rubric](PROTOCOL.md#relevance-review) · [Saved labels and rationales](relevance-labels.csv)
 
 | Query group | Baseline relevant / returned | Expansion relevant / returned | Newly surfaced pages | Newly surfaced pages judged off-topic |
 | --- | ---: | ---: | ---: | ---: |
 | Original misses | 6 / 15 | 28 / 59 | 46 | 23 |
 | Fresh queries | 1 / 3 | 15 / 40 | 37 | 23 |
 
-The counts pool up to ten results per query. A page counts again if it appears for a different query. Expansion increased the count and share of results labeled relevant in both groups, and it also surfaced off-topic pages. Nine of the 23 off-topic additions in the original set came from `Teossa`. Two pages left the top ten across the original eight searches, one labeled relevant and one off-topic. Every reviewed pair had a relevant or off-topic label. [Per-query relevance totals](relevance-results.json)
+The counts pool up to ten results per query. A page counts again if it appears for a different query. Expansion increased the count and share of results labeled relevant in both groups, and it also surfaced off-topic pages. Nine of the 23 off-topic additions in the original set came from `Teossa`. With that case excluded, 14 of 36 original additions were labeled off-topic. Two pages left the top ten across the original eight searches, one labeled relevant and one off-topic. Every reviewed pair had a relevant or off-topic label. [Per-query relevance totals](relevance-results.json)
 
 For *yölläkin* (“at night too”), *Yö* (“night”) rose to rank 1. Only two of the ten returned pages were judged relevant to night as a time of day. An album and a Batman comic came second and third. Both matched the indexed term `yö`, and both were labeled off-topic. For *aikaani* (“my time”), a middle-distance runner’s biography matched `aika` in its account of race times and ranked above *Aika*. [Saved rankings](results.json) · [Labels and rationales](relevance-labels.csv)
 
@@ -118,7 +120,7 @@ To inspect the relevance pool without ranks or system labels, use the command be
 
 [Mini-experiment 03](../03-finnish-analyzers/README.md) compares how the search rule handled outputs from Voikko and Omorfi on 60 annotated Finnish words. It also uses the search words from experiment 01’s eight misses as diagnostic examples.
 
-[Mini-experiment 04](../04-fiwiki-tokenization-dense/README.md) compares how tokenizers split Finnish titles and inflected queries, then tests dense retrieval on the same articles and queries as the original BM25 runs.
+[Mini-experiment 04](../04-fiwiki-tokenization-dense/README.md) compares how models split Finnish titles and inflected queries into tokens, the units of text they process. It also tests embedding-based search on the same articles and queries as the original BM25 runs.
 
 ## Next experiments
 
