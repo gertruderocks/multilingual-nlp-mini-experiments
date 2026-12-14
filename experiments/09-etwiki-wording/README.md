@@ -2,9 +2,11 @@
 
 # Mini-experiment 09 · When one word changes an Estonian search result
 
-I ran three Estonian queries about reserving a hotel room through Booking.com against a local index of 102 Estonian Wikipedia article openings. The article titled *Booking.com* ranked first for all three. The verbs `reserveerida` and `bukkida` matched zero article openings. The unchanged words `booking` and `saab` (“can”) carried both queries. A check of the article’s rank alone would have missed the gap in vocabulary coverage. [Saved Booking.com ranks and term matches](results.json#L126-L233)
+I tested what happens when you change one word in an Estonian search query. I ran the queries through a keyword ranker on two small collections of Estonian Wikipedia article openings. For each query, I chose a target article in advance and checked both its rank and which query words it matched. [Protocol](PROTOCOL.md) · [Frozen fixture](fixture.json)
 
-I built a fixed set of queries to test how search responds when one word changes. In ten new query pairs beyond the pilot, **seven alternatives matched the intended article opening and put it first. Three returned zero results.** I saved the target rank and the matches for each token so a search team can tell what produced the result. [Saved results](results.json)
+One pilot case used three ways to ask about reserving a hotel room through Booking.com. The Wikipedia article titled *Booking.com* ranked first for all three, even though `reserveerida` and `bukkida` matched none of the 102 indexed article openings. The unchanged words `booking` and `saab` (“can”) carried those two queries. Target rank alone hid the vocabulary gap. [Saved Booking.com ranks and term matches](results.json#L126-L233)
+
+In ten new query pairs beyond the pilot, **seven alternatives matched the intended article opening and put it first. Three returned zero results.** [Saved results](results.json)
 
 ## How I tested wording changes
 
