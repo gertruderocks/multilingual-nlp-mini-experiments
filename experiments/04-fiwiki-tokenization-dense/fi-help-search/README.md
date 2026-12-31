@@ -5,6 +5,8 @@
 **Meghan MacKrell** · Technical writing and localization · December 2026  
 [Printable writing sample (PDF, 3 pages)](Meghan-MacKrell-Calc-Guide.pdf) · [Full search study (04.1)](SEARCH-STUDY.md)
 
+> I rewrote these instructions after discovering that the Finnish LibreOffice Help article switched to English just as readers needed to choose a menu command.
+
 If row 1 contains your column headings, freeze it so the headings stay on screen as you scroll. This guide uses the menu bar in LibreOffice Calc 26.2.
 
 *Jos sarakeotsikot ovat rivillä 1, kiinnitä se, jotta otsikot pysyvät näkyvissä vierittäessäsi taulukkoa. Ohjeessa käytetään LibreOffice Calc 26.2:n valikkoriviä.*
@@ -39,13 +41,13 @@ In this example, rows 2–197 have scrolled out of view. The headings in row 1 a
 
 **Printing instead?** Freezing a row affects what you see on screen. To put the headings on every printed page, [set the rows to repeat in the print range](https://help.libreoffice.org/26.2/en-US/text/scalc/guide/print_title_row.html).
 
-*Tulostatko? Määritä toistettavat rivit tulostusalueen asetuksissa.*
+*Tulostatko? Rivin kiinnittäminen ei vaikuta tulostukseen. Jos haluat sarakeotsikot jokaiselle tulostettavalle sivulle, määritä toistettavat rivit tulostusalueen asetuksissa.*
 
 ---
 
 ## Why I rewrote the instructions
 
-While testing Finnish help search, I found the [right Calc 26.2 article](https://help.libreoffice.org/26.2/fi/text/scalc/guide/line_fix.html) for keeping headings visible. Its Finnish instructions switched to English just as the reader had to choose a command.
+While testing Finnish help search, I found the [right Calc 26.2 article](https://help.libreoffice.org/26.2/fi/text/scalc/guide/line_fix.html) for keeping headings visible. In step 2, readers had to match an English instruction to a Finnish menu.
 
 | Original step 2 | Proposed Finnish step 2 |
 | --- | --- |
