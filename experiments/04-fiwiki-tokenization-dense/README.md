@@ -9,11 +9,14 @@
 
 A reader types *ruuassa* (“in the food”). Will a search find *Ruoka* (“food”)? In my test, a keyword search for the word as written missed the article. Searching by dictionary form put it first. A multilingual AI model ranked it third.
 
-I ran the test on a local copy of **576 Finnish Wikipedia articles**. For each of 20 nouns, I chose a singular form ending in *-ssa* or *-ssä*, often meaning “in.” I deliberately picked forms missing from the text of their assigned articles.
+I ran the test on a local copy of **576 Finnish Wikipedia articles**. Before running each search, I identified the article I wanted the system to find. I then selected 20 Finnish nouns in forms ending in *-ssa* or *-ssä*, often meaning “in.” I deliberately chose word forms that were missing from their target articles.
 
 The AI model, E5, placed **19 of 20** assigned articles in the top ten. I then compared those results with expanded keyword search, which looks for the typed word and its possible dictionary forms together. It found **all 20** in the top ten. E5 ranked the assigned article first in 15 searches, compared with 14 for expanded keyword search.
 
 **What counts as a good result?** One search term came from *heinän teossa* (“making hay”). I searched for the single word *Teossa*. Expanded keyword search put the assigned article first and E5 put it second. That article describes *Teko*, a Finnish word processor. Before choosing a default, I’d ask Finnish speakers whether the first result answers the question they had in mind.
+
+**Related writing sample** · [Keep the top row visible in LibreOffice Calc](fi-help-search/README.md)  
+A bilingual technical writing and localization case study examining how readers find and follow Finnish software instructions.
 
 <details>
 <summary>Technical summary and links to the original results</summary>
