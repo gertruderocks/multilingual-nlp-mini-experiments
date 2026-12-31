@@ -9,7 +9,7 @@ Meghan MacKrell · Search evaluation · Experiment 10
 
 An attendee wants to watch a webinar again. In my mock Estonian training portal, the first search result explains how to publish or delete the recording. Those instructions are for the organizer. The attendee’s guide ranks third.
 
-I tested a rule that moved the attendee’s guide from third to first. The same rule moved the registration guide from third to first in a search for sign-up instructions. The intended page ranked first in **10 of 10 searches, compared with 8 of 10 before**.
+I tested a rule that added the portal’s preferred term, *veebiseminar*, to searches containing *vebinar*. Both words mean “webinar.” The change moved the attendee’s guide from third place to first. The same rule moved the registration guide from third to first in a search for sign-up instructions. The intended page ranked first in **10 of 10 searches, compared with 8 of 10 before**.
 
 **I’d test a narrower rule before release.** For spelling and event-title searches, I’d ruled out adding any unrelated page to the top three. A registration guide appeared third in a spelling search. Whether that would slow a reader down is still an open question.
 
