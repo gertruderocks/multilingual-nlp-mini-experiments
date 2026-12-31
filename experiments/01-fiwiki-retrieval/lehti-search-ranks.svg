@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 326" width="800" height="326" role="img" aria-labelledby="title desc">
+  <title id="title">Where the article Lehti ranked</title>
+  <desc id="desc">With the inflected search lehdessä, Lehti went from unranked to third. With the exact title lehti, it fell from first to third. Bars show the first three places in each result list.</desc>
+  <rect x="1" y="1" width="798" height="324" rx="15" fill="#F6F9FB" stroke="#CBD8E1" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#152F42">
+    <text x="29" y="46" font-size="30" font-weight="700">Where the article <tspan font-style="italic">Lehti</tspan> ranked</text>
+    <g fill="#41586B" font-weight="600" font-size="22">
+      <text x="30" y="93">Search term</text>
+      <text x="249" y="93">Word as typed</text>
+      <text x="548" y="93">Dictionary form</text>
+    </g>
+    <path d="M30 108H770M30 213H770" fill="none" stroke="#C8D6DF" stroke-width="1.5"/>
+    <g font-style="italic" font-size="33" font-weight="700">
+      <text x="29" y="156">lehdessä</text>
+      <text x="29" y="261">lehti</text>
+    </g>
+    <g font-size="21" fill="#41586B">
+      <text x="30" y="186">Inflected form</text>
+      <text x="30" y="291">Exact title</text>
+    </g>
+    <g stroke="#BDCFD9" stroke-width="7" stroke-linecap="round">
+      <path d="M253 143h50M253 160h38M253 177h45"/>
+      <path d="M253 265h38M253 282h45"/>
+      <path d="M553 143h50M553 160h38M553 248h50M553 265h38"/>
+    </g>
+    <g stroke-linecap="round" stroke-width="10">
+      <path stroke="#233F58" d="M253 248h50"/>
+      <path stroke="#006B62" d="M553 177h45"/>
+      <path stroke="#A7432A" d="M553 282h45"/>
+    </g>
+    <g fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#607787">
+      <path d="M479 160h36m-11 -11 11 11-11 11M479 265h36m-11 -11 11 11-11 11"/>
+    </g>
+    <g font-size="29" font-weight="700">
+      <text x="322" y="170" font-size="27" fill="#435B6D">Unranked</text>
+      <text x="322" y="275">1st</text>
+      <text x="624" y="155" fill="#006B62">3rd</text>
+      <text x="624" y="260" fill="#A7432A">3rd</text>
+    </g>
+    <g font-size="20" font-weight="500">
+      <text x="624" y="185" fill="#006B62">New match</text>
+      <text x="624" y="290" fill="#A7432A">Down 2 places</text>
+    </g>
+  </g>
+</svg>

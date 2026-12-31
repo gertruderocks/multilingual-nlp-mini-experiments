@@ -1,31 +1,54 @@
 <a name="mini-experiment-1--exact-word-and-dictionary-form-search-in-finnish"></a>
 <a name="mini-experiment-01--exact-word-and-dictionary-form-search-in-finnish"></a>
+<a name="mini-experiment-01--surface-form-and-lemmatized-bm25-in-finnish"></a>
 
-# Mini-experiment 01 · Surface-form and lemmatized BM25 in Finnish
+# When improving Finnish search makes some results worse
 
-A Finnish Wikipedia search for *ruuassa* (“in the food”) missed the assigned article *Ruoka* (“food”). **Lemmatization**, which maps a word form to its dictionary headword, or **lemma**, connected the two forms and put *Ruoka* first. The same change moved *Lehti* (“leaf” or “publication”) from first to third when I searched for its exact title. [Saved results](retrieval/fiwiki-20261201-retrieval-results.json)
+**Meghan MacKrell** · Technical writing and search evaluation · December 2026
 
-I kept the same 576 articles and the same keyword ranking method, **BM25**. The baseline used the **surface form**, the word as written, with capitalization and equivalent Unicode characters standardized. The lemmatized version used the lemma in the query and the article index when the eligible analyses agreed on one. It kept the normalized surface form otherwise.
+I built a search experiment in Python using a local copy of 576 Finnish Wikipedia articles. Could readers find an article by typing the form of a word they’d use in a sentence?
 
-For each of the 20 target pages, I tested the exact title, an **inflected form** (a grammatical form of the same word, such as *ruuassa*), and a made-up word with comparable spelling changes. I chose inflected forms absent from their target articles’ indexed text, so the surface-form baseline missed those targets by design.
+For each of 20 article titles, I chose an *inflected form*, a version of the word with a different grammatical ending. I picked forms that were absent from the articles, so a search for each word as typed missed its target by design. **Matching words by their dictionary forms put 12 of the 20 articles in the top ten.** But when I searched for the exact titles, three articles slipped down the list.
 
-**Lemmatized BM25 put 12 of the 20 inflected queries’ targets in the top ten and 11 in first place.** All 20 exact-title targets stayed in the top ten, and three moved down within that list. A release check that records only top-ten hits would miss the changes to these already working searches. [All 20 inflected searches](QUERY-RESULTS.md)
+## Two searches for the same article
 
-![Surface-form BM25 for ruuassa returned no pages. Lemmatized BM25 searched for ruoka, returned 14 pages, and ranked the assigned article Ruoka first.](ruuassa-search-results.svg)
+The Finnish word *lehti* can mean “newspaper” or “leaf.” In a sentence, *lehdessä* can mean “in the newspaper.” I tried both forms to find the article *Lehti*.
 
-[Scoring code](retrieval/score_retrieval.py) · [Reproduce the run](REPRODUCE.md) · [Series overview](../../README.md)
+![For lehdessä, the article Lehti went from unranked to third. For the exact title lehti, it fell from first to third.](lehti-search-ranks.svg)
 
-## How the other searches behaved
+The original search for *lehdessä* returned four other articles. Matching by dictionary form brought *Lehti* into third place. For *lehti*, the same change pushed it from first to third. A check that counted only top-ten results would have caught the gain and missed the drop. [Compare the two searches](retrieval/fiwiki-20261201-retrieval-results.json#L1888-L1939)
 
-I used PyOmorfi, a Finnish **morphological analyzer** that proposes lemmas and grammatical features for a word. For *liikkeessä* (“in motion”), it offered two **readings**, or grammatical interpretations. One treated it as a form of the noun `liike` (“movement”). The other treated `liikkeessä` as an adverb with its own lemma. My rule kept the input form because the readings gave different lemmas. Both searches returned three pages and left the designated *Liike* page unranked. [Ruoka article revision](https://fi.wikipedia.org/w/index.php?oldid=24389903) · [Saved ranks for Liikkeessä](retrieval/fiwiki-20261201-retrieval-results.json#L422-L445)
+## Why a first-place result can still be wrong
 
-I also searched for the exact title, `Ruoka`, to check what happened when the search word already appeared in the article. Both versions ranked the article first.
+After the change, the assigned article ranked first for 11 of the 20 inflected searches. One of those perfect scores went to a page about a unit of length.
 
-I then tried a made-up word, `Reuehpa`, to see what happened with a spelling change of the same size. It takes four letter edits to get from `Ruoka` to `Reuehpa`, the same number it takes to get to `Ruuassa`. Neither version returned any matches for the made-up word.
+I took *sylissä* from the phrase *kädet sylissä* (“hands in her lap”) and searched for that word alone. The target article, *Syli*, describes a fathom. The search earned full credit for finding the assigned page even though it explained the wrong meaning for that sentence.
+
+[Finnish source sentence](https://github.com/UniversalDependencies/UD_Finnish-FTB/blob/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746/fi_ftb-ud-train.conllu#L77279-L77286) · [Test word](fiwiki-20261201-independent-triplets.json#L523-L538) · [Article on the unit of length](https://fi.wikipedia.org/w/index.php?oldid=24329662) · [Recorded score](retrieval/fiwiki-20261201-retrieval-results.json#L754-L777)
+
+<a name="use-the-findings-in-a-release-review"></a>
+
+## What I’d check before changing documentation search
+
+Suppose a technician searches for setup instructions. The first guide has the right product name, but it covers an earlier model.
+
+Before recommending a change to a Finnish help center, I’d run three checks.
+
+1. **Record the task.** Ask the technician to describe the setup task in Finnish and identify the model. Confirm the current guide with the engineer responsible for it.
+2. **Test both word forms.** Pick a term from the guide’s title. Search for it as written in the title and as the technician used it in a sentence. Compare the first result for each search before and after the change.
+3. **Check the instructions.** Ask the technician to open the first result and point out where it confirms the model and revision. Investigate any search that sends them to a different procedure.
+
+I’d hold the change for review if a search that previously led to the correct instructions started pointing to an obsolete version.
+
+[See all 60 searches](QUERY-RESULTS.md) · [Review the method](#design) · [Reproduce the run](#reproduce-the-scored-run)
+
+---
 
 ## What I built
 
-I assembled the article collection, froze 60 one-word searches before either run, and implemented the ranking and normalization rules in Python. The output records the term used for each query, the assigned page’s rank, and the analyzer decision. A reviewer can inspect the recorded inputs for a rank change and rerun it on the same article revisions.
+I assembled the article collection and wrote the ranking and word-matching rules in Python. I chose all 60 one-word searches before running either version. Each result records the search term, the assigned article’s rank and how the software interpreted the word.
+
+I used the same keyword ranking method, **BM25**, in both runs. The first version matched each word as written (its **surface form**). The second used **lemmatization** to match a word to its dictionary form, or **lemma**, when the possible readings agreed. I applied the same rule to the search terms and the article text.
 
 | Evidence | Project file |
 | --- | --- |
@@ -64,7 +87,7 @@ I built the collection from the December 1, 2026 Finnish Wikipedia snapshot. I s
 The three searches for each article served different purposes.
 
 - **Exact title.** The title appears in the target article’s indexed text. This checks whether the change affects searches that already have an exact match.
-- **Attested inflected form.** All 20 forms are recorded in the source sentences and use the Finnish singular **inessive**, the grammatical case that expresses “in” in the opening example. I selected them because those exact forms were absent from the corresponding indexed articles.
+- **Attested inflected form.** All 20 forms are recorded in the source sentences and use the Finnish singular **inessive**, the grammatical case that expresses “in” in *ruuassa*. I selected them because those exact forms were absent from the corresponding indexed articles.
 - **Edit-matched nonword.** Starting from the normalized title, I made up a string with the same number, types, and positions of character edits as the paired inflected search. I checked that it was absent from the target’s indexed text. This controls for the spelling change when testing whether matches come from grammatical forms.
 
 I took the recorded forms from Finnish-FTB, a **treebank** (a collection of grammatically annotated sentences), and used Voikko to screen the made-up words. Both versions use the same saved set of test searches. [Finnish-FTB attestation source](https://github.com/UniversalDependencies/UD_Finnish-FTB/tree/0eb47468cf2a4eb37c6f7ff35ec28cc525e82746)
@@ -76,7 +99,7 @@ I took the recorded forms from Finnish-FTB, a **treebank** (a collection of gram
 Both configurations split the queries and articles into searchable units called **tokens**. They apply Unicode NFC normalization to standardize equivalent character sequences and **case folding** to ignore capitalization. They use the same BM25 settings (`k1=1.2`, `b=0.75`). [PyOmorfi documentation](https://pypi.org/project/pyomorfi/) · [Universal Dependencies morphology](https://universaldependencies.org/u/overview/morphology.html)
 
 - **Surface-form BM25** uses the normalized surface form in both the query and the article index. The saved results call this configuration `raw_bm25`.
-- **Lemmatized BM25** also runs PyOmorfi on the query and article tokens. It uses a lemma when every eligible reading supplies the same single alphabetic lemma. Otherwise it retains the casefolded surface form.
+- **Lemmatized BM25** also runs the Finnish word analyzer PyOmorfi on the query and article tokens. It uses a lemma when every eligible reading supplies the same single alphabetic lemma. Otherwise it retains the casefolded surface form.
 
 ## How I measured results
 
@@ -92,14 +115,23 @@ Both configurations split the queries and articles into searchable units called 
 
 [See all 20 inflected searches and their target ranks](QUERY-RESULTS.md).
 
-- **Missing the assigned page and returning no results.** Surface-form BM25 missed all 20 assigned pages for inflected queries. Eight searches returned zero results. Twelve returned other articles. Eight targets remained unranked with lemmatized BM25. The rule retained the normalized surface form when readings proposed competing lemmas or one reading supplied more than one lemma. [Per-query results](retrieval/fiwiki-20261201-retrieval-results.json)
-- **Why an exact-title rank can change.** The *Lehti* query still used the token `lehti`, and that token still occurred once in its assigned article. It matched 28 articles in the lemmatized index, up from nine in the surface-form index. The page went from first to third. All three exact-title rank drops occurred on pages that list multiple meanings. Another title moved up to first, so both runs still had 15 first-place exact-title targets. [Saved *Lehti* ranks and matching counts](retrieval/fiwiki-20261201-retrieval-results.json#L1888-L1915) · [Exact-title totals](retrieval/fiwiki-20261201-retrieval-results.json#L52-L75)
+**Missing pages.** The first run missed all 20 assigned articles for inflected searches. Eight searches returned nothing. The other 12 returned different articles. In the second run, eight targets remained unranked. In those cases, the analyzer proposed competing lemmas or supplied more than one lemma for a single reading, so the rule kept the normalized word as written. [Per-query results](retrieval/fiwiki-20261201-retrieval-results.json)
 
-## Use the findings in a release review
+**Why *Lehti* slipped.** The word `lehti` occurred once in the *Lehti* article in both runs. Matching by dictionary form increased the number of articles competing for that term from nine to 28. All three articles that slipped in exact-title searches listed multiple meanings. *Hulluus* (“madness”) moved from second to first as *Lehti* fell from first to third. Both runs had 15 first-place results for exact titles, even as the mean reciprocal rank fell from 0.867 to 0.838. [Matching counts](retrieval/fiwiki-20261201-retrieval-results.json#L1888-L1915) · [Exact-title totals](retrieval/fiwiki-20261201-retrieval-results.json#L52-L75)
 
-For a Finnish help center, I’d check whether lemmatizing queries and rebuilding the index recovers an intended page when customers use an inflected product or feature name. I’d also check the first result for exact-name queries that already find the right page. The *Lehti* result shows why those checks belong together. A successful recovery and a rank drop can occur under the same rule. Experiment 02 uses the same lemmatized index to test a query-only change for ambiguous words. [Experiment 02](../02-fiwiki-query-expansion/README.md)
+### How the other searches behaved
 
-The measures describe the assigned pages for 20 selected titles and one grammatical case. Seven targets were disambiguation pages, which list different meanings of a title. An assigned page can represent a different meaning from the one in the source text. In *kädet sylissä*, the word means “in her lap.” The designated *Syli* page describes a traditional unit of length. Before making a release decision, I would test a broader set of Finnish queries with the intended meaning recorded and judge the results users see. [Treebank annotation for *sylissä*](fiwiki-20261201-independent-triplets.json#L523-L538) · [Syli article revision](https://fi.wikipedia.org/w/index.php?oldid=24329662)
+**A search that went from no results to a first-place match.** Searching for *ruuassa* (“in the food”) returned no articles in the first run. Matching it to *ruoka* (“food”) put the [assigned article](https://fi.wikipedia.org/w/index.php?oldid=24389903) first among 14 results.
+
+![Surface-form BM25 for ruuassa returned no pages. Lemmatized BM25 searched for ruoka, returned 14 pages, and ranked the assigned article Ruoka first.](ruuassa-search-results.svg)
+
+**Two checks on the same article.** Both runs ranked *Ruoka* first when I searched for its exact title. Neither returned a result for *Reuehpa*, a made-up word. It takes four letter edits to get from *Ruoka* to *Reuehpa*, the same number it takes to get to *Ruuassa*.
+
+**A word with two readings.** For *liikkeessä* (“in motion”), the Finnish morphological analyzer PyOmorfi proposed two interpretations. One treated it as a form of the noun *liike* (“movement”). The other treated *liikkeessä* as an adverb with its own lemma. Because the lemmas differed, my rule kept the word as typed. Both searches returned three articles and missed *Liike*. [Saved ranks for Liikkeessä](retrieval/fiwiki-20261201-retrieval-results.json#L422-L445)
+
+### What the results can tell us
+
+The scores describe 20 selected titles and one Finnish grammatical case. Seven of the targets were disambiguation pages that list several meanings. The experiment measured where a preselected article ranked. To assess how often readers find what they need, I’d test a broader set of Finnish searches, record the intended meaning of each and ask readers to judge the results.
 
 ## Reproduce the scored run
 
@@ -113,13 +145,21 @@ The script rebuilds the background corpus from the saved article list if needed,
 
 On macOS with Apple silicon and Python 3.12.3, the pinned dependencies and checksum-verified dump reproduced the saved results byte for byte, including a rebuild of all 497 background article bodies. [Verification details](REPRODUCE.md#3-replay-the-scored-run)
 
-## Next experiments
+[Original research write-up](https://github.com/gertruderocks/multilingual-nlp-mini-experiments/blob/a320127e2dfcf33fb14edec47f4c70331aeb16fb/experiments/01-fiwiki-retrieval/README.md) · [Scoring code](retrieval/score_retrieval.py) · [Input and result checksums](SHA256SUMS)
 
-- **02 · Query expansion.** I revisited the eight missed searches using the same index. Adding `liike` alongside `liikkeessä`, for example, moved *Liike* from unranked to fifth. I also checked what else the expanded searches returned. [Experiment 02](../02-fiwiki-query-expansion/README.md) · [Saved rank for Liikkeessä](../02-fiwiki-query-expansion/results.json#L5157-L5165)
+<a name="next-experiments"></a>
+
+## Related research
+
+- **02 · Query expansion.** I revisited the eight missed searches by changing only the queries and keeping the same lemmatized index. Adding `liike` alongside `liikkeessä`, for example, moved *Liike* from unranked to fifth. I also checked what else the expanded searches returned. [Experiment 02](../02-fiwiki-query-expansion/README.md) · [Saved rank for Liikkeessä](../02-fiwiki-query-expansion/results.json#L5157-L5165)
 - **03 · Finnish morphological analyzers.** I compared which candidate lemmas my search code kept from Voikko and Omorfi on 60 new Finnish words. [Experiment 03](../03-finnish-analyzers/README.md)
 - **04 · Tokenization and retrieval.** I checked how two tokenizers split the title and search forms and compared an embedding-based search with the two original keyword runs on the same articles. [Experiment 04](../04-fiwiki-tokenization-dense/README.md)
 - **05 · Surface-form and lemmatized search in Estonian.** I built test cases and controls from Estonian sources to see which search failures recurred. [Experiment 05](../05-etwiki-retrieval/README.md) · [All Estonian studies](../../README.md#estonian-studies)
 
-## About this work
+<a name="about-this-work"></a>
 
-I’m interested in AI engineering roles involving search, multilingual NLP, and evaluation. [GitHub profile](https://github.com/gertruderocks)
+## About the author
+
+[Meghan MacKrell](https://github.com/gertruderocks) is a content designer and technical writer with a background in information science, multilingual content and technical communication. Her independent research explores how language and search technology affect people’s ability to find and use information.
+
+[Read the bilingual LibreOffice Calc guide](../04-fiwiki-tokenization-dense/fi-help-search/README.md) · [Browse the research series](../../README.md)
