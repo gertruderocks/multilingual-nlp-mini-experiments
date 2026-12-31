@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="932" height="348" viewBox="0 0 504 188" role="img" aria-labelledby="title desc">
+<title id="title">Where the 12 intended articles ranked</title>
+<desc id="desc">Each square represents one article. With dictionary-form search, nine ranked first, Tänav ranked second, Keel ranked third and Lörts was missing. Exact-word search had missed all 12 by design.</desc>
+<rect x="0" y="0" width="504" height="188" fill="#FFFFFF"/>
+<rect x="0" y="0" width="504" height="37" fill="#102F40"/>
+<text x="13" y="24" fill="#FFFFFF" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="13.8" font-style="normal" font-weight="700">Dictionary-form search</text>
+<text x="491" y="24" fill="#FFFFFF" text-anchor="end" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="11.1" font-style="normal" font-weight="400">One square per intended article</text>
+<text x="13" y="65" fill="#00665F" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="12.5" font-style="normal" font-weight="700">First</text>
+<rect x="103" y="52" width="17" height="17" fill="#00665F"/>
+<rect x="130" y="52" width="17" height="17" fill="#00665F"/>
+<rect x="157" y="52" width="17" height="17" fill="#00665F"/>
+<rect x="184" y="52" width="17" height="17" fill="#00665F"/>
+<rect x="211" y="52" width="17" height="17" fill="#00665F"/>
+<rect x="238" y="52" width="17" height="17" fill="#00665F"/>
+<rect x="265" y="52" width="17" height="17" fill="#00665F"/>
+<rect x="292" y="52" width="17" height="17" fill="#00665F"/>
+<rect x="319" y="52" width="17" height="17" fill="#00665F"/>
+<text x="372" y="65" fill="#00665F" text-anchor="end" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="15.5" font-style="normal" font-weight="700">9</text>
+<text x="392" y="65" fill="#243B49" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="11.9" font-style="normal" font-weight="400">articles</text>
+<rect x="0" y="78" width="504" height="0.5" fill="#B8CFCC"/>
+<text x="13" y="99" fill="#102F40" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="12.5" font-style="normal" font-weight="700">Second</text>
+<rect x="103" y="86" width="17" height="17" fill="#102F40"/>
+<text x="372" y="99" fill="#102F40" text-anchor="end" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="15.5" font-style="normal" font-weight="700">1</text>
+<text x="392" y="99" fill="#102F40" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="12.95" font-style="italic" font-weight="700">Tänav</text>
+<rect x="0" y="112" width="504" height="0.5" fill="#B8CFCC"/>
+<text x="13" y="133" fill="#102F40" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="12.5" font-style="normal" font-weight="700">Third</text>
+<rect x="103" y="120" width="17" height="17" fill="#102F40"/>
+<text x="372" y="133" fill="#102F40" text-anchor="end" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="15.5" font-style="normal" font-weight="700">1</text>
+<text x="392" y="133" fill="#102F40" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="12.95" font-style="italic" font-weight="700">Keel</text>
+<rect x="0" y="146" width="504" height="0.5" fill="#B8CFCC"/>
+<rect x="0" y="147" width="504" height="34" fill="#F7EAE0"/>
+<text x="13" y="167" fill="#984022" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="12.5" font-style="normal" font-weight="700">Missing</text>
+<rect x="103" y="154" width="17" height="17" fill="#984022"/>
+<rect x="105" y="156" width="13" height="13" fill="#F7EAE0"/>
+<text x="372" y="167" fill="#984022" text-anchor="end" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="15.5" font-style="normal" font-weight="700">1</text>
+<text x="392" y="167" fill="#984022" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="12.95" font-style="italic" font-weight="700">Lörts</text>
+<rect x="0" y="187" width="504" height="1" fill="#00665F"/>
+</svg>

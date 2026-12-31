@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="932" height="322" viewBox="0 0 504 174" role="img" aria-labelledby="title desc">
+<title id="title">One search term, two ways to match it</title>
+<desc id="desc">The input was keeles. Exact-word search returned ten articles without Keel. Applying a dictionary-form rule to the query and article text produced 14 results. The intended article, Keel, ranked third.</desc>
+<rect x="0" y="0" width="504" height="174" fill="#FFFFFF"/>
+<rect x="0" y="0" width="504" height="36" fill="#102F40"/>
+<text x="12" y="23" fill="#FFFFFF" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="11.6" font-style="normal" font-weight="400">Search term</text>
+<text x="87" y="24" fill="#FFFFFF" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="14.8" font-style="italic" font-weight="700">keeles</text>
+<text x="341" y="23" fill="#FFFFFF" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="11.6" font-style="normal" font-weight="400">Intended article</text>
+<text x="490" y="24" fill="#FFFFFF" text-anchor="end" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="14.8" font-style="italic" font-weight="700">Keel</text>
+<text x="12" y="56" fill="#49616B" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="11.2" font-style="normal" font-weight="700">Method</text>
+<text x="147" y="56" fill="#49616B" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="11.2" font-style="normal" font-weight="700">In the opening of Keel</text>
+<text x="301" y="56" fill="#49616B" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="11.2" font-style="normal" font-weight="700">Results in rank order</text>
+<rect x="0" y="64" width="504" height="54" fill="#F2F6F7"/>
+<rect x="0" y="118" width="504" height="55" fill="#E9F4F1"/>
+<rect x="135" y="70" width="0.6" height="97" fill="#B8CFCC"/>
+<rect x="289" y="70" width="0.6" height="97" fill="#B8CFCC"/>
+<text x="12" y="86" fill="#102F40" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="12.5" font-style="normal" font-weight="700">Exact word</text>
+<text x="12" y="103" fill="#243B49" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="11.15" font-style="normal" font-weight="400">Look for keeles</text>
+<text x="147" y="86" fill="#102F40" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="12.7" font-style="normal" font-weight="700">0 matches</text>
+<text x="147" y="103" fill="#243B49" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="11.15" font-style="normal" font-weight="400">for the exact word</text>
+<circle cx="306.0" cy="82" r="4.2" fill="#71868F"/>
+<circle cx="319.72" cy="82" r="4.2" fill="#71868F"/>
+<circle cx="333.44" cy="82" r="4.2" fill="#71868F"/>
+<circle cx="347.16" cy="82" r="4.2" fill="#71868F"/>
+<circle cx="360.88" cy="82" r="4.2" fill="#71868F"/>
+<circle cx="374.6" cy="82" r="4.2" fill="#71868F"/>
+<circle cx="388.32" cy="82" r="4.2" fill="#71868F"/>
+<circle cx="402.04" cy="82" r="4.2" fill="#71868F"/>
+<circle cx="415.76" cy="82" r="4.2" fill="#71868F"/>
+<circle cx="429.48" cy="82" r="4.2" fill="#71868F"/>
+<text x="301" y="103" fill="#984022" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="11.6" font-style="normal" font-weight="700">Keel missing from 10 results</text>
+<text x="12" y="140" fill="#102F40" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="12.5" font-style="normal" font-weight="700">Dictionary form</text>
+<text x="12" y="157" fill="#243B49" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="11.15" font-style="normal" font-weight="400">Match on keel</text>
+<text x="147" y="140" fill="#102F40" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="12.7" font-style="normal" font-weight="700">12 matches</text>
+<text x="147" y="157" fill="#243B49" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="11.15" font-style="normal" font-weight="400">after conversion</text>
+<circle cx="306.0" cy="136" r="4.2" fill="#71868F"/>
+<circle cx="319.72" cy="136" r="4.2" fill="#71868F"/>
+<circle cx="333.44" cy="136" r="7.05" fill="#00665F"/>
+<text x="333.44" y="139.35" fill="#FFFFFF" text-anchor="middle" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="9.5" font-style="normal" font-weight="700">3</text>
+<circle cx="347.16" cy="136" r="4.2" fill="#71868F"/>
+<circle cx="360.88" cy="136" r="4.2" fill="#71868F"/>
+<circle cx="374.6" cy="136" r="4.2" fill="#71868F"/>
+<circle cx="388.32" cy="136" r="4.2" fill="#71868F"/>
+<circle cx="402.04" cy="136" r="4.2" fill="#71868F"/>
+<circle cx="415.76" cy="136" r="4.2" fill="#71868F"/>
+<circle cx="429.48" cy="136" r="4.2" fill="#71868F"/>
+<circle cx="443.20000000000005" cy="136" r="4.2" fill="#71868F"/>
+<circle cx="456.92" cy="136" r="4.2" fill="#71868F"/>
+<circle cx="470.64" cy="136" r="4.2" fill="#71868F"/>
+<circle cx="484.36" cy="136" r="4.2" fill="#71868F"/>
+<text x="301" y="157" fill="#00665F" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="11.6" font-style="normal" font-weight="700">Keel ranked 3rd of 14</text>
+<rect x="0" y="117.5" width="504" height="0.65" fill="#B8CFCC"/>
+<rect x="0" y="173" width="504" height="1" fill="#00665F"/>
+</svg>

@@ -1,65 +1,174 @@
 <a name="mini-experiment-5--can-search-find-estonian-articles-when-words-change-form"></a>
 <a name="mini-experiment-05--can-search-find-estonian-articles-when-words-change-form"></a>
 <a name="05--exact-word-and-dictionary-form-search-in-estonian"></a>
+<a name="05--surface-form-and-lemmatized-search-in-estonian"></a>
 
-# 05 · Surface-form and lemmatized search in Estonian
+# When ten search results still miss the right article
 
-A keyword search for *keeles* (“in a language”) returned ten Estonian Wikipedia pages and missed the assigned article *Keel* (“language”). Using *keel* as the search term moved that article to third. *Keeles* is an **inflected form**, a grammatical form of the same word. **Lemmatization** maps it to its **lemma**, the dictionary headword *keel*. [Saved *keeles* ranks](results.json#L1208-L1243)
+*How Estonian word forms affect search results*
 
-I built a repeatable test on 99 article openings to find out when that change helps. Lemmatization recovered **11 of 12 assigned articles in the first ten**, including **nine in first place**. I selected cases where the inflected query was absent from the target opening, so the baseline missed those targets by design. The rankings give a team specific cases to rerun before changing how Estonian words match. [Results by query type](results.json#L31-L89) · [All experiments](../../README.md)
+**Meghan MacKrell** · Estonian search · Experiment 05 · December 2026
+
+[Illustrated case study (PDF, 3 pages)](Meghan-MacKrell-Estonian-Word-Forms.pdf) · [Original research write-up](https://github.com/gertruderocks/multilingual-nlp-mini-experiments/blob/24bd183e97a21d852bf500daafa67ece9002f1e4/experiments/05-etwiki-retrieval/README.md) · [Test protocol](PROTOCOL.md)
+
+In the phrase *eesti keeles* (“in Estonian”), *keeles* is a form of *keel* (“language”). I searched the opening sections of 99 Estonian Wikipedia articles for *keeles*. Ten matched. The article I wanted, *Keel*, was missing.
+
+I ran the search again with the same input. This time, the system converted *keeles* to its dictionary form, *keel*, and applied the same rule to the words in the article text. **The article *Keel* ranked third among 14 results.**
+
+I selected 12 cases, including *keeles*, where exact-word search would miss the intended article. **Dictionary-form search found 11 of the 12 intended articles in the first ten results. Nine ranked first.**
+
+[See the recorded rankings](results.json#L1156-L1243) · [Skip to the proposed documentation check](#can-technicians-find-the-revised-procedure) · [All experiments](../../README.md)
+
+## What changed in the search?
+
+**Exact-word search** looked for the word as written, ignoring capitalization. The opening of *Keel* contained the word *keel* four times. The word *keeles* was absent.
+
+**Dictionary-form search** applied the same rule to the search term and the article text. When the language tool identified just one dictionary form, the system used it for matching. Otherwise, it kept the original word.
+
+![Both searches started with keeles. Exact-word search returned ten results without Keel. Matching dictionary forms in both the search term and article text put Keel third among 14 results.](estonian-keeles.svg)
+
+Would typing *keel* give the same result? With exact-word search, *Keel* ranked fourth out of five. The dictionary-form rule also let the system count other forms of *keel* in the article text.
+
+[Compare the title search and the search for *keeles*](results.json#L1156-L1243) · [Search for *keeles* in detail](results.json#L1208-L1243)
+
+### How one word takes different forms
+
+In Finnish and Estonian, a word ending can express what English conveys with a preposition. The words *talossa* and *majas* are **inflected forms** of *talo* and *maja*. Both use the same grammatical case, the **inessive**.
+
+| English | Finnish | Estonian |
+| --- | --- | --- |
+| house | *talo* | *maja* |
+| in the house | *talossa* | *majas* |
+
+I tested Estonian words only. The Finnish example illustrates the grammar. The English translation depends on context. In one of the Estonian source sentences, *lauas* means “at the table.”
+
+[Estonian case examples](https://universaldependencies.org/et/feat/Case.html) · [Finnish inessive examples](https://www.jkorpela.fi/finnish/Inessive.html) · [Context for *lauas* and *keeles*](sense-reviews.json#L57-L75)
+
+## What happened in 12 selected searches
+
+I wanted to find out which known failures the rule could fix. Each article opening contained the dictionary form of the noun but lacked the form used in the search.
+
+Ten exact-word searches returned no results. A search for *külas* (“in the village”) returned three articles and a search for *keeles* returned ten. Neither found the intended article.
+
+![Where the intended articles ranked with dictionary-form search. Nine ranked first, Tänav ranked second, Keel ranked third and Lörts was missing.](estonian-search-ranks.svg)
+
+The 11 successes show which of these specific failures the rule could fix. I tracked one intended article per search and did not assess the relevance of the other results.
+
+### Why one search still failed
+
+In *põlvini lörtsis* (“knee-deep in slush”), the surrounding words make the meaning clear. Given *lörtsis* alone, the Estonian language tool Vabamorf suggested two possible dictionary forms, *lörts* (“slush”) and *lörtsima* (“to spoil”).
+
+My rule required a single dictionary form. With two possibilities, the system kept *lörtsis* as written. The search still returned no results.
+
+[See the analysis of *lörtsis*](results.json#L1322-L1372) · [Check the source phrase](PROTOCOL.md#treebank-examples) · [What I tried next in Experiment 06](../06-etwiki-query-expansion/README.md)
+
+### When the same word has a different meaning
+
+Before I scored the searches, I compared the meaning of each word in its source sentence with the opening of the proposed article. Here are two cases I excluded from the test.
+
+| Word | Meaning in the source sentence | Subject of the proposed article |
+| --- | --- | --- |
+| *voorus* | A round of voting | A hill formed by a glacier |
+| *televiisoris* | Quiz shows on television | A television set |
+
+Counting either article as the right answer would have rewarded the search system for returning the wrong information.
+
+[Review the decisions and reasons](sense-reviews.json#L77-L88)
+
+## Can technicians find the revised procedure?
+
+Third place counted as a success in my search test. Would it be good enough for a technician looking for an approved work instruction?
+
+**Proposed check.** In this hypothetical example, a team moves the procedure *Filter check* into a new template. The new title is *P-20 air filter inspection*. A technician who remembers the old title searches for “check P-20 filter.”
+
+1. **Confirm which instruction is correct.** Ask the responsible engineer to confirm the task, equipment model and document number. Record the current revision and the approved revision that will replace it.
+2. **Compare the live site with the publication preview.** Search both versions using the old title, the new title and the technician’s wording. For each search, record the first result and the position of the correct revision.
+3. **Check the document and the training link.** Open the top result. Verify the task, model and revision. Follow the link from the training material and confirm that it opens the same instruction.
+
+**Would I publish?** Suppose the first result explains how to replace the filter. The old inspection guide ranks second and the revised guide ranks third.
+
+I’d hold the update, check how the site indexes old titles and revisions, then repeat the searches. I’d publish once the approved inspection guide ranks first for all three searches and the training link opens that revision.
+
+The Estonian test measured article rankings. To assess the effect on technicians, I’d test real searches and observe which instructions they choose.
+
+---
 
 ## How I tested it
 
-I tested singular noun forms in the **inessive** case, which can express location inside something. Adding *-s* to *maja* gives *majas*, which means “in the house.” In another source example, *toas* (“in the room”) becomes *toa* if you remove the final *-s*. Its lemma is *tuba* (“room”). The test set includes six forms that add *-s* directly to the lemma and six with other spelling changes. [Source examples for *majas* and *toas*](PROTOCOL.md#treebank-examples) · [Universal Dependencies case documentation](https://universaldependencies.org/et/feat/Case.html)
+I used a fixed local collection of opening sections from the December 1, 2026 Estonian Wikipedia snapshot. It contained 12 intended articles, 23 articles linked from them and 64 background articles. I searched only the opening text before the first section heading.
 
-I took recorded forms from the test split of Universal Dependencies Estonian-EDT, a **treebank** (a collection of grammatically annotated sentences). I found 196 lemma–word form pairs whose annotated lemmas matched titles in the December 1, 2026 Estonian Wikipedia snapshot. A title match can point to a different meaning. I excluded *voorus* (“in a round”) because its source sentence refers to voting and the article titled *Voor* describes a glacial hill. The saved sense decisions record how the source sentence and article opening were compared before scoring. The final collection contained 12 targets, 23 pages linked from them, and 64 background pages. [Candidate preparation](prepare_candidates.py) · [Sense decisions](sense-reviews.json) · [Frozen inputs](fixture.json)
+I used Universal Dependencies Estonian-EDT, a collection of sentences annotated with grammatical information (a **treebank**). In the portion reserved for testing, I paired each word form with its dictionary form, or **lemma**. In 196 pairs, the lemma matched a Wikipedia title. I checked meanings before scoring and fixed the article collection and the search terms in advance.
 
-Each target had three one-word queries. The title *Maja* checked that the article was findable by name. The attested form *majas*, recorded in the treebank, tested whether search connected it to the title. The **edit-matched nonword** *Majaz* used the same kind of spelling change as *majas*. For each nonword, I matched the number, type, and position of character edits and checked the string against the treebank vocabulary and the target opening. [Worked *Maja* example](fixture.json#L160-L182) · [Test design](PROTOCOL.md#build-and-freeze-the-test-set)
+All 12 search terms were singular nouns in the inessive case. Six added *-s* directly to the dictionary form, as in *maja* and *majas*. Six involved other spelling changes. Removing the last letter alone can give the wrong dictionary form. For example, removing *-s* from *toas* (“in the room”) leaves *toa*. The dictionary form is *tuba* (“room”). This additional example illustrates the spelling change and was outside the 12 test cases.
 
-Both methods used the same article openings and settings for **BM25**, a keyword ranking method. Both standardized equivalent Unicode characters (NFC) and applied **case folding** so terms could match regardless of capitalization.
+[Source examples for *majas* and *toas*](PROTOCOL.md#treebank-examples) · [Candidate selection](prepare_candidates.py) · [Decisions about meaning](sense-reviews.json) · [Fixed test data](fixture.json)
 
-- **Surface-form BM25** matched the word as written after normalization. For *keeles*, that meant looking for *keeles* in the article openings.
-- **Lemmatized BM25** used Vabamorf through EstNLTK 1.7.5. A **morphological analyzer** proposes headwords and grammatical features for a word. My rule used a lemma only when the returned analyses yielded one distinct lemma made up of letters. Otherwise it kept the normalized surface form. The rule ran on both the query and the article index with Vabamorf’s contextual disambiguation disabled. [Scoring code](score.py) · [Analyzer settings](PROTOCOL.md#compare-and-report) · [EstNLTK reference paper](https://aclanthology.org/2020.lrec-1.884/)
+### Three searches per article
+
+| Search type | Example | What I checked |
+| --- | --- | --- |
+| Exact title | *Maja* | Can a reader find the article by its title? |
+| Inflected noun (inessive) | *majas* | Can a reader find it with a word form from the source text? |
+| Invented word | *Majaz* | Does a similar spelling change produce an unintended match? |
+
+I created an invented word for each title by matching the number, type and position of the letter changes in the real word form. I checked each invented word against the treebank vocabulary and the intended article opening. These controls are called **edit-matched nonwords** in the research files.
+
+[Worked *Maja* example](fixture.json#L160-L182) · [Test design](PROTOCOL.md#build-and-freeze-the-test-set)
+
+### How the two methods matched words
+
+I ran the same 36 searches with each method. Both used **BM25**, a method for ranking documents by how well they match a search query. I kept the ranking settings and article collection fixed. Both methods standardized equivalent Unicode characters (NFC normalization) and ignored capitalization (case folding).
+
+- **Exact-word search** (*surface-form BM25*) used the word as written after those two steps.
+- **Dictionary-form search** (*lemmatized BM25*) also used Vabamorf through EstNLTK 1.7.5. This tool proposes dictionary forms and grammatical features for a word. I disabled the option that uses context to choose between possible readings. My rule used a dictionary form only if all readings agreed on one form made up entirely of letters. Otherwise it kept the original word after normalization. The rule applied to both the search query and the indexed text.
+
+Mapping a word to its dictionary form is called **lemmatization**. For *lörtsis*, Vabamorf returned three grammatical readings but only two distinct dictionary forms. The noun and adjective readings shared the form *lörts*. The verb reading gave *lörtsima*.
+
+[Scoring code](score.py) · [Analyzer settings](PROTOCOL.md#compare-and-report) · [EstNLTK reference paper](https://aclanthology.org/2020.lrec-1.884/)
 
 ## Results
 
-Each method column shows how many searches put the intended article in the first ten, followed by **mean reciprocal rank at 10 (MRR@10)**. That measure gives 1 for a target in first place, 1/2 for second place, and zero outside the first ten. I used the last position for tied targets and averaged the credit across the searches in each row. [Saved aggregate results](results.json#L31-L89)
+Each cell gives the number of searches that placed the intended article in the first ten results, followed by **mean reciprocal rank at 10 (MRR@10)**. An article in first place scores 1, second place scores ½ and third place scores ⅓. An article scores zero if it ranks below tenth place or is missing. For a tie, I used the last of the tied positions. I averaged these scores across the 12 searches in each row.
 
-| Query type | Surface-form BM25 | Lemmatized BM25 |
+| Search type | Exact-word search | Dictionary-form search |
 | --- | ---: | ---: |
 | Exact title | 12 of 12 · 0.896 | 12 of 12 · 0.903 |
-| Inflected form meaning “in” | 0 of 12 · 0.000 | 11 of 12 · 0.819 |
-| Edit-matched nonword | 0 of 12 · 0.000 | 0 of 12 · 0.000 |
+| Inflected noun (inessive) | 0 of 12 · 0.000 | 11 of 12 · 0.819 |
+| Invented word | 0 of 12 · 0.000 | 0 of 12 · 0.000 |
 
-Lemmatized BM25 put all six targets in the simple *-s* group first. In the other spelling group, it put five of six targets in the first ten, with three in first place. Both methods put ten of the 12 exact titles first. The 12 nonword controls returned zero results in both methods. [Results by spelling group](results.json#L90-L206) · [Per-query results](results.json)
+Dictionary-form search ranked all six intended articles in the simple *-s* group first. In the other group, five of six appeared in the first ten results and three ranked first. Both methods ranked ten of the 12 intended articles first when I searched by title. Neither returned any results for the 12 invented words.
 
-| Typed query | Surface-form BM25 | Lemmatized BM25 | Meaning |
+[Results by search type](results.json#L31-L89) · [Results by spelling group](results.json#L90-L206) · [All recorded rankings](results.json)
+
+| Search term | Exact-word search | Dictionary-form search | Meaning in context |
 | --- | --- | --- | --- |
-| *majas* | 0 results | Searched *maja*. *Maja* ranked first. | in the house |
-| *keeles* | 10 results. *Keel* was absent. | Searched *keel*. *Keel* ranked third. | in a language |
-| *lörtsis* | 0 results | Kept *lörtsis*. Still 0 results. | in slush |
+| *majas* | No results | *Maja* ranked first | in the house |
+| *keeles* | 10 results, *Keel* missing | *Keel* ranked third | in a language, as in *eesti keeles* (“in Estonian”) |
+| *lörtsis* | No results | No results | in slush |
 
-The *lörtsis* case exposes a second failure. The treebank phrase *põlvini lörtsis* means “knee-deep in slush.” Given only *lörtsis*, Vabamorf proposed the noun lemma *lörts* (“wet snow”) and the verb lemma *lörtsima* (“to spoil”). The fallback kept the surface form, so the query still missed. [*majas* trace](results.json#L750-L783) · [*keeles* trace](results.json#L1208-L1243) · [*lörtsis* trace](results.json#L1322-L1372) · [Treebank examples](PROTOCOL.md#treebank-examples)
+[Results for *majas*](results.json#L750-L783) · [Results for *keeles*](results.json#L1208-L1243) · [Results for *lörtsis*](results.json#L1322-L1372)
 
 ## What the results cover
 
-The results measure recovery of one reviewed target per query. The set was selected to reproduce surface-form target misses, so the recovery count applies to this failure fixture. It measures the combined effect of applying lemmatization to indexed text and queries. The other returned pages were unjudged, and the two spelling groups are small. To choose a search configuration for a release, I’d compare it with the deployed baseline on representative queries and judge the top results for relevance. [Frozen inputs](fixture.json) · [Per-query results](results.json)
+This comparison measures the combined effect of processing the query and the indexed text. Both spelling groups are small. Before recommending a search configuration for release, I’d compare it with the current search configuration using representative queries and review the top results for relevance.
 
-Elasticsearch documents an Estonian **stemming** pipeline, which reduces words to search stems. The GliLem paper compares stemming and lemmatization on a translated entity-search collection. This study contributes a small regression test with traces from the analyzer output to the assigned article’s rank. [Elasticsearch Estonian analyzer](https://github.com/elastic/elasticsearch/blob/main/docs/reference/text-analysis/analysis-lang-analyzer.md#estonian-analyzer) · [GliLem paper](https://aclanthology.org/2025.nodalida-1.10/)
+A related approach, **stemming**, reduces words to search stems that may differ from dictionary forms. Elasticsearch documents an Estonian stemming option. The GliLem paper compares stemming and lemmatization on a translated collection for entity search. My test links the language tool’s analysis of each search term to the resulting rank of a specific article.
+
+[Elasticsearch Estonian analyzer](https://github.com/elastic/elasticsearch/blob/main/docs/reference/text-analysis/analysis-lang-analyzer.md#estonian-analyzer) · [GliLem paper](https://aclanthology.org/2025.nodalida-1.10/)
 
 ## How I’d use the test set
 
-Before changing an analyzer or a normalization rule, I’d replay three checks.
+Before updating how search processes words, I’d repeat three checks.
 
-- **Exact titles.** Compare each target’s rank to the saved baseline to catch regressions in searches that already work.
-- **Attested forms.** Check whether expected matches still surface, and inspect the saved readings and query terms when a rank changes. Keep *lörtsis* as a known miss and judge the pages a proposed fix adds.
-- **Nonword controls.** Investigate new matches for the edit-matched cases before accepting a broader matching rule.
+- **Exact titles.** Compare each intended article’s position with the saved results to detect problems in searches that already work.
+- **Word forms from the source text.** If the position changes, inspect the recorded analyses and the terms used for matching. Keep *lörtsis* as a known failure and assess the relevance of any new results.
+- **Invented words.** Investigate any new matches before accepting a broader matching rule.
 
-These checks cover failure modes a team can reproduce. The follow-up holds the index fixed and examines whether expanding ambiguous queries adds useful pages. [Frozen inputs](fixture.json) · [06 · Estonian query expansion](../06-etwiki-query-expansion/README.md)
+In [Experiment 06](../06-etwiki-query-expansion/README.md), I kept the search index fixed and tested whether expanding searches with more than one possible dictionary form returned useful articles.
 
 ## Reproduce the comparison
 
-Run this from the repository root with Python 3.12, Bash, and `curl`. The setup downloads and verifies the pinned source files, including a Wikimedia XML dump of about 339 MB. It builds the corpus from the saved sense decisions. Two `cmp` checks compare the rebuilt fixture and results with the saved files. Each check is silent when the files match byte for byte. [Shared setup](prepare_replay.sh) · [Sources, licenses, and scoring rules](PROTOCOL.md)
+Run this from the repository root with Python 3.12, Bash, and `curl`. The setup downloads and verifies the pinned source files, including a Wikimedia XML dump of about 339 MB. It builds the article collection from the saved decisions about word meanings. Two `cmp` checks compare the rebuilt test data and results with the saved files. Each check is silent when the files match byte for byte. [Shared setup](prepare_replay.sh) · [Sources, licenses, and scoring rules](PROTOCOL.md)
 
 ```sh
 (
@@ -76,7 +185,7 @@ Run this from the repository root with Python 3.12, Bash, and `curl`. The setup 
 )
 ```
 
-I verified the computation from the pinned source files on Apple silicon macOS with Python 3.12.3. Wikimedia contributors supplied the article openings. UD Estonian-EDT supplied the word forms and reference lemmas. The protocol links the snapshot, treebank revision, and license information. The fixture records the individual source revisions and annotations. [Sources](PROTOCOL.md#sources) · [Treebank examples](PROTOCOL.md#treebank-examples) · [Frozen fixture](fixture.json)
+I verified the computation from the pinned source files on Apple silicon macOS with Python 3.12.3. Wikimedia contributors supplied the article openings. UD Estonian-EDT supplied the word forms and reference lemmas. The protocol links the snapshot, treebank revision, and license information. The test data file records the individual source revisions and annotations. [Sources](PROTOCOL.md#sources) · [Treebank examples](PROTOCOL.md#treebank-examples) · [Fixed test data](fixture.json)
 
 ## Why Estonian?
 
