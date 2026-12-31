@@ -1,12 +1,15 @@
 # Multilingual NLP mini-experiments
 
-I build reproducible tests for multilingual search and support. I use individual search results to diagnose missed matches, check what a proposed change would break, and decide whether it is ready to try. The studies cover Finnish, Estonian, Russian, and Dutch. Each write-up links to the inputs, scoring code, saved results, and replay instructions.
+Can readers find the right instructions and follow them? I test search and support systems in Finnish, Estonian, Russian, and Dutch. The studies include test cases, code, saved results, and instructions for repeating the checks.
 
 ## Start here
 
-- **Make a release decision.** Two parsers asked for clarification on all 16 Dutch hotel requests labeled as hard bathroom requirements or exclusions. I would defer a free-text hard-filter trial. [Study 14.1](experiments/14.1-nl-bathroom-evidence/README.md)
-- **Trace a missed search.** Two Estonian forms for “into the pocket” reached different results until both normalized to the same dictionary headword. [Study 07](experiments/07-etwiki-illatives/README.md)
-- **Check a tokenizer change.** Two tokenizers split the Estonian word for “in June” into two pieces each. Only one split the ending into its own piece. [Study 08](experiments/08-fi-et-tokenization/README.md)
+- **[Keep the top row visible in LibreOffice Calc](experiments/04-fiwiki-tokenization-dense/fi-help-search/README.md#the-printing-and-scrolling-cases)** · [PDF, 3 pages](experiments/04-fiwiki-tokenization-dense/fi-help-search/Meghan-MacKrell-Calc-Guide.pdf)  
+  I checked the Finnish menu in Calc and rewrote an untranslated step. The guide explains why you select row 2 to keep row 1 visible.
+- **[When Finnish word endings complicate search](experiments/04-fiwiki-tokenization-dense/README.md)** · [PDF, 5 pages](experiments/04-fiwiki-tokenization-dense/Meghan-MacKrell-Finnish-Search.pdf)  
+  I compared four search methods on 576 articles. A Finnish word from a phrase about making hay led to a word processor. The search found the assigned article but missed the meaning of the phrase.
+- **[Should a training portal expand a search for “webinar”?](experiments/10-estonian-search-alias/README.md)**  
+  A proposed change helped two guides rank first in a mock Estonian portal. It also added an unrelated result to a spelling lookup. I explain why I’d hold it back.
 
 [Finnish studies](#finnish-studies) · [Estonian studies](#estonian-studies) · [Comparative studies](#comparative-studies) · [Russian studies](#russian-studies) · [Dutch and Finnish travel support](#dutch-and-finnish-travel-support) · [Dutch hotel search](#dutch-hotel-search) · [Next studies](#next-studies)
 
@@ -29,7 +32,9 @@ The post-run comparison in 04 uses the same 20 inflected searches. Expanded BM25
 
 These ranks track pages chosen in advance. Some target pages cover a different meaning from the source sentence, as with the word processor page *Teko*. Experiment 02 assessed the relevance of other returned pages with first-pass model labels. [What the ranks measure](experiments/04-fiwiki-tokenization-dense/README.md#what-the-ranks-measure) · [Relevance review](experiments/02-fiwiki-query-expansion/README.md#relevance-of-the-top-ten)
 
-In study 04.1, I compared expanded BM25 with a dense search setup that uses E5-small on 24 Finnish Calc help tasks. AI judgments identified an actionable page for 17 tasks. The E5-based setup put an actionable page first for 10 of these tasks and expanded BM25 did so for seven. The study also measures the cost of both ranking methods and examines six tasks with no actionable answer in the collection. [04.1 · Finnish help search](experiments/04-fiwiki-tokenization-dense/fi-help-search/README.md)
+In [study 04.1 on Finnish Help search](experiments/04-fiwiki-tokenization-dense/fi-help-search/SEARCH-STUDY.md), I tested 24 tasks against 40 LibreOffice Calc Help articles. AI reviewers found complete instructions for 17 tasks. One task had only partial instructions, and six tested gaps in the collection. Of the 17 tasks with complete instructions, E5-based search put a complete answer first for 10 and expanded BM25 did so for seven.
+
+One result led to a separate [bilingual writing sample](experiments/04-fiwiki-tokenization-dense/fi-help-search/README.md#the-printing-and-scrolling-cases). The guide explained how to keep headings visible while scrolling, but the Finnish text switched to English at the menu command. I checked the label in Calc 26.2 and rewrote the steps.
 
 <a name="estonian-study"></a>
 
@@ -55,7 +60,7 @@ In 08, I tested two tokenizers on 32 Finnish and Estonian noun pairs. Both assig
 
 In 11, I compared two triggers for repairing Russian text typed on a US keyboard layout. Two Calc help searches moved actionable instructions to first place while returning the same number of pages. The broader rule also rewrote a literal code and failed the release check. [11 · Russian keyboard-layout errors in help search](experiments/11-ru-calc-keyboard-repair/README.md)
 
-The study reuses the Calc topics from the Finnish help-search evaluation in 04.1 and tests for unintended changes to exact input, as in the Estonian alias evaluation in 10. [Finnish help search](experiments/04-fiwiki-tokenization-dense/fi-help-search/README.md) · [Estonian alias release decision](experiments/10-estonian-search-alias/README.md#release-decision)
+The study reuses the Calc topics from the Finnish help-search evaluation in 04.1 and tests for unintended changes to exact input, as in the Estonian alias evaluation in 10. [Finnish Help search study](experiments/04-fiwiki-tokenization-dense/fi-help-search/SEARCH-STUDY.md) · [Estonian alias release decision](experiments/10-estonian-search-alias/README.md#release-decision)
 
 In 12, I tested offering a correction while keeping the typed query and rankings available. The code-prefix guard kept both guide recoveries from the broader trigger and blocked two of five false offers. Three literal lookups still received a misleading offer, so the policy failed the release check. [12 · Optional keyboard correction](experiments/12-ru-optional-keyboard-repair/README.md)
 
