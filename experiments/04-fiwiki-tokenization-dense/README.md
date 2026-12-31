@@ -1,12 +1,30 @@
 <a name="mini-experiment-4--finnish-tokenization-and-retrieval"></a>
+<a name="mini-experiment-04--finnish-tokenization-and-retrieval"></a>
 
-# Mini-experiment 04 · Finnish tokenization and retrieval
+# When Finnish word endings complicate search
+
+**Meghan MacKrell** · Mini-experiment 04 · Finnish tokenization and retrieval · December 2026
+
+[Read the illustrated case study (PDF, 5 pages)](Meghan-MacKrell-Finnish-Search.pdf) · [Results](#results) · [Reproduce the comparison](#reproduce-the-comparison)
+
+A reader types *ruuassa* (“in the food”). Will a search find *Ruoka* (“food”)? In my test, a keyword search for the word as written missed the article. Searching by dictionary form put it first. A multilingual AI model ranked it third.
+
+I ran the test on a local copy of **576 Finnish Wikipedia articles**. For each of 20 nouns, I chose a singular form ending in *-ssa* or *-ssä*, often meaning “in.” I deliberately picked forms missing from the text of their assigned articles.
+
+The AI model, E5, placed **19 of 20** assigned articles in the top ten. I then compared those results with expanded keyword search, which looks for the typed word and its possible dictionary forms together. It found **all 20** in the top ten. E5 ranked the assigned article first in 15 searches, compared with 14 for expanded keyword search.
+
+**What counts as a good result?** One search term came from *heinän teossa* (“making hay”). I searched for the single word *Teossa*. Expanded keyword search put the assigned article first and E5 put it second. That article describes *Teko*, a Finnish word processor. Before choosing a default, I’d ask Finnish speakers whether the first result answers the question they had in mind.
+
+<details>
+<summary>Technical summary and links to the original results</summary>
 
 A Finnish Wikipedia search can miss an article titled *Ruoka* (“food”) when a reader types *ruuassa* (“in the food”). I compared two versions of **BM25**, a keyword ranking method, with **dense retrieval** using multilingual E5-small. E5 turns queries and passages into numerical vectors called **embeddings** and ranks by their similarity. I measured where each method ranked an article assigned in advance.
 
 In the main run, E5 put the assigned page in the first ten for **19 of 20** queries using **inflected forms** such as *ruuassa*. **Lemmatized BM25**, which uses eligible **lemmas** (dictionary headwords) such as *ruoka*, did so for **12 of 20**. [Main run](results.json#L2995-L3026)
 
 In a later comparison on the same 20 queries, **expanded BM25** added candidate lemmas to the typed query and reached **all 20** in the first ten. E5 put the assigned page first for **15**, compared with **14** for expanded BM25. I’d compare both methods on queries with independently judged relevance before choosing a default. [Post-run comparison](#context-from-experiment-2)
+
+</details>
 
 ## Why compare E5 with BM25?
 
