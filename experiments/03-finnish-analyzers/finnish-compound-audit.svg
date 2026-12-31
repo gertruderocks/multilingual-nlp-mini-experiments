@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="361" viewBox="0 0 504 202" role="img" aria-labelledby="title desc">
+<title id="title">What the proposed rule would retain</title>
+<desc id="desc">Each mark represents one of 60 Finnish words. The original PyVoikko filter retained the expected form for 40. The proposed rule would recover 17 more from saved output, for a total of 57. Three would still lack the expected form.</desc>
+<rect x="0" y="0" width="504" height="202" fill="#FFFFFF"/>
+<rect x="0" y="0" width="504" height="37" fill="#102F40"/>
+<text x="12" y="24" fill="#FFFFFF" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14" font-style="normal" font-weight="700">PyVoikko  /  60 test words</text>
+<text x="492" y="24" fill="#FFFFFF" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11.4" font-style="normal" font-weight="400">Audit of saved output</text>
+<rect x="13.3" y="55.8" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="31.750000000000004" y="55.8" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="50.199999999999996" y="55.8" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="68.64999999999999" y="55.8" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="87.1" y="55.8" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="105.55" y="55.8" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="123.99999999999999" y="55.8" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="142.45000000000002" y="55.8" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="160.9" y="55.8" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="179.35" y="55.8" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="13.3" y="74.89999999999999" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="31.750000000000004" y="74.89999999999999" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="50.199999999999996" y="74.89999999999999" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="68.64999999999999" y="74.89999999999999" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="87.1" y="74.89999999999999" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="105.55" y="74.89999999999999" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="123.99999999999999" y="74.89999999999999" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="142.45000000000002" y="74.89999999999999" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="160.9" y="74.89999999999999" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="179.35" y="74.89999999999999" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="13.3" y="94.0" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="31.750000000000004" y="94.0" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="50.199999999999996" y="94.0" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="68.64999999999999" y="94.0" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="87.1" y="94.0" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="105.55" y="94.0" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="123.99999999999999" y="94.0" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="142.45000000000002" y="94.0" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="160.9" y="94.0" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="179.35" y="94.0" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="13.3" y="113.10000000000001" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="31.750000000000004" y="113.10000000000001" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="50.199999999999996" y="113.10000000000001" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="68.64999999999999" y="113.10000000000001" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="87.1" y="113.10000000000001" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="105.55" y="113.10000000000001" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="123.99999999999999" y="113.10000000000001" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="142.45000000000002" y="113.10000000000001" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="160.9" y="113.10000000000001" width="12.4" height="12.4" fill="#102F40"/>
+<rect x="179.35" y="113.10000000000001" width="12.4" height="12.4" fill="#102F40"/>
+<circle cx="19.5" cy="138.4" r="6.55" fill="#00665F"/>
+<circle cx="37.95" cy="138.4" r="6.55" fill="#00665F"/>
+<circle cx="56.4" cy="138.4" r="6.55" fill="#00665F"/>
+<circle cx="74.85" cy="138.4" r="6.55" fill="#00665F"/>
+<circle cx="93.3" cy="138.4" r="6.55" fill="#00665F"/>
+<circle cx="111.75" cy="138.4" r="6.55" fill="#00665F"/>
+<circle cx="130.2" cy="138.4" r="6.55" fill="#00665F"/>
+<circle cx="148.65" cy="138.4" r="6.55" fill="#00665F"/>
+<circle cx="167.1" cy="138.4" r="6.55" fill="#00665F"/>
+<circle cx="185.54999999999998" cy="138.4" r="6.55" fill="#00665F"/>
+<circle cx="19.5" cy="157.5" r="6.55" fill="#00665F"/>
+<circle cx="37.95" cy="157.5" r="6.55" fill="#00665F"/>
+<circle cx="56.4" cy="157.5" r="6.55" fill="#00665F"/>
+<circle cx="74.85" cy="157.5" r="6.55" fill="#00665F"/>
+<circle cx="93.3" cy="157.5" r="6.55" fill="#00665F"/>
+<circle cx="111.75" cy="157.5" r="6.55" fill="#00665F"/>
+<circle cx="130.2" cy="157.5" r="6.55" fill="#00665F"/>
+<rect x="142.35" y="151.2" width="12.6" height="12.6" fill="#984022"/>
+<rect x="144.4" y="153.25" width="8.5" height="8.5" fill="#FFFFFF"/>
+<rect x="160.79999999999998" y="151.2" width="12.6" height="12.6" fill="#984022"/>
+<rect x="162.85" y="153.25" width="8.5" height="8.5" fill="#FFFFFF"/>
+<rect x="179.24999999999997" y="151.2" width="12.6" height="12.6" fill="#984022"/>
+<rect x="181.29999999999998" y="153.25" width="8.5" height="8.5" fill="#FFFFFF"/>
+<text x="102" y="186" fill="#49616B" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.9" font-style="normal" font-weight="400">One mark per test word</text>
+<rect x="211" y="53" width="0.7" height="132" fill="#B8CFCC"/>
+<rect x="225.8" y="60.8" width="12.4" height="12.4" fill="#102F40"/>
+<text x="278" y="73" fill="#102F40" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="18.7" font-style="normal" font-weight="700">40</text>
+<text x="293" y="69" fill="#102F40" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-style="normal" font-weight="700">Already retained</text>
+<text x="293" y="84.5" fill="#243B49" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="10.9" font-style="normal" font-weight="400">With the original filter</text>
+<circle cx="232" cy="113" r="6.55" fill="#00665F"/>
+<text x="278" y="119" fill="#00665F" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="18.7" font-style="normal" font-weight="700">17</text>
+<text x="293" y="115" fill="#00665F" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-style="normal" font-weight="700">Would be recovered</text>
+<text x="293" y="130.5" fill="#243B49" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="10.9" font-style="normal" font-weight="400">By keeping the whole word</text>
+<rect x="225.7" y="152.7" width="12.6" height="12.6" fill="#984022"/>
+<rect x="227.75" y="154.75" width="8.5" height="8.5" fill="#FFFFFF"/>
+<text x="278" y="165" fill="#984022" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="18.7" font-style="normal" font-weight="700">3</text>
+<text x="293" y="161" fill="#984022" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-style="normal" font-weight="700">Still missing</text>
+<text x="293" y="176.5" fill="#243B49" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="10.9" font-style="normal" font-weight="400">No matching form in the output</text>
+<rect x="0" y="201" width="504" height="1" fill="#00665F"/>
+</svg>
