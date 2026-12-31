@@ -15,7 +15,7 @@ If row 1 contains your column headings, freeze it so the headings stay on screen
 
 Before you start, make sure the window isn’t split and no rows or columns are frozen.
 
-*Varmista ensin, ettei rivejä tai sarakkeita ole kiinnitetty eikä ikkunaa jaettu.*
+*Varmista ensin, ettei ikkunaa ole jaettu. Tarkista myös, ettei rivejä eikä sarakkeita ole kiinnitetty.*
 
 | Step | English | Suomi |
 | --- | --- | --- |
