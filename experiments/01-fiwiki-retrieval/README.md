@@ -8,7 +8,7 @@
 
 I built a search experiment in Python using a local copy of 576 Finnish Wikipedia articles. Could readers find an article by typing the form of a word they’d use in a sentence?
 
-For each of 20 article titles, I chose an *inflected form*, a version of the word with a different grammatical ending. I picked forms that were absent from the articles, so a search for each word as typed missed its target by design. **Matching words by their dictionary forms put 12 of the 20 articles in the top ten.** But when I searched for the exact titles, three articles slipped down the list.
+For each of 20 article titles, I chose an *inflected form*, a version of the word with a different grammatical ending. I deliberately chose word forms that were absent from their respective target articles. Searching for each word as typed could still return other articles. **Matching words by their dictionary forms put 12 of the 20 articles in the top ten.** But when I searched for the exact titles, three articles slipped down the list.
 
 ## Two searches for the same article
 
