@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="396" viewBox="0 0 504 222" role="img" aria-labelledby="title desc">
+<title id="title">Preliminary AI review of 37 new search results</title>
+<desc id="desc">The four new searches added 37 results to the top ten. A preliminary AI review judged 14 relevant and 23 off-topic. Relevant and off-topic counts were 2 and 8 for Aikaani, 3 and 5 for Syömistä, 7 and 2 for Valossa, and 2 and 8 for Yölläkin. Each square represents one new result, grouped by review label.</desc>
+<rect x="0" y="0" width="504" height="222" fill="#FFFFFF"/>
+<rect x="0" y="0" width="504" height="38" fill="#102F40"/>
+<text x="12" y="24" fill="#FFFFFF" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="14.2" font-style="normal" font-weight="700">37 new results across four searches</text>
+<text x="493" y="24" fill="#FFFFFF" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="11.4" font-style="normal" font-weight="400">Preliminary AI review</text>
+<text x="12" y="60" fill="#49616B" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="11.4" font-style="normal" font-weight="700">Search term</text>
+<text x="136" y="60" fill="#49616B" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="10.9" font-style="normal" font-weight="400">One square per new result</text>
+<text x="378" y="60" fill="#00665F" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-style="normal" font-weight="700">Relevant</text>
+<text x="464" y="60" fill="#984022" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.3" font-style="normal" font-weight="700">Off-topic</text>
+<rect x="0" y="67" width="504" height="0.75" fill="#B8CFCC"/>
+<rect x="0" y="68" width="504" height="29" fill="#F2F6F7"/>
+<text x="12" y="87" fill="#102F40" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-style="italic" font-weight="700">Aikaani</text>
+<rect x="136.0" y="76" width="13" height="13" fill="#00665F"/>
+<rect x="154.9" y="76" width="13" height="13" fill="#00665F"/>
+<rect x="173.8" y="76" width="13" height="13" fill="#984022"/>
+<rect x="192.7" y="76" width="13" height="13" fill="#984022"/>
+<rect x="211.6" y="76" width="13" height="13" fill="#984022"/>
+<rect x="230.5" y="76" width="13" height="13" fill="#984022"/>
+<rect x="249.39999999999998" y="76" width="13" height="13" fill="#984022"/>
+<rect x="268.29999999999995" y="76" width="13" height="13" fill="#984022"/>
+<rect x="287.2" y="76" width="13" height="13" fill="#984022"/>
+<rect x="306.1" y="76" width="13" height="13" fill="#984022"/>
+<text x="378" y="87" fill="#00665F" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-style="normal" font-weight="700">2</text>
+<text x="464" y="87" fill="#984022" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-style="normal" font-weight="700">8</text>
+<text x="12" y="116" fill="#102F40" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-style="italic" font-weight="700">Syömistä</text>
+<rect x="136.0" y="105" width="13" height="13" fill="#00665F"/>
+<rect x="154.9" y="105" width="13" height="13" fill="#00665F"/>
+<rect x="173.8" y="105" width="13" height="13" fill="#00665F"/>
+<rect x="192.7" y="105" width="13" height="13" fill="#984022"/>
+<rect x="211.6" y="105" width="13" height="13" fill="#984022"/>
+<rect x="230.5" y="105" width="13" height="13" fill="#984022"/>
+<rect x="249.39999999999998" y="105" width="13" height="13" fill="#984022"/>
+<rect x="268.29999999999995" y="105" width="13" height="13" fill="#984022"/>
+<text x="378" y="116" fill="#00665F" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-style="normal" font-weight="700">3</text>
+<text x="464" y="116" fill="#984022" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-style="normal" font-weight="700">5</text>
+<rect x="0" y="126" width="504" height="29" fill="#F2F6F7"/>
+<text x="12" y="145" fill="#102F40" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-style="italic" font-weight="700">Valossa</text>
+<rect x="136.0" y="134" width="13" height="13" fill="#00665F"/>
+<rect x="154.9" y="134" width="13" height="13" fill="#00665F"/>
+<rect x="173.8" y="134" width="13" height="13" fill="#00665F"/>
+<rect x="192.7" y="134" width="13" height="13" fill="#00665F"/>
+<rect x="211.6" y="134" width="13" height="13" fill="#00665F"/>
+<rect x="230.5" y="134" width="13" height="13" fill="#00665F"/>
+<rect x="249.39999999999998" y="134" width="13" height="13" fill="#00665F"/>
+<rect x="268.29999999999995" y="134" width="13" height="13" fill="#984022"/>
+<rect x="287.2" y="134" width="13" height="13" fill="#984022"/>
+<text x="378" y="145" fill="#00665F" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-style="normal" font-weight="700">7</text>
+<text x="464" y="145" fill="#984022" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-style="normal" font-weight="700">2</text>
+<text x="12" y="174" fill="#102F40" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-style="italic" font-weight="700">Yölläkin</text>
+<rect x="136.0" y="163" width="13" height="13" fill="#00665F"/>
+<rect x="154.9" y="163" width="13" height="13" fill="#00665F"/>
+<rect x="173.8" y="163" width="13" height="13" fill="#984022"/>
+<rect x="192.7" y="163" width="13" height="13" fill="#984022"/>
+<rect x="211.6" y="163" width="13" height="13" fill="#984022"/>
+<rect x="230.5" y="163" width="13" height="13" fill="#984022"/>
+<rect x="249.39999999999998" y="163" width="13" height="13" fill="#984022"/>
+<rect x="268.29999999999995" y="163" width="13" height="13" fill="#984022"/>
+<rect x="287.2" y="163" width="13" height="13" fill="#984022"/>
+<rect x="306.1" y="163" width="13" height="13" fill="#984022"/>
+<text x="378" y="174" fill="#00665F" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-style="normal" font-weight="700">2</text>
+<text x="464" y="174" fill="#984022" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-style="normal" font-weight="700">8</text>
+<rect x="0" y="184" width="504" height="0.9" fill="#B8CFCC"/>
+<text x="12" y="207" fill="#102F40" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="13" font-style="normal" font-weight="700">Total</text>
+<text x="136" y="206" fill="#49616B" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="10.35" font-style="normal" font-weight="400">Grouped by review label</text>
+<text x="378" y="208" fill="#00665F" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.5" font-style="normal" font-weight="700">14</text>
+<text x="464" y="208" fill="#984022" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16.5" font-style="normal" font-weight="700">23</text>
+<rect x="0" y="221" width="504" height="1" fill="#00665F"/>
+</svg>
