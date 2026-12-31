@@ -33,7 +33,7 @@ I tested both rules in Python, keeping the articles and ranking settings fixed. 
 
 ### What other articles did the search return?
 
-The four new searches originally returned three results in total. All three stayed in their respective top ten. A preliminary AI review labeled **14 of the 37 additions relevant and 23 off-topic**. Each page counts once per search.
+The four expanded searches returned 85 matches, counting each page once per search. I limited the review to the first ten results for each search. Those 40 results included all three original matches and 37 new ones. A preliminary AI review labeled **14 of the 37 additions relevant and 23 off-topic**.
 
 ![New results by search, with relevant and off-topic counts from a preliminary AI review. Aikaani added 2 relevant and 8 off-topic, Syömistä 3 and 5, Valossa 7 and 2, and Yölläkin 2 and 8.](new-results-by-query.svg)
 
@@ -53,11 +53,12 @@ Across the four searches, the number of results labeled relevant rose from 1 to 
 
 **I’d test it with technicians first.** Suppose a technician selects Model B in a pump manufacturer’s Finnish help center. The parts list uses *suodatin* (“filter”). The technician searches for *suodattimen vaihto* (“filter replacement”). The Model A guide uses the same words.
 
-1. **Identify the approved procedure.** Confirm the task and model with the technician. Ask the responsible engineer for the current guide and revision. Record both before testing.
-2. **Compare the two search rules.** Keep Model B selected. Test *suodattimen vaihto* and the exact guide title, first with query expansion off, then with it on. Include searches that already work. Record the first result and which guides enter or leave the top ten.
-3. **Check the source the assistant receives.** Ask a second reviewer to check the model and revision in both the first result and the document sent to the assistant. Ask the technician which guide they would use and why.
+1. **Identify the approved guide.** Confirm the task and pump model with the technician. Ask the engineer responsible for the procedure to identify the approved guide. Record the document number and current revision before testing.
+2. **Observe the technician’s choice.** Without revealing the approved guide, ask the technician to search for *suodattimen vaihto* and choose a guide independently. Ask them to point out the model and revision. Record their choice and reasoning.
+3. **Compare the two search rules.** Keep Model B selected. Test *suodattimen vaihto* and the exact guide title, first with query expansion off, then with it on. Include searches that already work. Record the first result and which guides enter or leave the top ten.
+4. **Verify the model and revision.** Compare the technician’s choice with the approved guide. Ask a second reviewer to verify that the first search result and the document sent to the assistant both match the approved model and revision.
 
-If either guide is for the wrong model or is out of date, check why the system selected it. Correct the problem and repeat both searches. **Do not enable query expansion until the issue is resolved.**
+If the first search result or the document sent to the assistant covers the wrong model or an obsolete revision, investigate the cause and repeat both searches after correcting the problem. **Do not enable query expansion until the issue is resolved.**
 
 This is a proposed test for equipment documentation. The experiment used single words and Wikipedia articles.
 
