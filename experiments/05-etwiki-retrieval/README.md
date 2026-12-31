@@ -21,11 +21,13 @@ I selected 12 cases, including *keeles*, where exact-word search would miss the 
 
 ## What changed in the search?
 
+I saved the search terms in a [test file](fixture.json). Both methods searched only the opening text of each article. I used article titles as test queries, but the search index excluded the title field and other metadata.
+
 **Exact-word search** looked for the word as written, ignoring capitalization. The opening of *Keel* contained the word *keel* four times. The word *keeles* was absent.
 
 **Dictionary-form search** applied the same rule to the search term and the article text. When the language tool identified just one dictionary form, the system used it for matching. Otherwise, it kept the original word.
 
-![Both searches started with keeles. Exact-word search returned ten results without Keel. Matching dictionary forms in both the search term and article text put Keel third among 14 results.](estonian-keeles.svg)
+![The opening of Keel had 0 occurrences of keeles as written and 12 occurrences of keel after conversion to dictionary forms. Exact-word search missed Keel among ten results. Dictionary-form search ranked it third among 14.](estonian-keeles.svg)
 
 Would typing *keel* give the same result? With exact-word search, *Keel* ranked fourth out of five. The dictionary-form rule also let the system count other forms of *keel* in the article text.
 
@@ -79,17 +81,19 @@ Counting either article as the right answer would have rewarded the search syste
 
 Third place counted as a success in my search test. Would it be good enough for a technician looking for an approved work instruction?
 
-**Proposed check.** In this hypothetical example, a team moves the procedure *Filter check* into a new template. The new title is *P-20 air filter inspection*. A technician who remembers the old title searches for “check P-20 filter.”
+**Proposed check.** In this hypothetical example, a team moves the guide *Filter check* to a new template and renames it *P-20 air filter inspection*. The inspection steps stay the same. A technician types “check P-20 filter” into the search box.
 
-1. **Confirm which instruction is correct.** Ask the responsible engineer to confirm the task, equipment model and document number. Record the current revision and the approved revision that will replace it.
-2. **Compare the live site with the publication preview.** Search both versions using the old title, the new title and the technician’s wording. For each search, record the first result and the position of the correct revision.
-3. **Check the document and the training link.** Open the top result. Verify the task, model and revision. Follow the link from the training material and confirm that it opens the same instruction.
+1. **Confirm which instruction is correct.** Ask the responsible engineer to confirm the task, equipment model and document number. Record the revision numbers of the current guide and the approved update.
+2. **Compare the live site with the publication preview.** Search both versions using the old title, the new title and the technician’s wording. On the live site, check that the current revision appears first. In the preview, check that the newly approved revision appears first.
+3. **Check the document and the training link.** Open the first result and verify the task, model and revision. Follow the link in the training material and confirm that it opens the same revision.
 
-**Would I publish?** Suppose the first result explains how to replace the filter. The old inspection guide ranks second and the revised guide ranks third.
+**Would I publish the new title?** In the preview, suppose “check P-20 filter” ranks the filter replacement guide first, the old inspection guide second and the revised guide third.
 
-I’d hold the update, check how the site indexes old titles and revisions, then repeat the searches. I’d publish once the approved inspection guide ranks first for all three searches and the training link opens that revision.
+I’d pause the rename and check two metadata fields. Can the search engine match the former title to the revised guide? Does it use revision status to exclude superseded copies?
 
-The Estonian test measured article rankings. To assess the effect on technicians, I’d test real searches and observe which instructions they choose.
+I’d proceed once the revised guide ranks first in all three preview searches and the training link opens that revision.
+
+The 12 searches using inflected nouns show which search failures the dictionary-form rule could resolve in this collection. To assess its value for technicians, I’d test real queries and observe which instructions people choose.
 
 ---
 

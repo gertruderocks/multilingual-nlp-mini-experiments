@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="932" height="322" viewBox="0 0 504 174" role="img" aria-labelledby="title desc">
 <title id="title">One search term, two ways to match it</title>
-<desc id="desc">The input was keeles. Exact-word search returned ten articles without Keel. Applying a dictionary-form rule to the query and article text produced 14 results. The intended article, Keel, ranked third.</desc>
+<desc id="desc">The opening of Keel had 0 occurrences of keeles as written and 12 occurrences of keel after conversion to dictionary forms. Exact-word search missed Keel among ten results. Dictionary-form search ranked it third among 14.</desc>
 <rect x="0" y="0" width="504" height="174" fill="#FFFFFF"/>
 <rect x="0" y="0" width="504" height="36" fill="#102F40"/>
 <text x="12" y="23" fill="#FFFFFF" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="11.6" font-style="normal" font-weight="400">Search term</text>
@@ -16,7 +16,7 @@
 <rect x="289" y="70" width="0.6" height="97" fill="#B8CFCC"/>
 <text x="12" y="86" fill="#102F40" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="12.5" font-style="normal" font-weight="700">Exact word</text>
 <text x="12" y="103" fill="#243B49" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="11.15" font-style="normal" font-weight="400">Look for keeles</text>
-<text x="147" y="86" fill="#102F40" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="12.7" font-style="normal" font-weight="700">0 matches</text>
+<text x="147" y="86" fill="#102F40" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="12.7" font-style="normal" font-weight="700">0 occurrences</text>
 <text x="147" y="103" fill="#243B49" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="11.15" font-style="normal" font-weight="400">for the exact word</text>
 <circle cx="306.0" cy="82" r="4.2" fill="#71868F"/>
 <circle cx="319.72" cy="82" r="4.2" fill="#71868F"/>
@@ -31,7 +31,7 @@
 <text x="301" y="103" fill="#984022" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="11.6" font-style="normal" font-weight="700">Keel missing from 10 results</text>
 <text x="12" y="140" fill="#102F40" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="12.5" font-style="normal" font-weight="700">Dictionary form</text>
 <text x="12" y="157" fill="#243B49" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="11.15" font-style="normal" font-weight="400">Match on keel</text>
-<text x="147" y="140" fill="#102F40" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="12.7" font-style="normal" font-weight="700">12 matches</text>
+<text x="147" y="140" fill="#102F40" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="12.7" font-style="normal" font-weight="700">12 occurrences</text>
 <text x="147" y="157" fill="#243B49" text-anchor="start" font-family="Arial, Helvetica, Liberation Sans, sans-serif" font-size="11.15" font-style="normal" font-weight="400">after conversion</text>
 <circle cx="306.0" cy="136" r="4.2" fill="#71868F"/>
 <circle cx="319.72" cy="136" r="4.2" fill="#71868F"/>
